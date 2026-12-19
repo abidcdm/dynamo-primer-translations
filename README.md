@@ -13,7 +13,7 @@ Each edition is split into 8 parts (foundations, core skills, Revit, Civil 3D, F
 
 - These translations were **prepared with the help of Muse (AI)**.
 - Translator / compiler: **Abid Sarfraz Khan**.
-- To the best of the public record, these are the **first complete Urdu and Arabic translations** of the Dynamo Primer. The official Primer is published in 13 languages; Urdu, Arabic, Hindi and Bengali are not among them, and no other complete Urdu or Arabic translation was found in public sources. Anyone who publishes one after this will be the second.
+- To the best of the public record, these are the **first complete Urdu and Arabic translations** of the Dynamo Primer. The official Primer was published by Autodesk in English, Japanese and German; Urdu, Arabic, Hindi and Bengali are not among its official languages, and no other complete Urdu or Arabic translation was found in public sources. Anyone who publishes one after this will be the second.
 
 ## License
 
