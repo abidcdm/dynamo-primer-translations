@@ -1,0 +1,1161 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Primer — हिंदी अनुवाद — part4-civil-3d-ch8</title><style>
+body{font-family:'Noto Serif Devanagari','Noto Sans Devanagari',serif;font-size:17px;line-height:1.85;max-width:900px;margin:auto;padding:20px;color:#1a1a1a;direction:ltr;text-align:left}
+h1{color:#0b4f6c;border-bottom:2px solid #0b4f6c;line-height:1.6} h2,h3,h4{color:#0b4f6c;line-height:1.7}
+img{max-width:100%;height:auto;display:block;margin:10px auto}
+a{color:#0b6fa4;word-break:break-all}
+blockquote{border-left:4px solid #0b4f6c;margin-left:0;padding-left:14px;background:#f2f7f9}
+code{font-size:14px}
+pre{text-align:left;background:#f6f6f6;padding:10px;overflow-x:auto;line-height:1.45}
+table{border-collapse:collapse;margin:10px 0} td,th{border:1px solid #ccc;padding:4px 8px}
+@page{size:A4;margin:15mm}
+@media print{body{font-size:13.5pt;max-width:none} img{max-height:240mm;object-fit:contain} h1{page-break-before:always} h1:first-of-type{page-break-before:auto}}
+a{text-decoration:none}a:hover{text-decoration:underline}</style></head><body><h1 id="8-civil-3d-dynamo-dynamo-for-civil-3d">अध्याय 8: Civil 3D के लिए Dynamo (Dynamo for Civil 3D)</h1>
+<h2 id="civil-3d-dynamo-dynamo-for-civil-3d">Civil 3D के लिए Dynamo (Dynamo for Civil 3D)</h2>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d.md</p>
+<p>हालांकि Dynamo मूल रूप से Revit को ध्यान में रखकर बनाया गया था, लेकिन visual programming tool के रूप में इसकी बहुमुखी प्रतिभा (versatility) Revit से आगे तक फैली हुई है। <strong>Dynamo, Civil 3D में भी integrated है</strong>, जो उपयोगकर्ताओं को civil infrastructure projects के लिए शक्तिशाली automation routines बनाने की क्षमता देता है। यह सामान्य कार्यों से लेकर सबसे जटिल design workflows तक, हर चीज़ को process करने के लिए अत्यंत उपयोगी tool है, और अंततः आपको समय बचाने, अपने designs को optimize करने, और बेहतर design decisions लेने में मदद देता है। Dynamo विशेष रूप से Civil 3D के लिए डिज़ाइन किए गए nodes का पूरा suite प्रदान करता है, इसके साथ-साथ एक फलती-फूलती community की ओर से third-party libraries भी मौजूद हैं।</p>
+<p>Primer का यह अध्याय Dynamo for Civil 3D पर ध्यान केंद्रित करेगा, बुनियादी बातों से शुरू करके अधिक advanced topics तक जाएगा।</p>
+<h2 id="civil-3d-the-civil-3d-connection">Civil 3D से संबंध (The Civil 3D Connection)</h2>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/the-civil-3d-connection.md</p>
+<p><img alt="Dynamo — Civil 3D उपयोगकर्ताओं के लिए digital multi-tool" src="../images/ch8-01.jpg" /></p>
+<p>Dynamo for Civil 3D, civil infrastructure projects पर काम करने वाले engineers और designers के लिए <em>visual programming</em> का paradigm लाता है। आप Dynamo को Civil 3D उपयोगकर्ताओं के लिए एक प्रकार का digital multi-tool समझ सकते हैं — काम जो भी हो, उसके पास उस काम के लिए बिल्कुल सही tool मौजूद है। इसका intuitive interface आपको code की एक भी line लिखे बिना शक्तिशाली और customizable routines बनाने में सक्षम बनाता है। Dynamo उपयोग करने के लिए आपको programmer <em>होना</em> आवश्यक नहीं है, लेकिन आपको programmer की logic के साथ <em>सोचना</em> आना चाहिए। Primer के अन्य अध्यायों के साथ मिलकर, यह अध्याय आपकी logic skills को मजबूत बनाने में मदद देगा ताकि आप computational design mindset के साथ किसी भी काम का सामना कर सकें।</p>
+<h3 id="history">इतिहास (History)</h3>
+<p>Dynamo पहली बार Civil 3D 2020 में पेश किया गया था और तब से लगातार evolve हो रहा है। शुरुआत में इसे software update के माध्यम से अलग से install किया जाता था, अब यह Civil 3D के सभी versions के साथ bundled आता है। आप Civil 3D का जो version उपयोग कर रहे हैं, उसके अनुसार आपको महसूस हो सकता है कि Dynamo interface इस अध्याय में दिखाए गए उदाहरणों से थोड़ा अलग दिखता है। इसका कारण यह है कि Civil 3D 2023 में interface की उल्लेखनीय overhaul (बड़ी बदलाव) की गई थी।</p>
+<p><img alt="Dynamo interface, Civil 3D 2020 - 2022" src="../images/ch8-02.png" /></p>
+<p><img alt="Dynamo interface, Civil 3D 2023 - वर्तमान" src="../images/ch8-03.png" /></p>
+<p>Dynamo के development के बारे में नवीनतम जानकारी के लिए <a href="https://dynamobim.org/blog/">Dynamo Blog</a> देखने की सिफारिश की जाती है। नीचे दी गई table, Dynamo for Civil 3D के जीवन के महत्वपूर्ण milestones का सारांश प्रस्तुत करती है।</p>
+<table>
+<thead>
+<tr>
+<th>Civil 3D Version</th>
+<th>Dynamo Version</th>
+<th>Notes (नोट्स)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024.1</td>
+<td>2.18</td>
+<td></td>
+</tr>
+<tr>
+<td>2024</td>
+<td>2.17</td>
+<td>Dynamo Player user interface update</td>
+</tr>
+<tr>
+<td>2023.2</td>
+<td>2.15</td>
+<td></td>
+</tr>
+<tr>
+<td>2023</td>
+<td>2.13</td>
+<td>Dynamo user interface update</td>
+</tr>
+<tr>
+<td>2022.1</td>
+<td>2.12</td>
+<td>- Added object binding data storage settings<br>- New nodes for controlling object binding</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>2.10</td>
+<td>- Included in main Civil 3D installation<br>- Transition from IronPython to Python.NET</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>2.5</td>
+<td></td>
+</tr>
+<tr>
+<td>2020.2</td>
+<td>2.4</td>
+<td></td>
+</tr>
+<tr>
+<td>2020 Update 2</td>
+<td>2.4</td>
+<td>New nodes added</td>
+</tr>
+<tr>
+<td>2020.1</td>
+<td>2.2</td>
+<td></td>
+</tr>
+<tr>
+<td>2020</td>
+<td>2.1</td>
+<td>Initial release</td>
+</tr>
+</tbody>
+</table>
+<h2 id="getting-started">शुरुआत करना (Getting Started)</h2>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/getting-started.md</p>
+<p>अब जब आप बड़ी तस्वीर के बारे में थोड़ा जान चुके हैं, तो आइए सीधे अंदर कूदते हैं और Civil 3D में अपना पहला Dynamo graph बनाते हैं!</p>
+<blockquote>
+<p>ℹ️ यह एक सरल उदाहरण है जिसका उद्देश्य Dynamo की बुनियादी functionality को दिखाना है। सिफारिश की जाती है कि इन steps पर एक नए, खाली Civil 3D document में काम करें।</p>
+</blockquote>
+<h3 id="dynamo-open-dynamo">Dynamo खोलें (Open Dynamo)</h3>
+<p>सबसे पहला काम यह है कि Civil 3D में एक खाली document खोलें। वहाँ पहुँचने के बाद, Civil 3D ribbon में <strong>Manage</strong> tab पर जाएँ और <strong>Visual Programming</strong> panel खोजें।</p>
+<p><img alt="Civil 3D ribbon में Manage tab का Visual Programming panel" src="../images/ch8-04.png" /></p>
+<p><strong>Dynamo</strong> button पर click करें, जो Dynamo को एक अलग window में launch कर देगा।</p>
+<blockquote>
+<p>ℹ️ <strong>Dynamo और Dynamo Player में क्या अंतर है?</strong></p>
+<p>Dynamo वह है जिसे आप graphs बनाने और run करने के लिए उपयोग करते हैं। Dynamo Player, graphs को Dynamo में खोले बिना run करने का एक आसान तरीका है।</p>
+<p>जब आप इसे आज़माने के लिए तैयार हों तो <a href="part4-civil-3d-ch8.html">Dynamo Player</a> section की ओर जाएँ।</p>
+</blockquote>
+<h3 id="graph-start-a-new-graph">नया Graph शुरू करें (Start a New Graph)</h3>
+<p>Dynamo खुलने के बाद, आपको start screen दिखाई देगी। खाली workspace खोलने के लिए <strong>New</strong> पर click करें।</p>
+<p><img alt="Dynamo start screen" src="../images/ch8-05.png" /></p>
+<blockquote>
+<p>ℹ️ <strong>Samples का क्या?</strong></p>
+<p>Dynamo for Civil 3D कुछ पहले से बने हुए graphs के साथ आता है जो इस बारे में और विचारों को जन्म देने में मदद कर सकते हैं कि आप Dynamo को कैसे उपयोग कर सकते हैं। हम सिफारिश करते हैं कि किसी समय इन्हें देखें, उसी तरह Primer में मौजूद <a href="part4-civil-3d-ch8.html">Sample Workflows</a> को भी देखें।</p>
+</blockquote>
+<h3 id="nodes-add-nodes">Nodes जोड़ें (Add Nodes)</h3>
+<p>अब आपको एक खाली workspace दिखाई दे रहा होगा। आइए Dynamo को क्रिया में देखते हैं! हमारा उद्देश्य यह है:</p>
+<blockquote>
+<p>🎯 <strong>एक Dynamo graph बनाएँ जो Model Space में Text insert करे।</strong></p>
+</blockquote>
+<p>काफ़ी सरल है, है ना? लेकिन शुरू करने से पहले, हमें कुछ बुनियादी बातों को कवर करना होगा।</p>
+<p>Dynamo graph के बुनियादी building blocks को <strong>nodes</strong> कहते हैं। एक node एक छोटी मशीन की तरह है — आप उसमें data डालते हैं, वह उस data पर कुछ काम करता है, और वह एक result output करता है। Dynamo for Civil 3D के पास nodes की एक <strong>library</strong> है जिन्हें आप <strong>wires</strong> के साथ जोड़कर एक <strong>graph</strong> बना सकते हैं जो किसी भी एक node के अकेले करने से अधिक बड़े और बेहतर काम करता है।</p>
+<blockquote>
+<p>ℹ️ <strong>रुकिए, यदि मैंने पहले कभी Dynamo उपयोग नहीं किया तो?</strong></p>
+<p>यह सब आपके लिए काफ़ी नया हो सकता है, और यह ठीक है! ये sections मदद करेंगे।</p>
+<p><a href="part1-foundations-ch1-4.html">User Interface</a>\
+<a href="part1-foundations-ch1-4.html">Nodes and Wires</a>\
+<a href="part2-core-skills-ch5-6.html">Essential Nodes &amp; Concepts</a></p>
+</blockquote>
+<p>ठीक है, आइए अपना graph बनाते हैं। यहाँ उन सभी nodes की सूची है जिनकी हमें आवश्यकता होगी।</p>
+<p><img alt="आवश्यक nodes की सूची" src="../images/ch8-06.png" /></p>
+<p>आप ये nodes library में search bar में उनके नाम type करके खोज सकते हैं, या canvas में कहीं भी right-click करके वहाँ search कर सकते हैं।</p>
+<p><img alt="Nodes library से रखे जा सकते हैं, या canvas में right-click करके" src="../images/ch8-07.webp" /></p>
+<blockquote>
+<p>ℹ️ <strong>मुझे कैसे पता हो कि कौन से nodes उपयोग करने हैं और वे कहाँ मिलते हैं?</strong></p>
+<p>Library में nodes को उनके काम के आधार पर तार्किक categories में समूहबद्ध किया गया है। अधिक गहराई से tour के लिए <a href="part4-civil-3d-ch8.html">Node Library</a> section देखें।</p>
+</blockquote>
+<p>यहाँ वह है जो आपका अंतिम graph दिखना चाहिए।</p>
+<p><img alt="पूर्ण किया गया graph" src="../images/ch8-08.png" /></p>
+<p>आइए सारांश करते हैं कि हमने यहाँ क्या किया है:</p>
+<blockquote>
+<ol>
+<li>हमने चुना कि किस Document में काम करना है। इस स्थिति में (और कई स्थितियों में), हम Civil 3D में active Document में काम करना चाहते हैं।</li>
+<li>हमने वह destination Block निर्धारित किया जहाँ हमारा Text object बनाया जाना चाहिए (इस स्थिति में Model Space)।</li>
+<li>हमने यह बताने के लिए एक <em>String</em> node उपयोग किया कि Text किस layer पर रखा जाना चाहिए।</li>
+<li>हमने वह position निर्धारित करने के लिए <em>Point.ByCoordinates</em> node उपयोग करते हुए एक point बनाया जहाँ Text रखा जाना चाहिए।</li>
+<li>हमने दो <em>Number Slider</em> nodes उपयोग करते हुए Text insertion point के X और Y coordinates निर्धारित किए।</li>
+<li>हमने Text object के contents को निर्धारित करने के लिए एक और <em>String</em> node उपयोग किया।</li>
+<li>और अंत में, हमने Text object बनाया।</li>
+</ol>
+</blockquote>
+<p>आइए अपने चमकदार नए graph के परिणाम देखते हैं!</p>
+<h3 id="see-the-result">परिणाम देखें (See the Result)</h3>
+<p>Civil 3D में वापस जाकर, सुनिश्चित करें कि <strong>Model</strong> tab चुना हुआ है। आपको वह नया Text object दिखाई देना चाहिए जो Dynamo ने बनाया है।</p>
+<blockquote>
+<p>ℹ️ यदि आपको Text दिखाई नहीं दे रहा, तो आपको सही जगह पर zoom करने के लिए ZOOM -&gt; EXTENTS command run करने की आवश्यकता पड़ सकती है।</p>
+</blockquote>
+<p><img alt="Civil 3D में बनाया गया Text object" src="../images/ch8-09.png" /></p>
+<p>बहुत बढ़िया! अब आइए Text में कुछ updates करते हैं।</p>
+<p>अपने Dynamo graph में वापस जाकर, कुछ input values बदलें, जैसे text string, insertion point coordinates, आदि। आपको Text को Civil 3D में अपने आप update होता दिखाई देना चाहिए। यह भी नोट करें कि यदि आप input ports में से किसी एक को unplug कर दें, तो Text हटा दिया जाता है। यदि आप सब कुछ वापस plug कर दें, तो Text फिर से बन जाता है।</p>
+<p><img alt="पूर्ण किया गया graph क्रिया में" src="../images/ch8-10.webp" /></p>
+<blockquote>
+<p>ℹ️ <strong>Dynamo हर बार graph run होने पर नया Text object क्यों insert नहीं करता?</strong></p>
+<p>Default रूप से, Dynamo उन objects को "याद रखेगा" जो वह बनाता है। यदि आप node input values बदलते हैं, तो Civil 3D में objects बिल्कुल नए objects बनाने के बजाय update हो जाते हैं। आप इस behavior के बारे में अधिक <a href="part4-civil-3d-ch8.html">Object Binding</a> section में पढ़ सकते हैं।</p>
+<p>🎉 मिशन पूरा हो गया!</p>
+</blockquote>
+<h3 id="steps-next-steps">अगले Steps (Next Steps)</h3>
+<p>यह उदाहरण केवल उसकी सतह को छूता है जो आप Dynamo for Civil 3D के साथ कर सकते हैं। अधिक जानने के लिए पढ़ते रहें!</p>
+<h2 id="node-library">Node Library</h2>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/node-library.md</p>
+<p>हमने पहले उल्लेख किया था कि <strong>nodes</strong>, Dynamo graph के बुनियादी building blocks हैं, और वे <strong>library</strong> में तार्किक समूहों में व्यवस्थित हैं। Dynamo for Civil 3D में, library में दो categories (या <strong>shelves</strong>) हैं जिनमें AutoCAD और Civil 3D objects, जैसे Alignments, Profiles, Corridors, Block References आदि के साथ काम करने के लिए विशिष्ट nodes मौजूद हैं। Library का शेष भाग ऐसे nodes पर आधारित है जो प्रकृति में अधिक generic हैं और Dynamo के सभी "flavors" के बीच समान हैं (उदाहरण के लिए, Dynamo for Revit, Dynamo Sandbox, आदि)।</p>
+<blockquote>
+<p>ℹ️ इस बारे में अधिक जानकारी के लिए कि core Dynamo library में nodes कैसे व्यवस्थित हैं, <a href="part1-foundations-ch1-4.html">Library</a> section देखें।</p>
+</blockquote>
+<p><img alt="Dynamo for Civil 3D में node library" src="../images/ch8-11.png" /></p>
+<blockquote>
+<ol>
+<li>AutoCAD और Civil 3D objects के साथ काम करने के लिए विशिष्ट nodes</li>
+<li>General-purpose nodes</li>
+<li>Third-party <strong>packages</strong> के nodes जिन्हें आप अलग से install कर सकते हैं</li>
+</ol>
+<p>⚠️ AutoCAD और Civil 3D shelves के अंतर्गत मिलने वाले nodes उपयोग करने से, आपका Dynamo graph केवल Dynamo for Civil 3D में काम करेगा। यदि Dynamo for Civil 3D graph कहीं और खोला जाए (उदाहरण के लिए Dynamo for Revit में), तो इन nodes को warning के साथ flag किया जाएगा और वे run नहीं होंगे।</p>
+<p>ℹ️ <strong>AutoCAD और Civil 3D के लिए दो अलग shelves क्यों हैं?</strong></p>
+<p>यह व्यवस्था native AutoCAD objects (Lines, Polylines, Block References, आदि) के nodes को Civil 3D objects (Alignments, Corridors, Surfaces, आदि) के nodes से अलग करती है। और तकनीकी दृष्टिकोण से, AutoCAD और Civil 3D दो अलग चीज़ें हैं — AutoCAD base application है, और Civil 3D उसके ऊपर बनाया गया है।</p>
+</blockquote>
+<h3 id="node-hierarchy">Node Hierarchy</h3>
+<p>AutoCAD और Civil 3D nodes के साथ काम करने के लिए, हर shelf के भीतर object hierarchy की मज़बूत समझ होना महत्वपूर्ण है। Biology की taxonomy याद है? Domain, Kingdom, Phylum, Class, Order, Family, Genus, Species? AutoCAD और Civil 3D objects को उसी तरह categorize किया जाता है। आइए स्पष्टीकरण के लिए कुछ उदाहरणों से गुज़रते हैं।</p>
+<h4 id="civil-objects">Civil Objects</h4>
+<p>आइए एक Alignment को उदाहरण के रूप में उपयोग करते हैं।</p>
+<p><img alt="Alignment के nodes" src="../images/ch8-12.png" /></p>
+<p>मान लीजिए आपका उद्देश्य Alignment का नाम बदलना है। यहाँ से, अगला node जो आप जोड़ेंगे वह एक <strong>CivilObject.SetName</strong> node है।</p>
+<p><img alt="CivilObject.SetName node जोड़ना" src="../images/ch8-13.png" /></p>
+<p>पहले तो, यह बहुत intuitive नहीं लग सकता। <strong>CivilObject</strong> क्या है, और library में <strong>Alignment.SetName</strong> node क्यों नहीं है? उत्तर का संबंध <em>reusability</em> और <em>simplicity</em> से है। यदि आप इस बारे में सोचें, तो Civil 3D object का नाम बदलने की प्रक्रिया एक जैसी है चाहे object एक Alignment हो, Corridor हो, Profile हो, या कुछ और। इसलिए दोहराए जाने वाले nodes रखने के बजाय जो मूल रूप से सब एक ही काम करते हैं (जैसे <strong>Alignment.SetName, Corridor.SetName, Profile.SetName</strong> आदि), इस functionality को एक ही node में लपेटना समझदारी होगी। <strong>CivilObject.SetName</strong> बिल्कुल यही करता है!</p>
+<p>इस बारे में सोचने का एक और तरीका <em>relationships</em> के संदर्भ में है। एक Alignment और एक Corridor दोनों <strong>Civil Objects</strong> के प्रकार हैं, बिल्कुल उसी तरह जैसे एक सेब और एक नाशपाती दोनों फल के प्रकार हैं। Civil Object nodes किसी भी प्रकार के Civil Object पर लागू होते हैं, बिल्कुल उसी तरह जैसे आप सेब और नाशपाती दोनों को छीलने के लिए एक ही peeler उपयोग करना चाहेंगे। यदि आपके पास हर प्रकार के फल के लिए अलग peeler होता तो आपकी रसोई काफ़ी बिखर जाती! इस संदर्भ में, Dynamo node library बिल्कुल आपकी रसोई की तरह है।</p>
+<h4 id="objects">Objects</h4>
+<p>अब, आइए इसे एक कदम आगे ले जाते हैं। मान लीजिए आप Alignment की layer बदलना चाहते हैं। जो node आप उपयोग करेंगे वह <strong>Object.SetLayer</strong> node है।</p>
+<p><img alt="Object.SetLayer node जोड़ना" src="../images/ch8-14.png" /></p>
+<p><strong>CivilObject.SetLayer</strong> नाम का node क्यों नहीं है? यहाँ भी reusability और simplicity के वही सिद्धांत लागू होते हैं जिन पर हमने पहले बात की थी। <em>layer</em> property ऐसी चीज़ है जो AutoCAD में किसी भी object के लिए साझा है जिसे draw या insert किया जा सकता है, जैसे Line, Polyline, Text, Block Reference, आदि। Alignments और Corridors जैसे Civil 3D objects उसी category में आते हैं, और इसलिए कोई भी node जो <strong>Object</strong> पर लागू होता है, उसे किसी भी <strong>Civil Object</strong> के साथ भी उपयोग किया जा सकता है।</p>
+<h2 id="sample-workflows">Sample Workflows (नमूना वर्कफ़्लो)</h2>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows.md</p>
+<p>सड़कें, रेलवे, भूमि, utilities, surveying, GIS...</p>
+<p>Civil infrastructure यह सब कुछ है, और इससे भी अधिक! इस section में कई व्यावहारिक और प्रासंगिक example graphs शामिल हैं जो आपको Dynamo mastery की ओर बढ़ाने और Dynamo for Civil 3D की पूरी क्षमता को unlock करने में मदद देते हैं। हर graph उस logic के विस्तृत स्पष्टीकरणों के साथ पूर्ण आता है जो उसे बनाने में उपयोग हुई ताकि आप उसे न केवल <em>उपयोग</em> कर सकें, बल्कि उसे <em>समझ</em> भी सकें।</p>
+<p>इसके अलावा, ये उदाहरण मज़बूत graphs बनाने के लिए समय की आज़माई हुई best practices को मूर्त रूप देते हैं। जैसे-जैसे आप उदाहरणों से गुज़रते हैं, हम आपको प्रोत्साहित करते हैं कि शक्तिशाली, लचीले, और बनाए रखने योग्य (maintainable) graphs बनाने के बारे में अधिक विचारों के लिए <a href="part6-coding-best-practices-ch11-12.html">Best Practices</a> section से भी स्वयं को परिचित करें।</p>
+<p><img alt="Civil infrastructure design" src="../images/ch8-15.jpg" /></p>
+<h2 id="sample-workflows_1">नमूना वर्कफ़्लो (Sample Workflows) — विवरण</h2>
+<h2 id="roads">सड़कें (Roads)</h2>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/roads.md</p>
+<ul>
+<li><a href="part4-civil-3d-ch8.html">Light Pole Placement</a></li>
+</ul>
+<h3 id="light-pole-placement">लाइट पोल की स्थापना (Light Pole Placement)</h3>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/roads/light-pole-placement.md</p>
+<p><img alt="Dynamo Player से ग्राफ़ चलाना और Civil 3D में परिणाम देखना" src="../images/ch8-16.webp" /></p>
+<p>Dynamo के कई उत्कृष्ट उपयोगों में से एक Corridor मॉडल के साथ-साथ अलग-अलग (discrete) वस्तुओं को गतिशील रूप से (dynamically) रखना है। अक्सर ऐसा होता है कि वस्तुओं को Corridor के साथ स्थापित Assemblies से स्वतंत्र स्थानों पर रखना पड़ता है, जो manually करना बहुत थका देने वाला काम है। जब Corridor की क्षैतिज (horizontal) या ऊर्ध्वाधर (vertical) ज्यामिति बदलती है तो काफ़ी मात्रा में दोबारा काम करना पड़ जाता है।</p>
+<h4 id="goal">उद्देश्य (Goal)</h4>
+<blockquote>
+<p>🎯 Excel फ़ाइल में बताई गई station मानों पर Corridor के साथ लाइट पोल के Block References रखें।</p>
+</blockquote>
+<h4 id="key-concepts">प्रमुख अवधारणाएँ (Key Concepts)</h4>
+<blockquote>
+<ul>
+<li>
+<p>बाहरी फ़ाइल से डेटा पढ़ना (इस स्थिति में Excel)</p>
+</li>
+<li>
+<p>डेटा को Dictionaries में व्यवस्थित करना</p>
+</li>
+<li>
+<p>स्थान/स्केल/घूर्णन (position/scale/rotation) को नियंत्रित करने के लिए Coordinate Systems का उपयोग</p>
+</li>
+<li>
+<p>Block References रखना</p>
+</li>
+<li>
+<p>Dynamo में ज्यामिति को दृश्य रूप से दिखाना (Visualizing)</p>
+</li>
+</ul>
+</blockquote>
+<h4 id="version-compatibility">संस्करण संगतता (Version Compatibility)</h4>
+<blockquote>
+<p><strong>सफलता:</strong> यह ग्राफ़ <strong>Civil 3D 2020</strong> और उससे ऊपर के संस्करणों पर चलेगा।</p>
+</blockquote>
+<h4 id="dataset">डेटा सेट (Dataset)</h4>
+<p>नीचे दी गई नमूना फ़ाइलें डाउनलोड करके शुरू करें और फिर DWG फ़ाइल और Dynamo ग्राफ़ खोलें।</p>
+<blockquote>
+<p><strong>नोट:</strong> बेहतर है कि Excel फ़ाइल Dynamo ग्राफ़ वाली ही डायरेक्टरी में सुरक्षित हो।</p>
+</blockquote>
+<h4 id="solution">समाधान (Solution)</h4>
+<p>इस ग्राफ़ में मौजूद तर्क (logic) का अवलोकन यह है।</p>
+<blockquote>
+<ol>
+<li>
+<p>Excel फ़ाइल पढ़ें और डेटा Dynamo में आयात (import) करें</p>
+</li>
+<li>
+<p>बताए गए Corridor Baseline से Feature Lines प्राप्त करें</p>
+</li>
+<li>
+<p>वांछित stations पर Corridor Feature Line के साथ Coordinate Systems बनाएँ</p>
+</li>
+<li>
+<p>Model Space में Block References रखने के लिए Coordinate Systems उपयोग करें</p>
+</li>
+</ol>
+</blockquote>
+<p>चलिए शुरू करते हैं!</p>
+<h4 id="excel-get-excel-data">Excel डेटा प्राप्त करें (Get Excel Data)</h4>
+<p>इस उदाहरण ग्राफ़ में हम लाइट पोल Block References रखने के लिए Dynamo जो डेटा उपयोग करेगा, उसे संग्रहीत करने के लिए एक Excel फ़ाइल उपयोग करेंगे। टेबल इस तरह दिखती है।</p>
+<p><img alt="Excel फ़ाइल की टेबल संरचना" src="../images/ch8-17.png" /></p>
+<blockquote>
+<p><strong>नोट:</strong> बाहरी फ़ाइल (जैसे Excel फ़ाइल) से डेटा पढ़ने के लिए Dynamo का उपयोग एक उत्कृष्ट रणनीति है, विशेष रूप से जब डेटा टीम के अन्य सदस्यों के साथ साझा करना हो।</p>
+</blockquote>
+<p>Excel डेटा Dynamo में इस तरह आयात किया जाता है।</p>
+<p><img alt="Excel डेटा को Dynamo में आयात करना" src="../images/ch8-18.png" /></p>
+<p>अब जब हमारे पास डेटा है तो हमें उसे कॉलम के अनुसार विभाजित करना है (<em>Corridor</em>, <em>Baseline</em>, <em>PointCode</em> आदि) ताकि उसे ग्राफ़ के शेष भाग में उपयोग किया जा सके। इसका एक सामान्य तरीका <strong>List.GetItemAtIndex</strong> नोड उपयोग करना और हर वांछित कॉलम का index नंबर बताना है। उदाहरण के लिए, <em>Corridor</em> कॉलम index 0 पर है, <em>Baseline</em> कॉलम index 1 पर है, आदि।</p>
+<p>ठीक लगता है, है ना? लेकिन इस तरीके में एक संभावित समस्या है। यदि भविष्य में Excel फ़ाइल में कॉलमों का क्रम बदल जाए तो क्या होगा? या दो कॉलमों के बीच कोई नया कॉलम जोड़ दिया जाए? तब ग्राफ़ सही तरीके से काम नहीं करेगा और उसे अप टू डेट करना पड़ेगा। हम डेटा को एक <strong>Dictionary</strong> में डालकर ग्राफ़ को भविष्य के लिए सुरक्षित (future-proof) बना सकते हैं, जिसमें Excel कॉलम के शीर्षक (headers) <em>keys</em> होंगे और शेष डेटा <em>values</em> होगा।</p>
+<blockquote>
+<p><strong>नोट:</strong> यदि Dictionaries आपके लिए नई हैं तो <a href="part2-core-skills-ch5-6.html">Dictionaries in Dynamo</a> वाला भाग देखें।</p>
+</blockquote>
+<p><img alt="Excel डेटा को Dictionary में डालना" src="../images/ch8-19.png" /></p>
+<p>इससे ग्राफ़ अधिक मज़बूत (resilient) हो जाता है क्योंकि इससे Excel में कॉलमों का क्रम बदलने का लचीलापन मिलता है। जब तक कॉलम के शीर्षक वही रहें, डेटा को Dictionary से उसकी <em>key</em> (अर्थात कॉलम के शीर्षक) के माध्यम से आसानी से प्राप्त किया जा सकता है, और आगे हम यही करते हैं।</p>
+<p><img alt="Dictionary से डेटा प्राप्त करना" src="../images/ch8-20.png" /></p>
+<h4 id="corridor-feature-lines-get-corridor-feature-lines">Corridor Feature Lines प्राप्त करें (Get Corridor Feature Lines)</h4>
+<p>अब जब Excel डेटा आयात हो चुका है और तैयार है तो आइए उसे उपयोग करके Civil 3D से Corridor मॉडलों के बारे में कुछ जानकारी प्राप्त करें।</p>
+<p><img alt="Corridor Feature Lines प्राप्त करना" src="../images/ch8-21.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Corridor मॉडल को उसके नाम से चुनें।</p>
+</li>
+<li>
+<p>Corridor के भीतर कोई विशिष्ट Baseline प्राप्त करें।</p>
+</li>
+<li>
+<p>Baseline के भीतर उसके point code के माध्यम से कोई Feature Line प्राप्त करें।</p>
+</li>
+</ol>
+</blockquote>
+<h4 id="coordinate-systems-generate-coordinate-systems">Coordinate Systems बनाएँ (Generate Coordinate Systems)</h4>
+<p>अब हम जो करने जा रहे हैं वह यह है कि Excel फ़ाइल में बताई गई station मानों पर Corridor Feature Lines के साथ <strong>Coordinate Systems</strong> बनाएँ। ये Coordinate Systems लाइट पोल Block References के स्थान, घूर्णन और स्केल की परिभाषा के लिए उपयोग होंगे।</p>
+<blockquote>
+<p><strong>नोट:</strong> यदि Coordinate Systems आपके लिए नए हैं तो <a href="part2-core-skills-ch5-6.html">Vector, Plane &amp; Coordinate System</a> वाला भाग देखें।</p>
+</blockquote>
+<p><img alt="Corridor Feature Lines के साथ Coordinate Systems प्राप्त करना" src="../images/ch8-22.png" /></p>
+<p>यहाँ Code Block के उपयोग पर ध्यान दें, जो Coordinate Systems को इस बात के अनुसार घुमाता है कि वे baseline की किस ओर हैं। यह कई नोड्स की व्यवस्था से भी प्राप्त किया जा सकता था, लेकिन यह ऐसी स्थिति का अच्छा उदाहरण है जहाँ उसे बस लिख देना आसान होता है।</p>
+<blockquote>
+<p><strong>नोट:</strong> यदि Code Blocks आपके लिए नए हैं तो <a href="part6-coding-best-practices-ch11-12.html">Code Blocks and DesignScript</a> वाला भाग देखें।</p>
+</blockquote>
+<h4 id="block-references-create-block-references">Block References बनाएँ (Create Block References)</h4>
+<p>हम करीब पहुँच गए हैं! हमारे पास वह सारी जानकारी है जिसकी हमें वास्तव में Block References रखने के लिए आवश्यकता है। पहला काम यह है कि Excel फ़ाइल के <em>BlockName</em> कॉलम का उपयोग करके वे Block definitions प्राप्त करें जो हम चाहते हैं।</p>
+<p><img alt="Document से वांछित Block definitions प्राप्त करना" src="../images/ch8-23.png" /></p>
+<p>यहाँ से अंतिम चरण Block References बनाना है।</p>
+<p><img alt="Model Space में Block References बनाना" src="../images/ch8-24.png" /></p>
+<h4 id="result">परिणाम (Result)</h4>
+<p>जब आप ग्राफ़ चलाएँगे तो आपको Model Space में Corridor के साथ नए Block References दिखाई देने चाहिए। और दिलचस्प बात यह है — यदि ग्राफ़ का execution mode Automatic पर सेट हो और आप Excel फ़ाइल में संशोधन करें तो Block References स्वचालित रूप से अप टू डेट हो जाते हैं!</p>
+<blockquote>
+<p><strong>नोट:</strong> ग्राफ़ execution modes के बारे में आप <a href="part1-foundations-ch1-4.html">User Interface</a> वाले भाग में अधिक पढ़ सकते हैं।</p>
+</blockquote>
+<p><img alt="Excel फ़ाइल में अप टू डेट करना और Civil 3D में जल्दी परिणाम देखना" src="../images/ch8-25.webp" /></p>
+<p>यहाँ <strong>Dynamo Player</strong> उपयोग करके ग्राफ़ चलाने का एक उदाहरण है।</p>
+<p><img alt="Dynamo Player से ग्राफ़ चलाना और Civil 3D में परिणाम देखना" src="../images/ch8-26.webp" /></p>
+<blockquote>
+<p><strong>नोट:</strong> यदि Dynamo Player आपके लिए नया है तो <a href="part4-civil-3d-ch8.html">Dynamo Player</a> वाला भाग देखें।</p>
+<p>🎉 मिशन पूरा हो गया!</p>
+</blockquote>
+<h4 id="dynamo-bonus-visualizing-in-dynamo">बोनस: Dynamo में दृश्य रूप से दिखाना (Bonus: Visualizing in Dynamo)</h4>
+<p>संदर्भ प्रदान करने के लिए Corridor ज्यामिति को Dynamo में दृश्य रूप से दिखाना सहायक हो सकता है। इस विशेष मॉडल में Corridor solids पहले ही Model Space में निकाले जा चुके हैं, तो आइए उन्हें Dynamo में ले आते हैं।</p>
+<p>लेकिन एक और बात है जिस पर हमें विचार करना है। Solids अपेक्षाकृत "भारी" (heavy) ज्यामिति प्रकार हैं, जिसका अर्थ है कि यह प्रक्रिया ग्राफ़ को धीमा कर देगी। अच्छा हो यदि यह <em>चुनने</em> का कोई आसान तरीका हो कि हम solids देखना चाहते हैं या नहीं। स्पष्ट उत्तर तो यही है कि <strong>Corridor.GetSolids</strong> नोड को बस अलग (unplug) कर दिया जाए, लेकिन इससे सभी downstream नोड्स के लिए warnings उत्पन्न होंगी, जो कुछ अव्यवस्था पैदा करता है। यह ऐसी स्थिति है जहाँ <strong>ScopeIf</strong> नोड वास्तव में उभरता है।</p>
+<p><img alt="Corridor को Dynamo में दृश्य रूप से दिखाना" src="../images/ch8-27.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>ध्यान दें कि <strong>Object.Geometry</strong> नोड के नीचे एक धूसर पट्टी (gray bar) है। इसका अर्थ है कि नोड का preview बंद है (जो नोड पर right-click करके प्राप्त किया जा सकता है), जिससे <strong>GeometryColor.ByGeometryColor</strong> पृष्ठभूमि preview में display priority के लिए अन्य ज्यामिति से "लड़ने" से बच जाता है।</p>
+</li>
+<li>
+<p><strong>ScopeIf</strong> नोड मूल रूप से आपको नोड्स की पूरी शाखा (branch) को चुनिंदा रूप से चलाने देता है। यदि <em>test</em> इनपुट false हो तो <strong>ScopeIf</strong> नोड से जुड़ा हर नोड नहीं चलेगा।</p>
+</li>
+</ol>
+</blockquote>
+<p>यहाँ Dynamo के पृष्ठभूमि preview में परिणाम है।</p>
+<p><img alt="Dynamo में Corridor ज्यामिति को दृश्य रूप से दिखाना" src="../images/ch8-28.png" /></p>
+<h4 id="ideas">विचार (Ideas)</h4>
+<p>इस ग्राफ़ की क्षमताओं को बढ़ाने के बारे में कुछ विचार ये हैं।</p>
+<blockquote>
+<p><strong>नोट:</strong> Excel फ़ाइल में <strong>rotation</strong> का कॉलम जोड़ें और उसे coordinate systems का घूर्णन चलाने के लिए उपयोग करें।</p>
+<p><strong>नोट:</strong> Excel फ़ाइल में <strong>horizontal या vertical offsets</strong> जोड़ें ताकि आवश्यकता पड़ने पर लाइट पोल Corridor Feature Line से हट सकें।</p>
+<p><strong>नोट:</strong> station मानों वाली Excel फ़ाइल उपयोग करने के बजाय, start station और सामान्य spacing उपयोग करके station मान <strong>सीधे Dynamo में</strong> बनाएँ।</p>
+</blockquote>
+<h2 id="land">भूमि (Land)</h2>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/land.md</p>
+<ul>
+<li><a href="part4-civil-3d-ch8.html">Service Placement</a></li>
+</ul>
+<h3 id="service-placement">सर्विस की स्थापना (Service Placement)</h3>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/land/service-placement.md</p>
+<p><img alt="Dynamo में इनपुट पैरामीटर समायोजित करना और Civil 3D में तत्काल परिणाम देखना" src="../images/ch8-29.webp" /></p>
+<p>किसी सामान्य आवासीय विकास (housing development) के इंजीनियरिंग डिज़ाइन में कई भूमिगत utilities के साथ काम करना शामिल होता है, जैसे sanitary sewer, storm drainage, पेय जल (potable water) या अन्य। यह उदाहरण दिखाएगा कि Dynamo को distribution main से किसी दिए गए lot (अर्थात parcel) तक service connections खींचने के लिए कैसे उपयोग किया जा सकता है। सामान्यतः हर lot को एक service connection आवश्यक होता है, जिससे सभी services रखने का काफ़ी थका देने वाला काम पैदा हो जाता है। Dynamo आवश्यक ज्यामिति को सटीकता के साथ स्वचालित रूप से खींचकर, साथ ही स्थानीय निकाय के मानकों के अनुसार समायोजित किए जा सकने वाले लचीले इनपुट प्रदान करके, इस प्रक्रिया को तेज़ कर सकता है।</p>
+<h4 id="goal_1">उद्देश्य (Goal)</h4>
+<blockquote>
+<p>🎯 किसी lot line से बताए गए offsets पर पानी के service meter Block References रखें, और हर service connection के लिए distribution main के लंबवत (perpendicular) एक Line खींचें।</p>
+</blockquote>
+<h4 id="key-concepts_1">प्रमुख अवधारणाएँ (Key Concepts)</h4>
+<blockquote>
+<ul>
+<li>
+<p>उपयोगकर्ता इनपुट के लिए <strong>Select Object</strong> नोड का उपयोग</p>
+</li>
+<li>
+<p>Coordinate Systems के साथ काम करना</p>
+</li>
+<li>
+<p><strong>Geometry.DistanceTo</strong> और <strong>Geometry.ClosestPointTo</strong> जैसे ज्यामितीय संक्रियाओं (geometric operations) का उपयोग</p>
+</li>
+<li>
+<p>Block References बनाना</p>
+</li>
+<li>
+<p>object binding settings को नियंत्रित करना</p>
+</li>
+</ul>
+</blockquote>
+<h4 id="version-compatibility_1">संस्करण संगतता (Version Compatibility)</h4>
+<blockquote>
+<p><strong>सफलता:</strong> यह ग्राफ़ <strong>Civil 3D 2020</strong> और उससे ऊपर के संस्करणों पर चलेगा।</p>
+</blockquote>
+<h4 id="dataset_1">डेटा सेट (Dataset)</h4>
+<p>नीचे दी गई नमूना फ़ाइलें डाउनलोड करके शुरू करें और फिर DWG फ़ाइल और Dynamo ग्राफ़ खोलें।</p>
+<h4 id="solution_1">समाधान (Solution)</h4>
+<p>इस ग्राफ़ में मौजूद तर्क का अवलोकन यह है।</p>
+<blockquote>
+<ol>
+<li>
+<p>distribution main के लिए curve ज्यामिति प्राप्त करें</p>
+</li>
+<li>
+<p>उपयोगकर्ता द्वारा चुनी गई lot line के लिए curve ज्यामिति प्राप्त करें, आवश्यकता हो तो उसे उल्टा (reverse) करें</p>
+</li>
+<li>
+<p>service meters के लिए insertion points बनाएँ</p>
+</li>
+<li>
+<p>distribution main पर वे बिंदु प्राप्त करें जो service meter स्थानों के सबसे करीब हैं</p>
+</li>
+<li>
+<p>Model Space में Block References और Lines बनाएँ</p>
+</li>
+</ol>
+</blockquote>
+<p>चलिए शुरू करते हैं!</p>
+<h4 id="distribution-main-get-distribution-main-geometry">Distribution Main की ज्यामिति प्राप्त करें (Get Distribution Main Geometry)</h4>
+<p>हमारा पहला चरण distribution main की ज्यामिति को Dynamo में लाना है। अलग-अलग Lines या Polylines चुनने के बजाय हम किसी विशेष layer पर मौजूद सभी वस्तुएँ प्राप्त करेंगे और उन्हें जोड़कर एक Dynamo PolyCurve बना लेंगे।</p>
+<blockquote>
+<p><strong>नोट:</strong> यदि Dynamo curve ज्यामिति आपके लिए नई है तो <a href="part2-core-skills-ch5-6.html">Curves</a> वाला भाग देखें।</p>
+</blockquote>
+<p><img alt="Civil 3D से वस्तुएँ प्राप्त करना और सबको जोड़कर एक PolyCurve बनाना" src="../images/ch8-30.png" /></p>
+<h4 id="lot-line-get-lot-line-geometry">Lot Line की ज्यामिति प्राप्त करें (Get Lot Line Geometry)</h4>
+<p>आगे हमें चुनी गई lot line की ज्यामिति Dynamo में लानी है ताकि हम उसके साथ काम कर सकें। इस काम के लिए सही उपकरण <strong>Select Object</strong> नोड है, जो ग्राफ़ के उपयोगकर्ता को Civil 3D में कोई विशिष्ट वस्तु चुनने देता है।</p>
+<p>हमें एक संभावित समस्या से भी निपटना है जो पैदा हो सकती है। lot line का एक start point और एक end point होता है, जिसका अर्थ है कि उसकी एक दिशा (direction) होती है। ग्राफ़ के सुसंगत परिणाम उत्पन्न करने के लिए हमें सभी lot lines की दिशा सुसंगत रखनी होगी। हम इस स्थिति का हिसाब सीधे ग्राफ़ के तर्क में रख सकते हैं, जिससे ग्राफ़ अधिक मज़बूत हो जाता है।</p>
+<p><img alt="lot line चुनना और सुनिश्चित करना कि उसकी दिशा सही है" src="../images/ch8-31.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>lot line के start और end points प्राप्त करें।</p>
+</li>
+<li>
+<p>हर बिंदु से distribution main तक दूरी नापें, फिर मालूम करें कि कौन सी दूरी अधिक है।</p>
+</li>
+<li>
+<p>वांछित परिणाम यह है कि लाइन का start point distribution main के सबसे करीब हो। यदि ऐसा न हो तो हम lot line की दिशा उलट देते हैं। अन्यथा हम मूल lot line ही वापस कर देते हैं।</p>
+</li>
+</ol>
+</blockquote>
+<h4 id="insertion-points-generate-insertion-points">Insertion Points बनाएँ (Generate Insertion Points)</h4>
+<p>अब यह मालूम करने का समय है कि service meters कहाँ रखे जाएँगे। सामान्यतः स्थापना का निर्धारण स्थानीय निकाय की आवश्यकताओं से होता है, इसलिए हम केवल इनपुट मान प्रदान करेंगे जिन्हें विभिन्न स्थितियों के अनुसार बदला जा सकता है। हम बिंदु बनाने के संदर्भ के रूप में lot line के साथ एक <strong>Coordinate System</strong> उपयोग करेंगे। इससे lot line के संबंध में offsets की परिभाषा बहुत आसान हो जाती है, उसकी orientation जो भी हो।</p>
+<blockquote>
+<p><strong>नोट:</strong> यदि Coordinate Systems आपके लिए नए हैं तो <a href="part2-core-skills-ch5-6.html">Vector, Plane &amp; Coordinate System</a> वाला भाग देखें।</p>
+</blockquote>
+<p><img alt="service meters के लिए insertion points बनाना" src="../images/ch8-32.png" /></p>
+<h4 id="connection-points-get-connection-points">Connection Points प्राप्त करें (Get Connection Points)</h4>
+<p>अब हमें distribution main पर वे बिंदु प्राप्त करने हैं जो service meter स्थानों के सबसे करीब हैं। इससे हम Model Space में service connections इस तरह खींच सकेंगे कि वे हमेशा distribution main के लंबवत हों। <strong>Geometry.ClosestPointTo</strong> नोड इसका सर्वोत्तम समाधान है।</p>
+<p><img alt="distribution main पर लंबवत बिंदु प्राप्त करना" src="../images/ch8-33.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>यह distribution main PolyCurve है</p>
+</li>
+<li>
+<p>ये service meter insertion points हैं</p>
+</li>
+</ol>
+</blockquote>
+<h4 id="create-objects">वस्तुएँ बनाएँ (Create Objects)</h4>
+<p>अंतिम चरण वास्तव में Model Space में वस्तुएँ बनाना है। हम पहले बनाए गए insertion points को Block References बनाने के लिए उपयोग करेंगे, और फिर distribution main पर मौजूद बिंदुओं को service connections तक Lines खींचने के लिए उपयोग करेंगे।</p>
+<p><img alt="वस्तुएँ बनाना" src="../images/ch8-34.png" /></p>
+<h4 id="result_1">परिणाम (Result)</h4>
+<p>जब आप ग्राफ़ चलाएँगे तो आपको Model Space में नए Block References और service connection लाइनें दिखाई देनी चाहिए। कुछ इनपुट बदलकर देखें और हर चीज़ को स्वचालित रूप से अप टू डेट होते देखें!</p>
+<p><img alt="Dynamo में इनपुट पैरामीटर समायोजित करना और Civil 3D में तत्काल परिणाम देखना" src="../images/ch8-35.webp" /></p>
+<h4 id="bonus-enable-sequential-placement">बोनस: क्रमिक स्थापना सक्षम करें (Bonus: Enable Sequential Placement)</h4>
+<p>आप देख सकते हैं कि एक lot line के लिए वस्तुएँ रखने के बाद, कोई अलग lot line चुनने से वस्तुएँ "स्थानांतरित" (moved) हो जाती हैं।</p>
+<p><img alt="object binding चालू होने पर व्यवहार" src="../images/ch8-36.webp" /></p>
+<p>यह Dynamo का डिफ़ॉल्ट (default) व्यवहार है, और कई स्थितियों में यह बहुत उपयोगी है। हालाँकि आप शायद कई service connections क्रमिक रूप से रखना चाहें और चाहें कि Dynamo मूल वस्तुओं में संशोधन करने के बजाय हर run के साथ नई वस्तुएँ बनाए। आप object binding settings बदलकर इस व्यवहार को नियंत्रित कर सकते हैं।</p>
+<p><img alt="Dynamo की object binding settings" src="../images/ch8-37.png" /></p>
+<blockquote>
+<p><strong>नोट:</strong> अधिक जानकारी के लिए <a href="part4-civil-3d-ch8.html">Object Binding</a> वाला भाग देखें।</p>
+</blockquote>
+<p>इस setting को बदलने से Dynamo हर run के साथ अपनी बनाई गई वस्तुओं को "भूलने" पर मजबूर हो जाएगा। यहाँ object binding बंद करके <strong>Dynamo Player</strong> उपयोग करते हुए ग्राफ़ चलाने का एक उदाहरण है।</p>
+<p><img alt="Dynamo Player से ग्राफ़ चलाना और Civil 3D में परिणाम देखना" src="../images/ch8-38.webp" /></p>
+<blockquote>
+<p><strong>नोट:</strong> यदि Dynamo Player आपके लिए नया है तो <a href="part4-civil-3d-ch8.html">Dynamo Player</a> वाला भाग देखें।</p>
+<p>🎉 मिशन पूरा हो गया!</p>
+</blockquote>
+<h4 id="ideas_1">विचार (Ideas)</h4>
+<p>इस ग्राफ़ की क्षमताओं को बढ़ाने के बारे में कुछ विचार ये हैं।</p>
+<blockquote>
+<p><strong>नोट:</strong> हर lot line चुनने के बजाय <strong>कई service connections</strong> एक साथ रखें।</p>
+<p><strong>नोट:</strong> पानी के service meters के बजाय <strong>sewer cleanouts</strong> रखने के लिए इनपुट समायोजित करें।</p>
+<p><strong>नोट:</strong> <strong>एक toggle जोड़ें</strong> ताकि lot line के दोनों ओर के बजाय किसी विशेष ओर एक ही service connection रखा जा सके।</p>
+</blockquote>
+<h2 id="utilities">यूटिलिटीज़ (Utilities)</h2>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/utilities.md</p>
+<ul>
+<li><a href="part4-civil-3d-ch8.html">Rename Structures</a></li>
+</ul>
+<h3 id="structures-rename-structures">Structures के नाम बदलें (Rename Structures)</h3>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/utilities/rename-structures.md</p>
+<p><img alt="Dynamo Player से ग्राफ़ चलाना और Civil 3D में परिणाम देखना" src="../images/ch8-39.webp" /></p>
+<p>Pipe Network में Pipes और Structures जोड़ते समय Civil 3D स्वचालित रूप से नाम सौंपने के लिए एक template उपयोग करता है। प्रारंभिक स्थापना के दौरान यह सामान्यतः पर्याप्त होता है, लेकिन अनिवार्य रूप से भविष्य में जैसे-जैसे डिज़ाइन आगे बढ़ेगा, नाम बदलने पड़ेंगे। इसके अलावा नाम रखने के कई अलग नमूने (patterns) आवश्यक हो सकते हैं, उदाहरण के लिए किसी pipe run के भीतर सबसे अधिक downstream Structure से शुरू करके Structures को क्रमिक रूप से नाम देना, या किसी स्थानीय निकाय के डेटा schema से मेल खाते नाम रखने के नमूने का पालन करना। यह उदाहरण दिखाएगा कि Dynamo को किसी भी प्रकार की नाम रखने की रणनीति की परिभाषा करने और उसे सुसंगत रूप से लागू करने के लिए कैसे उपयोग किया जा सकता है।</p>
+<h4 id="goal_2">उद्देश्य (Goal)</h4>
+<blockquote>
+<p>🎯 किसी Alignment की stationing के आधार पर क्रम से Pipe Network Structures के नाम बदलें।</p>
+</blockquote>
+<h4 id="key-concepts_2">प्रमुख अवधारणाएँ (Key Concepts)</h4>
+<blockquote>
+<ul>
+<li>
+<p>Bounding Boxes के साथ काम करना</p>
+</li>
+<li>
+<p><strong>List.FilterByBoolMask</strong> नोड उपयोग करके डेटा को filter करना</p>
+</li>
+<li>
+<p><strong>List.SortByKey</strong> नोड उपयोग करके डेटा को sort करना</p>
+</li>
+<li>
+<p>पाठ की strings बनाना और उनमें संशोधन करना</p>
+</li>
+</ul>
+</blockquote>
+<h4 id="version-compatibility_2">संस्करण संगतता (Version Compatibility)</h4>
+<blockquote>
+<p><strong>सफलता:</strong> यह ग्राफ़ <strong>Civil 3D 2020</strong> और उससे ऊपर के संस्करणों पर चलेगा।</p>
+</blockquote>
+<h4 id="dataset_2">डेटा सेट (Dataset)</h4>
+<p>नीचे दी गई नमूना फ़ाइलें डाउनलोड करके शुरू करें और फिर DWG फ़ाइल और Dynamo ग्राफ़ खोलें।</p>
+<h4 id="solution_2">समाधान (Solution)</h4>
+<p>इस ग्राफ़ में मौजूद तर्क का अवलोकन यह है।</p>
+<blockquote>
+<ol>
+<li>
+<p>layer के माध्यम से Structures चुनें</p>
+</li>
+<li>
+<p>Structure के स्थान प्राप्त करें</p>
+</li>
+<li>
+<p>Structures को offset के माध्यम से filter करें, फिर उन्हें station के माध्यम से sort करें</p>
+</li>
+<li>
+<p>नए नाम बनाएँ</p>
+</li>
+<li>
+<p>Structures के नाम बदलें</p>
+</li>
+</ol>
+</blockquote>
+<p>चलिए शुरू करते हैं!</p>
+<h4 id="structures-select-structures">Structures चुनें (Select Structures)</h4>
+<p>पहला काम जो हमें करना है वह उन सभी Structures को चुनना है जिनके साथ हम काम करने का इरादा रखते हैं। हम यह किसी विशेष layer पर मौजूद सभी वस्तुओं को चुनकर करेंगे, जिसका अर्थ है कि हम अलग-अलग Pipe Networks से Structures चुन सकते हैं (यह मानते हुए कि उनका layer एक ही है)।</p>
+<p><img alt="किसी दिए गए layer पर Structures चुनना" src="../images/ch8-40.png" /></p>
+<blockquote>
+<ol>
+<li>यह नोड सुनिश्चित करता है कि हम ग़लती से कोई ऐसा अवांछित वस्तु प्रकार प्राप्त न कर लें जो Structures के साथ एक ही layer साझा करता हो।</li>
+</ol>
+</blockquote>
+<h4 id="structure-get-structure-locations">Structure के स्थान प्राप्त करें (Get Structure Locations)</h4>
+<p>अब जब हमारे पास Structures हैं तो हमें स्थान (space) में उनकी स्थिति मालूम करनी है ताकि हम उन्हें उनके स्थान के अनुसार sort कर सकें। इसके लिए हम हर वस्तु के <strong>Bounding Box</strong> का लाभ उठाएँगे। किसी वस्तु का <strong>Bounding Box</strong> सबसे छोटे आकार का वह डिब्बा होता है जो वस्तु की ज्यामितीय सीमाओं (geometric extents) को पूरी तरह अपने भीतर रखता है। <strong>Bounding Box</strong> के केंद्र की गणना करके हमें Structure के insertion point का काफ़ी अच्छा अनुमान मिल जाता है।</p>
+<p><img alt="हर Structure का अनुमानित insertion point प्राप्त करने के लिए Bounding Boxes का उपयोग" src="../images/ch8-41.png" /></p>
+<p>हम इन बिंदुओं को चुने गए Alignment के संबंध में Structures का station और offset प्राप्त करने के लिए उपयोग करेंगे।</p>
+<p><img alt="Alignment चुनना" src="../images/ch8-42.png" /></p>
+<p><img alt="Station और offset प्राप्त करना" src="../images/ch8-43.png" /></p>
+<h4 id="filter-sort-filter-and-sort">Filter और Sort करें (Filter and Sort)</h4>
+<p>यहाँ से चीजें कुछ जटिल होना शुरू हो जाती हैं। इस चरण पर हमारे पास बताए गए layer पर मौजूद सभी Structures की एक बड़ी सूची है, और हमने एक Alignment चुना है जिसके साथ हम उन्हें sort करना चाहते थे। कठिनाई यह है कि सूची में ऐसे Structures हो सकते हैं जिनके नाम हम बदलना नहीं चाहते। उदाहरण के लिए, वे उस विशेष run का हिस्सा न हों जिसमें हमारी रुचि है।</p>
+<p><img alt="Structures का स्पष्टीकरण" src="../images/ch8-44.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>चुना गया Alignment</p>
+</li>
+<li>
+<p>वे Structures जिनके नाम हम बदलना चाहते हैं</p>
+</li>
+<li>
+<p>वे Structures जिन्हें अनदेखा किया जाना चाहिए</p>
+</li>
+</ol>
+</blockquote>
+<p>इसलिए हमें Structures की सूची को filter करना है ताकि हम उन पर विचार न करें जो Alignment से किसी विशेष offset से अधिक हैं। यह <strong>List.FilterByBoolMask</strong> नोड उपयोग करके सबसे अच्छे तरीके से किया जाता है। Structures की सूची को filter करने के बाद हम <strong>List.SortByKey</strong> नोड उपयोग करके उन्हें उनकी station मानों के माध्यम से sort करते हैं।</p>
+<blockquote>
+<p><strong>नोट:</strong> यदि Lists के साथ काम करना आपके लिए नया है तो <a href="part2-core-skills-ch5-6.html">Working with Lists</a> वाला भाग देखें।</p>
+</blockquote>
+<p><img alt="Structures को filter और sort करना" src="../images/ch8-45.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>जाँचें कि क्या Structure का offset threshold मान से कम है</p>
+</li>
+<li>
+<p>किसी भी null मान को <em>false</em> से बदल दें</p>
+</li>
+<li>
+<p>Structures और stations की सूची को filter करें</p>
+</li>
+<li>
+<p>Structures को stations के माध्यम से sort करें</p>
+</li>
+</ol>
+</blockquote>
+<h4 id="generate-new-names">नए नाम बनाएँ (Generate New Names)</h4>
+<p>अंतिम काम जो हमें करना है वह Structures के लिए नए नाम बनाना है। जो format हम उपयोग करेंगे वह <code>&lt;alignment name&gt;-STRC-&lt;number&gt;</code> है। यहाँ कुछ अतिरिक्त नोड्स हैं जो चाहें तो नंबरों को अतिरिक्त शून्य (zeros) से pad करने के लिए हैं (जैसे "1" के बजाय "01")।</p>
+<p><img alt="नए Structure नाम बनाना" src="../images/ch8-46.png" /></p>
+<h4 id="structures-rename-structures_1">Structures के नाम बदलें (Rename Structures)</h4>
+<p>और अंत में, लेकिन कम महत्वपूर्ण नहीं, हम Structures के नाम बदलते हैं।</p>
+<p><img alt="Structures के नाम सेट करें" src="../images/ch8-47.png" /></p>
+<h4 id="result_2">परिणाम (Result)</h4>
+<p>यहाँ <strong>Dynamo Player</strong> उपयोग करके ग्राफ़ चलाने का एक उदाहरण है।</p>
+<p><img alt="Dynamo Player से ग्राफ़ चलाना और Civil 3D में परिणाम देखना" src="../images/ch8-48.webp" /></p>
+<blockquote>
+<p><strong>नोट:</strong> यदि Dynamo Player आपके लिए नया है तो <a href="part4-civil-3d-ch8.html">Dynamo Player</a> वाला भाग देखें।</p>
+<p>🎉 मिशन पूरा हो गया!</p>
+</blockquote>
+<h4 id="dynamo-bonus-visualizing-in-dynamo_1">बोनस: Dynamo में दृश्य रूप से दिखाना (Bonus: Visualizing in Dynamo)</h4>
+<p>केवल अंतिम परिणाम के बजाय ग्राफ़ के मध्यवर्ती outputs को दृश्य रूप से दिखाने के लिए Dynamo के 3D पृष्ठभूमि preview का लाभ उठाना सहायक हो सकता है। एक आसान काम जो हम कर सकते हैं वह Structures के लिए Bounding Boxes दिखाना है। इसके अलावा, इस विशेष डेटा सेट में document में एक Corridor है, इसलिए हम Corridor Feature Line ज्यामिति को Dynamo में ला सकते हैं ताकि यह संदर्भ मिले कि Structures स्थान में कहाँ स्थित हैं। यदि ग्राफ़ किसी ऐसे डेटा सेट पर उपयोग किया जाए जिसमें कोई Corridors न हों तो ये नोड्स बस कुछ नहीं करेंगे।</p>
+<p><img alt="Structures और Corridor Feature Lines के लिए ज्यामिति को दृश्य रूप से दिखाना" src="../images/ch8-49.png" /></p>
+<p>अब हम बेहतर समझ सकते हैं कि Structures को offset के माध्यम से filter करने की प्रक्रिया कैसे काम करती है।</p>
+<p><img alt="Alignment offset threshold मान को समायोजित करना और प्रभावित Structures को Dynamo में दृश्य रूप से दिखाना" src="../images/ch8-50.webp" /></p>
+<h4 id="ideas_2">विचार (Ideas)</h4>
+<p>इस ग्राफ़ की क्षमताओं को बढ़ाने के बारे में कुछ विचार ये हैं।</p>
+<blockquote>
+<p><strong>नोट:</strong> किसी विशिष्ट Alignment चुनने के बजाय structures के नाम उनके <strong>सबसे करीब Alignment</strong> के आधार पर बदलें।</p>
+<p><strong>नोट:</strong> Structures के साथ-साथ <strong>Pipes के नाम भी बदलें</strong>।</p>
+<p><strong>नोट:</strong> Structures के layers उनके run के आधार पर <strong>सेट करें</strong>।</p>
+</blockquote>
+<h2 id="rail">रेल (Rail)</h2>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/rail.md</p>
+<ul>
+<li><a href="part4-civil-3d-ch8.html">Clearance Envelope</a></li>
+</ul>
+<h3 id="clearance-envelope">Clearance Envelope</h3>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/rail/clearance-envelope.md</p>
+<p><img alt="Dynamo Player से ग्राफ़ चलाना और Civil 3D में परिणाम देखना" src="../images/ch8-51.webp" /></p>
+<p>clearance की पुष्टि (validation) के लिए kinematic envelopes तैयार करना रेल डिज़ाइन का एक महत्वपूर्ण हिस्सा है। यह काम करने के लिए जटिल Corridor subassemblies बनाने और उनका प्रबंधन करने के बजाय envelope के लिए solids बनाने के लिए Dynamo उपयोग किया जा सकता है।</p>
+<h4 id="goal_3">उद्देश्य (Goal)</h4>
+<blockquote>
+<p>🎯 Corridor के साथ clearance envelope के 3D solids बनाने के लिए वाहन के profile Block का उपयोग करें।</p>
+</blockquote>
+<h4 id="key-concepts_3">प्रमुख अवधारणाएँ (Key Concepts)</h4>
+<blockquote>
+<ul>
+<li>
+<p>Corridor Feature Lines के साथ काम करना</p>
+</li>
+<li>
+<p>Coordinate Systems के बीच ज्यामिति को transform करना</p>
+</li>
+<li>
+<p>lofting के माध्यम से solids बनाना</p>
+</li>
+<li>
+<p>lacing settings के माध्यम से नोड के व्यवहार को नियंत्रित करना</p>
+</li>
+</ul>
+</blockquote>
+<h4 id="version-compatibility_3">संस्करण संगतता (Version Compatibility)</h4>
+<blockquote>
+<p><strong>सफलता:</strong> यह ग्राफ़ <strong>Civil 3D 2020</strong> और उससे ऊपर के संस्करणों पर चलेगा।</p>
+</blockquote>
+<h4 id="dataset_3">डेटा सेट (Dataset)</h4>
+<p>नीचे दी गई नमूना फ़ाइलें डाउनलोड करके शुरू करें और फिर DWG फ़ाइल और Dynamo ग्राफ़ खोलें।</p>
+<h4 id="solution_3">समाधान (Solution)</h4>
+<p>इस ग्राफ़ में मौजूद तर्क का अवलोकन यह है।</p>
+<blockquote>
+<ol>
+<li>
+<p>बताए गए Corridor Baseline से Feature Lines प्राप्त करें</p>
+</li>
+<li>
+<p>वांछित spacing पर Corridor Feature Line के साथ Coordinate Systems बनाएँ</p>
+</li>
+<li>
+<p>profile Block ज्यामिति को Coordinate Systems पर transform करें</p>
+</li>
+<li>
+<p>profiles के बीच एक solid loft करें</p>
+</li>
+<li>
+<p>Civil 3D में solids बनाएँ</p>
+</li>
+</ol>
+</blockquote>
+<p>चलिए शुरू करते हैं!</p>
+<h4 id="corridor-get-corridor-data">Corridor डेटा प्राप्त करें (Get Corridor Data)</h4>
+<p>हमारा पहला चरण Corridor डेटा प्राप्त करना है। हम Corridor मॉडल को उसके नाम से चुनेंगे, Corridor के भीतर कोई विशिष्ट Baseline प्राप्त करेंगे, और फिर Baseline के भीतर उसके point code के माध्यम से कोई Feature Line प्राप्त करेंगे।</p>
+<p><img alt="Corridor, baseline और feature line चुनना" src="../images/ch8-52.png" /></p>
+<h4 id="coordinate-systems-generate-coordinate-systems_1">Coordinate Systems बनाएँ (Generate Coordinate Systems)</h4>
+<p>अब हम जो करने जा रहे हैं वह यह है कि दिए गए start और end station के बीच Corridor Feature Lines के साथ <strong>Coordinate Systems</strong> बनाएँ। ये Coordinate Systems वाहन के profile Block ज्यामिति को Corridor के साथ संरेखित (align) करने के लिए उपयोग होंगे।</p>
+<blockquote>
+<p><strong>नोट:</strong> यदि Coordinate Systems आपके लिए नए हैं तो <a href="part2-core-skills-ch5-6.html">Vector, Plane &amp; Coordinate System</a> वाला भाग देखें।</p>
+</blockquote>
+<p><img alt="Corridor Feature Lines के साथ Coordinate Systems प्राप्त करना" src="../images/ch8-53.png" /></p>
+<blockquote>
+<ol>
+<li>नोड के नीचे दाएँ कोने में छोटे से <strong>XXX</strong> पर ध्यान दें। इसका अर्थ है कि नोड की lacing settings <em>Cross Product</em> पर सेट हैं, जो दोनों Feature Lines के लिए एक ही station मानों पर Coordinate Systems बनाने के लिए आवश्यक है।</li>
+</ol>
+<p><strong>नोट:</strong> यदि node lacing आपके लिए नई है तो <a href="part2-core-skills-ch5-6.html">What's a List</a> वाला भाग देखें।</p>
+</blockquote>
+<h4 id="block-transform-transform-block-geometry">Block ज्यामिति को Transform करें (Transform Block Geometry)</h4>
+<p>अब हमें किसी तरह Feature Lines के साथ वाहन के profiles की एक array बनानी है। हम जो करने जा रहे हैं वह <strong>Geometry.Transform</strong> नोड उपयोग करके वाहन के profile Block definition से ज्यामिति को transform करना है। यह अवधारणा दृश्य रूप से समझना कठिन है, इसलिए नोड्स देखने से पहले यहाँ एक ग्राफ़िक है जो दिखाता है कि क्या होने वाला है।</p>
+<p><img alt="Coordinate Systems के बीच ज्यामिति को transform करने का दृश्य स्पष्टीकरण" src="../images/ch8-54.webp" /></p>
+<p>तो मूल रूप से हम <em>एक ही</em> Block definition से Dynamo ज्यामिति ले रहे हैं और उसे स्थानांतरित/घुमा रहे हैं, और यह सब करते हुए Feature Line के साथ एक array बना रहे हैं। शानदार काम! नोड्स की व्यवस्था इस तरह दिखती है।</p>
+<p><img alt="Block ज्यामिति को transform करना" src="../images/ch8-55.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>यह Document से Block definition प्राप्त करता है।</p>
+</li>
+<li>
+<p>ये नोड्स Block के भीतर मौजूद Objects की Dynamo ज्यामिति प्राप्त करते हैं।</p>
+</li>
+<li>
+<p>ये नोड्स मूल रूप से वह Coordinate System निर्धारित करते हैं जिस <em>से</em> हम ज्यामिति को transform कर रहे हैं।</p>
+</li>
+<li>
+<p>और अंत में, यह नोड ज्यामिति को transform करने का वास्तविक काम करता है।</p>
+</li>
+<li>
+<p>इस नोड पर <em>Longest</em> lacing पर ध्यान दें।</p>
+</li>
+</ol>
+</blockquote>
+<p>और यहाँ वह है जो हमें Dynamo में मिलता है।</p>
+<p><img alt="transform करने के बाद वाहन के profile Block की ज्यामिति" src="../images/ch8-56.png" /></p>
+<h4 id="solids-generate-solids">Solids बनाएँ (Generate Solids)</h4>
+<p>अच्छी खबर! कठिन काम हो गया है। अब हमें केवल profiles के बीच solids बनाने हैं। यह <strong>Solid.ByLoft</strong> नोड से आसानी से हो जाता है।</p>
+<p><img alt="Solid.ByLoft नोड" src="../images/ch8-57.png" /></p>
+<p>और यहाँ परिणाम है। याद रखें कि ये Dynamo solids हैं — हमें अभी भी उन्हें Civil 3D में बनाना है।</p>
+<p><img alt="lofting के बाद Dynamo solids" src="../images/ch8-58.png" /></p>
+<h4 id="solids-civil-3d-output-output-solids-to-civil-3d">Solids को Civil 3D में Output करें (Output Solids to Civil 3D)</h4>
+<p>हमारा अंतिम चरण बनाए गए solids को Model Space में output करना है। हम उन्हें एक रंग भी देंगे ताकि उन्हें देखना बहुत आसान हो जाए।</p>
+<p><img alt="solids को Civil 3D में output करना" src="../images/ch8-59.png" /></p>
+<h4 id="result_3">परिणाम (Result)</h4>
+<p>यहाँ <strong>Dynamo Player</strong> उपयोग करके ग्राफ़ चलाने का एक उदाहरण है।</p>
+<p><img alt="Dynamo Player से ग्राफ़ चलाना और Civil 3D में परिणाम देखना" src="../images/ch8-60.webp" /></p>
+<blockquote>
+<p><strong>नोट:</strong> यदि Dynamo Player आपके लिए नया है तो <a href="part4-civil-3d-ch8.html">Dynamo Player</a> वाला भाग देखें।</p>
+<p>🎉 मिशन पूरा हो गया!</p>
+</blockquote>
+<h4 id="ideas_3">विचार (Ideas)</h4>
+<p>इस ग्राफ़ की क्षमताओं को बढ़ाने के बारे में कुछ विचार ये हैं।</p>
+<blockquote>
+<p><strong>नोट:</strong> हर track के लिए अलग-अलग <strong>अलग station ranges</strong> उपयोग करने की क्षमता जोड़ें।</p>
+<p><strong>नोट:</strong> solids को <strong>छोटे भागों में विभाजित करें</strong> जिनका clashes के लिए अलग-अलग विश्लेषण किया जा सके।</p>
+<p><strong>नोट:</strong> जाँचें कि क्या envelope solids <strong>features से intersect करते हैं</strong> और जो clash करें उन्हें रंग दें।</p>
+</blockquote>
+<h2 id="surveying">सर्वेक्षण (Surveying)</h2>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/surveying.md</p>
+<ul>
+<li><a href="part4-civil-3d-ch8.html">Point Group Management</a></li>
+</ul>
+<h3 id="point-group-point-group-management">Point Group का प्रबंधन (Point Group Management)</h3>
+<p>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/surveying/point-group-management.md</p>
+<p><img alt="Dynamo Player से ग्राफ़ चलाना और Toolspace में परिणाम देखना" src="../images/ch8-61.webp" /></p>
+<p>Civil 3D में COGO Points और Point Groups के साथ काम करना कई field-to-finish प्रक्रियाओं का मूल तत्व है। Dynamo वास्तव में डेटा के प्रबंधन के मामले में उभरता है, और इस उदाहरण में हम एक संभावित उपयोग का प्रदर्शन करेंगे।</p>
+<h4 id="goal_4">उद्देश्य (Goal)</h4>
+<blockquote>
+<p>🎯 हर अद्वितीय COGO Point description के लिए एक Point Group बनाएँ।</p>
+</blockquote>
+<h4 id="key-concepts_4">प्रमुख अवधारणाएँ (Key Concepts)</h4>
+<blockquote>
+<ul>
+<li>
+<p>Lists के साथ काम करना</p>
+</li>
+<li>
+<p><strong>List.GroupByKey</strong> नोड के माध्यम से मिलती-जुलती वस्तुओं को समूहबद्ध करना</p>
+</li>
+<li>
+<p>Dynamo Player में अनुकूलित output दिखाना</p>
+</li>
+</ul>
+</blockquote>
+<h4 id="version-compatibility_4">संस्करण संगतता (Version Compatibility)</h4>
+<blockquote>
+<p><strong>सफलता:</strong> यह ग्राफ़ <strong>Civil 3D 2020</strong> और उससे ऊपर के संस्करणों पर चलेगा।</p>
+</blockquote>
+<h4 id="dataset_4">डेटा सेट (Dataset)</h4>
+<p>नीचे दी गई नमूना फ़ाइलें डाउनलोड करके शुरू करें और फिर DWG फ़ाइल और Dynamo ग्राफ़ खोलें।</p>
+<h4 id="solution_4">समाधान (Solution)</h4>
+<p>इस ग्राफ़ में मौजूद तर्क का अवलोकन यह है।</p>
+<blockquote>
+<ol>
+<li>
+<p>Document में मौजूद सभी COGO Points प्राप्त करें</p>
+</li>
+<li>
+<p>COGO Points को description के माध्यम से समूहबद्ध करें</p>
+</li>
+<li>
+<p>Point Groups बनाएँ</p>
+</li>
+<li>
+<p>Dynamo Player को एक सारांश output करें</p>
+</li>
+</ol>
+</blockquote>
+<p>चलिए शुरू करते हैं!</p>
+<h4 id="cogo-points-get-cogo-points">COGO Points प्राप्त करें (Get COGO Points)</h4>
+<p>हमारा पहला चरण Document में मौजूद सभी Point Groups प्राप्त करना है, फिर हर समूह के भीतर मौजूद सभी COGO Points प्राप्त करना है। इससे हमें एक <em>nested list</em> या "list of lists" मिलेगी, जिसके साथ बाद में काम करना आसान होगा यदि हम <strong>List.Flatten</strong> नोड के माध्यम से हर चीज़ को एक ही सूची में flatten कर लें।</p>
+<blockquote>
+<p><strong>नोट:</strong> यदि Lists के साथ काम करना आपके लिए नया है तो <a href="part2-core-skills-ch5-6.html">Working with Lists</a> वाला भाग देखें।</p>
+</blockquote>
+<p><img alt="सभी Point Groups और COGO Points प्राप्त करें" src="../images/ch8-62.png" /></p>
+<h4 id="points-description-group-points-by-description">Points को Description के माध्यम से समूहबद्ध करें (Group Points by Description)</h4>
+<p>अब जब हमारे पास सभी COGO Points हैं तो हमें उन्हें उनके descriptions के आधार पर समूहों में अलग करना है। <strong>List.GroupByKey</strong> नोड बिल्कुल यही करता है। यह मूल रूप से उन सभी items को एक साथ समूहबद्ध कर देता है जो एक ही key साझा करते हैं।</p>
+<p><img alt="COGO Points को description के माध्यम से समूहबद्ध करना" src="../images/ch8-63.png" /></p>
+<h4 id="point-groups-create-point-groups">Point Groups बनाएँ (Create Point Groups)</h4>
+<p>कठिन काम हो गया है! अंतिम चरण समूहबद्ध किए गए COGO Points से नए Civil 3D Point Groups बनाना है।</p>
+<p><img alt="नए Point Groups बनाएँ" src="../images/ch8-64.png" /></p>
+<h4 id="output-output-summary">सारांश Output करें (Output Summary)</h4>
+<p>जब आप ग्राफ़ चलाते हैं तो Dynamo के पृष्ठभूमि preview में देखने को कुछ नहीं होता क्योंकि हम किसी ज्यामिति के साथ काम नहीं कर रहे। इसलिए यह देखने का एकमात्र तरीका कि क्या ग्राफ़ सही तरीके से चला है, Toolspace की जाँच करना है, या नोड output previews को देखना है। हालाँकि, यदि हम <strong>Dynamo Player</strong> उपयोग करके ग्राफ़ चलाएँ तो हम बनाए गए Point Groups का सारांश output करके ग्राफ़ के परिणामों के बारे में अधिक feedback प्रदान कर सकते हैं। आपको केवल किसी नोड पर right-click करके उसे <em>Is Output</em> पर सेट करना है। इस स्थिति में हम परिणाम देखने के लिए नाम बदला गया <strong>Watch</strong> नोड उपयोग करते हैं।</p>
+<p><img alt="किसी नोड को Is Output पर सेट करने से उसकी सामग्री Dynamo Player output में दिखाई देगी" src="../images/ch8-65.png" /></p>
+<h4 id="result_4">परिणाम (Result)</h4>
+<p>यहाँ <strong>Dynamo Player</strong> उपयोग करके ग्राफ़ चलाने का एक उदाहरण है।</p>
+<p><img alt="Dynamo Player से ग्राफ़ चलाना और Toolspace में परिणाम देखना" src="../images/ch8-66.webp" /></p>
+<blockquote>
+<p><strong>नोट:</strong> यदि Dynamo Player आपके लिए नया है तो <a href="part4-civil-3d-ch8.html">Dynamo Player</a> वाला भाग देखें।</p>
+<p>🎉 मिशन पूरा हो गया!</p>
+</blockquote>
+<h4 id="ideas_4">विचार (Ideas)</h4>
+<p>इस ग्राफ़ की क्षमताओं को बढ़ाने के बारे में कुछ विचार ये हैं।</p>
+<blockquote>
+<p><strong>नोट:</strong> point grouping में संशोधन करें ताकि यह raw description के बजाय <strong>full description</strong> पर आधारित हो।</p>
+<p><strong>नोट:</strong> points को कुछ अन्य <strong>पूर्व-निर्धारित श्रेणियों</strong> के माध्यम से समूहबद्ध करें जो आप चुनें (जैसे "Ground shots", "Monuments" आदि)।</p>
+<p><strong>नोट:</strong> कुछ समूहों में मौजूद points के लिए स्वचालित रूप से TIN Surfaces बनाएँ।</p>
+</blockquote>
+<h2 id="advanced-topics">एडवांस्ड टॉपिक्स (Advanced Topics)</h2>
+<p><em>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/advanced-topics.md</em></p>
+<p>समय के साथ आपको बुनियादी बातों से आगे बढ़कर Dynamo के आंतरिक तंत्र को समझने की आवश्यकता पड़ सकती है। इस भाग के पृष्ठ आपको Dynamo for Civil 3D के भीतर एडवांस्ड कार्यक्षमता को खोलने का एक खाका (blueprint) देंगे, ताकि आप अपने graphs को अगले स्तर तक ले जा सकें।</p>
+<h2 id="object-binding">ऑब्जेक्ट बाइंडिंग (Object Binding)</h2>
+<p><em>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/advanced-topics/object-binding.md</em></p>
+<p>Dynamo for Civil 3D में हर node द्वारा बनाए गए objects को "याद रखने" का एक बहुत शक्तिशाली तंत्र मौजूद है। इस तंत्र को <strong>Object Binding</strong> कहा जाता है, और यह Dynamo graph को इस योग्य बनाता है कि वह एक ही document में हर बार चलाए जाने पर समान परिणाम उत्पन्न करे। हालाँकि कई स्थितियों में यह बहुत वांछनीय है, लेकिन कुछ अन्य स्थितियों में आप Dynamo के व्यवहार पर अधिक नियंत्रण चाह सकते हैं। यह भाग आपको यह समझने में मदद देगा कि object binding कैसे काम करती है और आप उससे कैसे लाभ उठा सकते हैं।</p>
+<h3 id="_1">उदाहरण</h3>
+<p>इस graph पर विचार करें जो वर्तमान layer पर Model Space में एक Circle बनाता है।</p>
+<p><img alt="वृत्त बनाने के लिए एक सरल graph" src="../images/ch8-67.png" /></p>
+<p><em>वृत्त बनाने के लिए एक सरल graph</em></p>
+<p>देखें कि जब radius बदला जाता है तो क्या होता है।</p>
+<p><img alt="Dynamo में radius इनपुट में बदलाव" src="../images/ch8-68.webp" /></p>
+<p><em>Dynamo में radius इनपुट में बदलाव</em></p>
+<p>यही object binding का व्यावहारिक प्रदर्शन है। Dynamo का डिफ़ॉल्ट (default) व्यवहार यह है कि जब भी radius इनपुट बदला जाए, वह हर बार नया Circle बनाने के बजाय Circle के radius में <em>बदलाव</em> करे। इसका कारण यह है कि <strong>Object.ByGeometry</strong> node "याद रखता" है कि graph के हर बार चलने पर उसने यह <em>विशिष्ट</em> Circle बनाया था। इसके अलावा Dynamo इस जानकारी को सुरक्षित कर लेगा ताकि अगली बार जब आप Civil 3D document खोलें और graph चलाएँ तो उसका व्यवहार बिल्कुल वही हो।</p>
+<h3 id="_2">एक और उदाहरण</h3>
+<p>आइए एक ऐसा उदाहरण देखते हैं जहाँ आप Dynamo के डिफ़ॉल्ट object binding व्यवहार को बदलना चाह सकते हैं। मान लीजिए आप एक ऐसा graph बनाना चाहते हैं जो किसी Circle के बीच में Text रखे। हालाँकि, इस graph के बारे में आपका इरादा यह है कि उसे बार-बार चलाया जा सके और वह हर बार, जो भी Circle चुना जाए, उसके लिए नया Text रखे। ऐसा graph कुछ इस तरह दिख सकता है।</p>
+<p><img alt="एक सरल graph जो चुने गए Circle के केंद्र में Text रखता है" src="../images/ch8-69.png" /></p>
+<p><em>एक सरल graph जो चुने गए Circle के केंद्र में Text रखता है</em></p>
+<p>हालाँकि, जब कोई अलग Circle चुना जाता है तो वास्तव में यह होता है।</p>
+<p><img alt="नया Circle चुनने पर Dynamo का डिफ़ॉल्ट व्यवहार" src="../images/ch8-70.webp" /></p>
+<p><em>नया Circle चुनने पर Dynamo का डिफ़ॉल्ट व्यवहार</em></p>
+<p>ऐसा लगता है कि graph के हर बार चलने पर Text हटाकर फिर से बनाया जाता है। वास्तव में, चुने गए Circle के अनुसार Text का स्थान <em>बदला</em> जा रहा है। इसलिए यह वही Text है, बस एक अलग जगह पर! हर बार नया Text बनाने के लिए हमें Dynamo की object binding settings में बदलाव करना होगा ताकि कोई binding data बना न रहे (नीचे Binding Settings देखें)।</p>
+<p><img alt="Object binding settings" src="../images/ch8-71.png" /></p>
+<p><em>Object binding settings</em></p>
+<p>यह बदलाव करने के बाद हमें वही व्यवहार मिलता है जिसकी हमें तलाश थी।</p>
+<p><img alt="Object binding निष्क्रिय होने पर व्यवहार" src="../images/ch8-72.webp" /></p>
+<p><em>Object binding निष्क्रिय होने पर व्यवहार</em></p>
+<h3 id="binding-settings">Binding Settings</h3>
+<p>Dynamo for Civil 3D, <strong>Dynamo</strong> menu में <strong>Binding Data Storage</strong> settings के माध्यम से डिफ़ॉल्ट object binding व्यवहार में बदलाव की अनुमति देता है।</p>
+<blockquote>
+<p><strong>नोट:</strong> Binding Data Storage के options <strong>Civil 3D 2022.1</strong> और उससे ऊपर के versions में उपलब्ध हैं।</p>
+</blockquote>
+<p><img alt="Binding Data Storage settings" src="../images/ch8-73.png" /></p>
+<p>सभी options डिफ़ॉल्ट रूप से सक्षम होते हैं। हर option क्या करता है, उसका सारांश यह है।</p>
+<h4 id="option-1-no-binding-data-retained">Option 1: No Binding Data Retained</h4>
+<p>जब यह option सक्षम हो तो Dynamo उन objects को "भूल" जाएगा जो उसने graph के पिछली बार चलने पर बनाए थे। इसलिए graph को किसी भी drawing में, किसी भी स्थिति में चलाया जा सकता है और वह हर बार नए objects बनाएगा।</p>
+<blockquote>
+<p><strong>कब उपयोग करें</strong></p>
+<p>इस option को उस समय उपयोग करें जब आप चाहते हों कि Dynamo पिछली बार चलने के बारे में सब कुछ "भूल" जाए और हर बार नए objects बनाए।</p>
+</blockquote>
+<h4 id="option-2-store-in-graph-for-dynamo">Option 2: Store in Graph for Dynamo</h4>
+<p>इस option का अर्थ है कि जब graph सुरक्षित किया जाएगा तो object binding metadata graph (<code>.dyn</code> फ़ाइल) में serialize कर दिया जाएगा। यदि आप graph बंद करके फिर से खोलें और उसे <strong>उसी drawing</strong> में चलाएँ तो सब कुछ वैसा ही काम करना चाहिए जैसा आपने छोड़ा था। यदि आप graph को <strong>अलग drawing</strong> में चलाएँ तो binding data graph से हटा दिया जाएगा और नए objects बनाए जाएँगे। इसका अर्थ यह है कि यदि आप मूल drawing खोलकर graph फिर से चलाएँ तो पुराने objects के अलावा नए objects भी बनाए जाएँगे।</p>
+<blockquote>
+<p><strong>कब उपयोग करें</strong></p>
+<p>इस option को उस समय उपयोग करें जब आप चाहते हों कि Dynamo उन objects को "याद रखे" जो उसने <strong>किसी विशिष्ट drawing</strong> में पिछली बार चलने पर बनाए थे।</p>
+<p><strong>चेतावनी:</strong> यह option उन स्थितियों के लिए सबसे उपयुक्त है जहाँ <strong>किसी विशिष्ट drawing</strong> और Dynamo graph के बीच 1:1 संबंध बनाए रखना संभव हो। Options 1 और 3 उन graphs के लिए अधिक उपयुक्त हैं जो कई drawings पर चलाने के लिए बनाए गए हों।</p>
+</blockquote>
+<h4 id="option-3-store-in-drawing-for-dynamo">Option 3: Store in Drawing For Dynamo</h4>
+<p>यह Option 2 से मिलता-जुलता है, अंतर केवल यह है कि object binding data graph (<code>.dyn</code> फ़ाइल) के बजाय drawing में serialize किया जाता है। यदि आप graph बंद करके फिर से खोलें और उसे <strong>उसी drawing</strong> में चलाएँ तो सब कुछ वैसा ही काम करना चाहिए जैसा आपने छोड़ा था। यदि आप graph को <strong>अलग drawing</strong> में चलाएँ तो binding data मूल drawing में फिर भी सुरक्षित रहता है क्योंकि वह graph के बजाय drawing में सुरक्षित होता है।</p>
+<blockquote>
+<p><strong>कब उपयोग करें</strong></p>
+<p>इस option को उस समय उपयोग करें जब आप एक ही graph को <strong>कई drawings</strong> में उपयोग करना चाहते हों और चाहते हों कि Dynamo "याद रखे" कि उसने हर एक में क्या किया था।</p>
+</blockquote>
+<h4 id="option-4-store-in-drawing-for-dynamo-player">Option 4: Store in Drawing For Dynamo Player</h4>
+<p>इस option के बारे में पहली बात यह नोट करने की है कि graph को मुख्य Dynamo interface के माध्यम से चलाते समय इसका इस बात पर कोई प्रभाव नहीं होता कि graph drawing के साथ कैसे अंतःक्रिया करता है। यह option <em>केवल</em> उस समय लागू होता है जब graph Dynamo Player के माध्यम से चलाया जाए।</p>
+<blockquote>
+<p>यदि Dynamo Player आपके लिए नया है तो <a href="part4-civil-3d-ch8.html">Dynamo Player</a> वाला भाग देखें।</p>
+</blockquote>
+<p>यदि आप graph को मुख्य Dynamo interface के माध्यम से चलाएँ और फिर बंद करके वही graph Dynamo Player के माध्यम से चलाएँ तो वह पहले बनाए गए objects के ऊपर नए objects बनाएगा। हालाँकि, जब Dynamo Player एक बार graph चला लेगा तो वह drawing में object binding data serialize कर देगा। इसलिए यदि आप graph को Dynamo Player के माध्यम से कई बार चलाएँ तो वह नए objects बनाने के बजाय objects को update करेगा। यदि आप graph को Dynamo Player के माध्यम से <strong>अलग drawing</strong> पर चलाएँ तो binding data मूल drawing में फिर भी सुरक्षित रहता है क्योंकि वह graph के बजाय drawing में सुरक्षित होता है।</p>
+<blockquote>
+<p><strong>कब उपयोग करें</strong></p>
+<p>इस option को उस समय उपयोग करें जब आप Dynamo Player के माध्यम से किसी graph को कई drawings पर चलाना चाहते हों और चाहते हों कि वह "याद रखे" कि उसने हर एक में क्या किया था।</p>
+</blockquote>
+<h2 id="python-civil-3d">Python और Civil 3D</h2>
+<p><em>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/advanced-topics/python-and-civil-3d.md</em></p>
+<p>हालाँकि Dynamo एक <a href="part8-developer-ai-appendix-ch14-15.html">visual programming</a> tool के रूप में अत्यंत शक्तिशाली है, लेकिन nodes और wires से आगे बढ़कर लिखित रूप में code लिखना भी संभव है। आप यह दो तरीकों से कर सकते हैं:</p>
+<ol>
+<li>Code Block उपयोग करते हुए <strong>DesignScript</strong> लिखें</li>
+<li>Python node उपयोग करते हुए <strong>Python</strong> लिखें</li>
+</ol>
+<p>यह भाग इस बात पर ध्यान देगा कि Civil 3D परिवेश में Python को कैसे उपयोग किया जाए ताकि AutoCAD और Civil 3D .NET APIs से लाभ उठाया जा सके।</p>
+<blockquote>
+<p>Dynamo में Python के उपयोग के बारे में अधिक सामान्य जानकारी के लिए <a href="part6-coding-best-practices-ch11-12.html">Python</a> वाला भाग देखें।</p>
+</blockquote>
+<h3 id="api-documentation">API Documentation</h3>
+<p>AutoCAD और Civil 3D दोनों के कई APIs उपलब्ध हैं जो आप जैसे developers को मूल product में custom कार्यक्षमता जोड़कर उसे विस्तारित करने में सक्षम बनाते हैं। Dynamo के संदर्भ में <strong>Managed .NET APIs</strong> ही प्रासंगिक हैं। निम्नलिखित links APIs की संरचना और उनके काम करने के तरीके को समझने के लिए आवश्यक हैं।</p>
+<p><a href="https://help.autodesk.com/view/OARX/2024/ENU/?guid=GUID-C3F3C736-40CF-44A0-9210-55F6A939B6F2">AutoCAD .NET API Developer's Guide</a></p>
+<p><a href="https://help.autodesk.com/view/OARX/2024/ENU/?guid=OARX-ManagedRefGuide-What_s_New">AutoCAD .NET API Reference Guide</a></p>
+<p><a href="https://help.autodesk.com/view/CIV3D/2024/ENU/?guid=GUID-DA303320-B66D-4F4F-A4F4-9FBBEC0754E0">Civil 3D .NET API Developer's Guide</a></p>
+<p><a href="https://help.autodesk.com/view/CIV3D/2024/ENU/?guid=73fd1950-ee31-00b8-4872-c3f328ea1331">Civil 3D .NET API Reference Guide</a></p>
+<blockquote>
+<p>जैसे-जैसे आप इस भाग में आगे बढ़ेंगे, कुछ अवधारणाएँ ऐसी हो सकती हैं जिनसे आप अपरिचित हों, जैसे databases, transactions, methods, properties आदि। इनमें से कई अवधारणाएँ .NET APIs के साथ काम करने का आधार हैं और Dynamo या Python के लिए विशिष्ट नहीं हैं। Primer के इस भाग के दायरे से बाहर है कि इन विषयों पर विस्तार से चर्चा की जाए, इसलिए हम सिफारिश करते हैं कि अधिक जानकारी के लिए ऊपर दिए गए links का बार-बार संदर्भ लें।</p>
+</blockquote>
+<h3 id="code-template">Code Template</h3>
+<p>जब आप पहली बार कोई नया Python node edit करेंगे तो आपको शुरू करने के लिए उसमें template code पहले से मौजूद होगा। यहाँ template का विवरण हर block के स्पष्टीकरण के साथ दिया गया है।</p>
+<p><img alt="Civil 3D में डिफ़ॉल्ट Python template" src="../images/ch8-74.png" /></p>
+<p><em>Civil 3D में डिफ़ॉल्ट Python template</em></p>
+<blockquote>
+<ol>
+<li>
+<p><code>sys</code> और <code>clr</code> modules import करता है, ये दोनों Python interpreter के सही काम करने के लिए आवश्यक हैं। विशेष रूप से <code>clr</code> module .NET namespaces को मूल रूप से Python packages की तरह बरतने में सक्षम बनाता है।</p>
+</li>
+<li>
+<p>AutoCAD और Civil 3D के लिए managed .NET APIs के साथ काम करने की मानक assemblies (अर्थात DLLs) load करता है।</p>
+</li>
+<li>
+<p>मानक AutoCAD और Civil 3D namespaces के references जोड़ता है। ये C# या VB.NET में (क्रमशः) <code>using</code> या <code>Imports</code> directives के बराबर हैं।</p>
+</li>
+<li>
+<p>Node के इनपुट ports एक पूर्व-निर्धारित list के माध्यम से सुलभ हैं जिसे <code>IN</code> कहा जाता है। आप किसी विशिष्ट port के data तक उसके index number के माध्यम से पहुँच सकते हैं, उदाहरण के लिए <code>dataInFirstPort = IN[0]</code>।</p>
+</li>
+<li>
+<p>सक्रिय Document और Editor प्राप्त करता है।</p>
+</li>
+<li>
+<p>Document को lock करता है और Database transaction शुरू करता है।</p>
+</li>
+<li>
+<p>यह वह जगह है जहाँ आपको अपने script के तर्क का बड़ा हिस्सा रखना चाहिए।</p>
+</li>
+<li>
+<p>आपका मुख्य काम पूर्ण होने के बाद transaction को commit करने के लिए इस पंक्ति को uncomment करें।</p>
+</li>
+<li>
+<p>यदि आप node से कोई data output करना चाहते हैं तो अपने script के अंत में उसे <code>OUT</code> variable को assign करें।</p>
+</li>
+</ol>
+<p><strong>अपनी पसंद के अनुसार बनाना चाहते हैं?</strong></p>
+<p>आप <code>C:\ProgramData\Autodesk\C3D &lt;version&gt;\Dynamo</code> में स्थित <code>PythonTemplate.py</code> फ़ाइल को edit करके डिफ़ॉल्ट Python template में बदलाव कर सकते हैं।</p>
+</blockquote>
+<h3 id="_3">उदाहरण</h3>
+<p>आइए Dynamo for Civil 3D में Python scripts लिखने की कुछ आवश्यक अवधारणाओं को स्पष्ट करने के लिए एक उदाहरण पर काम करते हैं।</p>
+<h4 id="_4">लक्ष्य</h4>
+<blockquote>
+<p>🎯 किसी drawing में मौजूद सभी Catchments की boundary geometry प्राप्त करें।</p>
+</blockquote>
+<h4 id="dataset_5">Dataset</h4>
+<p>यहाँ उदाहरण फ़ाइलें हैं जिनका आप इस अभ्यास के लिए संदर्भ ले सकते हैं।</p>
+<ul>
+</ul>
+<h4 id="_5">समाधान का अवलोकन</h4>
+<p>इस graph में मौजूद तर्क का अवलोकन यह है।</p>
+<blockquote>
+<ol>
+<li>
+<p>Civil 3D API documentation का अवलोकन करें</p>
+</li>
+<li>
+<p>Layer के नाम के माध्यम से document में मौजूद सभी Catchments चुनें</p>
+</li>
+<li>
+<p>आंतरिक Civil 3D API members तक पहुँच प्राप्त करने के लिए Dynamo Objects को "unwrap" करें</p>
+</li>
+<li>
+<p>AutoCAD points से Dynamo points बनाएँ</p>
+</li>
+<li>
+<p>Points से PolyCurves बनाएँ</p>
+</li>
+</ol>
+</blockquote>
+<p>चलिए शुरू करते हैं!</p>
+<h4 id="api-documentation_1">API Documentation का अवलोकन करें</h4>
+<p>इससे पहले कि हम अपना graph बनाना और code लिखना शुरू करें, Civil 3D API documentation को देखना और यह समझना अच्छा विचार है कि API हमें क्या उपलब्ध कराता है। इस स्थिति में, <a href="https://help.autodesk.com/view/CIV3D/2024/ENU/?guid=d3140831-672f-d9bb-3be7-9886a0e19f5c">Catchment class में एक property</a> है जो Catchment के boundary points वापस करेगी। नोट करें कि यह property एक <code>Point3dCollection</code> object वापस करती है, जो ऐसी चीज़ नहीं है जिसके बारे में Dynamo जानता हो कि उसके साथ क्या करना है। दूसरे शब्दों में, हम <code>Point3dCollection</code> से PolyCurve नहीं बना सकेंगे, इसलिए अंततः हमें हर चीज़ को Dynamo points में बदलना होगा। इस बारे में अधिक बाद में।</p>
+<h4 id="catchments">सभी Catchments प्राप्त करें</h4>
+<p>अब हम अपनी graph तर्क बनाना शुरू कर सकते हैं। सबसे पहला काम Document में मौजूद सभी Catchments की list प्राप्त करना है। इसके लिए nodes उपलब्ध हैं, इसलिए हमें उसे Python script में शामिल करने की आवश्यकता नहीं है। Nodes का उपयोग किसी ऐसे अन्य व्यक्ति के लिए बेहतर स्पष्टीकरण प्रदान करता है जो graph पढ़ सकता है (बजाय Python script में बहुत सा code छिपा देने के), और यह Python script को एक ही चीज़ पर केंद्रित भी रखता है: Catchments के boundary points वापस करना।</p>
+<p><img alt="Layer के माध्यम से Document में मौजूद सभी Catchments प्राप्त करना" src="../images/ch8-75.png" /></p>
+<p><em>Layer के माध्यम से Document में मौजूद सभी Catchments प्राप्त करना</em></p>
+<p>यहाँ नोट करें कि <strong>All Objects on Layer</strong> node का output CivilObjects की एक list है। इसका कारण यह है कि Dynamo for Civil 3D में वर्तमान में Catchments के साथ काम करने के लिए कोई nodes नहीं हैं, और यही वह पूरा कारण है कि हमें Python के माध्यम से API तक पहुँच प्राप्त करने की आवश्यकता है।</p>
+<h4 id="objects-unwrap">Objects को Unwrap करना</h4>
+<p>आगे बढ़ने से पहले, हमें संक्षेप में एक महत्वपूर्ण अवधारणा को छूना होगा। <a href="part4-civil-3d-ch8.html">Node Library</a> वाले भाग में हमने चर्चा की थी कि Objects और CivilObjects का आपस में क्या संबंध है। इसमें कुछ और विवरण जोड़ने के लिए, एक <strong>Dynamo Object</strong> एक <strong>AutoCAD Entity</strong> के चारों ओर wrapper होता है। इसी तरह, एक <strong>Dynamo CivilObject</strong> एक <strong>Civil 3D Entity</strong> के चारों ओर wrapper होता है। आप किसी Object को उसकी <code>InternalDBObject</code> या <code>InternalObjectId</code> properties तक पहुँच प्राप्त करके "unwrap" कर सकते हैं।</p>
+<table>
+<thead>
+<tr>
+<th>Dynamo Type</th>
+<th>Wraps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Object</strong><br>Autodesk.AutoCAD.DynamoNodes.Object</td>
+<td><strong>Entity</strong><br>Autodesk.AutoCAD.DatabaseServices.Entity</td>
+</tr>
+<tr>
+<td><strong>CivilObject</strong><br>Autodesk.Civil.DynamoNodes.CivilObject</td>
+<td><strong>Entity</strong><br>Autodesk.Civil.DatabaseServices.Entity</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>चेतावनी:</strong> सिद्धांत के रूप में, सामान्यतः यह अधिक सुरक्षित है कि <code>InternalObjectId</code> property उपयोग करते हुए Object ID प्राप्त किया जाए और फिर transaction में wrapped object तक पहुँच प्राप्त की जाए। इसका कारण यह है कि <code>InternalDBObject</code> property एक AutoCAD DBObject वापस करेगी जो लिखने योग्य (writable) स्थिति में नहीं होगा।</p>
+</blockquote>
+<h4 id="python-script">Python Script</h4>
+<p>यहाँ पूर्ण Python script है जो आंतरिक Catchment objects तक पहुँच प्राप्त करने और उनके boundary points प्राप्त करने का काम करता है। उजागर की गई पंक्तियाँ वे हैं जो डिफ़ॉल्ट template code से बदली/जोड़ी गई हैं।</p>
+<blockquote>
+<p>हर पंक्ति के स्पष्टीकरण के लिए script में रेखांकित पाठ पर click करें। (मूल पृष्ठ में ये स्पष्टीकरण footnotes के रूप में दिए गए हैं; उनका अनुवाद नीचे उसी क्रम में दिया गया है।)</p>
+</blockquote>
+<pre><code class="language-python"># Load the Python Standard and DesignScript Libraries
+import sys
+import clr
+
+# Add Assemblies for AutoCAD and Civil3D
+clr.AddReference('AcMgd')
+clr.AddReference('AcCoreMgd')
+clr.AddReference('AcDbMgd')
+clr.AddReference('AecBaseMgd')
+clr.AddReference('AecPropDataMgd')
+clr.AddReference('AeccDbMgd')
+clr.AddReference('ProtoGeometry')
+
+# Import references from AutoCAD
+from Autodesk.AutoCAD.Runtime import *
+from Autodesk.AutoCAD.ApplicationServices import *
+from Autodesk.AutoCAD.EditorInput import *
+from Autodesk.AutoCAD.DatabaseServices import *
+from Autodesk.AutoCAD.Geometry import *
+
+# Import references from Civil3D
+from Autodesk.Civil.ApplicationServices import *
+from Autodesk.Civil.DatabaseServices import *
+from Autodesk.DesignScript.Geometry import Point as DynPoint
+
+# The inputs to this node will be stored as a list in the IN variables.
+objs = IN[0]
+output = []
+if objs is None:
+    sys.exit(&quot;The input is null or empty.&quot;)
+if not isinstance(objs, list):
+    objs = [objs]
+
+adoc = Application.DocumentManager.MdiActiveDocument
+editor = adoc.Editor
+
+with adoc.LockDocument():
+    with adoc.Database as db:
+        with db.TransactionManager.StartTransaction() as t:
+            for obj in objs:
+                id = obj.InternalObjectId
+                aeccObj = t.GetObject(id, OpenMode.ForRead)
+                if isinstance(aeccObj, Catchment):
+                    catchment = aeccObj
+                    acPnts = catchment.BoundaryPolyline3d
+                    dynPnts = []
+                    for acPnt in acPnts:
+                        pnt = DynPoint.ByCoordinates(acPnt.X, acPnt.Y, acPnt.Z)
+                        dynPnts.append(pnt)
+                    output.append(dynPnts)
+
+            # Commit before end transaction
+            t.Commit()
+            pass
+
+# Assign your output to the OUT variable.
+OUT = output
+</code></pre>
+<blockquote>
+<p><strong>चेतावनी:</strong> सिद्धांत के रूप में, यह सर्वोत्तम अभ्यास है कि अपने script के तर्क का बड़ा हिस्सा transaction के भीतर शामिल करें। यह उन objects तक सुरक्षित पहुँच को सुनिश्चित करता है जिन्हें आपका script पढ़/लिख रहा है। कई मामलों में, transaction को छोड़ देना एक घातक त्रुटि (fatal error) का कारण बन सकता है।</p>
+</blockquote>
+<p><strong>कोड की पंक्तियों का स्पष्टीकरण (मूल पृष्ठ के footnotes):</strong></p>
+<ol>
+<li>डिफ़ॉल्ट रूप से, Dynamo geometry library Python परिवेश में शामिल नहीं की जाती। इस script के साथ हमारा लक्ष्य Catchment boundaries के लिए Dynamo points की एक list output करना है, इसलिए बाद में points बनाने के लिए हमें यह पंक्ति जोड़ने की आवश्यकता है।</li>
+<li>यह पंक्ति Dynamo geometry library से वह विशिष्ट class प्राप्त करती है जिसकी हमें आवश्यकता है। नोट करें कि हम यहाँ <code>import Point as DynPoint</code> निर्धारित करते हैं बजाय <code>import *</code> के, क्योंकि दूसरा नामों के टकराव का कारण बनेगा।</li>
+<li>यहाँ हम डिफ़ॉल्ट <code>dataEnteringNode</code> variable का नाम बदलकर <code>objs</code> रख देते हैं ताकि वह अधिक वर्णनात्मक हो।</li>
+<li>यहाँ हम बिल्कुल निर्धारित करते हैं कि किस इनपुट port में वह data है जिसकी हमें आवश्यकता है, बजाय डिफ़ॉल्ट <code>IN</code> के, जो सभी इनपुट की पूरी list की ओर इशारा करता है।</li>
+<li>यह एक खाली list बनाता है जिसमें हम बाद में अपना output data जोड़ेंगे।</li>
+<li>यह हमारे script के संभावित खाली या null इनपुट से सुरक्षा के लिए है।</li>
+<li>Script को तोड़ने के बजाय, हम एक सहायक संदेश output करेंगे ताकि स्पष्टीकरण हो सके कि script आगे क्यों नहीं बढ़ सकता।</li>
+<li>Script का शेष भाग मानता है कि हमारे पास काम करने के लिए objects की एक list है (बजाय एक अकेले object के)। लेकिन यदि केवल एक ही object हो (अर्थात एक अकेले Catchment वाली drawing), तो भी हम चाहते हैं कि script चल सके।</li>
+<li>यदि इनपुट list नहीं है (अर्थात एक अकेला object है), तो हम केवल object को अकेले item के रूप में रखकर एक नई list बना लेते हैं।</li>
+<li>List में मौजूद हर object के लिए loop शुरू करें।</li>
+<li>उसकी Object ID प्राप्त करके Dynamo object को "unwrap" करें।</li>
+<li>AutoCAD database से "wrapped" object प्राप्त करें। नोट करें कि OpenMode यहाँ <code>ForRead</code> पर set है क्योंकि हम objects में कोई बदलाव करने का इरादा नहीं रखते। हम केवल data की "query" कर रहे हैं।</li>
+<li>यह संभव है कि इनपुट objects की list में Catchments और अन्य गैर-Catchment items का मिश्रण हो। हमें इस स्थिति की जाँच करनी होगी और उसे उचित तरीके से संभालना होगा (अर्थात loop की इस iteration को केवल उसी स्थिति में जारी रखें जब item वास्तव में Catchment हो)।</li>
+<li>यदि script यहाँ तक पहुँच जाए तो हम जानते हैं कि object वास्तव में Catchment है। हम यहाँ केवल नाम को साफ़ और समझने योग्य रखने के लिए एक नया variable जोड़ेंगे।</li>
+<li>यह वह जगह है जहाँ हम पहले API docs में देखी गई उचित property का उपयोग करते हुए Catchment boundary points प्राप्त करते हैं। जैसा कि पहले उल्लेख किया गया, यह हमें एक <code>Point3dCollection</code> object देगा, जो मूल रूप से AutoCAD points की एक list है। हमें उन्हें Dynamo points में "बदलना" होगा ताकि वे उपयोगी हों।</li>
+<li>इस Catchment के boundary points को संग्रहीत करने के लिए एक खाली list बनाएँ।</li>
+<li><code>Point3dCollection</code> में मौजूद हर <code>Point3d</code> object के लिए loop शुरू करें।</li>
+<li>AutoCAD point के coordinates उपयोग करते हुए एक Dynamo point बनाएँ।</li>
+<li>Point को list में जोड़ें।</li>
+<li>जब हम सभी AutoCAD points को Dynamo points में "बदलना" पूर्ण कर लें तो हम परिणामस्वरूप प्राप्त होने वाली list को अपने output में जोड़ देते हैं। इसके बाद, बाहरी loop अगले object की ओर बढ़ जाएगा।</li>
+<li>Transaction को commit करने के लिए इस पंक्ति को uncomment करें।</li>
+<li>और अंत में, हम Dynamo points की list output करते हैं।</li>
+</ol>
+<h4 id="polycurves">PolyCurves बनाएँ</h4>
+<p>इस चरण पर, Python script को Dynamo points की एक list output करनी चाहिए जो आप background preview में देख सकते हैं। अंतिम चरण केवल points से PolyCurves बनाना है। नोट करें कि यह सीधे Python script में भी किया जा सकता था, लेकिन हमने जानबूझकर उसे script से बाहर एक node में रखा है ताकि वह अधिक प्रमुख हो। यहाँ अंतिम graph का रूप दिया गया है।</p>
+<p><img alt="अंतिम graph" src="../images/ch8-76.png" /></p>
+<p><em>अंतिम graph</em></p>
+<h4 id="_6">परिणाम</h4>
+<p>और यहाँ अंतिम Dynamo geometry है।</p>
+<p><img alt="Catchment boundaries के लिए परिणामस्वरूप प्राप्त होने वाले Dynamo PolyCurves" src="../images/ch8-77.png" /></p>
+<p><em>Catchment boundaries के लिए परिणामस्वरूप प्राप्त होने वाले Dynamo PolyCurves</em></p>
+<blockquote>
+<p>🎉 मिशन पूरा हो गया!</p>
+</blockquote>
+<h3 id="ironpython-cpython">IronPython बनाम CPython</h3>
+<p>समापन से पहले केवल एक संक्षिप्त नोट। आप Civil 3D का जो version उपयोग कर रहे हैं उस पर निर्भर है कि Python node अलग तरीके से configure किया गया हो सकता है। <strong>Civil 3D 2020 और 2021</strong> में Dynamo ने .NET objects और Python scripts के बीच data स्थानांतरित करने के लिए <strong>IronPython</strong> नामक tool उपयोग किया। हालाँकि <strong>Civil 3D 2022</strong> में Dynamo ने उसके बजाय मानक native Python interpreter (जिसे <strong>CPython</strong> भी कहा जाता है) उपयोग करने की ओर संक्रमण किया जो Python 3 उपयोग करता है। इस संक्रमण के लाभों में लोकप्रिय आधुनिक libraries और नई platform विशेषताओं तक पहुँच, आवश्यक maintenance, और security patches शामिल हैं।</p>
+<blockquote>
+<p>आप इस संक्रमण के बारे में अधिक पढ़ सकते हैं और यह भी कि legacy scripts को <a href="https://dynamobim.org/why-has-dynamo-switched-to-python-3-should-i-update-too/">Dynamo Blog</a> पर कैसे upgrade किया जाए। यदि आप IronPython उपयोग करते रहना चाहते हैं तो आपको केवल Dynamo Package Manager उपयोग करते हुए <strong>DynamoIronPython2.7</strong> package install करना होगा।</p>
+</blockquote>
+<h2 id="dynamo-player">Dynamo Player</h2>
+<p><em>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/dynamo-player.md</em></p>
+<p><img alt="Dynamo Player उपयोग करते हुए graph चलाना और Civil 3D में परिणाम देखना" src="../images/ch8-78.webp" /></p>
+<p><em>Dynamo Player उपयोग करते हुए graph चलाना और Civil 3D में परिणाम देखना</em></p>
+<p><strong>Dynamo Player</strong> Civil 3D में Dynamo graphs चलाने का एक आसान तरीका प्रदान करता है। एक बार graph बन जाने के बाद, Player उपयोग करने और graphs चलाने के लिए <strong>Dynamo की विशेषज्ञता आवश्यक नहीं होती</strong>। इससे graphs को उन अन्य लोगों के साथ साझा करना आसान हो जाता है जो शायद nodes और wires के विवरण में जाने में रुचि न रखते हों।</p>
+<blockquote>
+<p>Civil 3D में Dynamo Player के बारे में अधिक जानकारी के लिए <a href="https://help.autodesk.com/view/CIV3D/2025/ENU/?guid=dynamo_player">Civil 3D Help</a> साइट पर प्रदान किया गया documentation देखें।</p>
+</blockquote>
+<h2 id="packages-useful-packages">उपयोगी Packages (Useful Packages)</h2>
+<p><em>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/useful-packages.md</em></p>
+<p>Dynamo packages तीसरे पक्षों द्वारा विकसित toolsets हैं जो Dynamo की मूल कार्यक्षमता को विस्तारित करने के लिए बनाए गए हैं। ये सबके लिए सुलभ हैं और बटन के एक click पर download के लिए तैयार हैं।</p>
+<blockquote>
+<p>Packages के साथ शुरू करने के तरीके के बारे में अधिक जानकारी के लिए <a href="part2-core-skills-ch5-6.html">Packages</a> वाला भाग देखें।</p>
+</blockquote>
+<p>यहाँ कुछ सबसे लोकप्रिय packages की सूची है जो आपके Dynamo for Civil 3D graphs को अगले स्तर तक ले जा सकते हैं।</p>
+<h3 id="civil-3d-toolkit">Civil 3D Toolkit</h3>
+<p><em>Civil 3D Toolkit</em> एक Dynamo for Civil 3D package है जो अतिरिक्त nodes की एक बड़ी सूची के माध्यम से Dynamo की क्षमताओं में उल्लेखनीय वृद्धि प्रदान करता है।</p>
+<h4 id="feedback">Feedback</h4>
+<p><a href="https://forum.dynamobim.com/t/civil-3d-toolkit-feedback-thread/43570">Civil 3D Toolkit Feedback thread</a></p>
+<h4 id="autodesk-university-classes">संबंधित Autodesk University Classes</h4>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Supercharge-Your-Dynamo-Graph-Civil-3D-Toolkit-2020">Supercharge Your Dynamo Graph with Civil 3D Toolkit | Autodesk University</a></p>
+<h3 id="camber">Camber</h3>
+<p>Camber एक open source Dynamo for Civil 3D package है जिसमें Labels, Xrefs, Data Shortcuts, Styles, और अधिक के साथ काम करने के लिए सैकड़ों nodes शामिल हैं।</p>
+<h4 id="feedback_1">Feedback</h4>
+<p><a href="https://forum.dynamobim.com/t/camber-feedback-thread/68942">Camber Feedback Thread</a></p>
+<h4 id="source-code">Source Code</h4>
+<p><a href="https://github.com/mzjensen/Camber">https://github.com/mzjensen/Camber</a></p>
+<h3 id="civilconnection">CivilConnection</h3>
+<p><em>CivilConnection</em> एक open source Dynamo for Revit package है जो Civil 3D, Dynamo, और Revit के बीच जानकारी के आदान-प्रदान को संभव बनाता है।</p>
+<h4 id="autodesk-university-classes_1">संबंधित Autodesk University Classes</h4>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Computational-modeling-linear-structure-Civil-3D-Revit-Dynamo-CivilConnection-2019">Computational modeling linear structure with Civil 3D, Revit &amp; Dynamo CivilConnection | Autodesk University</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Bridge-Detailing-20-Computational-modelling-methods-using-Civil-3D-Revit-Dynamo-2019">Bridge Detailing 2.0: Computational modelling methods using Civil 3D, Revit &amp; Dynamo | Autodesk University</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Parametric-modeling-and-automating-placement-Universal-TBM-Rings-2021">Parametric modeling and automating the placement of Universal TBM Rings | Autodesk University</a></p>
+<h4 id="source-code_1">Source Code</h4>
+<p><a href="https://github.com/Autodesk/civilconnection">https://github.com/Autodesk/civilconnection</a></p>
+<h3 id="arkance-systems-nodes">Arkance Systems Nodes</h3>
+<p>Arkance Systems Nodes एक Dynamo for Civil 3D package है जिसमें Dimensions, Tables, Views, Drill Control, और अधिक के साथ काम करने के लिए सहायक nodes की विस्तृत किस्में मौजूद हैं।</p>
+<h4 id="feedback_2">Feedback</h4>
+<p><a href="https://forum.dynamobim.com/t/arkance-systems-node-library-feedback-thread/75681">Arkance Systems Node Library Feedback Thread</a></p>
+<h4 id="documentation">Documentation</h4>
+<p><a href="https://blog.huiz.net/arkance-systems-node-library-for-civil-3d-dynamo/">https://blog.huiz.net/arkance-systems-node-library-for-civil-3d-dynamo/</a></p>
+<h2 id="resources">संसाधन (Resources)</h2>
+<p><em>स्रोत: https://primer2.dynamobim.org/dynamo-for-civil-3d/resources.md</em></p>
+<p>यह Primer Dynamo for Civil 3D के साथ आपकी यात्रा का केवल आरंभ है। Dynamo उपयोगकर्ताओं की एक विकसित होती community से ज्ञान का एक ख़ज़ाना उपलब्ध है। जैसे-जैसे आप सीखते रहें, इन संसाधनों में से कुछ पर नज़र डालें।</p>
+<h3 id="civil-3d-help">Civil 3D Help</h3>
+<p><a href="https://help.autodesk.com/view/CIV3D/2024/ENU/?guid=Civil3D_Dynamo_Dynamo_for_Autodesk_Civil_3D_html">https://help.autodesk.com/view/CIV3D/2024/ENU/?guid=Civil3D_Dynamo_Dynamo_for_Autodesk_Civil_3D_html</a></p>
+<h3 id="dynamo-forum">Dynamo Forum</h3>
+<p><a href="https://forum.dynamobim.com/c/civil3d/">https://forum.dynamobim.com/c/civil3d/</a></p>
+<h3 id="autodesk-university">Autodesk University</h3>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Getting-Started-Dynamo-Civil-3D-Beginners-Guide-2019">https://www.autodesk.com/autodesk-university/class/Getting-Started-Dynamo-Civil-3D-Beginners-Guide-2019</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Dynamo-Civil-3D-Introduction-Unlocking-Mystery-Scripting-2019">https://www.autodesk.com/autodesk-university/class/Dynamo-Civil-3D-Introduction-Unlocking-Mystery-Scripting-2019</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Computational-Design-Civil-Engineers-2019">https://www.autodesk.com/autodesk-university/class/Computational-Design-Civil-Engineers-2019</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Mundane-Civil-3D-Tasks-Automate-Dynamo-Civil-3D-2019">https://www.autodesk.com/autodesk-university/class/Mundane-Civil-3D-Tasks-Automate-Dynamo-Civil-3D-2019</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Dynamo-Civil-3D-Automated-Checks-Open-Format-Road-Design-Made-Easy-2021">https://www.autodesk.com/autodesk-university/class/Dynamo-Civil-3D-Automated-Checks-Open-Format-Road-Design-Made-Easy-2021</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Underground-Utility-GIS-Features-Civil-3D-Pipe-Networks-Dynamo-2021">https://www.autodesk.com/autodesk-university/class/Underground-Utility-GIS-Features-Civil-3D-Pipe-Networks-Dynamo-2021</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Civil-3D-and-Dynamo-Dynamic-Culvert-Design-and-Analysis-2019">https://www.autodesk.com/autodesk-university/class/Civil-3D-and-Dynamo-Dynamic-Culvert-Design-and-Analysis-2019</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Generating-Transforming-and-Analyzing-Railway-Design-Data-Civil-3D-and-Dynamo-2019">https://www.autodesk.com/autodesk-university/class/Generating-Transforming-and-Analyzing-Railway-Design-Data-Civil-3D-and-Dynamo-2019</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Optimize-Road-Design-Dynamo-Civil-3D-and-Generative-Design-2021">https://www.autodesk.com/autodesk-university/class/Optimize-Road-Design-Dynamo-Civil-3D-and-Generative-Design-2021</a></p>
+<h3 id="books">पुस्तकें (Books)</h3>
+<p><a href="https://books.huiz.net/book/dynamo-for-civil-3d/">https://books.huiz.net/book/dynamo-for-civil-3d/</a></p></body></html>

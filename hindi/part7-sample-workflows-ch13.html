@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Primer — हिंदी अनुवाद — part7-sample-workflows-ch13</title><style>
+body{font-family:'Noto Serif Devanagari','Noto Sans Devanagari',serif;font-size:17px;line-height:1.85;max-width:900px;margin:auto;padding:20px;color:#1a1a1a;direction:ltr;text-align:left}
+h1{color:#0b4f6c;border-bottom:2px solid #0b4f6c;line-height:1.6} h2,h3,h4{color:#0b4f6c;line-height:1.7}
+img{max-width:100%;height:auto;display:block;margin:10px auto}
+a{color:#0b6fa4;word-break:break-all}
+blockquote{border-left:4px solid #0b4f6c;margin-left:0;padding-left:14px;background:#f2f7f9}
+code{font-size:14px}
+pre{text-align:left;background:#f6f6f6;padding:10px;overflow-x:auto;line-height:1.45}
+table{border-collapse:collapse;margin:10px 0} td,th{border:1px solid #ccc;padding:4px 8px}
+@page{size:A4;margin:15mm}
+@media print{body{font-size:13.5pt;max-width:none} img{max-height:240mm;object-fit:contain} h1{page-break-before:always} h1:first-of-type{page-break-before:auto}}
+a{text-decoration:none}a:hover{text-decoration:underline}</style></head><body><h1 id="13-workflows-sample-workflows">अध्याय 13: नमूना Workflows (Sample Workflows)</h1>
+<p><em>मूल स्रोत: https://primer2.dynamobim.org/10_sample_workflow.md</em></p>
+<p>इस सेक्शन में हम workflows की एक श्रृंखला का अवलोकन करेंगे जो Dynamo का उपयोग करने में आपका मार्गदर्शन करेगी।</p>
+<p>निम्नलिखित नमूना workflows उपलब्ध हैं:</p>
+<p><strong>शुरुआती Workflows (Getting Started Workflows)</strong></p>
+<ul>
+<li><a href="part7-sample-workflows-ch13.html">Parametric Vase</a></li>
+<li><a href="part7-sample-workflows-ch13.html">Attractor Points</a></li>
+</ul>
+<p>आप workflows में पेश किए गए concepts को <a href="part7-sample-workflows-ch13.html">concept index</a> की सहायता से भी खोज सकते हैं।</p>
+<h2 id="workflows-getting-started-workflows">शुरुआती Workflows (Getting Started Workflows)</h2>
+<p><em>मूल स्रोत: https://primer2.dynamobim.org/10_sample_workflow/10-1_getting-started-workflows.md</em></p>
+<p>इस सेक्शन में Dynamo का उपयोग शुरू करने के लिए सरल workflows हैं।</p>
+<p><img alt="Dynamo का उपयोग शुरू करने के लिए नमूना workflows" src="../images/ch13-01.webp" /></p>
+<h3 id="1-parametric-vase">1. Parametric Vase</h3>
+<p><em>मूल स्रोत: https://primer2.dynamobim.org/10_sample_workflow/10-1_getting-started-workflows/1-parametric-vase.md</em></p>
+<p>सुझाया गया अभ्यास (suggested exercise)</p>
+<p>एक parametric vase बनाना Dynamo सीखना शुरू करने का बेहतरीन तरीका है।</p>
+<p>यह workflow आपको सिखाएगा कि:</p>
+<ul>
+<li>अपने design में variables को नियंत्रित करने के लिए number sliders का उपयोग कैसे करें।</li>
+<li>nodes का उपयोग करके geometric elements कैसे बनाएं और उनमें परिवर्तन करें।</li>
+<li>design के परिणामों को real-time में कैसे देखें (visualize करें)।</li>
+</ul>
+<p><img alt="Parametric vase का पूरा workflow" src="../images/ch13-02.webp" /></p>
+<h4 id="defining-our-objectives">अपने उद्देश्यों की परिभाषा (Defining Our Objectives)</h4>
+<p>Dynamo में उतरने से पहले आइए वैचारिक रूप से अपने vase को design करें।</p>
+<p>मान लीजिए कि हम मिट्टी का एक vase design करने जा रहे हैं जो ceramists द्वारा उपयोग की जाने वाली manufacturing विधियों को ध्यान में रखता है। Ceramists आम तौर पर cylindrical vases बनाने के लिए pottery wheel का उपयोग करते हैं। फिर vase की विभिन्न ऊंचाइयों पर दबाव डालकर वे vase का आकार बदल सकते हैं और विविध designs बना सकते हैं।</p>
+<p>हम अपने vase की परिभाषा के लिए भी इसी जैसी methodology का उपयोग करेंगे। हम विभिन्न ऊंचाइयों और radii पर 4 circles बनाएंगे और फिर इन circles को loft करके एक surface बनाएंगे।</p>
+<p><img alt="विभिन्न ऊंचाइयों और radii पर चार circles को loft करके vase की surface बनाना" src="../images/ch13-03.png" /></p>
+<h4 id="getting-started">शुरुआत करना (Getting Started)</h4>
+<blockquote>
+<p>उदाहरण फ़ाइल नीचे दिए गए लिंक पर क्लिक करके डाउनलोड करें।</p>
+<p>उदाहरण फ़ाइलों की पूरी सूची Appendix में मिल सकती है।</p>
+</blockquote>
+<p>हमें वे nodes चाहिए जो उन actions के क्रम का प्रतिनिधित्व करेंगे जो Dynamo execute करेगा। चूंकि हम जानते हैं कि हम एक circle बनाने की कोशिश कर रहे हैं, इसलिए आइए ऐसा node खोजकर शुरुआत करें जो यह काम करता हो। <strong>Circle.ByCenterPointRadius</strong> node खोजने के लिए <strong>Search field</strong> का उपयोग करें या <strong>Library</strong> में browse करें, और उसे Workspace में शामिल करें।</p>
+<p><img alt="Library में Circle.ByCenterPointRadius node खोजना" src="../images/ch13-04.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Search &gt; "Circle..."</p>
+</li>
+<li>
+<p>Select &gt; "ByCenterPointRadius"</p>
+</li>
+<li>
+<p>Node workspace में दिखाई देगा</p>
+</li>
+</ol>
+</blockquote>
+<p>आइए इस node को करीब से देखें। बाईं ओर node के inputs (<em>centerPoint</em> और <em>radius</em>) हैं और दाईं ओर node का output (Circle) है। ध्यान दें कि outputs पर हल्की नीली रेखा है। इसका मतलब है कि input की एक default value है। Input के बारे में अधिक जानकारी प्राप्त करने के लिए उसके नाम पर hover करें। <em>radius</em> input को double input चाहिए और उसकी default value 1 है।</p>
+<p><img alt="Circle.ByCenterPointRadius node के inputs और output" src="../images/ch13-05.png" /></p>
+<p>हम <em>centerPoint</em> की default value वैसे ही रहने देंगे लेकिन radius को नियंत्रित करने के लिए एक <strong>Number Slider</strong> शामिल करेंगे। जैसे हमने <strong>Circle.ByCenterPointRadius</strong> node के साथ किया था, वैसे ही <strong>Number Slider</strong> खोजने के लिए library का उपयोग करें और उसे अपने graph में शामिल करें।</p>
+<p>यह node हमारे पिछले node से कुछ भिन्न है क्योंकि इसमें एक slider है। आप slider की output value बदलने के लिए interface का उपयोग कर सकते हैं।</p>
+<p><img alt="Number Slider की output value बदलना" src="../images/ch13-06.webp" /></p>
+<p>Slider को node के बाईं ओर स्थित dropdown button के माध्यम से configure किया जा सकता है। आइए slider को अधिकतम value 15 तक सीमित करें।</p>
+<p><img alt="Number Slider की अधिकतम value 15 निर्धारित करना" src="../images/ch13-07.png" /></p>
+<p>आइए इसे अपने <strong>Circle.ByCenterPointRadius</strong> node के बाईं ओर रखें और <strong>Number Slider</strong> के output को चुनकर उसे Radius input से जोड़कर दोनों nodes को connect करें।</p>
+<p><img alt="Number Slider को Circle.ByCenterPointRadius के Radius input से जोड़ना" src="../images/ch13-08.png" /></p>
+<p>आइए node के नाम पर double-click करके <strong>Number Slider</strong> का नाम "Top Radius" भी रख दें।</p>
+<p><img alt="Number Slider का नाम Top Radius रखना" src="../images/ch13-09.png" /></p>
+<h4 id="next-steps">अगले चरण (Next steps)</h4>
+<p>आइए अपने vase की परिभाषा के लिए अपनी logic में और nodes और connections शामिल करना जारी रखें।</p>
+<h5 id="radii-circles-creating-circles-of-different-radii">विभिन्न Radii के Circles बनाना (Creating Circles of Different Radii)</h5>
+<p>आइए इन nodes को 4 बार copy करें ताकि ये circles हमारी surface की परिभाषा करें, और <strong>Number Slider</strong> के नाम नीचे दिखाए अनुसार बदलें।</p>
+<p><img alt="चार circles के लिए nodes और Number Sliders" src="../images/ch13-10.png" /></p>
+<blockquote>
+<ol>
+<li>Circles एक center point और एक radius से बनाए जाते हैं</li>
+</ol>
+</blockquote>
+<h5 id="circles-vase-moving-circles-through-the-vase-height">Circles को Vase की ऊंचाई में स्थानांतरित करना (Moving Circles Through the Vase Height)</h5>
+<p>हमारे vase का एक महत्वपूर्ण parameter गायब है: उसकी ऊंचाई। Vase की ऊंचाई को नियंत्रित करने के लिए हम एक और number slider बनाते हैं। हम एक <strong>Code Block</strong> node भी शामिल करते हैं। Code blocks हमारे workflow में व्यक्तिगत code snippets शामिल करने में मदद कर सकते हैं। हम code block का उपयोग height slider को विभिन्न factors से गुणा करने के लिए करेंगे ताकि हम अपने circles को vase की ऊंचाई के साथ-साथ रख सकें।</p>
+<p><img alt="ऊंचाई के लिए Number Slider और Code Block" src="../images/ch13-11.png" /></p>
+<p>फिर हम circles को वांछित ऊंचाई पर रखने के लिए <strong>Geometry.Translate</strong> node का उपयोग करते हैं। चूंकि हम अपने circles को पूरे vase में वितरित करना चाहते हैं, इसलिए हम height parameter को एक factor से गुणा करने के लिए code blocks का उपयोग करते हैं।</p>
+<p><img alt="Geometry.Translate के माध्यम से circles को वांछित ऊंचाई पर रखना" src="../images/ch13-12.png" /></p>
+<blockquote>
+<p>2. Circles को z axis में एक variable के माध्यम से translate (स्थानांतरित) किया जाता है।</p>
+</blockquote>
+<h5 id="surface-creating-the-surface">Surface बनाना (Creating the Surface)</h5>
+<p><strong>Surface.ByLoft</strong> node का उपयोग करके surface बनाने के लिए हमें अपने सभी translated circles को एक list में एकत्र करना होगा। हम अपने सभी circles को एक ही list में एकत्र करने के लिए <strong>List.Create</strong> का उपयोग करते हैं, और फिर अंत में इस list को <strong>Surface.ByLoft</strong> node को output करते हैं ताकि परिणाम देख सकें।</p>
+<p>आइए दूसरे nodes में preview भी बंद कर दें ताकि केवल <strong>Surface.ByLoft</strong> की display दिखाई दे।</p>
+<p><img alt="List.Create और Surface.ByLoft से vase की surface बनाना" src="../images/ch13-13.png" /></p>
+<blockquote>
+<p>3. Translated circles को loft करके एक surface बनाई जाती है।</p>
+</blockquote>
+<h4 id="results">परिणाम (Results)</h4>
+<p>हमारा workflow तैयार है! अब हम विभिन्न vase designs बनाने के लिए अपनी script में परिभाषित <strong>Number Sliders</strong> का उपयोग कर सकते हैं।</p>
+<p><img alt="Number Sliders से विभिन्न vase designs बनाना" src="../images/ch13-02.webp" /></p>
+<p><img alt="Parametric vase के अंतिम परिणाम" src="../images/ch13-14.png" /></p>
+<h3 id="2-attractor-points">2. Attractor Points</h3>
+<p><em>मूल स्रोत: https://primer2.dynamobim.org/10_sample_workflow/10-1_getting-started-workflows/2-attractor-points.md</em></p>
+<p>Attractor points geometric patterns के साथ प्रयोग करने के लिए बेहतरीन हैं। इन्हें वस्तुओं में उनकी दूरी के आधार पर क्रमिक परिवर्तन उत्पन्न करने के लिए उपयोग किया जा सकता है।</p>
+<p>यह workflow आपको सिखाएगा कि:</p>
+<ul>
+<li>Lists कैसे बनाएं, manage करें और edit करें।</li>
+<li>Direct manipulation का उपयोग करके 3D preview में points को कैसे हिलाएं।</li>
+<li>Executing mode कैसे बदलें।</li>
+</ul>
+<p><img alt="Attractor Points का पूरा workflow" src="../images/ch13-15.webp" /></p>
+<h4 id="defining-our-objectives_1">अपने उद्देश्यों की परिभाषा (Defining our Objectives)</h4>
+<p>इस अभ्यास में हम एक circle (<em>Objective</em>) बनाना चाहते हैं जहां radius input की परिभाषा किसी निकटवर्ती point से दूरी (<em>Relationship</em>) के माध्यम से की जाए।</p>
+<p><img alt="Circle का हाथ से बनाया गया रेखाचित्र" src="../images/ch13-16.png" /></p>
+<blockquote>
+<p>वह point जो दूरी-आधारित संबंध (distance-based relationship) की परिभाषा करता है, आम तौर पर "Attractor" कहलाता है। यहां हमारे Attractor Point से दूरी का उपयोग यह बताने के लिए किया जाएगा कि हमारा circle कितना बड़ा होना चाहिए।</p>
+</blockquote>
+<h4 id="next-steps_1">अगले चरण (Next steps)</h4>
+<blockquote>
+<p>उदाहरण फ़ाइल नीचे दिए गए लिंक पर क्लिक करके डाउनलोड करें।</p>
+<p>उदाहरण फ़ाइलों की पूरी सूची Appendix में मिल सकती है।</p>
+</blockquote>
+<p>अब जब हमने अपने उद्देश्यों और संबंधों का रेखाचित्र बना लिया है, हम अपना graph बनाना शुरू कर सकते हैं। हमें वे Nodes चाहिए जो उन actions के क्रम का प्रतिनिधित्व करेंगे जो Dynamo execute करेगा। आइए निम्नलिखित nodes शामिल करके शुरुआत करें: <strong>Number</strong>, <strong>Number Slider</strong>, <strong>Point.ByCoordinates</strong>, <strong>Geometry.DistanceTo, Circle.ByCenterPointRadius.</strong></p>
+<p><img alt="Attractor Points workflow के लिए प्रारंभिक nodes" src="../images/ch13-17.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Input &gt; Basic &gt; <strong>Number</strong></p>
+</li>
+<li>
+<p>Input &gt; Basic &gt; <strong>Number Slider</strong></p>
+</li>
+<li>
+<p>Geometry &gt; Points &gt; Point &gt; <strong>By Coordinates(x,y,z)</strong></p>
+</li>
+<li>
+<p>Geometry &gt; Modifiers &gt; Geometry &gt; <strong>DistanceTo</strong></p>
+</li>
+<li>
+<p>Geometry &gt; Curves &gt; Circle &gt; <strong>ByCenterPointRadius</strong></p>
+</li>
+</ol>
+</blockquote>
+<h5 id="nodes-wires-connecting-nodes-with-wires">Nodes को Wires से जोड़ना (Connecting Nodes with Wires)</h5>
+<p>अब जब हमारे पास कुछ Nodes हैं, हमें Nodes के Ports को Wires से जोड़ना होगा। ये connections data के प्रवाह (flow) की परिभाषा करेंगे।</p>
+<p><img alt="Nodes के Ports को Wires से जोड़ना" src="../images/ch13-18.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p><strong>Number</strong> से <strong>Point.ByCoordinates</strong></p>
+</li>
+<li>
+<p><strong>Number Sliders</strong> से <strong>Point.ByCoordinates</strong></p>
+</li>
+<li>
+<p><strong>Point.ByCoordinates</strong> (2) से <strong>DistanceTo</strong></p>
+</li>
+<li>
+<p><strong>Point.ByCoordinates</strong> और <strong>DistanceTo</strong> से <strong>Circle.ByCenterPointRadius</strong></p>
+</li>
+</ol>
+</blockquote>
+<h5 id="program-execute-executing-the-program">Program को Execute करना (Executing the Program)</h5>
+<p>अपने Program Flow की परिभाषा के बाद, हमें केवल Dynamo को उसे execute करने के लिए कहना है। जब हमारा program execute हो जाएगा (स्वचालित रूप से या जब हम Manual Mode में Run पर click करेंगे), तो data Wires से गुजरेगा, और हमें परिणाम 3d Preview में दिखाई देने चाहिए।</p>
+<p><img alt="Program execute करके 3D Preview में परिणाम देखना" src="../images/ch13-19.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>(Click Run) - यदि Execution Bar Manual Mode में है तो graph को execute करने के लिए हमें Run पर Click करना होगा</p>
+</li>
+<li>
+<p>Node Preview - Node के नीचे दाएं कोने में स्थित box पर mouse hover करने से परिणामों का pop-up मिलेगा</p>
+</li>
+<li>
+<p>3D Preview - यदि हमारे Nodes में से कोई geometry बनाता है तो हम उसे 3D Preview में देखेंगे।</p>
+</li>
+<li>
+<p>Creation node पर output geometry।</p>
+</li>
+</ol>
+</blockquote>
+<h5 id="code-block-adding-a-code-block"><strong>Code Block</strong> शामिल करना (Adding a Code Block)</h5>
+<p>यदि हमारा program काम कर रहा है तो हमें 3D Preview में एक circle दिखाई देना चाहिए जो हमारे Attractor Point से गुजर रहा हो। यह बहुत अच्छा है, लेकिन हम और विवरण या और controls शामिल करना चाह सकते हैं। आइए circle Node के input को इस प्रकार adjust करें कि हम radius पर प्रभाव को calibrate कर सकें। Workspace में एक और <strong>Number Slider</strong> शामिल करें, फिर <strong>Code Block</strong> Node शामिल करने के लिए Workspace के खाली हिस्से पर double click करें। Code Block के field को edit करें और <code>X/Y</code> बताएं।</p>
+<p><img alt="Radius पर प्रभाव को calibrate करने के लिए Code Block शामिल करना" src="../images/ch13-20.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p><strong>Code Block</strong></p>
+</li>
+<li>
+<p><strong>DistanceTo</strong> और <strong>Number Slider</strong> से <strong>Code Block</strong></p>
+</li>
+<li>
+<p><strong>Code Block</strong> से <strong>Circle.ByCenterPointRadius</strong></p>
+</li>
+</ol>
+</blockquote>
+<h5 id="sequences-using-sequences">Sequences का उपयोग करना (Using Sequences)</h5>
+<p>सरल शुरुआत करना और जटिलता बढ़ाना हमारे program को क्रमिक रूप से विकसित करने का प्रभावी तरीका है। जब यह एक circle के लिए काम करे तो आइए program की शक्ति को एक से अधिक circles पर लागू करें। एक center point के बजाय, यदि हम points का एक grid उपयोग करें और परिणामी data structure में परिवर्तन को समेटें, तो हमारा program अब बहुत से circles बनाएगा — हर एक की radius value अद्वितीय होगी, जिसकी परिभाषा Attractor Point से calibrated दूरी के माध्यम से की जाएगी।</p>
+<p><img alt="Sequences का उपयोग करके circles का grid बनाना" src="../images/ch13-21.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>एक <strong>Number Sequence</strong> Node शामिल करें और <strong>Point.ByCoordinates</strong> के inputs को बदलें - <strong>Point.ByCoordinates</strong> पर Right Click करें और Lacing &gt; Cross Reference चुनें</p>
+</li>
+<li>
+<p><strong>Point.ByCoordinates</strong> के बाद एक <strong>Flatten</strong> Node शामिल करें। किसी list को पूरी तरह flatten करने के लिए <code>amt</code> input को default <code>-1</code> पर ही रहने दें</p>
+</li>
+<li>
+<p>3D Preview circles के grid के साथ update हो जाएगा</p>
+</li>
+</ol>
+</blockquote>
+<h5 id="direct-manipulation-adjust-adjusting-with-direct-manipulation">Direct Manipulation से Adjust करना (Adjusting with Direct Manipulation)</h5>
+<p>कभी-कभी numerical manipulation सही तरीका नहीं होता। अब आप background 3D preview में navigate करते हुए Point geometry को मैन्युअल रूप से धकेल और खींच सकते हैं। हम उस दूसरी geometry को भी नियंत्रित कर सकते हैं जो किसी point के माध्यम से बनाई गई हो। उदाहरण के लिए, <strong>Sphere.ByCenterPointRadius</strong> भी Direct Manipulation की क्षमता रखता है। हम X, Y और Z values की एक श्रृंखला से किसी point का स्थान <strong>Point.ByCoordinates</strong> के माध्यम से नियंत्रित कर सकते हैं। हालांकि Direct Manipulation के तरीके से आप <strong>3D Preview Navigation</strong> mode में point को मैन्युअल रूप से हिलाकर sliders की values को update कर सकते हैं। यह discrete values के उस सेट को नियंत्रित करने का अधिक सहज (intuitive) तरीका प्रदान करता है जो किसी point के स्थान की पहचान करते हैं।</p>
+<p><img alt="Direct Manipulation के लिए point चुनना" src="../images/ch13-22.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p><strong>Direct Manipulation</strong> का उपयोग करने के लिए उस point के panel को चुनें जिसे हिलाना है – चुने गए point के ऊपर तीर (arrows) दिखाई देंगे।</p>
+</li>
+<li>
+<p><strong>3D Preview Navigation</strong> mode में switch करें।</p>
+</li>
+<li>
+<p>Point पर hover करें और X, Y और Z axes दिखाई दे जाएंगे।</p>
+</li>
+<li>
+<p>संबंधित axis को हिलाने के लिए रंगीन तीर को click करके drag करें, और <strong>Number Slider</strong> की values मैन्युअल रूप से हिलाए गए point के साथ live update हो जाएंगी।</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="Point को मैन्युअल रूप से हिलाने से Number Slider की values update होना" src="../images/ch13-23.png" /></p>
+<blockquote>
+<ol>
+<li>ध्यान दें कि <strong>Direct Manipulation</strong> से पहले <strong>Point.ByCoordinates</strong> component में केवल एक slider लगा हुआ था। जब हम point को X-direction में मैन्युअल रूप से हिलाते हैं तो Dynamo X input के लिए स्वचालित रूप से एक नया <strong>Number Slider</strong> बना देगा।</li>
+</ol>
+</blockquote>
+<h2 id="concept-index">Concept Index</h2>
+<p><em>मूल स्रोत: https://primer2.dynamobim.org/10_sample_workflow/10-2_concept-index.md</em></p>
+<p>निम्नलिखित सूची का उपयोग नमूना workflows में पेश किए गए concepts खोजने के लिए किया जा सकता है।</p>
+<table>
+<thead>
+<tr>
+<th>अभ्यासों की सूची (Exercise list)</th>
+<th>अभ्यास में पेश किए गए मुख्य concepts (Key concepts introduced in exercise)</th>
+<th>बाद के अध्यायों में आगे पढ़ने का लिंक (Link to further reading in later chapters)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parametric Vase</td>
+<td>Library के माध्यम से nodes खोजना</td>
+<td><a href="part1-foundations-ch1-4.html">Library</a></td>
+</tr>
+<tr>
+<td></td>
+<td>Nodes और wires का उपयोग करना</td>
+<td><a href="part1-foundations-ch1-4.html">Nodes and Wires</a></td>
+</tr>
+<tr>
+<td></td>
+<td>Curves और surfaces बनाना</td>
+<td><a href="part2-core-skills-ch5-6.html">Geometry for Computational Design</a></td>
+</tr>
+<tr>
+<td></td>
+<td>Code blocks का उपयोग करना</td>
+<td><a href="part6-coding-best-practices-ch11-12.html">Code Blocks and DesignScript</a></td>
+</tr>
+<tr>
+<td>Attractor Points</td>
+<td>Lists बनाना, manage करना और edit करना</td>
+<td><a href="part2-core-skills-ch5-6.html">Designing with Lists</a></td>
+</tr>
+<tr>
+<td></td>
+<td>Preview modes बदलना</td>
+<td><a href="part1-foundations-ch1-4.html">Preview Mode</a></td>
+</tr>
+<tr>
+<td></td>
+<td>Execution modes बदलना</td>
+<td><a href="part1-foundations-ch1-4.html">Execution Bar</a></td>
+</tr>
+</tbody>
+</table></body></html>

@@ -1,0 +1,740 @@
+<!DOCTYPE html><html lang="hi" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Primer — हिंदी अनुवाद — part1-foundations-ch1-4</title><style>
+body{font-family:'Noto Serif Devanagari','Noto Sans Devanagari',serif;font-size:17px;line-height:1.85;max-width:900px;margin:auto;padding:20px;color:#1a1a1a;direction:ltr;text-align:left}
+h1{color:#0b4f6c;border-bottom:2px solid #0b4f6c;line-height:1.6} h2,h3,h4{color:#0b4f6c;line-height:1.7}
+img{max-width:100%;height:auto;display:block;margin:10px auto}
+a{color:#0b6fa4;word-break:break-all}
+blockquote{border-left:4px solid #0b4f6c;margin-left:0;padding-left:14px;background:#f2f7f9}
+code{font-size:14px}
+pre{text-align:left;background:#f6f6f6;padding:10px;overflow-x:auto;line-height:1.45}
+table{border-collapse:collapse;margin:10px 0} td,th{border:1px solid #ccc;padding:4px 8px}
+@page{size:A4;margin:15mm}
+@media print{body{font-size:13.5pt;max-width:none} img{max-height:240mm;object-fit:contain} h1{page-break-before:always} h1:first-of-type{page-break-before:auto}}
+a{text-decoration:none}a:hover{text-decoration:underline}</style></head><body><h1 id="dynamo-primer">Dynamo Primer — हिंदी अनुवाद</h1>
+<h2 id="_1">परिचय</h2>
+<h3 id="dynamo-v213">Dynamo v2.13 और उससे नए वर्ज़न के लिए</h3>
+<p><img alt="Dynamo लोगो" src="../images/about-01.jpg" /></p>
+<blockquote>
+<p>Dynamo डिज़ाइनरों के लिए एक ओपन सोर्स visual programming प्लेटफ़ॉर्म है।</p>
+</blockquote>
+<h3 id="_2">स्वागत है</h3>
+<p>आपने Dynamo Primer खोला है, जो Autodesk Dynamo में visual programming की एक व्यापक गाइड है। यह Primer प्रोग्रामिंग की मूल बातें सिखाने का एक जारी प्रोजेक्ट है। इसके विषयों में computational geometry के साथ काम करना, rules-based design के सर्वोत्तम तरीके, विभिन्न क्षेत्रों में प्रोग्रामिंग के उपयोग, और Dynamo Platform के साथ बहुत कुछ शामिल है।</p>
+<p>Dynamo की शक्ति डिज़ाइन से संबंधित कई गतिविधियों में उपयोग की जा सकती है। Dynamo आपको शुरुआत करने के कई आसान तरीके देता है:</p>
+<ul>
+<li><strong>Explore:</strong> पहली बार visual programming आज़माएँ</li>
+<li><strong>Connect:</strong> विभिन्न सॉफ़्टवेयर में workflows को आपस में जोड़ें</li>
+<li><strong>Engage:</strong> उपयोगकर्ताओं, contributors और developers के सक्रिय समुदाय से जुड़ें</li>
+<li><strong>Develop:</strong> निरंतर सुधार के लिए एक ओपन सोर्स प्लेटफ़ॉर्म विकसित करें</li>
+</ul>
+<p>Dynamo के साथ काम करने के बढ़ते अवसरों को देखते हुए, हमें उसी स्तर के दस्तावेज़ की आवश्यकता है — और वही Dynamo Primer है।</p>
+<p>इस Primer से आप क्या सीख सकते हैं, यह जानने के लिए Primer User Guide देखें।</p>
+<p>हम Dynamo को लगातार बेहतर बना रहे हैं, इसलिए कुछ features इस Primer में दिखाए गए रूप से भिन्न लग सकते हैं। फिर भी, सभी functionality परिवर्तनों का सही ढंग से वर्णन किया जाएगा।</p>
+<h3 id="_3">ओपन सोर्स</h3>
+<p>Dynamo Primer प्रोजेक्ट ओपन सोर्स है। हम गुणवत्तापूर्ण सामग्री देने के लिए प्रतिबद्ध हैं और आपकी राय का स्वागत करते हैं। यदि आप किसी समस्या की ओर ध्यान दिलाना चाहते हैं तो कृपया हमारे GitHub issue page पर पोस्ट करें:
+https://github.com/DynamoDS/DynamoPrimerNew/issues</p>
+<p>यदि आप नया section जोड़ना, संपादन करना या इस प्रोजेक्ट में किसी भी तरह योगदान देना चाहते हैं तो शुरुआत के लिए GitHub repo देखें:
+https://github.com/DynamoDS/DynamoPrimerNew</p>
+<h3 id="dynamo-primer_1">Dynamo Primer प्रोजेक्ट</h3>
+<p>Dynamo Primer एक ओपन सोर्स प्रोजेक्ट है, जिसकी शुरुआत Matt Jezyk और Autodesk की Dynamo Development टीम ने की थी।</p>
+<ul>
+<li><strong>Mode Lab</strong> को Primer का पहला संस्करण लिखने की ज़िम्मेदारी दी गई थी।</li>
+<li><strong>John Pierson (Parallax Team)</strong> को Primer को Dynamo 2.0 के परिवर्तनों के अनुसार अपडेट करने की ज़िम्मेदारी दी गई थी।</li>
+<li><strong>Matterlab</strong> को Primer को Dynamo 2.13 के परिवर्तनों के अनुसार अपडेट करने की ज़िम्मेदारी दी गई थी।</li>
+<li><strong>Archilizer</strong> को Primer को Dynamo 2.17 के परिवर्तनों के अनुसार अपडेट करने की ज़िम्मेदारी दी गई थी।</li>
+<li><strong>Wood Rodgers</strong> को Dynamo for Civil 3D की सामग्री के साथ Primer अपडेट करने की ज़िम्मेदारी दी गई थी।</li>
+</ul>
+<h3 id="_4">आभार</h3>
+<p>Dynamo प्रोजेक्ट की शुरुआत करने और उसका मार्गदर्शन करने के लिए Ian Keough का विशेष धन्यवाद।</p>
+<p>Matt Jezyk, Ian Keough, Zach Kron, Racel Amour और Colin McCrone का भी धन्यवाद, जिनके उत्साही सहयोग और Dynamo प्रोजेक्टों की विस्तृत श्रृंखला में भाग लेने के अवसर ने इस काम को संभव बनाया।</p>
+<h3 id="_5">सॉफ़्टवेयर और संसाधन</h3>
+<p><strong>Dynamo:</strong> नवीनतम स्थिर (stable) रिलीज़ के लिए यह वेबसाइट देखें:
+https://dynamobuilds.com</p>
+<p>नोट: Revit 2020 से Dynamo, Revit रिलीज़ों के साथ शामिल होता है, इसलिए इसे अलग से manually install करने की आवश्यकता नहीं रही।</p>
+<p><strong>DynamoBIM:</strong> अतिरिक्त जानकारी, सीखने की सामग्री और फ़ोरमों के लिए सर्वोत्तम स्रोत DynamoBIM वेबसाइट है:
+https://dynamobim.org</p>
+<p><strong>Dynamo GitHub:</strong> Dynamo एक ओपन सोर्स development प्रोजेक्ट है। योगदान देने के लिए DynamoDS देखें:
+https://github.com/DynamoDS/Dynamo</p>
+<p><strong>संपर्क:</strong> इस दस्तावेज़ से संबंधित किसी समस्या के बारे में हमें बताएँ:
+Dynamo@autodesk.com</p>
+<h3 id="_6">लाइसेंस</h3>
+<p>Copyright 2023 Autodesk</p>
+<p>Apache License, Version 2.0 के अंतर्गत लाइसेंस प्राप्त है।</p>
+<hr />
+<p><em>यह Dynamo Primer के परिचय (About) पृष्ठ का हिंदी अनुवाद है। मूल स्रोत: https://primer2.dynamobim.org/</em></p>
+<hr />
+<h1 id="1-introduction">अध्याय 1: परिचय (Introduction)</h1>
+<p><em>मूल स्रोत: https://primer2.dynamobim.org/1_introduction.md</em></p>
+<p>Revit में Building Information Modeling (BIM) के लिए एक add-on के रूप में शुरू होने के बाद, Dynamo अब कई चीज़ों में ढल चुका है। सबसे बढ़कर यह एक platform है, जो designers को visual programming आज़माने, समस्याएँ हल करने और अपने उपकरण स्वयं बनाने की सुविधा देता है। आइए Dynamo के साथ अपनी यात्रा कुछ पृष्ठभूमि समझकर शुरू करें — यह क्या है और मैं इसे उपयोग करने की ओर कैसे बढ़ूँ?</p>
+<p><img alt="Dynamo Ecosystem" src="../images/ch1a-01.jpg" /></p>
+<h2 id="11-dynamo">1.1 Dynamo क्या है और यह कैसे काम करता है?</h2>
+<p><em>मूल स्रोत: https://primer2.dynamobim.org/1_introduction/1-what-is-dynamo.md</em></p>
+<p>Dynamo एक <a href="part8-developer-ai-appendix-ch14-15.html">Visual Programming</a> application है, जिसे download करके या तो अलग "Sandbox" mode में चलाया जा सकता है, या Revit, FormIt या Civil 3D जैसे अन्य software के plug-in के रूप में उपयोग किया जा सकता है।</p>
+<blockquote>
+<p><strong>जानकारी:</strong> <a href="https://dynamobim.org/a-new-way-to-get-dynamo-sandbox/">Dynamo Core / Revit / Sandbox के बीच अंतर</a> के बारे में और जानें।</p>
+</blockquote>
+<h3 id="the-process">प्रक्रिया (The Process)</h3>
+<p>Dynamo हमें एक Visual Programming प्रक्रिया के भीतर काम करने की सुविधा देता है, जिसमें हम elements को आपस में जोड़कर वे संबंध और actions का क्रम निर्धारित करते हैं जो custom algorithms बनाते हैं। हम अपने algorithms को कई कामों के लिए उपयोग कर सकते हैं — data process करने से लेकर geometry बनाने तक — यह सब real-time में और बिना एक शब्द <code>code</code> लिखे।</p>
+<p><img alt="Nodes और wires — data का प्रवाह" src="../images/ch1b-01.jpg" /></p>
+<h3 id="nodes-wires">Nodes और Wires को जोड़ना</h3>
+<p>Nodes और Wires, Dynamo के मुख्य घटक हैं जो <a href="part8-developer-ai-appendix-ch14-15.html">visual programming</a> प्रक्रिया को सहारा देते हैं। ये design के भागों के बीच मज़बूत दृश्य (visual) और प्रणालीगत (systemic) संबंध स्थापित करने में मदद देते हैं। अपने design workflow को तैयार और बेहतर बनाते हुए, साधारण mouse-click से Nodes को आसानी से जोड़ें।</p>
+<p><img alt="Wires के माध्यम से nodes को जोड़ना" src="../images/ch1b-02.webp" /></p>
+<h2 id="dynamo">Dynamo क्या हासिल कर सकता है?</h2>
+<p>Project workflows के लिए Visual Programming उपयोग करने से लेकर customized tools विकसित करने तक, Dynamo कई रोचक applications का अनिवार्य भाग है।</p>
+<p><a href="http://www.pinterest.com/modelabnyc/dynamo-in-action/">Pinterest पर Dynamo in Action board को follow करें।</a></p>
+<h2 id="12-primer-user-guide-dynamo-community-platform">1.2 Primer User Guide, Dynamo Community और Platform</h2>
+<p><em>मूल स्रोत: https://primer2.dynamobim.org/1_introduction/2-primer-user-guide-dynamo-community-and-platform.md</em></p>
+<p>इस Primer में Mode Lab के साथ तैयार किए गए अध्याय शामिल हैं। ये अध्याय उन आवश्यक बातों पर ध्यान देते हैं जो आपको Dynamo के साथ अपने visual programs बनाना शुरू करने के लिए चाहिए होंगी, और इस बारे में महत्वपूर्ण मार्गदर्शन देते हैं कि Dynamo को और आगे कैसे ले जाया जाए।</p>
+<h3 id="primer-user-guide">Primer User Guide</h3>
+<p>यह guide विभिन्न पृष्ठभूमि और कौशल स्तर वाले पाठकों के लिए बनाई गई है। Dynamo setup, user interface और मुख्य अवधारणाओं के बारे में सामान्य परिचय निम्नलिखित sections में मिल सकता है; नए उपयोगकर्ताओं को हम सलाह देते हैं कि वे ये विषय अवश्य पढ़ें:</p>
+<ul>
+<li><a href="part1-foundations-ch1-4.html">Dynamo क्या है और यह कैसे काम करता है?</a></li>
+<li><a href="part1-foundations-ch1-4.html">Dynamo के लिए Setup</a></li>
+<li><a href="part1-foundations-ch1-4.html">User Interface</a></li>
+<li><a href="part1-foundations-ch1-4.html">Nodes और Wires</a></li>
+</ul>
+<p>जो उपयोगकर्ता हर element, जैसे किसी विशेष node और उसके पीछे की अवधारणा, की गहरी समझ प्राप्त करना चाहते हैं, उनके लिए हमने मूल बातों को एक विशेष अध्याय में वर्णित किया है:</p>
+<ul>
+<li><a href="part2-core-skills-ch5-6.html">Essential Nodes और Concepts</a></li>
+</ul>
+<p>यदि आप Dynamo workflows का व्यावहारिक उदाहरण देखना चाहते हैं तो हमने Sample Workflows section में कुछ graphs शामिल किए हैं। अपने Dynamo graphs बनाने के लिए साथ दिए गए निर्देशों का पालन करें:</p>
+<ul>
+<li><a href="part7-sample-workflows-ch13.html">Parametric Vase</a></li>
+</ul>
+<p><img alt="Parametric Vase का उदाहरण" src="../images/ch1c-01.webp" /></p>
+<ul>
+<li><a href="part7-sample-workflows-ch13.html">Attractor points</a></li>
+</ul>
+<p><img alt="Attractor points का उदाहरण" src="../images/ch1c-02.webp" /></p>
+<blockquote>
+<p><strong>जानकारी:</strong> जैसे-जैसे हम Dynamo के विभिन्न विषयों का वर्णन करते जाएँगे, आगे के अध्यायों में और विषयगत exercises मिल सकती हैं। <strong>Exercises</strong> सामान्यतः हर पृष्ठ के अंतिम section में मिलती हैं।</p>
+</blockquote>
+<h3 id="community">Community (समुदाय)</h3>
+<p>मज़बूत, उत्साही उपयोगकर्ताओं और सक्रिय contributors के समूह के बिना Dynamo वह न होता जो आज है। <a href="http://dynamobim.org/blog/">Blog</a> को follow करके, Gallery में अपना काम शामिल करके, या <a href="https://forum.dynamobim.com">Forum</a> में Dynamo पर चर्चा करके community से जुड़ें।</p>
+<p><img alt="Dynamo Forum" src="../images/ch1c-03.png" /></p>
+<h3 id="platform">Platform</h3>
+<p>Dynamo को designers के लिए एक visual programming tool के रूप में कल्पित किया गया है, जो हमें ऐसे उपकरण बनाने की सुविधा देता है जो external libraries या API रखने वाली किसी भी Autodesk product का उपयोग कर सकें। Dynamo Sandbox के साथ हम "Sandbox" शैली की application में programs विकसित कर सकते हैं — लेकिन Dynamo ecosystem लगातार बढ़ रहा है।</p>
+<p>इस project का source code open-source है, जिससे हम इसकी functionality को अपनी इच्छानुसार बढ़ा सकते हैं। GitHub पर project देखें और Dynamo को customize करने वाले उपयोगकर्ताओं के Works in Progress देखें।</p>
+<p><img alt="Dynamo GitHub Repo" src="../images/ch1c-04.png" /></p>
+<blockquote>
+<p>Browse करें, Fork करें, और अपनी आवश्यकताओं के अनुसार Dynamo को बढ़ाना शुरू करें।</p>
+</blockquote>
+<hr />
+<h1 id="2-dynamo-setup-for-dynamo">अध्याय 2: Dynamo की सेटअप (Setup for Dynamo)</h1>
+<p>मूल स्रोत: https://primer2.dynamobim.org/2_setup_for_dynamo.md</p>
+<h3 id="extension-dynamo-dynamo-sandbox">Extension के रूप में Dynamo बनाम Dynamo Sandbox</h3>
+<p>Dynamo एक सक्रिय open-source development project है। <a href="http://dynamobim.org/download/">Dynamo को support करने वाले software की सूची</a> देखें।</p>
+<p><img alt="Dynamo for Revit" src="../images/ch2-01.png" />
+<img alt="Dynamo for Civil 3D" src="../images/ch2-02.png" />
+<img alt="Dynamo for Alias Design" src="../images/ch2-03.png" />
+<img alt="Dynamo for FormIt" src="../images/ch2-04.png" />
+<img alt="Dynamo for Advance Steel" src="../images/ch2-05.png" />
+<img alt="Dynamo for Robot Structural Analysis" src="../images/ch2-06.png" />
+<img alt="Dynamo for Forma" src="../images/ch2-07.png" /></p>
+<h3 id="extension-dynamo-launch-dynamo-as-extension">Extension के रूप में Dynamo चलाना (Launch Dynamo as Extension)</h3>
+<p>Dynamo, <strong>Revit3D</strong>, <strong>FormIt</strong>, <strong>Civil3D</strong> आदि जैसे software के साथ पहले से install किया हुआ (pre-installed) आता है।</p>
+<p>उपयोग शुरू करने के लिए इसे अपने toolbar panel से launch करें। आप कौन सा software उपयोग कर रहे हैं, उसके अनुसार launch icon सामान्यतः Menu &gt; <strong>Manage</strong> Tab में मिलता है। इसे launch करने के लिए Dynamo icon पर click करें।</p>
+<p><img alt="Dynamo icon" src="../images/ch2-08.png" />
+<img alt="Revit से Dynamo launch करना" src="../images/ch2-09.jpg" /></p>
+<p>किसी विशेष software के साथ Dynamo उपयोग करने के और मार्गदर्शन के लिए हम निम्नलिखित sections देखने की सलाह देते हैं:</p>
+<ul>
+<li><a href="part3-revit-ch7.html">Dynamo for Revit</a></li>
+<li><a href="part4-civil-3d-ch8.html">Dynamo for Civil 3D</a></li>
+</ul>
+<p>यदि आप Dynamo को standalone application के रूप में उपयोग करना चाहते हैं तो Sandbox download करने के मार्गदर्शन के लिए आगे पढ़ें।</p>
+<h3 id="dynamo-sandbox-get-dynamo-sandbox">Dynamo Sandbox प्राप्त करना (Get Dynamo Sandbox)</h3>
+<h4 id="download">Download</h4>
+<p>आधिकारिक (official), पिछले (past) या pre-released versions, सब download page से उपलब्ध हैं। <a href="http://dynamobim.org/download/">Get Dynamo</a> page पर जाएँ और आधिकारिक जारी किए गए version के लिए <strong>Download</strong> पर click करें।</p>
+<p><img alt="Dynamo Download page" src="../images/ch2-10.png" /></p>
+<p>यदि आप पिछले या 'bleeding edge' development releases खोज रहे हैं तो सभी versions उसी page के निचले भाग में मिल सकते हैं।</p>
+<p><img alt="Dynamo Sandbox की सभी builds" src="../images/ch2-11.png" /></p>
+<blockquote>
+<p><strong>जानकारी:</strong> 'Bleeding edge' development में कुछ नई और प्रायोगिक (experimental) विशेषताएँ शामिल हो सकती हैं जो अभी पूरी तरह परखी नहीं गईं, इसलिए ये अस्थिर (unstable) हो सकती हैं। इसे उपयोग करके आप bugs या समस्याएँ खोज सकते हैं; समस्याएँ हमारी टीम को report करके application को बेहतर बनाने में हमारी मदद करें।</p>
+<p>नए सीखने वालों को सलाह दी जाती है कि आधिकारिक स्थिर (stable) release ही download करें।</p>
+</blockquote>
+<h4 id="unzip">Unzip</h4>
+<p>Download किया गया कोई भी version launch करने से पहले आवश्यक है कि आप उसकी सामग्री को अपने चुने हुए folder में unzip करें।</p>
+<p>इस चरण के लिए अपने कंप्यूटर पर <a href="https://www.7-zip.org/download.html">7zip</a> download और install करें।</p>
+<p>Zip file पर right-click करें और <strong>Extract All</strong> चुनें।</p>
+<p><img alt="Zip file extract करना" src="../images/ch2-12.png" /></p>
+<p>सभी files unzip करने के लिए destination चुनें।</p>
+<p><img alt="Extract destination folder चुनना" src="../images/ch2-13.png" /></p>
+<h4 id="launch-launching">Launch करना (Launching)</h4>
+<p>अपने destination folder में <strong>DynamoSandbox.exe</strong> पर double-click करके इसे launch करें।</p>
+<p><img alt="DynamoSandbox.exe file" src="../images/ch2-14.jpg" /></p>
+<p>आपको DynamoSandbox की startup screen इस प्रकार दिखाई देगी।</p>
+<p><img alt="Dynamo startup screen" src="../images/ch2-15.png" /></p>
+<p>बधाई हो, आपने DynamoSandbox उपयोग करने की setup पूरी कर ली है!</p>
+<blockquote>
+<p><strong>जानकारी:</strong> <strong>Geometry</strong>, Dynamo Sandbox में एक अतिरिक्त functionality है जो केवल उन उपयोगकर्ताओं के लिए उपलब्ध है जिनके पास निम्नलिखित Autodesk software की वर्तमान subscription या license हो: Revit, Robot Structural Analysis, FormIt, और Civil 3D। <strong>Geometry</strong> उपयोगकर्ताओं को Dynamo Sandbox से geometry import, create, edit और export करने की सुविधा देती है।</p>
+</blockquote>
+<hr />
+<h1 id="3-user-interface">अध्याय 3: यूज़र इंटरफ़ेस (User Interface)</h1>
+<p>मूल स्रोत: https://primer2.dynamobim.org/3_user_interface</p>
+<h3 id="user-interface-overview">यूज़र इंटरफ़ेस का अवलोकन (User Interface Overview)</h3>
+<p>Dynamo का यूज़र इंटरफ़ेस (UI) पाँच मुख्य भागों में व्यवस्थित है। यहाँ हम संक्षेप में इसका अवलोकन करेंगे और अगले भागों में Workspace और Library की और व्याख्या करेंगे।</p>
+<p><img alt="Dynamo यूज़र इंटरफ़ेस के पाँच मुख्य भाग" src="../images/ch3-01.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Menus</p>
+</li>
+<li>
+<p>Toolbar</p>
+</li>
+<li>
+<p>Library</p>
+</li>
+<li>
+<p>Workspace</p>
+</li>
+<li>
+<p>Execution bar</p>
+</li>
+</ol>
+</blockquote>
+<h3 id="menus">Menus</h3>
+<p><img alt="Dynamo के Menus" src="../images/ch3-02.jpg" /></p>
+<p>यहाँ Dynamo एप्लिकेशन की मूल functionality के लिए menus हैं। अधिकांश Windows सॉफ़्टवेयर की तरह, पहले दो menus फ़ाइलों के प्रबंधन, selection और content editing के operations से संबंधित हैं। शेष menus अधिकतर Dynamo के लिए विशेष हैं।</p>
+<h4 id="dynamo-menus">Dynamo Menus</h4>
+<p>सामान्य जानकारी और settings <strong>Dynamo</strong> drop-down menu में मिल सकती हैं।</p>
+<p><img alt="Dynamo drop-down menu" src="../images/ch3-03.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>About — अपनी मशीन पर install किए गए Dynamo का version जानें।</p>
+</li>
+<li>
+<p>Agreement to Collect Usability Data — इससे आप Dynamo को बेहतर बनाने के लिए अपना user data साझा करने की अनुमति दे सकते हैं या इससे इनकार कर सकते हैं।</p>
+</li>
+<li>
+<p>Preferences — इसमें एप्लिकेशन की decimal point precision और geometry render quality जैसी settings शामिल हैं।</p>
+</li>
+<li>
+<p>Exit Dynamo</p>
+</li>
+</ol>
+</blockquote>
+<h4 id="help">Help</h4>
+<p>यदि आप कहीं अटक जाएँ तो <strong>Help</strong> Menu देखें। आप अपने इंटरनेट ब्राउज़र के माध्यम से Dynamo की reference वेबसाइटों में से किसी एक तक पहुँच सकते हैं।</p>
+<p><img alt="Help menu" src="../images/ch3-04.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Interactive Guides — ऐसे tours जो आपको Dynamo की विभिन्न features के बारे में चरण-दर-चरण मार्गदर्शन देते हैं।</p>
+</li>
+<li>
+<p>Samples — संदर्भ के लिए उदाहरण फ़ाइलें। केवल host प्रोग्रामों में उपलब्ध हैं, जिनमें Revit और Civil 3D शामिल हैं।</p>
+</li>
+<li>
+<p>Dynamo Dictionary — सभी nodes के documentation वाला संसाधन।</p>
+</li>
+<li>
+<p>Dynamo Website — Dynamo के बारे में जानकारी और forum, blog आदि जैसे संसाधनों के links वाली वेबसाइट।</p>
+</li>
+<li>
+<p>Dynamo Repository — GitHub पर Dynamo Project देखें।</p>
+</li>
+<li>
+<p>Dynamo Project Wiki — Dynamo API, supporting libraries और tools के माध्यम से development सीखने के लिए wiki देखें।</p>
+</li>
+<li>
+<p>Display Start Page — दस्तावेज़ के भीतर रहते हुए Dynamo के start page पर वापस जाएँ।</p>
+</li>
+<li>
+<p>Report A Bug — GitHub पर एक Issue खोलें।</p>
+</li>
+</ol>
+</blockquote>
+<h3 id="toolbar">Toolbar</h3>
+<p>Dynamo की Toolbar में फ़ाइलों के साथ काम करने के लिए त्वरित पहुँच के buttons के साथ-साथ Undo [Ctrl + Z] और Redo [Ctrl + Y] commands भी शामिल हैं। सबसे दाईं ओर एक और button है जो workspace का snapshot export करता है, जो documentation और साझा करने के लिए अत्यंत उपयोगी है।</p>
+<ul>
+<li><img alt="New का icon" src="../images/ch3-05.jpg" /> New — नई .dyn फ़ाइल बनाएँ</li>
+<li><img alt="Open का icon" src="../images/ch3-06.png" /> Open — मौजूदा .dyn (workspace) या .dyf (custom node) फ़ाइल खोलें</li>
+<li><img alt="Save का icon" src="../images/ch3-07.png" /> Save/Save As — अपनी सक्रिय .dyn या .dyf फ़ाइल सहेजें</li>
+<li><img alt="Undo का icon" src="../images/ch3-08.jpg" /> Undo — अपनी अंतिम कार्रवाई वापस लें</li>
+<li><img alt="Redo का icon" src="../images/ch3-09.jpg" /> Redo — अगली कार्रवाई फिर करें</li>
+<li><img alt="Screenshot का icon" src="../images/ch3-10.png" /> Export Workspace as Image — दिखाई देने वाले workspace को PNG फ़ाइल के रूप में export करें</li>
+</ul>
+<h3 id="library">Library</h3>
+<p>Dynamo Library functional libraries का संग्रह है, और हर Library में Category के अनुसार समूहित Nodes होते हैं। यह उन मूल libraries से बनी है जो Dynamo की default installation के दौरान शामिल की जाती हैं। जैसे-जैसे हम इसके उपयोग का परिचय जारी रखेंगे, हम दिखाएँगे कि Custom Nodes और अतिरिक्त Packages के माध्यम से मूल functionality को कैसे बढ़ाया जाए। <a href="part1-foundations-ch1-4.html">Library</a> वाला भाग इसके उपयोग का और विस्तृत मार्गदर्शन देगा।</p>
+<p><img alt="Dynamo Library" src="../images/ch3-11.png" /></p>
+<h3 id="workspace">Workspace</h3>
+<p>Workspace वह जगह है जहाँ हम अपने visual programs व्यवस्थित करते हैं; आप यहाँ से 3D geometries देखने के लिए इसकी Preview setting भी बदल सकते हैं। अधिक विवरण के लिए <a href="part1-foundations-ch1-4.html">Workspace</a> देखें।</p>
+<p><img alt="Dynamo Workspace" src="../images/ch3-12.webp" /></p>
+<h3 id="execution-bar">Execution Bar</h3>
+<p>अपनी Dynamo script यहाँ से चलाएँ। विभिन्न modes के बीच बदलने के लिए Execution button पर मौजूद dropdown icon पर क्लिक करें।</p>
+<p><img alt="Execution Bar" src="../images/ch3-13.webp" /></p>
+<ul>
+<li>Automatic: आपकी script स्वतः चलती है। परिवर्तन realtime में update होते हैं।</li>
+<li>Manual: Script केवल तब चलती है जब 'Run' button पर क्लिक किया जाए। जटिल और 'heavy' script में परिवर्तन करने के लिए उपयोगी है।</li>
+<li>Periodic: यह option default रूप से grayed out होता है। केवल तब उपलब्ध होता है जब <em>DateTime.Now</em> node उपयोग किया जाए। आप graph को निर्धारित अंतराल पर स्वतः चलने के लिए set कर सकते हैं।</li>
+</ul>
+<p><img alt="DateTime node के साथ Execution Bar" src="../images/ch3-14.jpg" /></p>
+<h2 id="31-workspace">3.1 Workspace</h2>
+<p>मूल स्रोत: https://primer2.dynamobim.org/3_user_interface/1-workspace</p>
+<h3 id="workspace-main-workspace">मुख्य Workspace (Main Workspace)</h3>
+<p>Dynamo Workspace चार मुख्य तत्वों से बना है।</p>
+<p><img alt="Workspace के चार मुख्य तत्व" src="../images/ch3-15.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>सभी सक्रिय Tabs (All Active Tabs)</p>
+</li>
+<li>
+<p>Preview Mode</p>
+</li>
+<li>
+<p>Zoom/Pan Controls</p>
+</li>
+<li>
+<p>Workspace में Node</p>
+</li>
+</ol>
+</blockquote>
+<h3 id="tabs-all-active-tabs">सभी सक्रिय Tabs (All Active Tabs)</h3>
+<p>जब आप नई फ़ाइल खोलते हैं तो default रूप से एक नया Home Workspace खुल जाएगा।</p>
+<p><img alt="Home Workspace का tab" src="../images/ch3-16.png" /></p>
+<p>आप एक Custom Node बनाकर उसे Custom Node Workspace में खोल सकते हैं।</p>
+<p><img alt="Custom Node Workspace का tab" src="../images/ch3-17.png" /></p>
+<blockquote>
+<p><strong>जानकारी:</strong> हर Dynamo window में केवल एक Home Workspace की अनुमति है, लेकिन आप tabs में कई Custom Node Workspaces खोल सकते हैं।</p>
+</blockquote>
+<h3 id="preview-mode">Preview Mode</h3>
+<p>विभिन्न previews के बीच बदलने के 3 तरीके हैं:</p>
+<p>a. ऊपर दाईं ओर मौजूद icons उपयोग करना</p>
+<ul>
+<li><img alt="Graph Preview का icon" src="../images/ch3-18.jpg" /> Graph Preview</li>
+<li><img alt="3D Preview का icon" src="../images/ch3-19.jpg" /> 3D Preview</li>
+</ul>
+<p>b. Workspace में right-click करना</p>
+<ul>
+<li>3D Preview से Graph Preview पर जाना</li>
+</ul>
+<p><img alt="Right-click करके Graph View पर जाना" src="../images/ch3-20.jpg" /></p>
+<ul>
+<li>Graph Preview से 3D Preview पर जाना</li>
+</ul>
+<p><img alt="Right-click करके Geometry (3D) View पर जाना" src="../images/ch3-21.jpg" /></p>
+<p>c. Keyboard shortcut उपयोग करना (Ctrl+B)</p>
+<h3 id="zoompan-controls">Zoom/Pan Controls</h3>
+<p>आप किसी भी workspace में navigate करने के लिए icons या mouse उपयोग कर सकते हैं।</p>
+<p>a. <strong>Graph Preview</strong> Mode में</p>
+<ul>
+<li>Icons उपयोग करना:</li>
+<li><img alt="Zoom to fit का icon" src="../images/ch3-22.jpg" /> Zoom to fit</li>
+<li><img alt="Zoom in का icon" src="../images/ch3-23.jpg" /> Zoom in</li>
+<li><img alt="Zoom out का icon" src="../images/ch3-24.jpg" /> Zoom out</li>
+<li>
+<p><img alt="Pan का icon" src="../images/ch3-25.jpg" /> Pan</p>
+</li>
+<li>
+<p>Mouse उपयोग करना:</p>
+</li>
+<li>Left-click — चुनें (Select)</li>
+<li>Left-click और drag — कई nodes चुनने के लिए selection box</li>
+<li>Middle scroll ऊपर/नीचे — Zoom in/out</li>
+<li>Middle-click और drag — Pan</li>
+<li>Canvas पर कहीं भी right-click — In-Canvas Search खोलें</li>
+</ul>
+<p><img alt="In-Canvas Search" src="../images/ch3-26.webp" /></p>
+<p>b. <strong>3D Preview</strong> Mode में</p>
+<ul>
+<li>Icons उपयोग करना:</li>
+<li><img alt="Zoom to fit का icon" src="../images/ch3-22.jpg" /> Zoom to fit</li>
+<li><img alt="Zoom in का icon" src="../images/ch3-23.jpg" /> Zoom in</li>
+<li><img alt="Zoom out का icon" src="../images/ch3-24.jpg" /> Zoom out</li>
+<li><img alt="Pan का icon" src="../images/ch3-25.jpg" /> Pan</li>
+<li>
+<p><img alt="Orbit का icon" src="../images/ch3-27.jpg" /> Orbit</p>
+</li>
+<li>
+<p>Mouse उपयोग करना:</p>
+</li>
+<li>Middle scroll ऊपर/नीचे — Zoom in/out</li>
+<li>Middle-click और drag — Pan</li>
+<li>Right-click और drag — Orbit</li>
+</ul>
+<h3 id="workspace-node">Workspace में Node</h3>
+<p>किसी भी Node को चुनने के लिए left-click करें।</p>
+<p>कई Nodes चुनने के लिए क्लिक करके drag करें और selection box बनाएँ।</p>
+<p><img alt="Selection box से कई Nodes चुनना" src="../images/ch3-28.webp" /></p>
+<h2 id="32-library">3.2 Library</h2>
+<p>मूल स्रोत: https://primer2.dynamobim.org/3_user_interface/2-library</p>
+<p>Library में सभी load किए गए Nodes शामिल होते हैं, जिनमें installation के साथ आने वाली दस default categories के Nodes के साथ-साथ अतिरिक्त रूप से load किए गए Custom Nodes या Packages भी शामिल हैं। Library में Nodes को libraries, categories और जहाँ उपयुक्त हो subcategories के भीतर पदानुक्रमित (hierarchically) व्यवस्थित किया जाता है।</p>
+<p><img alt="Dynamo Library का इंटरफ़ेस" src="../images/ch3-29.png" /></p>
+<ul>
+<li>Basic Nodes: Default installation के साथ आते हैं।</li>
+<li>Custom Nodes: अपनी बार-बार उपयोग होने वाली routines या विशेष graph को Custom Nodes के रूप में सहेजें। आप अपने Custom Nodes समुदाय के साथ भी साझा कर सकते हैं।</li>
+<li>Package Manager से Nodes: प्रकाशित Custom Nodes का संग्रह।</li>
+</ul>
+<p>हम categories के <a href="#library-hierarchy-for-categories">पदानुक्रम (hierarchy)</a> का अवलोकन करेंगे, दिखाएँगे कि आप <a href="#search-by-hierarchy">library से शीघ्रता से खोज</a> कैसे कर सकते हैं, और इनमें से कुछ <a href="#frequently-used-nodes">बार-बार उपयोग होने वाले Nodes</a> के बारे में जानेंगे।</p>
+<h3 id="categories-library-library-hierarchy-for-categories">Categories के लिए Library का पदानुक्रम (Library Hierarchy for Categories)</h3>
+<p>इन categories को browse करना यह समझने का सबसे तेज़ तरीका है कि हम अपने Workspace में क्या शामिल कर सकते हैं, और नए Nodes खोजने का सर्वोत्तम तरीका है जो आपने पहले उपयोग नहीं किए।</p>
+<p>हर category और उसकी subcategory को expand करने के लिए menus पर क्लिक करते हुए Library को browse करें।</p>
+<blockquote>
+<p><strong>जानकारी:</strong> Geometry शुरू करने के लिए सर्वोत्तम menus हैं क्योंकि इनमें सबसे अधिक संख्या में Nodes होते हैं।</p>
+</blockquote>
+<p><img alt="Library की categories: Library, Category, Subcategory और Node" src="../images/ch3-30.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Library</p>
+</li>
+<li>
+<p>Category</p>
+</li>
+<li>
+<p>Subcategory</p>
+</li>
+<li>
+<p>Node</p>
+</li>
+</ol>
+</blockquote>
+<p>ये एक ही subcategory के भीतर Nodes को आगे इस आधार पर वर्गीकृत करते हैं कि क्या Nodes डेटा <strong>Create</strong> करते हैं, कोई <strong>Action</strong> करते हैं, या डेटा <strong>Query</strong> करते हैं।</p>
+<ul>
+<li><img alt="Create का icon" src="../images/ch3-31.jpg" /> <strong>Create</strong>: शुरुआत से कोई geometry बनाएँ या गढ़ें। उदाहरण के लिए एक वृत्त (circle)।</li>
+<li><img alt="Action का icon" src="../images/ch3-32.jpg" /> <strong>Action</strong>: किसी object पर कोई कार्य करें। उदाहरण के लिए वृत्त को scale करना।</li>
+<li><img alt="Query का icon" src="../images/ch3-33.jpg" /> <strong>Query</strong>: पहले से मौजूद object की कोई property प्राप्त करें। उदाहरण के लिए वृत्त का radius प्राप्त करना।</li>
+</ul>
+<p>किसी Node पर mouse ले जाएँ (hover करें) ताकि उसके नाम और icon से बढ़कर अधिक विस्तृत जानकारी दिखाई दे। यह हमें यह समझने का तेज़ तरीका देता है कि Node क्या करता है, उसे inputs के लिए क्या चाहिए होगा, और यह output के रूप में क्या देगा।</p>
+<p><img alt="Node का विवरण: Description, Icon, Input(s) और Output(s)" src="../images/ch3-34.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Description — Node की सरल भाषा में व्याख्या</p>
+</li>
+<li>
+<p>Icon — Library Menu में मौजूद icon का बड़ा version</p>
+</li>
+<li>
+<p>Input(s) — नाम, data type और data structure</p>
+</li>
+<li>
+<p>Output(s) — data type और structure</p>
+</li>
+</ol>
+</blockquote>
+<h3 id="library-quick-search-in-library">Library में त्वरित खोज (Quick search in Library)</h3>
+<p>यदि आप अपेक्षाकृत स्पष्ट रूप से जानते हैं कि आप अपने Workspace में कौन सा Node शामिल करना चाहते हैं तो सभी मेल खाने वाले Nodes खोजने के लिए <strong>Search</strong> field में लिखें।</p>
+<p>जिस Node को आप शामिल करना चाहते हैं उस पर क्लिक करके चुनें या Enter दबाएँ ताकि highlighted nodes Workspace के केंद्र में शामिल हो जाएँ।</p>
+<p><img alt="Library में Search" src="../images/ch3-35.jpg" /></p>
+<h4 id="search-by-hierarchy">पदानुक्रम द्वारा खोज (Search by hierarchy)</h4>
+<p>Nodes खोजने के लिए keywords उपयोग करने के अलावा, हम Search Field में पदानुक्रम को period से अलग करके लिख सकते हैं, या Code Blocks के साथ (जो <em>Dynamo की लिखित भाषा</em> उपयोग करते हैं)।</p>
+<p>हर library का पदानुक्रम Workspace में शामिल किए गए Nodes के नाम में दिखाई देता है।</p>
+<p>Node की Library पदानुक्रम में जगह के विभिन्न भाग <code>library.category.nodeName</code> format में लिखने से विभिन्न परिणाम मिलते हैं:</p>
+<ul>
+<li><code>library.category.nodeName</code></li>
+</ul>
+<p><img alt="पदानुक्रम से खोज: geometry.point.byCoordinates" src="../images/ch3-36.jpg" /></p>
+<ul>
+<li><code>category.nodeName</code></li>
+</ul>
+<p><img alt="पदानुक्रम से खोज: point.byCoordinates" src="../images/ch3-37.jpg" /></p>
+<ul>
+<li><code>nodeName</code> या <code>keyword</code></li>
+</ul>
+<p><img alt="पदानुक्रम से खोज: byCoordinates" src="../images/ch3-38.jpg" /></p>
+<p>सामान्यतः Workspace में Node का नाम <code>category.nodeName</code> format में दिखाई देगा, हालाँकि Input और View Categories में विशेष रूप से कुछ उल्लेखनीय अपवाद हैं।</p>
+<p>एक जैसे नाम वाले Nodes से सावधान रहें और category के अंतर को नोट करें:</p>
+<ul>
+<li>अधिकांश libraries के Nodes में category format शामिल होगा।</li>
+</ul>
+<p><img alt="अधिकांश Nodes में category format शामिल होता है" src="../images/ch3-39.jpg" /></p>
+<ul>
+<li><code>Point.ByCoordinates</code> और <code>UV.ByCoordinates</code> का नाम एक जैसा है लेकिन ये विभिन्न categories से आते हैं।</li>
+</ul>
+<p><img alt="एक जैसे नाम, विभिन्न categories" src="../images/ch3-40.jpg" /></p>
+<ul>
+<li>उल्लेखनीय अपवादों में Built-in Functions, Core.Input, Core.View और Operators शामिल हैं।</li>
+</ul>
+<p><img alt="अपवाद: Built-in Functions, Core.Input, Core.View और Operators" src="../images/ch3-41.jpg" /></p>
+<h3 id="-nodes-frequently-used-nodes">बार-बार उपयोग होने वाले Nodes (Frequently Used Nodes)</h3>
+<p>Dynamo की मूल installation में सैकड़ों Nodes शामिल हैं; हमारे visual programs विकसित करने के लिए कौन से आवश्यक हैं? आइए उन पर ध्यान दें जो हमें अपने प्रोग्राम के parameters निर्धारित करने (<strong>Input</strong>), किसी Node के कार्य के परिणाम देखने (<strong>Watch</strong>) और shortcut के माध्यम से inputs या functionality निर्धारित करने (<strong>Code Block</strong>) की सुविधा देते हैं।</p>
+<h4 id="input-nodes">Input Nodes</h4>
+<p>Input nodes हमारे visual program के उपयोगकर्ता के लिए — चाहे वह आप स्वयं हों या कोई और — महत्वपूर्ण parameters के साथ संपर्क स्थापित करने का मूल साधन हैं। Core Library से उपलब्ध कुछ ये हैं:</p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>चित्र</th>
+<th>Node</th>
+<th>चित्र</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boolean</td>
+<td><img alt="Boolean node" src="../images/ch3-42.jpg" /></td>
+<td>Number</td>
+<td><img alt="Number node" src="../images/ch3-43.jpg" /></td>
+</tr>
+<tr>
+<td>String</td>
+<td><img alt="String node" src="../images/ch3-44.jpg" /></td>
+<td>Number Slider</td>
+<td><img alt="Number Slider node" src="../images/ch3-45.jpg" /></td>
+</tr>
+<tr>
+<td>Directory Path</td>
+<td><img alt="Directory Path node" src="../images/ch3-46.jpg" /></td>
+<td>Integer Slider</td>
+<td><img alt="Integer Slider node" src="../images/ch3-47.jpg" /></td>
+</tr>
+<tr>
+<td>File Path</td>
+<td><img alt="File Path node" src="../images/ch3-48.jpg" /></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="watch-watch3d">Watch और Watch3D</h4>
+<p>Watch Nodes आपके Visual Program में बहने वाले डेटा को संभालने के लिए आवश्यक हैं। आप node पर mouse ले जाकर <strong>Node data preview</strong> के माध्यम से किसी Node का परिणाम देख सकते हैं।</p>
+<p><img alt="Node data preview" src="../images/ch3-49.jpg" /></p>
+<p>इसे <strong>Watch</strong> Node में प्रदर्शित रखना उपयोगी होगा।</p>
+<p><img alt="Watch Node" src="../images/ch3-50.jpg" /></p>
+<p>या <strong>Watch3D</strong> Node के माध्यम से geometry के परिणाम देखें।</p>
+<p><img alt="Watch3D Node" src="../images/ch3-51.webp" /></p>
+<p>ये दोनों Core Library की View Category में मिलते हैं।</p>
+<blockquote>
+<p><strong>सलाह:</strong> कभी-कभी 3D Preview ध्यान भटका सकती है जब आपके Visual Program में बहुत से Nodes हों। Settings Menu में Showing Background Preview का option uncheck करने और अपनी geometry का preview देखने के लिए Watch3D Node उपयोग करने पर विचार करें।</p>
+</blockquote>
+<h4 id="code-block">Code Block</h4>
+<p>Code Block Nodes को semi-colons से अलग की गई लाइनों के साथ code का एक block निर्धारित करने के लिए उपयोग किया जा सकता है। यह <code>X/Y</code> जितना सरल भी हो सकता है।</p>
+<p>हम Code Blocks को Number Input निर्धारित करने के shortcut के रूप में या किसी अन्य Node की functionality को call करने के लिए भी उपयोग कर सकते हैं। ऐसा करने का syntax Dynamo की लिखित भाषा <a href="part6-coding-best-practices-ch11-12.html">DesignScript</a> के Naming Convention का पालन करता है।</p>
+<p>यहाँ आपकी script में Code Blocks उपयोग करने का एक सरल प्रदर्शन (निर्देशों के साथ) दिया गया है।</p>
+<p><img alt="Code Block का प्रदर्शन" src="../images/ch3-52.webp" /></p>
+<ol>
+<li>Code Block Node बनाने के लिए double-click करें।</li>
+<li><code>Circle.ByCenterPointRadius(x,y);</code> लिखें।</li>
+<li>Selection समाप्त करने के लिए Workspace पर क्लिक करें; इससे <code>x</code> और <code>y</code> inputs स्वतः शामिल हो जाएँगे।</li>
+<li>एक Point.ByCoordinates Node और एक Number Slider बनाएँ, फिर उन्हें Code Block के inputs से जोड़ें।</li>
+<li>Visual Program चलाने का परिणाम 3D Preview में वृत्त के रूप में दिखाया जाता है।</li>
+</ol>
+<h2 id="33-dynamo-home-graph-thumbnails">3.3 Dynamo Home के लिए Graph Thumbnails</h2>
+<p>मूल स्रोत: https://primer2.dynamobim.org/3_user_interface/3-graph-thumbnails</p>
+<p>Dynamo Home एक चौड़े card पर graph thumbnails दिखाता है। Card का अनुपात 16:9 है। Home चित्र को केंद्र में रखता है और ऊपर और नीचे से crop कर देता है।</p>
+<p>एक वर्ग thumbnail Generative Design में पूर्ण दिखाई दे सकता है, जो पूरा वर्ग दिखाता है। वही चित्र Home में titles या logos खो सकता है।</p>
+<p>यह किसी भी graph (<code>.dyn</code>) पर लागू होता है, केवल package के भीतर मौजूद graphs पर नहीं। चित्र Graph Properties में set करें। चित्र graph फ़ाइल में सहेजा जाता है।</p>
+<blockquote>
+<p><strong>जानकारी:</strong> Titles, logos और मुख्य चित्र को केंद्र की <strong>safe area</strong> में रखें। वर्ग thumbnail के ऊपर और नीचे वाले भाग केवल background के रूप में उपयोग करें।</p>
+</blockquote>
+<h3 id="thumbnail-templates">Thumbnail templates</h3>
+<p>एक template डाउनलोड करें और उसके ऊपर design करें। गहरी केंद्रीय पट्टी वह है जो Home दिखाता है। ऊपर और नीचे की हल्की पट्टियाँ Home में crop हो जाती हैं। Generative Design पूरा वर्ग दिखाता है।</p>
+<blockquote>
+<p>Vector ऐप में edit करने के लिए SVG template डाउनलोड करें, या image editor में artwork रखने के लिए PNG template डाउनलोड करें। (Templates मूल पृष्ठ से डाउनलोड किए जा सकते हैं।)</p>
+</blockquote>
+<p><img alt="वर्ग thumbnail template: गहरी केंद्रीय पट्टी Dynamo Home में दिखाई देती है; हल्की ऊपर और नीचे वाली पट्टियाँ Home में crop हो जाती हैं और Generative Design में दिखाई देती रहती हैं" src="../images/ch3-53.png" /></p>
+<p><em>गहरी केंद्रीय पट्टी Home में दिखाई देती है। हल्की ऊपर और नीचे वाली पट्टियाँ crop हो जाती हैं।</em></p>
+<h3 id="thumbnail-compose-the-thumbnail">Thumbnail व्यवस्थित करें (Compose the thumbnail)</h3>
+<ol>
+<li>SVG या PNG template को image editor में खोलें।</li>
+<li>अपना artwork template में मौजूद गुलाबी वर्ग पर रखें।</li>
+<li>Title, logo और मुख्य चित्र को गहरी केंद्रीय पट्टी के भीतर रखें।</li>
+<li>हल्की ऊपर और नीचे वाली पट्टियों को केवल background color या अतिरिक्त artwork के लिए उपयोग करें।</li>
+<li>गुलाबी guide को छिपाएँ या हटाएँ, फिर एक <strong>वर्ग</strong> PNG export करें।</li>
+</ol>
+<p>एक <strong>वर्ग</strong> चित्र (1:1) उपयोग करें। Home हमेशा गहरी केंद्रीय पट्टी को 16:9 crop के रूप में दिखाता है। Pixel size से crop नहीं बदलता। यदि आप template के बजाय खाली फ़ाइल से शुरू करें तो उसे वर्ग बनाएँ। Thumbnail template स्वयं 840 × 840 pixels है।</p>
+<h3 id="graph-thumbnail">Graph में thumbnail शामिल करें</h3>
+<p>Home thumbnail को graph फ़ाइल (<code>.dyn</code>) से पढ़ता है, Package Manager के publish form से नहीं।</p>
+<ol>
+<li>Graph को Dynamo में खोलें।</li>
+<li><strong>File &gt; Show Graph Properties &gt; General</strong> पर जाएँ।</li>
+<li>अपनी export की गई PNG को image field में शामिल करें।</li>
+<li>Graph सहेजें।</li>
+</ol>
+<p>यदि graph किसी package में जाता है तो publish करते समय वह <code>.dyn</code> शामिल करें। देखें <a href="part2-core-skills-ch5-6.html">Publishing a Package</a>।</p>
+<h3 id="home">Home में परिणाम जाँचें</h3>
+<ol>
+<li>Dynamo Home खोलें।</li>
+<li>Recent के अंतर्गत, वह graph खोजें जो आपने अभी सहेजा है।</li>
+<li>पुष्टि करें कि title और logo card पर पूरी तरह दिखाई दे रहे हैं।</li>
+</ol>
+<p>यदि पाठ कट रहा हो तो उसे केंद्र की ओर ले जाएँ, चित्र फिर export करें और Graph Properties update करें। केवल Generative Design पर निर्भर न रहें। Generative Design पूरा वर्ग दिखाता है।</p>
+<h2 id="34-node-help">3.4 Node Help</h2>
+<p>मूल स्रोत: https://primer2.dynamobim.org/3_user_interface/4-node-help</p>
+<p>Dynamo में हर node का एक काम होता है, लेकिन node पर लिखा नाम हमेशा आपको सब कुछ नहीं बताता। हर input क्या अपेक्षा करता है? क्या बाहर आता है? वास्तविक graph में node कैसा दिखाई देता है?</p>
+<p>Node help Dynamo छोड़े बिना इन प्रश्नों के उत्तर देती है। यह हर node के लिए built-in documentation है, जो <strong>Documentation Browser</strong> नामक panel में दिखाई जाती है। अधिकांश out-of-the-box nodes के लिए, node help में एक लंबी व्याख्या और एक उदाहरण graph भी शामिल होता है जिसे आप अपने workspace में शामिल कर सकते हैं।</p>
+<blockquote>
+<p><strong>जानकारी:</strong> Dynamo Dictionary खोज रहे हैं? Node help वही जगह है जहाँ अब वह प्रति-node documentation Dynamo के भीतर मौजूद है।</p>
+</blockquote>
+<h3 id="node-help">Node Help खोलें</h3>
+<p>किसी node के लिए help खोलने के दो तरीके हैं:</p>
+<ul>
+<li>Node पर right-click करें और <strong>Help...</strong> चुनें।</li>
+<li>Node चुनें और <strong>F1</strong> दबाएँ।</li>
+</ul>
+<p><img alt="Circle.ByCenterPointRadius node का right-click menu, जिसके नीचे Help... और F1 shortcut है" src="../images/ch3-54.jpg" /></p>
+<p><em>Node पर right-click करके Help... चुनें, या उसे चुनकर F1 दबाएँ।</em></p>
+<p>Documentation Browser window के दाईं ओर खुलता है। यह आपके काम के दौरान खुला रहता है, इसलिए आप इसे अपने graph के साथ रख सकते हैं। किसी भिन्न node की help देखने के लिए, वह node चुनें और फिर <strong>F1</strong> दबाएँ।</p>
+<p><img alt="Dynamo में workspace में Circle.ByCenterPointRadius node और दाईं ओर Documentation Browser panel में उसकी node help खुली हुई" src="../images/ch3-55.jpg" /></p>
+<p><em>Node help आपके graph के साथ Documentation Browser में खुलती है।</em></p>
+<h3 id="node-help_1">Node Help पृष्ठ पर क्या होता है</h3>
+<p>आइए <strong>Circle.ByCenterPointRadius</strong> के help पृष्ठ का ऊपर से नीचे तक अवलोकन करते हैं।</p>
+<p><img alt="Circle.ByCenterPointRadius के node help पृष्ठ का ऊपरी भाग, जिसमें node का नाम, उसका पूर्ण नाम, library में उसका स्थान, और Description, In Depth और Example File के साथ Node Information section दिखाया गया है" src="../images/ch3-56.jpg" /></p>
+<p><em>Node help पृष्ठ का ऊपरी भाग।</em></p>
+<p>पृष्ठ तीन लाइनों से शुरू होता है जो node की पहचान करती हैं:</p>
+<ol>
+<li>Node का नाम, जैसा वह node पर दिखाई देता है।</li>
+<li>Node का पूर्ण नाम, उसके namespace सहित। यह तब उपयोगी है जब दो nodes का छोटा नाम एक जैसा हो।</li>
+<li>Node library में कहाँ मौजूद है। यहाँ, वह <strong>Geometry</strong> &gt; <strong>Curves</strong> &gt; <strong>Circle</strong> है।</li>
+</ol>
+<p>इसके बाद <strong>Node Information</strong> section है:</p>
+<ul>
+<li><strong>Description</strong> वही संक्षिप्त व्याख्या है जो आप node पर hover करने पर देखते हैं। उसके नीचे node का signature है, जो हर input को उसके type और default value के साथ सूचीबद्ध करता है, जिसके बाद output type आती है।</li>
+<li><strong>In Depth</strong> अधिक विस्तार से बताता है कि node क्या करता है, और उसके बाद आने वाले उदाहरण की व्याख्या करता है।</li>
+<li><strong>Example File</strong> एक छोटे graph का चित्र दिखाता है जो node उपयोग करता है।</li>
+</ul>
+<p>अंत में, <strong>Inputs and Outputs</strong> section हर input और output को एक table में सूचीबद्ध करता है। हर input के लिए, आपको उसका नाम, type, व्याख्या और default value दिखाई देगी। हर output के लिए, आपको उसका नाम, व्याख्या और data type दिखाई देगी।</p>
+<p><img alt="Circle.ByCenterPointRadius के लिए Inputs and Outputs section। centerPoint input एक Point है जो default रूप से Point.ByCoordinates(0, 0, 0) होता है। radius input एक double है जो default रूप से 1 होता है। Output एक Circle है" src="../images/ch3-57.jpg" /></p>
+<p><em>Inputs and Outputs बताता है कि node क्या अपेक्षा करता है और क्या लौटाता है।</em></p>
+<p>Default values आपको बताती हैं कि जब कोई input जुड़ा न हो तो node क्या उपयोग करता है। उदाहरण के लिए, यदि आप <strong>Circle.ByCenterPointRadius</strong> का <em>radius</em> input खाली छोड़ दें तो node 1 के radius वाला वृत्त बनाता है।</p>
+<h3 id="workspace_1">उदाहरण को अपने Workspace में शामिल करें</h3>
+<p>किसी node के बारे में पढ़ना उपयोगी है। उसे आज़माना उससे भी बेहतर है। उदाहरण चित्र के दाएँ किनारे पर चार buttons हैं:</p>
+<ul>
+<li><strong>Zoom in</strong> और <strong>Zoom out</strong> चित्र का आकार बदलते हैं।</li>
+<li><strong>Zoom to fit</strong> पूरे उदाहरण को image area में fit कर देता है।</li>
+<li><strong>Add to workspace</strong>, नीचे वाला button, उदाहरण graph को आपके workspace में शामिल कर देता है।</li>
+</ul>
+<p><img alt="Circle.ByCenterPointRadius के लिए Example File का चित्र। एक code block, एक Point.ByCoordinates node और एक number slider circle node को feed करते हैं। Zoom in, Zoom out, Zoom to fit और Add to workspace buttons दाएँ किनारे पर हैं" src="../images/ch3-58.jpg" /></p>
+<p><em>उदाहरण graph को अपने workspace में शामिल करने के लिए नीचे वाला button उपयोग करें।</em></p>
+<p>जब आप <strong>Add to workspace</strong> चुनते हैं तो Dynamo उदाहरण के nodes को एक group के रूप में शामिल कर देता है। Group का title node का पूर्ण नाम होता है, जिसका subtitle "Inserted Dynamo graph" होता है।</p>
+<p><img alt="उदाहरण graph workspace में एक group के रूप में शामिल किया गया, जिसका title Autodesk.DesignScript.Geometry.Circle.ByCenterPointRadius है। नीचे बाईं ओर run mode Manual पर set है, Run button के साथ" src="../images/ch3-59.jpg" /></p>
+<p><em>उदाहरण एक group के रूप में शामिल किया जाता है, और run mode Manual में बदल जाता है।</em></p>
+<blockquote>
+<p><strong>चेतावनी:</strong> उदाहरण शामिल करने से run mode <strong>Manual</strong> में बदल जाता है। यह नए nodes को आपके तैयार होने से पहले चलने से रोकता है। जब आप परिणाम देखना चाहें तो <strong>Run</strong> चुनें।</p>
+</blockquote>
+<p>अब उदाहरण आपका है कि उसे explore करें। Values बदलें, nodes बदलें, और देखें कि क्या होता है। जब आप समझ जाएँ कि node कैसा व्यवहार करता है तो उसे अपने graph में ले जाएँ।</p>
+<h3 id="packages-node-help">Packages के लिए Node Help</h3>
+<p>Node help केवल out-of-the-box nodes के लिए नहीं है। Package authors अपने help पृष्ठ Markdown में लिख सकते हैं और उन्हें package के <code>doc</code> folder में शामिल कर सकते हैं। जब आप उन packages में से किसी node की help खोलते हैं तो Documentation Browser उस author का पृष्ठ दिखाता है।</p>
+<p>यदि किसी node का कोई अतिरिक्त documentation न हो तो भी उसका help पृष्ठ वह जानकारी दिखाता है जो Dynamo उसके बारे में जानता है, जैसे उसकी व्याख्या, inputs और outputs।</p>
+<p>अपने package nodes के लिए help लिखने के लिए देखें <a href="part8-developer-ai-appendix-ch14-15.html">Advanced Dynamo Node Customization</a>।</p>
+<h3 id="_7">कुछ इतिहास</h3>
+<p>Documentation Browser पहली बार Dynamo 2.6 में दिखाई दिया। <a href="https://dynamobim.org/dynamo-core-2-11-release/">Dynamo 2.11</a> ने प्रति-node documentation शामिल किया, ताकि आप किसी node से help खोल सकें और package authors अपने पृष्ठ शामिल कर सकें। उसके बाद से, 1,000 से अधिक out-of-the-box nodes के लिए उदाहरण graphs के साथ गहरी help शामिल की गई है, 14 भाषाओं में।</p>
+<p>अब जब आप जानते हैं कि help कहाँ मिलती है, आप आत्मविश्वास के साथ किसी भी node को explore कर सकते हैं। जब भी कोई node आपको आश्चर्यचकित करे, उसे चुनें और <strong>F1</strong> दबाएँ।</p>
+<hr />
+<h1 id="4-nodes-wires-nodes-and-wires">अध्याय 4: Nodes और Wires (Nodes and Wires)</h1>
+<p>मूल स्रोत: https://primer2.dynamobim.org/4_nodes_and_wires.md</p>
+<h2 id="nodes">Nodes</h2>
+<p>Dynamo में <strong>Nodes</strong> वे objects हैं जिन्हें आप Visual Program बनाने के लिए आपस में जोड़ते हैं। हर <strong>Node</strong> एक operation करता है — कभी-कभी यह इतना सरल हो सकता है जैसे कोई number संग्रहीत करना, या यह अधिक जटिल कार्य भी हो सकता है, जैसे geometry बनाना या उसके बारे में जानकारी प्राप्त करना (querying)।</p>
+<h3 id="node-anatomy-of-a-node">Node की संरचना (Anatomy of a Node)</h3>
+<p>Dynamo में अधिकांश Nodes पाँच भागों से बने होते हैं। हालाँकि कुछ अपवाद भी हैं, जैसे Input Nodes, फिर भी हर Node की संरचना को इस प्रकार वर्णित किया जा सकता है:</p>
+<p><img alt="Node की संरचना, जिसमें उसके पाँच भाग दिखाए गए हैं" src="../images/ch4-01.jpg" /></p>
+<p><em>Node की संरचना।</em></p>
+<blockquote>
+<ol>
+<li>Name — Node का नाम, <code>Category.Name</code> नाम रखने के नियम के अनुसार</li>
+<li>Main body — Node का मुख्य भाग — यहाँ right-click करने से पूरे Node स्तर के options सामने आते हैं</li>
+<li>Ports (In और Out) — Wires के लिए receptors, जो Node को input data देते हैं और Node के कार्य के परिणाम भी देते हैं</li>
+<li>Default Value — किसी input Port पर right-click करें — कुछ Nodes में default values होती हैं जिन्हें उपयोग किया भी जा सकता है और नहीं भी।</li>
+<li>Lacing Icon — list inputs को आपस में मिलाने के लिए निर्धारित <a href="part2-core-skills-ch5-6.html">Lacing option</a> का संकेत देता है (इसके बारे में और आगे)</li>
+</ol>
+</blockquote>
+<h3 id="nodes-inputoutput-ports">Nodes के Input/Output Ports</h3>
+<p>Nodes के Inputs और Outputs को Ports कहा जाता है, और ये Wires के लिए receptors के रूप में काम करते हैं। Data बाईं ओर के Ports के माध्यम से Node में प्रवेश करता है और Node के अपना operation करने के बाद दाईं ओर से बाहर निकलता है।</p>
+<p>Ports एक विशेष प्रकार (type) का data प्राप्त करने की अपेक्षा रखते हैं। उदाहरण के लिए, Point By Coordinates Node के Ports से <em>2.75</em> जैसा number जोड़ने से सफलतापूर्वक एक Point बन जाएगा; हालाँकि, यदि हम उसी Port को <em>"Red"</em> दें तो इसका परिणाम error होगा।</p>
+<blockquote>
+<p><strong>जानकारी:</strong> सलाह: अपेक्षित data type वाला tooltip देखने के लिए किसी Port पर hover करें।</p>
+</blockquote>
+<p><img alt="Node के input port पर tooltip, जिसमें port label, data type और default value दिखाई गई है" src="../images/ch4-02.jpg" /></p>
+<p><em>Input port पर hover करने से tooltip दिखाई देता है।</em></p>
+<blockquote>
+<ol>
+<li>Port Label</li>
+<li>Tool Tip</li>
+<li>Data Type</li>
+<li>Default Value</li>
+</ol>
+</blockquote>
+<h3 id="node-node-states">Node की स्थितियाँ (Node States)</h3>
+<p>Dynamo आपके Visual Program के चलने की स्थिति का संकेत इस प्रकार देता है कि हर Node की status के आधार पर Nodes को विभिन्न रंगों की शैली में दिखाता है। स्थितियों का वर्गीकरण इस क्रम से होता है: Error &gt; Warning &gt; Info &gt; Preview।</p>
+<p>Name या Ports पर hover या right-click करने से अतिरिक्त जानकारी और options सामने आते हैं।</p>
+<p><img alt="विभिन्न स्थितियों में Nodes, जिनमें satisfied और unsatisfied inputs, function, selected, frozen, preview off, warning, error और info शामिल हैं" src="../images/ch4-03.png" /></p>
+<p><em>Node की विभिन्न स्थितियाँ।</em></p>
+<blockquote>
+<ol>
+<li>Satisfied inputs — जिस node के input ports पर नीली ऊर्ध्वाधर पट्टियाँ हों, वह अच्छी तरह जुड़ा हुआ है और उसके सभी inputs सफलतापूर्वक जुड़े हुए हैं।</li>
+<li>Unsatisfied inputs – जिस node के एक या अधिक input ports पर लाल ऊर्ध्वाधर पट्टी हो, उसके उन inputs को जोड़ने की आवश्यकता है।</li>
+<li>Function – जो node एक function output करता है और उसके output port पर धूसर ऊर्ध्वाधर पट्टी होती है, वह function node होता है।</li>
+<li>Selected - इस समय चुने गए nodes के किनारे के चारों ओर aqua highlight होता है।</li>
+<li>Frozen - पारदर्शी नीला node frozen होता है, जो node के चलने को रोक देता है।</li>
+<li>Preview off - node के नीचे धूसर status bar और आँख का icon <img alt="Preview off का आँख वाला icon" src="../images/ch4-04.jpg" /> इस बात का संकेत देते हैं कि node के लिए geometry preview बंद है।</li>
+<li>Warning - node के नीचे पीली status bar Warning स्थिति को दर्शाती है, जिसका अर्थ है कि node में या तो input data की कमी है या उसकी data types ग़लत हो सकती हैं।</li>
+<li>Error - node के नीचे लाल status bar इस बात का संकेत देती है कि node Error स्थिति में है।</li>
+<li>Info - node के नीचे नीली status bar Info स्थिति को दर्शाती है, जो nodes के बारे में उपयोगी जानकारी की ओर ध्यान दिलाती है। यह स्थिति तब उत्पन्न हो सकती है जब आप node द्वारा supported अधिकतम value के निकट पहुँच रहे हों, node को किसी ऐसे ढंग से उपयोग कर रहे हों जिसके performance पर संभावित प्रभाव हों, आदि।</li>
+</ol>
+</blockquote>
+<h4 id="error-warning-nodes-handling-error-or-warning-nodes">Error या Warning वाले Nodes को संभालना (Handling Error or Warning Nodes)</h4>
+<p>यदि आपके Visual Program में warning या errors हों तो Dynamo समस्या के बारे में अतिरिक्त जानकारी देगा। जो Node भी Yellow होगा, उसके Name के ऊपर एक tooltip भी होगा। उसे बड़ा करके देखने के लिए अपने mouse को warning <img alt="Warning का icon" src="../images/ch4-05.png" /> या error <img alt="Error का icon" src="../images/ch4-06.png" /> tooltip icon पर hover करें।</p>
+<blockquote>
+<p><strong>जानकारी:</strong> सलाह: इस tooltip जानकारी को सामने रखते हुए, upstream Nodes का अवलोकन करें ताकि देख सकें कि क्या अपेक्षित data type या data structure में ग़लती है।</p>
+</blockquote>
+<p><img alt="Warning tooltip वाले nodes, जिसमें बताया गया है कि Null या कोई data न होना Double अर्थात number के रूप में नहीं समझा जा सकता" src="../images/ch4-07.jpg" /></p>
+<p><em>Warning tooltip समस्या की व्याख्या करता है।</em></p>
+<blockquote>
+<ol>
+<li>Warning Tooltip - "Null" या कोई data न होना Double, अर्थात number, के रूप में नहीं समझा जा सकता</li>
+<li>Input data का अवलोकन करने के लिए Watch Node उपयोग करें</li>
+<li>Upstream में Number Node "Red" संग्रहीत कर रहा है, कोई number नहीं</li>
+</ol>
+</blockquote>
+<h3 id="nodes-freeze-freezing-nodes">Nodes को Freeze करना (Freezing Nodes)</h3>
+<p>कुछ स्थितियों में, आप अपने Visual Program में विशेष nodes के चलने को रोकना चाह सकते हैं। आप यह काम node को "freeze" करके कर सकते हैं, जो node के right-click menu के अंतर्गत एक option है।</p>
+<p><img alt="Node के right-click menu में Freeze का option" src="../images/ch4-08.png" /></p>
+<p><em>Node को freeze करने का option उसके right-click menu में होता है।</em></p>
+<p>किसी node को freeze करने से उसके downstream nodes भी freeze हो जाते हैं। दूसरे शब्दों में, वे सभी nodes जो किसी frozen node के output पर निर्भर करते हैं, वे भी frozen हो जाएँगे।</p>
+<p><img alt="किसी node को freeze करने से उसके downstream nodes भी freeze हो जाते हैं" src="../images/ch4-09.webp" /></p>
+<p><em>Node को freeze करना उसके downstream nodes को भी freeze कर देता है।</em></p>
+<h2 id="wires">Wires</h2>
+<p>Wires, Nodes के बीच संबंध बनाने और हमारे Visual Program के Flow को स्थापित करने के लिए जुड़ती हैं। हम इन्हें शाब्दिक रूप से बिजली के तारों की तरह समझ सकते हैं जो data की तरंगों (pulses) को एक object से दूसरे तक ले जाती हैं।</p>
+<h3 id="program-flow">Program Flow</h3>
+<p>Wires एक Node के output Port को दूसरे Node के input Port से जोड़ती हैं। यह दिशा (directionality) Visual Program में <strong>Flow of Data</strong> स्थापित करती है।</p>
+<p>Input Ports बाईं ओर होते हैं और Output Ports Nodes के दाईं ओर स्थित होते हैं, इसलिए हम सामान्यतः कह सकते हैं कि Program Flow बाएँ से दाएँ ओर बढ़ता है।</p>
+<p><img alt="Wires के माध्यम से nodes के बीच data का प्रवाह, बाएँ से दाएँ ओर" src="../images/ch4-10.jpg" /></p>
+<p><em>Data बाएँ से दाएँ ओर बहता है।</em></p>
+<h3 id="wires-creating-wires">Wires बनाना (Creating Wires)</h3>
+<p>किसी port पर left-click करके, फिर किसी अन्य node के port पर left-click करके connection बनाते हुए wire बनाएँ। जब हम connection बनाने की प्रक्रिया में होंगे तो wire dashed दिखाई देगी, और सफलतापूर्वक जुड़ जाने पर solid lines में बदल जाएगी।</p>
+<p>Data हमेशा उस Wire के माध्यम से output से input की ओर बहेगा; हालाँकि, जुड़े हुए Ports पर click करने के क्रम के अनुसार हम wire किसी भी दिशा में बना सकते हैं।</p>
+<p><img alt="एक port से दूसरे port तक wire बनाना" src="../images/ch4-11.webp" /></p>
+<p><em>Wire बनाना।</em></p>
+<h3 id="wires-editing-wires">Wires में संपादन करना (Editing Wires)</h3>
+<p>अक्सर हम Wires का प्रतिनिधित्व करने वाले connections में संपादन करके अपने Visual Program में Program Flow को समायोजित करना चाहेंगे। किसी Wire में संपादन करने के लिए, उस Node के input Port पर left click करें जो पहले से जुड़ा हुआ है। अब आपके पास दो options हैं:</p>
+<ul>
+<li>Connection को किसी input Port में बदलें, किसी अन्य input Port पर left-click करें</li>
+</ul>
+<p><img alt="Wire का connection किसी अन्य input port में बदलना" src="../images/ch4-12.webp" /></p>
+<p><em>Wire का connection बदलना।</em></p>
+<ul>
+<li>Wire को हटाने के लिए, Wire को दूर खींचें और Workspace पर left-click करें</li>
+</ul>
+<p><img alt="Wire को दूर खींचकर और Workspace पर click करके उसे हटाना" src="../images/ch4-13.webp" /></p>
+<p><em>Wire को हटाना।</em></p>
+<ul>
+<li>Shift+left-click उपयोग करके कई wires को फिर जोड़ें</li>
+</ul>
+<p><img alt="Shift+left-click उपयोग करके कई wires को फिर जोड़ना" src="../images/ch4-14.webp" /></p>
+<p><em>कई wires को फिर जोड़ना।</em></p>
+<ul>
+<li>Ctrl+left-click उपयोग करके किसी wire की प्रति (duplicate) बनाएँ</li>
+</ul>
+<p><img alt="Ctrl+left-click उपयोग करके wire की प्रति बनाना" src="../images/ch4-15.webp" /></p>
+<p><em>Wire की प्रति बनाना।</em></p>
+<h4 id="default-highlighted-wires-default-vs-highlighted-wires">Default बनाम Highlighted Wires (Default vs Highlighted Wires)</h4>
+<p>Default रूप से, हमारी Wires धूसर stroke के साथ preview होंगी। जब कोई Node चुना जाता है तो यह किसी भी जुड़ने वाली Wire को Node जैसे ही aqua highlight के साथ render करेगा।</p>
+<p><img alt="Default धूसर wire और highlighted aqua wire की तुलना" src="../images/ch4-16.jpg" /></p>
+<p><em>Default बनाम highlighted wires।</em></p>
+<blockquote>
+<ol>
+<li>Highlighted Wire</li>
+<li>Default Wire</li>
+</ol>
+</blockquote>
+<p><strong>Default रूप से Wires छिपाएँ (Hide Wires by Default)</strong></p>
+<p>यदि आप अपने graph में Wires छिपाना पसंद करें तो आप यह option View &gt; Connectors &gt; Show Connectors को untick करके प्राप्त कर सकते हैं।</p>
+<p>इस setting के साथ, केवल चुने गए Nodes और उनकी जोड़ने वाली Wires हल्के aqua highlight में दिखाई जाएँगी।</p>
+<p><img alt="View &gt; Connectors में Show Connectors को untick करके default रूप से wires छिपाना" src="../images/ch4-17.webp" /></p>
+<p><em>Default रूप से wires छिपाना।</em></p>
+<h4 id="wire-hide-individual-wire-only">केवल व्यक्तिगत Wire छिपाएँ (Hide Individual Wire Only)</h4>
+<p>आप node के output पर right-click करके &gt; Hide Wires चुनकर केवल चुनी गई wire को भी छिपा सकते हैं।</p>
+<p><img alt="Node के output पर right-click करके Hide Wires चुनते हुए केवल चुनी गई wire छिपाना" src="../images/ch4-18.webp" /></p>
+<p><em>केवल चुनी गई wire छिपाना।</em></p></body></html>
