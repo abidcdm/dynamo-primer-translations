@@ -220,7 +220,7 @@
 <h2><a id="sec-6"></a>DaaS کیا ہے؟</h2>
 <p>آپ نے ایسی دستاویزات دیکھی ہوں گی جن میں DaaS، Dynamo as a Service، یا Dynamo Cloud Compute کا حوالہ دیا گیا ہو۔ یہ سب ایک ہی چیز کی طرف اشارہ کرتے ہیں: Dynamo کا core runtime جو cloud context میں چل رہا ہو۔ اس کا مطلب ہے کہ آپ کا graph آپ کی machine پر نہیں چل رہا۔ DaaS تک اس وقت صرف Forma کے لیے Dynamo Player extension کے ذریعے رسائی حاصل کی جا سکتی ہے، جہاں صارفین desktop environment میں بنائی گئی <code>.dyn</code> files upload اور manage کر سکتے ہیں، اپنے ساتھیوں کی extension کے ذریعے share کی گئی <code>.dyn</code> files چلا سکتے ہیں، یا Autodesk کی طرف سے samples کے طور پر فراہم کردہ پہلے سے load شدہ <code>.dyn</code> routines استعمال کر سکتے ہیں۔</p>
 <p>چونکہ آپ کے graphs اس cloud context میں چلتے ہیں، اور آپ کی machine پر نہیں، اس لیے DaaS اس وقت روایتی Dynamo host contexts (Revit، Civil 3D، وغیرہ) کو براہِ راست استعمال نہیں کر سکتا۔ اگر آپ اپنے graph میں ان programs کی types استعمال کرنا چاہتے ہیں تو آپ کو انہیں <code>Data.Remember</code> node یا graph کے اندر serialization کی دیگر تکنیکوں کا استعمال کرتے ہوئے graph میں serialize (save) کرنا ہوگا۔ یہ ان workflows سے ملتے جلتے ہیں جو آپ کو Revit میں Generative Design کے لیے graphs لکھتے وقت استعمال کرنے پڑتے ہیں۔</p>
-<p>Dynamo compute service کے بارے میں مزید معلومات کے لیے <a href="https://primer2.dynamobim.org/dynamo-compute-service.md">Dynamo compute service docs</a> دیکھیں۔</p>
+<p>Dynamo compute service کے بارے میں مزید معلومات کے لیے <a href="part5-forma-cloud-ch9-10.html">Dynamo compute service docs</a> دیکھیں۔</p>
 <h2><a id="sec-7"></a>Dynamo کا کون سا version میرا code چلا رہا ہے؟</h2>
 <p>یہ version، 3.x پر مبنی ہے اور Dynamo کی open-source master branch کی بنیاد پر اکثر update کیا جاتا ہے۔</p>
 <h2><a id="sec-8"></a>Dynamo کے اس version میں کون سے packages/nodes دستیاب ہیں؟</h2>
@@ -351,10 +351,10 @@
 <h3>مزید جانیں (Learn More)</h3>
 <ul>
 <li>
-<p><a href="https://primer2.dynamobim.org/dynamo-in-forma-beta/dynamo-compute-service-differences-with-desktop-dynamo.md">Dynamo cloud compute differences with Desktop Dynamo</a> — cloud execution کے لیے graphs لکھتے وقت اہم فرق جن سے آگاہ رہنا ضروری ہے</p>
+<p><a href="part5-forma-cloud-ch9-10.html">Dynamo cloud compute differences with Desktop Dynamo</a> — cloud execution کے لیے graphs لکھتے وقت اہم فرق جن سے آگاہ رہنا ضروری ہے</p>
 </li>
 <li>
-<p><a href="https://primer2.dynamobim.org/dynamo-compute-service/engine-lifecycle.md">Engine Lifecycle</a> — supported engine versions اور ان کے lifecycle کے بارے میں معلومات</p>
+<p><a href="part5-forma-cloud-ch9-10.html">Engine Lifecycle</a> — supported engine versions اور ان کے lifecycle کے بارے میں معلومات</p>
 </li>
 </ul>
 <hr />

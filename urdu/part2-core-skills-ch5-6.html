@@ -21,10 +21,10 @@ table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%} td,
 </blockquote>
 <p>اس حصے میں، ہم Dynamo Library میں دستیاب ضروری Nodes متعارف کراتے ہیں جو آپ کو ایک ماہر کی طرح اپنا visual program بنانے میں مدد دیں گے۔</p>
 <ul>
-<li><a href="https://primer2.dynamobim.org/5_essential_nodes_and_concepts/5-2_geometry-for-computational-design.md">Computational Design کے لیے Geometry</a>: میں Dynamo میں geometric عناصر کے ساتھ کیسے کام کروں؟ primitives سے سادہ یا پیچیدہ geometries بنانے کے متعدد طریقے تلاش کریں۔</li>
-<li><a href="https://primer2.dynamobim.org/5_essential_nodes_and_concepts/5-3_the-building-blocks-of-programs.md">Programs کے بنیادی حصے:</a> "Data" کیا ہے اور کچھ بنیادی اقسام کیا ہیں جنہیں میں اپنے programs میں استعمال کرنا شروع کر سکتا ہوں؟ نیز، اپنے ڈیزائن workflow میں math اور logic operations شامل کرنے کے بارے میں مزید جانیں۔</li>
-<li><a href="https://primer2.dynamobim.org/5_essential_nodes_and_concepts/5-4_designing-with-lists.md">Lists کے ساتھ ڈیزائن کرنا:</a> میں اپنے data structures کو کیسے منظم اور مربوط کروں؟ List کے تصور کو سمجھیں اور اسے اپنے ڈیزائن data کو مؤثر طریقے سے منظم کرنے کے لیے استعمال کریں۔</li>
-<li><a href="https://primer2.dynamobim.org/5_essential_nodes_and_concepts/5-5_dictionaries-in-dynamo.md">Dynamo میں Dictionaries:</a> Dictionaries کیا ہیں؟ جانیں کہ موجودہ نتائج سے مخصوص data اور قدریں تلاش کرنے کے لیے dictionaries کیسے استعمال کریں۔</li>
+<li><a href="part2-core-skills-ch5-6.html">Computational Design کے لیے Geometry</a>: میں Dynamo میں geometric عناصر کے ساتھ کیسے کام کروں؟ primitives سے سادہ یا پیچیدہ geometries بنانے کے متعدد طریقے تلاش کریں۔</li>
+<li><a href="part2-core-skills-ch5-6.html">Programs کے بنیادی حصے:</a> "Data" کیا ہے اور کچھ بنیادی اقسام کیا ہیں جنہیں میں اپنے programs میں استعمال کرنا شروع کر سکتا ہوں؟ نیز، اپنے ڈیزائن workflow میں math اور logic operations شامل کرنے کے بارے میں مزید جانیں۔</li>
+<li><a href="part2-core-skills-ch5-6.html">Lists کے ساتھ ڈیزائن کرنا:</a> میں اپنے data structures کو کیسے منظم اور مربوط کروں؟ List کے تصور کو سمجھیں اور اسے اپنے ڈیزائن data کو مؤثر طریقے سے منظم کرنے کے لیے استعمال کریں۔</li>
+<li><a href="part2-core-skills-ch5-6.html">Dynamo میں Dictionaries:</a> Dictionaries کیا ہیں؟ جانیں کہ موجودہ نتائج سے مخصوص data اور قدریں تلاش کرنے کے لیے dictionaries کیسے استعمال کریں۔</li>
 </ul>
 <blockquote>
 <p>ماخذ (Source): https://primer2.dynamobim.org/5_essential_nodes_and_concepts/index-of-nodes.md</p>
@@ -675,7 +675,7 @@ table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%} td,
 <p>تمام متاثرہ nodes اور منسلک geometry previews اپ ڈیٹ ہو جائیں گے اور معیاری preview mode پر واپس آ جائیں گے۔</p>
 </li>
 </ol>
-<p><strong>نوٹ:</strong> آپ nodes کو freeze کرنے کے بارے میں مزید <a href="https://primer2.dynamobim.org/4_nodes_and_wires.md">Nodes and Wires</a> سیکشن میں پڑھ سکتے ہیں۔</p>
+<p><strong>نوٹ:</strong> آپ nodes کو freeze کرنے کے بارے میں مزید <a href="part1-foundations-ch1-4.html">Nodes and Wires</a> سیکشن میں پڑھ سکتے ہیں۔</p>
 </blockquote>
 <h3 id="_3">گہرائی میں جائزہ...</h3>
 <h4 id="solids_1">Solids</h4>
@@ -1096,7 +1096,7 @@ $$</p>
 <p>f. <strong>Watch</strong>: اب ہمیں نظر آتا ہے کہ ہمارا output دو lists ہیں؛ یہ spiral بنانے کے لیے استعمال ہونے والے points کے <em>x</em> اور <em>y</em> coordinates ہوں گے۔</p>
 </blockquote>
 <h5 id="ii-formula-geometry">حصہ II: Formula سے Geometry تک</h5>
-<p>اب، پچھلے مرحلے کے زیادہ تر Nodes ٹھیک کام کریں گے، لیکن یہ بہت کام ہے۔ زیادہ مؤثر workflow بنانے کے لیے، Dynamo expressions کی ایک string کو ایک node میں متعین کرنے کے لیے <a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script/2-design-script-syntax.md">DesignScript</a> دیکھیں۔ اگلے مراحل میں ہم Fibonacci spiral کھینچنے کے لیے parametric equation کے استعمال کو دیکھیں گے۔</p>
+<p>اب، پچھلے مرحلے کے زیادہ تر Nodes ٹھیک کام کریں گے، لیکن یہ بہت کام ہے۔ زیادہ مؤثر workflow بنانے کے لیے، Dynamo expressions کی ایک string کو ایک node میں متعین کرنے کے لیے <a href="part6-coding-best-practices-ch11-12.html">DesignScript</a> دیکھیں۔ اگلے مراحل میں ہم Fibonacci spiral کھینچنے کے لیے parametric equation کے استعمال کو دیکھیں گے۔</p>
 <p><strong>Point.ByCoordinates:</strong> اوپر والے multiplication node کو '<em>x</em>' input میں اور نیچے والے کو '<em>y</em>' input میں جوڑیں۔ اب ہمیں screen پر points کا ایک parametric spiral نظر آتا ہے۔</p>
 <p><img alt="Math حصہ II-01: Point.ByCoordinates سے points کا spiral" src="../images/ch5-89a.webp" /></p>
 <p><strong>Polycurve.ByPoints:</strong> پچھلے مرحلے کے <strong>Point.ByCoordinates</strong> کو <em>points</em> میں جوڑیں۔ ہم <em>connectLastToFirst</em> کو بغیر input کے چھوڑ سکتے ہیں کیونکہ ہم بند curve نہیں بنا رہے۔ اس سے ایک spiral بنتا ہے جو پچھلے مرحلے میں متعین ہر point سے گزرتا ہے۔</p>
@@ -1465,7 +1465,7 @@ $$</p>
 </tbody>
 </table>
 <h4 id="color-range">Color Range</h4>
-<p>Color range، <a href="https://primer2.dynamobim.org/5_essential_nodes_and_concepts/5-3_the-building-blocks-of-programs/3-logic.md#part-ii-from-logic-to-geometry">Logic</a> مشق کے <strong>Remap Range</strong> Node جیسی ہے: یہ اعداد کی ایک list کو کسی دوسرے domain میں remap کرتی ہے۔ لیکن <em>number</em> domain میں map کرنے کے بجائے یہ 0 سے 1 تک کے input numbers کی بنیاد پر <em>color gradient</em> میں map کرتی ہے۔</p>
+<p>Color range، <a href="part2-core-skills-ch5-6.html">Logic</a> مشق کے <strong>Remap Range</strong> Node جیسی ہے: یہ اعداد کی ایک list کو کسی دوسرے domain میں remap کرتی ہے۔ لیکن <em>number</em> domain میں map کرنے کے بجائے یہ 0 سے 1 تک کے input numbers کی بنیاد پر <em>color gradient</em> میں map کرتی ہے۔</p>
 <p>موجودہ Node اچھی طرح کام کرتا ہے، لیکن پہلی مرتبہ سب کچھ چلانا کچھ مشکل ہو سکتا ہے۔ Color gradient سے واقف ہونے کا بہترین طریقہ اسے interactively آزمانا ہے۔ آئیے اعداد سے مطابقت رکھنے والے output colors کے ساتھ gradient ترتیب دینے کا جائزہ لینے کے لیے ایک مختصر مشق کریں۔</p>
 <p><img alt="Color Range: اعداد کو color gradient میں map کرنا" src="../images/ch5-103a.jpg" /></p>
 <blockquote>
@@ -2222,10 +2222,10 @@ $$</p>
 </ol>
 </blockquote>
 <h2 id="list-code-block">List بنانے کے لیے Code Block</h2>
-<p>Code block shorthand list define کرنے کے لیے "[]" استعمال کرتا ہے۔ یہ <strong>List.Create</strong> node کے مقابلے میں list بنانے کا بہت تیز اور زیادہ رواں طریقہ ہے۔ <strong>Code block</strong> پر <a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script.md">Code Blocks and DesignScript</a> میں مزید تفصیل سے بحث کی گئی ہے۔ یہ نوٹ کرنے کے لیے نیچے دی گئی تصویر دیکھیں کہ متعدد expressions والی list کو code block سے کیسے define کیا جا سکتا ہے۔</p>
+<p>Code block shorthand list define کرنے کے لیے "[]" استعمال کرتا ہے۔ یہ <strong>List.Create</strong> node کے مقابلے میں list بنانے کا بہت تیز اور زیادہ رواں طریقہ ہے۔ <strong>Code block</strong> پر <a href="part6-coding-best-practices-ch11-12.html">Code Blocks and DesignScript</a> میں مزید تفصیل سے بحث کی گئی ہے۔ یہ نوٹ کرنے کے لیے نیچے دی گئی تصویر دیکھیں کہ متعدد expressions والی list کو code block سے کیسے define کیا جا سکتا ہے۔</p>
 <p><img alt="List بنانے کے لیے code block" src="../images/ch5-159.jpg" /></p>
 <h4 id="code-block-query">Code Block Query</h4>
-<p><strong>Code block</strong> shorthand پیچیدہ data structure سے اپنی مطلوبہ مخصوص items منتخب کرنے کے تیز اور آسان طریقے کے طور پر "[]" استعمال کرتا ہے۔ <strong>Code blocks</strong> پر <a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script.md">Code Block and DesignScript chapter</a> میں مزید تفصیل سے بحث کی گئی ہے۔ یہ نوٹ کرنے کے لیے نیچے دی گئی تصویر دیکھیں کہ متعدد data types والی list کو <strong>Code blocks</strong> سے کیسے query کیا جا سکتا ہے۔</p>
+<p><strong>Code block</strong> shorthand پیچیدہ data structure سے اپنی مطلوبہ مخصوص items منتخب کرنے کے تیز اور آسان طریقے کے طور پر "[]" استعمال کرتا ہے۔ <strong>Code blocks</strong> پر <a href="part6-coding-best-practices-ch11-12.html">Code Block and DesignScript chapter</a> میں مزید تفصیل سے بحث کی گئی ہے۔ یہ نوٹ کرنے کے لیے نیچے دی گئی تصویر دیکھیں کہ متعدد data types والی list کو <strong>Code blocks</strong> سے کیسے query کیا جا سکتا ہے۔</p>
 <p><img alt="Code block query" src="../images/ch5-160.jpg" /></p>
 <h2 id="data-query">مشق — Data کو Query کرنا اور داخل کرنا</h2>
 <blockquote>
@@ -2755,7 +2755,7 @@ $$</p>
 </li>
 </ol>
 </blockquote>
-<p>اس کے بعد، ہمیں فیصلہ کرنا ہے کہ ہم اس ڈیٹا کو تلاش کرنے کے لیے کون سی keys استعمال کریں گے۔ (Keys کے بارے میں معلومات اس حصے میں مل سکتی ہیں، <a href="https://primer2.dynamobim.org/5_essential_nodes_and_concepts/5-5_dictionaries-in-dynamo/1-what-is-a-dictionary.md">Dictionary کیا ہے؟</a>)۔</p>
+<p>اس کے بعد، ہمیں فیصلہ کرنا ہے کہ ہم اس ڈیٹا کو تلاش کرنے کے لیے کون سی keys استعمال کریں گے۔ (Keys کے بارے میں معلومات اس حصے میں مل سکتی ہیں، <a href="part2-core-skills-ch5-6.html">Dictionary کیا ہے؟</a>)۔</p>
 <p><img alt="Room number کو key کے طور پر استعمال کرنا" src="../images/ch5-309.jpg" /></p>
 <blockquote>
 <ol>
@@ -2860,7 +2860,7 @@ $$</p>
 <p><strong>Inputs:</strong> Input nodes custom node پر input ports بناتے ہیں۔ Input node کی syntax یہ ہے: <em>input_name : datatype = default_value(optional).</em></p>
 </li>
 <li>
-<p><strong>Outputs:</strong> Inputs کی طرح یہ custom node پر output ports بنائیں گے اور انہیں نام دیں گے۔ Input اور Output کی اقسام کا اشارہ دینے کے لیے اپنے Input اور Output ports پر <strong>Custom Comment</strong> شامل کرنے پر غور کریں۔ اس پر <a href="https://primer2.dynamobim.org/6_custom_nodes_and_packages/6-1_custom-nodes/2-creating.md">Creating Custom Nodes section</a> میں مزید تفصیل سے بات کی گئی ہے۔</p>
+<p><strong>Outputs:</strong> Inputs کی طرح یہ custom node پر output ports بنائیں گے اور انہیں نام دیں گے۔ Input اور Output کی اقسام کا اشارہ دینے کے لیے اپنے Input اور Output ports پر <strong>Custom Comment</strong> شامل کرنے پر غور کریں۔ اس پر <a href="part2-core-skills-ch5-6.html">Creating Custom Nodes section</a> میں مزید تفصیل سے بات کی گئی ہے۔</p>
 </li>
 </ol>
 </blockquote>
@@ -2880,7 +2880,7 @@ $$</p>
 <p>Example files کی مکمل فہرست Appendix میں مل سکتی ہے۔</p>
 </blockquote>
 
-<p>آئیے ایک ایسا graph بنا کر شروع کریں جسے ہم custom node میں nest کرنا چاہتے ہیں۔ اس مثال میں ہم UV coordinates استعمال کرتے ہوئے polygons کو base surface سے target surface پر map کرنے والا graph بنائیں گے۔ یہ UV mapping عمل ہم اکثر استعمال کرتے ہیں، اس لیے یہ custom node کے لیے اچھا امیدوار ہے۔ Surfaces اور UV space کے بارے میں مزید معلومات کے لیے <a href="https://primer2.dynamobim.org/5_essential_nodes_and_concepts/5-2_geometry-for-computational-design/5-surfaces.md">Surface</a> صفحے سے رجوع کریں۔ مکمل graph اوپر download کی گئی .zip فائل میں موجود <em>UVmapping_Custom-Node.dyn</em> ہے۔</p>
+<p>آئیے ایک ایسا graph بنا کر شروع کریں جسے ہم custom node میں nest کرنا چاہتے ہیں۔ اس مثال میں ہم UV coordinates استعمال کرتے ہوئے polygons کو base surface سے target surface پر map کرنے والا graph بنائیں گے۔ یہ UV mapping عمل ہم اکثر استعمال کرتے ہیں، اس لیے یہ custom node کے لیے اچھا امیدوار ہے۔ Surfaces اور UV space کے بارے میں مزید معلومات کے لیے <a href="part2-core-skills-ch5-6.html">Surface</a> صفحے سے رجوع کریں۔ مکمل graph اوپر download کی گئی .zip فائل میں موجود <em>UVmapping_Custom-Node.dyn</em> ہے۔</p>
 <p><img alt="Rectangles کا grid بنانے والا graph" src="../images/ch6-10.jpg" /></p>
 <blockquote>
 <ol>
@@ -3162,7 +3162,7 @@ $$</p>
 <p><img alt="Mesh Toolkit سے بنایا گیا Stanford Bunny mesh" src="../images/ch6-45.jpg" /></p>
 <p>Dynamo Mesh Toolkit Autodesk کی جاری mesh research کا حصہ ہے، اور اسی بنا پر آنے والے برسوں میں بڑھتا رہے گا۔ توقع رکھیں کہ toolkit پر اکثر نئے methods ظاہر ہوں گے، اور تبصروں، bugs اور نئی features کی تجاویز کے ساتھ Dynamo team سے رابطہ کرنے میں ہچکچاہٹ محسوس نہ کریں۔</p>
 <h4 id="meshes-solids-meshes-vs-solids">Meshes بمقابلہ Solids (Meshes vs. Solids)</h4>
-<p>نیچے دی گئی مشق Mesh Toolkit کا استعمال کرتے ہوئے کچھ بنیادی mesh operations کا مظاہرہ کرتی ہے۔ اس مشق میں ہم ایک mesh کو planes کے سلسلے سے intersect کرتے ہیں، جو solids استعمال کرنے پر حسابی طور پر مہنگا ہو سکتا ہے۔ Solid کے برعکس، mesh کی ایک مقررہ "resolution" ہوتی ہے اور یہ ریاضیاتی طور پر متعین نہیں ہوتا، بلکہ topologically متعین ہوتا ہے، ہم اس resolution کو زیرِ نظر کام کی بنیاد پر متعین کر سکتے ہیں۔ Mesh سے solid کے تعلقات کی مزید تفصیلات کے لیے آپ اس primer کے <a href="https://primer2.dynamobim.org/5_essential_nodes_and_concepts/5-2_geometry-for-computational-design.md">Geometry For Computation Design</a> باب کا حوالہ دے سکتے ہیں۔ Mesh Toolkit کے زیادہ جامع جائزے کے لیے آپ <a href="https://github.com/DynamoDS/Dynamo/wiki/Dynamo-Mesh-Toolkit">Dynamo Wiki page</a> کا حوالہ دے سکتے ہیں۔ آئیے نیچے دی گئی مشق میں package میں کودتے ہیں۔</p>
+<p>نیچے دی گئی مشق Mesh Toolkit کا استعمال کرتے ہوئے کچھ بنیادی mesh operations کا مظاہرہ کرتی ہے۔ اس مشق میں ہم ایک mesh کو planes کے سلسلے سے intersect کرتے ہیں، جو solids استعمال کرنے پر حسابی طور پر مہنگا ہو سکتا ہے۔ Solid کے برعکس، mesh کی ایک مقررہ "resolution" ہوتی ہے اور یہ ریاضیاتی طور پر متعین نہیں ہوتا، بلکہ topologically متعین ہوتا ہے، ہم اس resolution کو زیرِ نظر کام کی بنیاد پر متعین کر سکتے ہیں۔ Mesh سے solid کے تعلقات کی مزید تفصیلات کے لیے آپ اس primer کے <a href="part2-core-skills-ch5-6.html">Geometry For Computation Design</a> باب کا حوالہ دے سکتے ہیں۔ Mesh Toolkit کے زیادہ جامع جائزے کے لیے آپ <a href="https://github.com/DynamoDS/Dynamo/wiki/Dynamo-Mesh-Toolkit">Dynamo Wiki page</a> کا حوالہ دے سکتے ہیں۔ آئیے نیچے دی گئی مشق میں package میں کودتے ہیں۔</p>
 <h4 id="mesh-toolkit-install-mesh-toolkit">Mesh Toolkit انسٹال کرنا (Install Mesh Toolkit)</h4>
 <p>Dynamo میں اوپر والی menu bar میں Packages &gt; Package Manager... پر جائیں۔ Search field میں MeshToolkit لکھیں، سب ایک ہی لفظ میں۔ ڈاؤن لوڈ شروع کرنے کے لیے Install پر کلک کریں اور confirmations قبول کریں۔ بس اتنا ہی آسان ہے!</p>
 <p><img alt="Package Manager میں MeshToolkit انسٹال کرنا" src="../images/ch6-46.png" /></p>
@@ -3248,7 +3248,7 @@ $$</p>
 </blockquote>
 <p>Dynamo آپ کے ذاتی استعمال کے لیے یا Dynamo community کے ساتھ شیئر کرنے کے لیے package بنانے کے مختلف طریقے فراہم کرتا ہے۔ نیچے دی گئی case study میں ہم موجودہ package کو کھول کر (deconstruct کر کے) دیکھیں گے کہ package کیسے قائم کیا جاتا ہے۔ یہ case study پچھلے باب کے اسباق پر مبنی ہے، اور UV coordinates کے ذریعے geometry کو ایک Dynamo surface سے دوسری surface پر map کرنے کے لیے custom nodes کا مجموعہ فراہم کرتی ہے۔</p>
 <h4 id="maptosurface-package">MapToSurface Package</h4>
-<p>ہم ایک نمونہ package کے ساتھ کام کرنے جا رہے ہیں جو points کی ایک surface سے دوسری surface تک UV mapping کا مظاہرہ کرتا ہے۔ ہم اس tool کی بنیادیں اس primer کے <a href="https://primer2.dynamobim.org/6_custom_nodes_and_packages/6-1_custom-nodes/2-creating.md">Creating a Custom Node</a> حصے میں پہلے ہی بنا چکے ہیں۔ نیچے دی گئی files دکھاتی ہیں کہ ہم UV Mapping کے تصور کو کیسے لے کر شائع کرنے کے قابل library کے لیے tools کا مجموعہ تیار کر سکتے ہیں۔</p>
+<p>ہم ایک نمونہ package کے ساتھ کام کرنے جا رہے ہیں جو points کی ایک surface سے دوسری surface تک UV mapping کا مظاہرہ کرتا ہے۔ ہم اس tool کی بنیادیں اس primer کے <a href="part2-core-skills-ch5-6.html">Creating a Custom Node</a> حصے میں پہلے ہی بنا چکے ہیں۔ نیچے دی گئی files دکھاتی ہیں کہ ہم UV Mapping کے تصور کو کیسے لے کر شائع کرنے کے قابل library کے لیے tools کا مجموعہ تیار کر سکتے ہیں۔</p>
 <p>اس تصویر میں ہم UV coordinates استعمال کرتے ہوئے ایک point کو ایک surface سے دوسری surface پر map کرتے ہیں۔ Package اسی تصور پر مبنی ہے، لیکن زیادہ پیچیدہ geometry کے ساتھ۔</p>
 <p><img alt="UV coordinates سے point کو ایک surface سے دوسری surface پر map کرنا" src="../images/ch6-53.jpg" /></p>
 <h4 id="package-installing-the-package">Package انسٹال کرنا (Installing the Package)</h4>
@@ -3283,7 +3283,7 @@ $$</p>
 <p><img alt="MapToSurface کے لیے Show Root Directory کا option" src="../images/ch6-62.png" /></p>
 <p>اس کے بعد <em>"extra"</em> folder کھولیں، جس میں package کی وہ تمام files ہوتی ہیں جو custom nodes نہیں ہیں۔ یہی وہ جگہ ہے جہاں Dynamo packages کے لیے examples files (اگر موجود ہوں) محفوظ کی جاتی ہیں۔ نیچے دیے گئے screenshots ہر example file میں دکھائے گئے تصورات پر گفتگو کرتے ہیں۔</p>
 <h5 id="01-panelingwithpolygons"><strong>01-PanelingWithPolygons</strong></h5>
-<p>یہ example file دکھاتی ہے کہ rectangles کے grid کی بنیاد پر surface کو panelize کرنے کے لیے <em>"PointsToSurface"</em> کیسے استعمال کیا جا سکتا ہے۔ یہ مانوس لگنا چاہیے، کیونکہ ہم نے <a href="https://primer2.dynamobim.org/6_custom_nodes_and_packages/6-1_custom-nodes/2-creating.md">پچھلے باب</a> میں اسی جیسا workflow دکھایا تھا۔</p>
+<p>یہ example file دکھاتی ہے کہ rectangles کے grid کی بنیاد پر surface کو panelize کرنے کے لیے <em>"PointsToSurface"</em> کیسے استعمال کیا جا سکتا ہے۔ یہ مانوس لگنا چاہیے، کیونکہ ہم نے <a href="part2-core-skills-ch5-6.html">پچھلے باب</a> میں اسی جیسا workflow دکھایا تھا۔</p>
 <p><img alt="01-PanelingWithPolygons example file" src="../images/ch6-63.jpg" /></p>
 <h5 id="02-panelingwithpolygons-ii"><strong>02-PanelingWithPolygons-II</strong></h5>
 <p>اسی جیسا workflow استعمال کرتے ہوئے، یہ مشقی file circles (یا circles کی نمائندگی کرنے والے polygons) کو ایک surface سے دوسری surface پر map کرنے کی ترتیب دکھاتی ہے۔ یہ <em>"PolygonsToSurface"</em> node استعمال کرتی ہے۔</p>
@@ -3336,7 +3336,7 @@ $$</p>
 <p><em>Publish a Package</em> tab میں، ونڈو کی بائیں جانب متعلقہ fields پُر کریں۔</p>
 <p><img alt="Package کی تفصیلات پُر کرنا" src="../images/ch6-74.png" /></p>
 <blockquote>
-<p><strong>معلومات:</strong> اگر graph Dynamo Home پر ظاہر ہوگا تو شائع کرنے سے پہلے graph thumbnail منسلک کریں۔ دیکھیں <a href="https://primer2.dynamobim.org/3_user_interface/3-graph-thumbnails.md">Graph Thumbnails for Dynamo Home</a>۔</p>
+<p><strong>معلومات:</strong> اگر graph Dynamo Home پر ظاہر ہوگا تو شائع کرنے سے پہلے graph thumbnail منسلک کریں۔ دیکھیں <a href="part1-foundations-ch1-4.html">Graph Thumbnails for Dynamo Home</a>۔</p>
 </blockquote>
 <p>اگلا مرحلہ، ہم package فائلیں شامل کریں گے۔ آپ فائلیں ایک ایک کر کے شامل کر سکتے ہیں یا Add Folder (1) منتخب کر کے پورے folders شامل کر سکتے ہیں۔ جو فائلیں .dyf فائلیں نہیں ہیں، انہیں شامل کرنے کے لیے یقینی بنائیں کہ browser ونڈو میں اپنی فائل کی قسم کو <strong>"All Files(</strong><em>.</em><strong>)"</strong> میں تبدیل کر دیں۔ نوٹ کریں کہ ہم ہر فائل، custom node (.dyf) ہو یا مثال فائل (.dyn)، بلا امتیاز شامل کریں گے۔ جب ہم package شائع کریں گے تو Dynamo ان اشیاء کی درجہ بندی کر دے گا۔</p>
 <p><img alt="MapToSurface folder کے مشمولات شامل کرنا" src="../images/ch6-75.png" /></p>
@@ -3402,7 +3402,7 @@ $$</p>
 <p>Zero-Touch کے ساتھ، آپ دراصل ایک ایسی library بھی درآمد کر سکتے ہیں جو لازمی طور پر Dynamo کے لیے تیار نہ کی گئی ہو، اور nodes کا ایک نیا مجموعہ (suite) بنا سکتے ہیں۔ موجودہ Zero-Touch فعالیت Dynamo Project کی cross-platform سوچ کو ظاہر کرتی ہے۔</p>
 <p>یہ حصہ دکھاتا ہے کہ کسی third party library کو درآمد کرنے کے لیے Zero-Touch کیسے استعمال کیا جائے۔ اپنی Zero-Touch Library تیار کرنے کے بارے میں معلومات کے لیے <a href="https://github.com/DynamoDS/Dynamo/wiki/Zero-Touch-Plugin-Development">Dynamo wiki page</a> دیکھیں۔</p>
 <h3 id="zero-touch-packages">Zero-Touch Packages</h3>
-<p>Zero-touch packages صارف کے تعریف کردہ (user-defined) custom nodes کی اچھی تکمیل کرتے ہیں۔ چند packages جو C# libraries استعمال کرتے ہیں، نیچے دی گئی جدول میں درج ہیں۔ Packages کے بارے میں مزید تفصیلی معلومات کے لیے Appendix میں <a href="https://primer2.dynamobim.org/a_appendix/a-3_packages.md">Packages section</a> دیکھیں۔</p>
+<p>Zero-touch packages صارف کے تعریف کردہ (user-defined) custom nodes کی اچھی تکمیل کرتے ہیں۔ چند packages جو C# libraries استعمال کرتے ہیں، نیچے دی گئی جدول میں درج ہیں۔ Packages کے بارے میں مزید تفصیلی معلومات کے لیے Appendix میں <a href="part8-developer-ai-appendix-ch14-15.html">Packages section</a> دیکھیں۔</p>
 <table>
 <thead>
 <tr>

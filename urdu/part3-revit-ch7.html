@@ -97,7 +97,7 @@ table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%} td,
 <h3 id="nodes-freeze-freezing-nodes">Nodes کو Freeze کرنا (Freezing Nodes)</h3>
 <p>چونکہ Revit ایک ایسا platform ہے جو مضبوط project management فراہم کرتا ہے، اس لیے Dynamo میں parametric operations پیچیدہ ہو سکتی ہیں اور ان کا حساب لگانے میں وقت لگ سکتا ہے۔ اگر Dynamo کو nodes کا حساب لگانے میں زیادہ وقت لگ رہا ہو تو آپ اپنے graph کو تیار کرتے ہوئے Revit operations کے execution کو عارضی طور پر روکنے کے لیے "freeze" node کی functionality استعمال کرنا چاہیں گے۔</p>
 <blockquote>
-<p><strong>معلومات:</strong> آپ nodes کو freeze کرنے کے بارے میں مزید <a href="https://primer2.dynamobim.org/4_nodes_and_wires.md">Nodes and Wires</a> section میں پڑھ سکتے ہیں۔</p>
+<p><strong>معلومات:</strong> آپ nodes کو freeze کرنے کے بارے میں مزید <a href="part1-foundations-ch1-4.html">Nodes and Wires</a> section میں پڑھ سکتے ہیں۔</p>
 </blockquote>
 <h3 id="community-dynamo-blog">Community اور Dynamo Blog</h3>
 <p>چونکہ Dynamo اصل میں AEC کے لیے تیار کیا گیا تھا، اس لیے اس کی بڑی اور بڑھتی ہوئی community، صنعت کے ماہرین سے سیکھنے اور ان سے جڑنے کا ایک عمدہ ذریعہ ہے۔ Dynamo کی community معماروں (architects)، engineers، programmers اور designers پر مشتمل ہے، جن سب کو بانٹنے اور بنانے کا شوق ہے۔</p>
@@ -218,7 +218,7 @@ table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%} td,
 <li>ہم ان پانچوں elements کو Dynamo geometry میں بھی تبدیل کر سکتے ہیں۔</li>
 </ol>
 </blockquote>
-<p>اگر ہمارے پاس 500 beams ہوں تو کیا ہوگا؟ ان تمام elements کو Dynamo geometry میں تبدیل کرنا واقعی بہت سست ہوگا۔ اگر Dynamo کو nodes کا حساب لگانے میں زیادہ وقت لگ رہا ہو تو آپ اپنے graph کو تیار کرتے ہوئے Revit operations کے execution کو عارضی طور پر روکنے کے لیے "freeze" node کی functionality استعمال کرنا چاہیں گے۔ Nodes کو freeze کرنے کے بارے میں مزید معلومات کے لیے، solids chapter میں "<a href="https://primer2.dynamobim.org/5_essential_nodes_and_concepts/5-2_geometry-for-computational-design/6-solids.md#freezing">Freezing</a>" section دیکھیں۔</p>
+<p>اگر ہمارے پاس 500 beams ہوں تو کیا ہوگا؟ ان تمام elements کو Dynamo geometry میں تبدیل کرنا واقعی بہت سست ہوگا۔ اگر Dynamo کو nodes کا حساب لگانے میں زیادہ وقت لگ رہا ہو تو آپ اپنے graph کو تیار کرتے ہوئے Revit operations کے execution کو عارضی طور پر روکنے کے لیے "freeze" node کی functionality استعمال کرنا چاہیں گے۔ Nodes کو freeze کرنے کے بارے میں مزید معلومات کے لیے، solids chapter میں "<a href="part2-core-skills-ch5-6.html">Freezing</a>" section دیکھیں۔</p>
 <p>بہر حال، اگر ہم 500 beams import کریں تو کیا مطلوبہ parametric operation انجام دینے کے لیے ہمیں تمام surfaces کی ضرورت ہے؟ یا ہم beams سے بنیادی معلومات حاصل کر کے fundamental geometry کے ساتھ generative tasks انجام دے سکتے ہیں؟ یہ ایک ایسا سوال ہے جسے ہم اس باب میں آگے بڑھتے ہوئے ذہن میں رکھیں گے۔ مثال کے طور پر، آئیے اس کے بعد truss system کا جائزہ لیتے ہیں۔</p>
 <h3 id="trusses-selecting-trusses">Trusses منتخب کرنا (Selecting Trusses)</h3>
 <p>Nodes کے اسی graph کو استعمال کرتے ہوئے، beam element کے بجائے truss element منتخب کریں۔ ایسا کرنے سے پہلے، پچھلے مرحلے سے <strong>Element.Geometry</strong> کو delete کر دیں۔</p>
@@ -261,7 +261,7 @@ table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%} td,
 </blockquote>
 <p>Revit میں پیرامیٹرز کے مختصر جائزے کے طور پر، ہم یاد کرتے ہیں کہ type پیرامیٹرز اور instance پیرامیٹرز ہوتے ہیں۔ دونوں کو Dynamo سے ترمیم کیا جا سکتا ہے، لیکن نیچے دی گئی مشق میں ہم instance پیرامیٹرز کے ساتھ کام کریں گے۔</p>
 <blockquote>
-<p><strong>نوٹ (info):</strong> جیسے جیسے آپ پیرامیٹرز ترمیم کرنے کے وسیع اطلاق کو دریافت کریں گے، آپ Dynamo کے ساتھ Revit میں بڑی مقدار میں عناصر ترمیم کرنا چاہیں گے۔ یہ ایک <em>حسابی طور پر مہنگا (computationally expensive)</em> عمل ہو سکتا ہے، جس کا مطلب ہے کہ یہ سست ہو سکتا ہے۔ اگر آپ بڑی تعداد میں عناصر ترمیم کر رہے ہیں تو آپ "freeze" نوڈ کی فعالیت استعمال کرنا چاہیں گے تاکہ اپنے گراف (graph) کی تیاری کے دوران Revit آپریشنز کی تکمیل کو روک سکیں۔ نوڈز کو فریز (freeze) کرنے کے بارے میں مزید معلومات کے لیے، سولڈز (solids) باب کے "<a href="https://primer2.dynamobim.org/5_essential_nodes_and_concepts/5-2_geometry-for-computational-design/6-solids.md#freezing">Freezing</a>" سیکشن کو دیکھیں۔</p>
+<p><strong>نوٹ (info):</strong> جیسے جیسے آپ پیرامیٹرز ترمیم کرنے کے وسیع اطلاق کو دریافت کریں گے، آپ Dynamo کے ساتھ Revit میں بڑی مقدار میں عناصر ترمیم کرنا چاہیں گے۔ یہ ایک <em>حسابی طور پر مہنگا (computationally expensive)</em> عمل ہو سکتا ہے، جس کا مطلب ہے کہ یہ سست ہو سکتا ہے۔ اگر آپ بڑی تعداد میں عناصر ترمیم کر رہے ہیں تو آپ "freeze" نوڈ کی فعالیت استعمال کرنا چاہیں گے تاکہ اپنے گراف (graph) کی تیاری کے دوران Revit آپریشنز کی تکمیل کو روک سکیں۔ نوڈز کو فریز (freeze) کرنے کے بارے میں مزید معلومات کے لیے، سولڈز (solids) باب کے "<a href="part2-core-skills-ch5-6.html">Freezing</a>" سیکشن کو دیکھیں۔</p>
 </blockquote>
 <h3 id="units">اکائیاں (Units)</h3>
 <p>ورژن 0.8 سے، Dynamo بنیادی طور پر بغیر اکائی (unitless) ہے۔ اس سے Dynamo ایک تجریدی بصری پروگرامنگ ماحول (abstract visual programming environment) رہ سکتا ہے۔ Dynamo کے وہ نوڈز جو Revit کی پیمائشوں (dimensions) کے ساتھ تعامل کرتے ہیں، Revit پروجیکٹ کی اکائیوں کا حوالہ دیں گے۔ مثال کے طور پر، اگر آپ Dynamo سے Revit میں لمبائی کا پیرامیٹر مقرر کر رہے ہیں تو قدر کے لیے Dynamo میں عدد Revit پروجیکٹ کی طے شدہ اکائیوں (default units) کے مطابق ہوگا۔ نیچے دی گئی مشق میٹرز (meters) میں کام کرتی ہے۔</p>
@@ -526,7 +526,7 @@ table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%} td,
 <blockquote>
 <ol>
 <li>
-<p>نمونہ گراف میں زوم آؤٹ (zooming out) کر کے دائیں طرف پین (panning) کرتے ہوئے، ہم نوڈز کا ایک بڑا گروپ دیکھتے ہیں — یہ جیومیٹرک آپریشنز ہیں جو Dynamo پری ویو میں نظر آنے والے ٹریلس چھت کے ڈھانچے (trellis roof structure) کو پیدا کرتے ہیں۔ یہ نوڈز <em>Node to Code</em> فعالیت استعمال کر کے پیدا کیے جا رہے ہیں جیسا کہ پرائمر کے <a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script/2-design-script-syntax.md">code block سیکشن</a> میں بحث کی گئی ہے۔</p>
+<p>نمونہ گراف میں زوم آؤٹ (zooming out) کر کے دائیں طرف پین (panning) کرتے ہوئے، ہم نوڈز کا ایک بڑا گروپ دیکھتے ہیں — یہ جیومیٹرک آپریشنز ہیں جو Dynamo پری ویو میں نظر آنے والے ٹریلس چھت کے ڈھانچے (trellis roof structure) کو پیدا کرتے ہیں۔ یہ نوڈز <em>Node to Code</em> فعالیت استعمال کر کے پیدا کیے جا رہے ہیں جیسا کہ پرائمر کے <a href="part6-coding-best-practices-ch11-12.html">code block سیکشن</a> میں بحث کی گئی ہے۔</p>
 </li>
 <li>
 <p>ڈھانچہ تین اہم پیرامیٹرز سے چلتا ہے — Diagonal Shift، Camber، اور Radius۔</p>

@@ -76,9 +76,9 @@
 <p>ماخذ: https://primer2.dynamobim.org/8_coding_in_dynamo.md</p>
 <p>Dynamo، AEC دنیا کے لیے coding شروع کرنے کا ایک بہترین دروازہ ہے۔ آپ اپنی coding journey شروع کرنے کے لیے ان sections میں دلچسپی رکھ سکتے ہیں:</p>
 <ul>
-<li><a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script.md">Code Blocks and DesignScript</a></li>
-<li><a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-2_geometry-with-design-script.md">Geometry with DesignScript</a></li>
-<li><a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-3_python.md">Python</a></li>
+<li><a href="part6-coding-best-practices-ch11-12.html">Code Blocks and DesignScript</a></li>
+<li><a href="part6-coding-best-practices-ch11-12.html">Geometry with DesignScript</a></li>
+<li><a href="part6-coding-best-practices-ch11-12.html">Python</a></li>
 </ul>
 <p><img alt="Dynamo میں Coding" src="../images/ch11-001.png" /></p>
 <h2><a id="sec-3"></a>Code Blocks اور DesignScript (Code Blocks and DesignScript)</h2>
@@ -89,7 +89,7 @@
 <p>ماخذ: https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script/1-what-is-a-code-block.md</p>
 <p>Code blocks، DesignScript کی گہرائی میں جھانکنے والی کھڑکی ہیں — وہ programming language جو Dynamo کے قلب میں ہے۔ Exploratory design workflows کی مدد کے لیے ازسرِنو بنائی گئی DesignScript ایک readable اور concise language ہے جو code کے چھوٹے چھوٹے ٹکڑوں پر فوری feedback بھی دیتی ہے اور بڑے اور پیچیدہ interactions تک scale بھی ہوتی ہے۔ DesignScript اس engine کی ریڑھ کی ہڈی بھی ہے جو Dynamo کے زیادہ تر پہلوؤں کو "under the hood" چلاتا ہے۔ چونکہ Dynamo nodes اور interactions میں پائی جانے والی تقریباً تمام functionality کا scripting language کے ساتھ one-to-one تعلق ہے، اس لیے node-based interactions اور scripting کے درمیان روانی سے آنے جانے کے منفرد مواقع موجود ہیں۔</p>
 <p><img alt="Code Block" src="../images/ch11-003.jpg" /></p>
-<p>Beginners کے لیے، nodes کو خودکار طور پر text syntax میں تبدیل کیا جا سکتا ہے تاکہ DesignScript سیکھنے میں مدد ملے یا graphs کے بڑے sections کا size کم کیا جا سکے۔ یہ "Node to Code" نامی process سے ہوتا ہے، جس کی تفصیل <a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script/2-design-script-syntax.md">DesignScript Syntax section</a> میں دی گئی ہے۔ زیادہ تجربہ کار صارفین Code Blocks استعمال کر کے موجودہ functionality اور user-authored relationships کے customized mashups کئی standard coding paradigms کے ذریعے بنا سکتے ہیں۔ Beginner اور advanced user کے درمیان، shortcuts اور code snippets کی بہت بڑی تعداد موجود ہے جو آپ کے designs کو تیز کر دے گی۔ اگرچہ 'code block' کی اصطلاح non-programmers کو کچھ خوفزدہ کر سکتی ہے، لیکن یہ استعمال میں آسان بھی ہے اور robust بھی۔ ایک beginner کم سے کم coding کے ساتھ code block مؤثر طریقے سے استعمال کر سکتا ہے، اور ایک advanced user scripted definitions define کر کے انہیں Dynamo definition میں کہیں اور recall کر سکتا ہے۔</p>
+<p>Beginners کے لیے، nodes کو خودکار طور پر text syntax میں تبدیل کیا جا سکتا ہے تاکہ DesignScript سیکھنے میں مدد ملے یا graphs کے بڑے sections کا size کم کیا جا سکے۔ یہ "Node to Code" نامی process سے ہوتا ہے، جس کی تفصیل <a href="part6-coding-best-practices-ch11-12.html">DesignScript Syntax section</a> میں دی گئی ہے۔ زیادہ تجربہ کار صارفین Code Blocks استعمال کر کے موجودہ functionality اور user-authored relationships کے customized mashups کئی standard coding paradigms کے ذریعے بنا سکتے ہیں۔ Beginner اور advanced user کے درمیان، shortcuts اور code snippets کی بہت بڑی تعداد موجود ہے جو آپ کے designs کو تیز کر دے گی۔ اگرچہ 'code block' کی اصطلاح non-programmers کو کچھ خوفزدہ کر سکتی ہے، لیکن یہ استعمال میں آسان بھی ہے اور robust بھی۔ ایک beginner کم سے کم coding کے ساتھ code block مؤثر طریقے سے استعمال کر سکتا ہے، اور ایک advanced user scripted definitions define کر کے انہیں Dynamo definition میں کہیں اور recall کر سکتا ہے۔</p>
 <h4>Code Block: ایک مختصر جائزہ (Code Block: A Brief Overview)</h4>
 <p>مختصراً، code blocks ایک visual-scripting environment کے اندر text-scripting interface ہیں۔ انہیں numbers، strings، formulas اور دیگر data types کے طور پر استعمال کیا جا سکتا ہے۔ Code block، Dynamo کے لیے ڈیزائن کیا گیا ہے، اس لیے code block میں arbitrary variables define کیے جا سکتے ہیں، اور وہ variables خودکار طور پر node کے inputs میں شامل ہو جاتے ہیں:</p>
 <p>Code blocks کے ساتھ، صارف کو یہ آزادی ہے کہ وہ inputs کیسے specify کرے۔ یہاں coordinates <em>(10, 5, 0)</em> کے ساتھ ایک basic point بنانے کے کئی مختلف طریقے ہیں:</p>
@@ -1418,7 +1418,7 @@ OUT = out_points
 <p><img alt="Python logo" src="../images/ch11-113.jpg" /></p>
 <h3>Python Nodes</h3>
 <p>ماخذ: https://primer2.dynamobim.org/8_coding_in_dynamo/8-3_python/1-python.md</p>
-<p>آپ Dynamo کے visual programming environment میں textual programming کیوں استعمال کریں گے؟ <a href="https://primer2.dynamobim.org/a_appendix/a-1_visual-programming-and-dynamo.md">Visual programming</a> کے بہت سے فوائد ہیں۔ یہ آپ کو intuitive visual interface میں خاص syntax سیکھے بغیر programs بنانے کی اجازت دیتا ہے۔ تاہم، visual program بے ترتیب (cluttered) ہو سکتا ہے، اور بعض اوقات functionality میں کم پڑ سکتا ہے۔ مثال کے طور پر، Python conditional statements (if/then) اور looping لکھنے کے لیے کہیں زیادہ قابلِ حصول methods پیش کرتی ہے۔ Python ایک طاقتور tool ہے جو Dynamo کی صلاحیتوں کو بڑھا سکتی ہے اور آپ کو بہت سے nodes کو code کی چند concise lines سے بدلنے کی اجازت دے سکتی ہے۔</p>
+<p>آپ Dynamo کے visual programming environment میں textual programming کیوں استعمال کریں گے؟ <a href="part8-developer-ai-appendix-ch14-15.html">Visual programming</a> کے بہت سے فوائد ہیں۔ یہ آپ کو intuitive visual interface میں خاص syntax سیکھے بغیر programs بنانے کی اجازت دیتا ہے۔ تاہم، visual program بے ترتیب (cluttered) ہو سکتا ہے، اور بعض اوقات functionality میں کم پڑ سکتا ہے۔ مثال کے طور پر، Python conditional statements (if/then) اور looping لکھنے کے لیے کہیں زیادہ قابلِ حصول methods پیش کرتی ہے۔ Python ایک طاقتور tool ہے جو Dynamo کی صلاحیتوں کو بڑھا سکتی ہے اور آپ کو بہت سے nodes کو code کی چند concise lines سے بدلنے کی اجازت دے سکتی ہے۔</p>
 <p><strong>Visual Program:</strong></p>
 <p><img alt="Python node — visual بمقابلہ textual programming" src="../images/ch11-114.jpg" /></p>
 <p><strong>Textual Program:</strong></p>
@@ -1446,7 +1446,7 @@ OUT = solids
 <p><img alt="Python node — Python node 01" src="../images/ch11-115.png" /></p>
 <p>Node پر double clicking سے python script editor کھلتا ہے (آپ node پر right click کر کے <em>Edit...</em> بھی منتخب کر سکتے ہیں)۔ آپ اوپر کچھ boilerplate text دیکھیں گے، جس کا مقصد آپ کو ان libraries کا حوالہ دینے میں مدد کرنا ہے جن کی آپ کو ضرورت ہوگی۔ Inputs، IN array میں store ہوتے ہیں۔ Values کو OUT variable میں assign کر کے Dynamo کو واپس کیا جاتا ہے۔</p>
 <p><img alt="Python node — Python node 02" src="../images/ch11-116.png" /></p>
-<p>Autodesk.DesignScript.Geometry library آپ کو Code Blocks جیسی dot notation استعمال کرنے کی اجازت دیتی ہے۔ Dynamo syntax کے بارے میں مزید معلومات کے لیے، <a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script/2-design-script-syntax.md">DesignScript Syntax</a> کے ساتھ ساتھ <a href="https://dynamobim.org/wp-content/links/DesignScriptGuide.pdf">DesignScript Guide</a> دیکھیں (یہ PDF doc download کرنے کے لیے، براہ کرم link پر right-click کریں اور "Save link as..." منتخب کریں)۔ 'Point' جیسی geometry type، type کرنے سے points بنانے اور query کرنے کے methods کی فہرست سامنے آئے گی۔</p>
+<p>Autodesk.DesignScript.Geometry library آپ کو Code Blocks جیسی dot notation استعمال کرنے کی اجازت دیتی ہے۔ Dynamo syntax کے بارے میں مزید معلومات کے لیے، <a href="part6-coding-best-practices-ch11-12.html">DesignScript Syntax</a> کے ساتھ ساتھ <a href="https://dynamobim.org/wp-content/links/DesignScriptGuide.pdf">DesignScript Guide</a> دیکھیں (یہ PDF doc download کرنے کے لیے، براہ کرم link پر right-click کریں اور "Save link as..." منتخب کریں)۔ 'Point' جیسی geometry type، type کرنے سے points بنانے اور query کرنے کے methods کی فہرست سامنے آئے گی۔</p>
 <p><img alt="Python node — Python node 03" src="../images/ch11-117.png" /></p>
 <blockquote>
 <p>Methods میں <em>ByCoordinates</em> جیسے constructors، <em>Add</em> جیسے actions، اور <em>X</em>، <em>Y</em> اور <em>Z</em> coordinates جیسی queries شامل ہیں۔</p>
@@ -2356,7 +2356,7 @@ returns [1, [2]];
 <li>Code Block میں لکھا گیا Design Script</li>
 <li>Nodes میں مساوی program</li>
 </ol>
-<p>Code Block استعمال کرنے کے طریقے کے لیے <a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script/1-what-is-a-code-block.md">What's a Code Block</a> ملاحظہ کریں۔</p>
+<p>Code Block استعمال کرنے کے طریقے کے لیے <a href="part6-coding-best-practices-ch11-12.html">What's a Code Block</a> ملاحظہ کریں۔</p>
 </blockquote>
 <h4>Node to Code کے ساتھ سمیٹیں (Condense with Node to Code)</h4>
 <ul>
@@ -2378,7 +2378,7 @@ returns [1, [2]];
 <li>موجودہ program</li>
 <li>Node to Code سے بنایا گیا Code Block</li>
 </ol>
-<p>Node to Code استعمال کرنے کے طریقے کے لیے <a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script/2-design-script-syntax.md">Design Script Syntax</a> ملاحظہ کریں۔</p>
+<p>Node to Code استعمال کرنے کے طریقے کے لیے <a href="part6-coding-best-practices-ch11-12.html">Design Script Syntax</a> ملاحظہ کریں۔</p>
 </blockquote>
 <h4>List@Level کے ساتھ لچکدار انداز میں data تک رسائی حاصل کریں (Access data flexibly with List@Level)</h4>
 <ul>
@@ -2408,7 +2408,7 @@ returns [1, [2]];
 <li>غیر منظم graph</li>
 <li>Align کیا گیا graph</li>
 </ol>
-<p>Node Alignment استعمال کرنے کے طریقے کے لیے <a href="https://primer2.dynamobim.org/9_best_practices/4-managing-your-program.md">Managing Your Program</a> ملاحظہ کریں۔</p>
+<p>Node Alignment استعمال کرنے کے طریقے کے لیے <a href="part6-coding-best-practices-ch11-12.html">Managing Your Program</a> ملاحظہ کریں۔</p>
 </blockquote>
 <h4>نام تبدیل کر کے وضاحتی labeling (Descriptive labeling by renaming)</h4>
 <ul>
@@ -2438,7 +2438,7 @@ returns [1, [2]];
 <p>Note شامل کرنے کے طریقے کے لیے <a href="http://primer.dynamobim.org/en/03_Anatomy-of-a-Dynamo-Definition/3-4_best_practices.html">Managing Your Program</a> ملاحظہ کریں۔</p>
 </blockquote>
 <h3>مسلسل جانچیں (Flex Continuously)</h3>
-<p>اپنا visual-script بناتے وقت یہ تصدیق کرنا اہم ہے کہ جو واپس آ رہا ہے وہی ہے جس کی آپ کو توقع تھی۔ تمام خرابیاں یا مسائل program کو فوراً ناکام نہیں کریں گے، خاص طور پر null یا zero values جو آگے کہیں دور اثر ڈال سکتی ہیں۔ اس حکمتِ عملی پر text-scripting کے تناظر میں <a href="https://primer2.dynamobim.org/9_best_practices/2-scripting-strategies.md">Scripting Strategies</a> میں بھی بحث کی گئی ہے۔ درج ذیل عمل یہ یقینی بنانے میں مدد دے گا کہ آپ کو وہی مل رہا ہے جس کی آپ کو توقع تھی۔</p>
+<p>اپنا visual-script بناتے وقت یہ تصدیق کرنا اہم ہے کہ جو واپس آ رہا ہے وہی ہے جس کی آپ کو توقع تھی۔ تمام خرابیاں یا مسائل program کو فوراً ناکام نہیں کریں گے، خاص طور پر null یا zero values جو آگے کہیں دور اثر ڈال سکتی ہیں۔ اس حکمتِ عملی پر text-scripting کے تناظر میں <a href="part6-coding-best-practices-ch11-12.html">Scripting Strategies</a> میں بھی بحث کی گئی ہے۔ درج ذیل عمل یہ یقینی بنانے میں مدد دے گا کہ آپ کو وہی مل رہا ہے جس کی آپ کو توقع تھی۔</p>
 <h4>Watch اور Preview Bubbles کے ساتھ data کی نگرانی کریں (Monitor data with Watch and Preview Bubbles)</h4>
 <ul>
 <li>Program بناتے وقت Watch یا Preview Bubbles استعمال کریں تاکہ <strong>تصدیق ہو سکے کہ اہم outputs وہی واپس کر رہے ہیں جس کی آپ کو توقع تھی</strong></li>
@@ -2450,7 +2450,7 @@ returns [1, [2]];
 <li>Raw translation distances</li>
 <li>Sine equation سے گزارے گئے values</li>
 </ol>
-<p>Watch استعمال کرنے کے طریقے کے لیے <a href="https://primer2.dynamobim.org/3_user_interface/2-library.md">Library</a> ملاحظہ کریں۔</p>
+<p>Watch استعمال کرنے کے طریقے کے لیے <a href="part1-foundations-ch1-4.html">Library</a> ملاحظہ کریں۔</p>
 </blockquote>
 <h3>دوبارہ قابلِ استعمال ہونا یقینی بنائیں (Ensure Reusability)</h3>
 <p>بہت امکان ہے کہ کوئی اور کسی موقع پر آپ کا program کھولے گا، چاہے آپ آزادانہ طور پر کام کر رہے ہوں۔ انہیں اس کے inputs اور outputs سے جلدی سمجھ آنا چاہیے کہ program کو کیا چاہیے اور یہ کیا پیدا کرتا ہے۔ یہ خاص طور پر اہم ہے جب Dynamo community کے ساتھ بانٹنے اور کسی اور کے program میں استعمال کے لیے Custom Node تیار کیا جا رہا ہو۔ یہ طریقے مضبوط، دوبارہ قابلِ استعمال programs اور nodes کی طرف لے جاتے ہیں۔</p>
@@ -2480,7 +2480,7 @@ returns [1, [2]];
 <li>موجودہ attractor program</li>
 <li>اس program کو جمع کرنے والا Custom Node، PointGrid</li>
 </ol>
-<p>Custom Nodes استعمال کرنے کے طریقے کے لیے <a href="https://primer2.dynamobim.org/6_custom_nodes_and_packages/6-1_custom-nodes/1-introduction.md">Custom Node Introduction</a> ملاحظہ کریں۔</p>
+<p>Custom Nodes استعمال کرنے کے طریقے کے لیے <a href="part2-core-skills-ch5-6.html">Custom Node Introduction</a> ملاحظہ کریں۔</p>
 </blockquote>
 <h4>Templates بنائیں (Build templates)</h4>
 <ul>
@@ -2626,7 +2626,7 @@ returns [1, [2]];
 </tbody>
 </table>
 <blockquote>
-<p>💡 ہر Dynamo library آپ کو کس چیز تک رسائی دیتی ہے، اس کی فہرست کے لیے <a href="https://primer2.dynamobim.org/9_best_practices/3-scripting-reference.md">Scripting Reference</a> ملاحظہ کریں۔</p>
+<p>💡 ہر Dynamo library آپ کو کس چیز تک رسائی دیتی ہے، اس کی فہرست کے لیے <a href="part6-coding-best-practices-ch11-12.html">Scripting Reference</a> ملاحظہ کریں۔</p>
 </blockquote>
 <h3>Parametric انداز میں سوچیں (Think Parametrically)</h3>
 <p>Dynamo میں scripting کرتے وقت، جو لازمی طور پر ایک parametric ماحول ہے، اپنے code کو nodes اور wires کے اس framework کے مطابق ترتیب دینا دانشمندی ہے جس میں یہ رہے گا۔ اپنے text-script پر مشتمل node کو program کے کسی بھی دوسرے node کی طرح سمجھیں جس کے چند مخصوص inputs، ایک function اور ایک متوقع output ہو۔ یہ فوراً آپ کے node کے اندر موجود code کو variables کا ایک چھوٹا مجموعہ دیتا ہے جس سے کام کیا جا سکے، جو ایک صاف parametric system کی کنجی ہے۔ یہاں code کو visual program میں بہتر طور پر شامل کرنے کے لیے کچھ رہنما اصول ہیں۔</p>
@@ -2659,7 +2659,7 @@ returns [1, [2]];
 </ul>
 <p><img alt="Code modules" src="../images/ch12-25.jpg" /></p>
 <blockquote>
-<p><a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-3_python/1-python.md">Python Node</a> کی مثال سے code "modules"۔</p>
+<p><a href="part6-coding-best-practices-ch11-12.html">Python Node</a> کی مثال سے code "modules"۔</p>
 <ol>
 <li>Inputs۔</li>
 <li>Script کے اندرونی variables۔</li>
@@ -2850,7 +2850,7 @@ for i in range(xCount):
 </ul>
 <p><img alt="Code کی modularity سے فائدہ" src="../images/ch12-28.jpg" /></p>
 <blockquote>
-<p><a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-3_python/1-python.md">Python Node</a> سے مثال فائل کو debug کرنا۔</p>
+<p><a href="part6-coding-best-practices-ch11-12.html">Python Node</a> سے مثال فائل کو debug کرنا۔</p>
 <ol>
 <li>Input geometry اپنے آپ سے بڑا bounding box واپس کر رہی ہے، جیسا کہ ہم xDist اور yDist کو OUT کو تفویض کرنے سے دیکھ سکتے ہیں۔</li>
 <li>Input geometry کی edge curves xDist اور yDist کے لیے درست distances کے ساتھ مناسب bounding box واپس کرتی ہیں۔</li>
@@ -3471,8 +3471,8 @@ if (country_code == 'US'):
 <p>Dynamo میں، geometry کا ٹکڑا بنانا اور اسے کھینچنا دو بالکل مختلف واقعات ہیں۔ عام طور پر، geometry بنانا object کو کھینچنے کی نسبت کہیں زیادہ تیز ہوتا ہے اور کم memory استعمال کرتا ہے۔ آپ geometry کو suit بنانے کے لیے measurements کی فہرست سمجھ سکتے ہیں، جبکہ tessellation خود suit ہے۔ آپ measurements سے suit کے بارے میں کافی کچھ بتا سکتے ہیں: بازو کتنے لمبے ہیں، اس کی قیمت کتنی ہے، وغیرہ، لیکن آپ کو تقریباً ہمیشہ تیار suit دیکھنے اور پہن کر دیکھنے کی ضرورت ہوتی ہے تاکہ معلوم ہو کہ یہ درست ہے یا نہیں۔ اسی طرح، untessellated geometry کے ساتھ، آپ اس کا bounding box، area، volume معلوم کر سکتے ہیں؛ اسے دوسری geometry کے ساتھ intersect کر سکتے ہیں؛ اور اسے SAT یا Revit میں export کر سکتے ہیں۔ تاہم، آپ کو تقریباً ہمیشہ geometry کو tessellate کرنا پڑتا ہے تاکہ محسوس ہو کہ یہ درست ہے یا نہیں۔</p>
 <p>اگر آپ کے Dynamo graph میں بہت سے objects ہیں، اور execution کے دوران سست ہو رہا ہے، تو آپ چیزوں کو تیز کرنے کے لیے اپنے graph سے tessellation steps ہٹا سکتے ہیں۔</p>
 <p>Dynamo میں Geometry nodes ہمیشہ tessellated ہوتے ہیں۔ اس سے آپ کے پاس untessellated geometry کے ساتھ کام کرنے کے دو options رہ جاتے ہیں: Python nodes اور ZeroTouch nodes۔ جب تک آپ اپنے Python یا ZeroTouch node سے geometry object واپس نہیں کرتے، geometry tessellated نہیں ہوگی۔ مثال کے طور پر، اگر آپ کے graph میں کئی point nodes ہیں، جو کئی line nodes سے جڑے ہیں، جو کئی loft nodes سے جڑے ہیں، جو کئی thicken nodes سے جڑے ہیں، تو geometry ہر step پر tessellated ہوگی۔ اس کے بجائے، آپ اس logic کو Python یا ZeroTouch node میں جمع کر سکتے ہیں، اور صرف آخری object کو node سے واپس کر سکتے ہیں۔</p>
-<p>ZeroTouch nodes استعمال کرنے کے بارے میں مزید معلومات اس Primer کے <a href="https://primer2.dynamobim.org/1_developer_primer_intro/3_developing_for_dynamo.md">Developing for Dynamo</a> حصے میں مل سکتی ہیں۔</p>
+<p>ZeroTouch nodes استعمال کرنے کے بارے میں مزید معلومات اس Primer کے <a href="part8-developer-ai-appendix-ch14-15.html">Developing for Dynamo</a> حصے میں مل سکتی ہیں۔</p>
 <h3>Memory Use</h3>
-<p>اگر آپ اب geometry کو tessellate نہیں کر رہے تو آپ کو اضافی geometry جمع ہونے سے memory bottleneck کا سامنا ہو سکتا ہے۔ Dynamo میں Geometry objects بننے پر معمولی، لیکن غیر اہم نہیں، مقدار میں memory استعمال کرتے ہیں۔ اگر آپ سینکڑوں ہزاروں یا لاکھوں objects کے ساتھ کام کر رہے ہیں تو یہ جمع ہو سکتا ہے اور Dynamo یا Revit کو crash کر سکتا ہے۔ Dynamo version 2.5 اور بعد میں اسے غیر استعمال شدہ objects کو dispose کر کے ضمنی طور پر سنبھالا جاتا ہے، لیکن اگر آپ 2.5 سے پرانا version استعمال کر رہے ہیں تو بہت سی geometry بنانے سے بچنے کا ایک طریقہ یہ ہے کہ جب آپ ان سے فارغ ہو جائیں تو objects کو dispose کر دیں۔ مثال کے طور پر، فرض کریں آپ سینکڑوں ہزاروں NurbsCurves بنا رہے تھے، جن میں سے ہر ایک کو درجنوں Points درکار تھے۔ انہیں بنانے کا ایک طریقہ Dynamo میں 2 dimensional list ہے، اور اسے <strong>NurbsCurve.ByPoints</strong> node میں feed کرنا ہے۔ تاہم، اس کے لیے لاکھوں Points بنانے کی ضرورت ہوتی ہے۔ دوسرا طریقہ Python یا ZeroTouch node استعمال کرنا ہے۔ اس node میں، آپ ایک درجن points بنا سکتے ہیں، انہیں <strong>NurbsCurve.ByPoints</strong> میں feed کر سکتے ہیں، اور پھر <em>.Dispose()</em> method call کے ساتھ درجن points کو dispose کر سکتے ہیں۔ ZeroTouch nodes استعمال کرنے کے بارے میں مزید معلومات اس Primer کے <a href="https://primer2.dynamobim.org/1_developer_primer_intro/3_developing_for_dynamo.md">Developing for Dynamo</a> حصے میں مل سکتی ہیں۔ اپنی geometry objects بنانے کے بعد انہیں dispose کرنے سے بعض حالات میں آپ کی استعمال کردہ memory کی مقدار بہت کم ہو سکتی ہے، اور اگرچہ ہم Dynamo 2.5 اور بعد کے صارفین کے لیے اسے سنبھالتے ہیں، ہم پھر بھی تجویز کرتے ہیں کہ صارف geometry کو واضح طور پر dispose کرے، اگر use case میں کسی مقررہ وقت پر memory کم کرنے کی ضرورت ہو۔ Dynamo 2.5 میں متعارف کرائی گئی نئی stability features کے بارے میں مزید پڑھنے کے لیے <a href="https://forum.dynamobim.com/t/dynamo-geometry-stability-improvements-request-for-feedback/39297">Dynamo Geometry Stability Improvements</a> دیکھیں۔</p>
+<p>اگر آپ اب geometry کو tessellate نہیں کر رہے تو آپ کو اضافی geometry جمع ہونے سے memory bottleneck کا سامنا ہو سکتا ہے۔ Dynamo میں Geometry objects بننے پر معمولی، لیکن غیر اہم نہیں، مقدار میں memory استعمال کرتے ہیں۔ اگر آپ سینکڑوں ہزاروں یا لاکھوں objects کے ساتھ کام کر رہے ہیں تو یہ جمع ہو سکتا ہے اور Dynamo یا Revit کو crash کر سکتا ہے۔ Dynamo version 2.5 اور بعد میں اسے غیر استعمال شدہ objects کو dispose کر کے ضمنی طور پر سنبھالا جاتا ہے، لیکن اگر آپ 2.5 سے پرانا version استعمال کر رہے ہیں تو بہت سی geometry بنانے سے بچنے کا ایک طریقہ یہ ہے کہ جب آپ ان سے فارغ ہو جائیں تو objects کو dispose کر دیں۔ مثال کے طور پر، فرض کریں آپ سینکڑوں ہزاروں NurbsCurves بنا رہے تھے، جن میں سے ہر ایک کو درجنوں Points درکار تھے۔ انہیں بنانے کا ایک طریقہ Dynamo میں 2 dimensional list ہے، اور اسے <strong>NurbsCurve.ByPoints</strong> node میں feed کرنا ہے۔ تاہم، اس کے لیے لاکھوں Points بنانے کی ضرورت ہوتی ہے۔ دوسرا طریقہ Python یا ZeroTouch node استعمال کرنا ہے۔ اس node میں، آپ ایک درجن points بنا سکتے ہیں، انہیں <strong>NurbsCurve.ByPoints</strong> میں feed کر سکتے ہیں، اور پھر <em>.Dispose()</em> method call کے ساتھ درجن points کو dispose کر سکتے ہیں۔ ZeroTouch nodes استعمال کرنے کے بارے میں مزید معلومات اس Primer کے <a href="part8-developer-ai-appendix-ch14-15.html">Developing for Dynamo</a> حصے میں مل سکتی ہیں۔ اپنی geometry objects بنانے کے بعد انہیں dispose کرنے سے بعض حالات میں آپ کی استعمال کردہ memory کی مقدار بہت کم ہو سکتی ہے، اور اگرچہ ہم Dynamo 2.5 اور بعد کے صارفین کے لیے اسے سنبھالتے ہیں، ہم پھر بھی تجویز کرتے ہیں کہ صارف geometry کو واضح طور پر dispose کرے، اگر use case میں کسی مقررہ وقت پر memory کم کرنے کی ضرورت ہو۔ Dynamo 2.5 میں متعارف کرائی گئی نئی stability features کے بارے میں مزید پڑھنے کے لیے <a href="https://forum.dynamobim.com/t/dynamo-geometry-stability-improvements-request-for-feedback/39297">Dynamo Geometry Stability Improvements</a> دیکھیں۔</p>
 <h3>Revit API</h3>
 <p>اگر آپ ZeroTouch یا Python node میں objects کو جارحانہ انداز میں Dispose کر رہے ہیں، اور پھر بھی memory یا performance مسائل کا سامنا کر رہے ہیں، تو Dynamo کو مکمل طور پر bypass کر کے API کے ذریعے براہِ راست Revit objects بنانا ضروری ہو سکتا ہے۔ مثال کے طور پر، آپ point معلومات کے لیے Excel فائل parse کر سکتے ہیں، اور اس معلومات کو ان کے API کے ذریعے XYZ، اور دیگر Revit Elements بنانے کے لیے استعمال کر سکتے ہیں۔ اس مقام پر، Revit حتمی bottleneck بن جائے گا، جس سے بچا نہیں جا سکتا۔</p></body></html>
