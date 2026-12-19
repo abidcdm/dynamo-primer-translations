@@ -1,0 +1,886 @@
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamo Primer اردو — حصہ 3 — Revit (باب 7)</title><style>
+*{box-sizing:border-box}
+body{font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif;font-size:18px;line-height:2.2;max-width:900px;margin:auto;padding:16px;color:#1a1a1a;direction:rtl;text-align:right;overflow-x:hidden}
+h1{color:#0b4f6c;border-bottom:2px solid #0b4f6c;line-height:1.9} h2,h3,h4{color:#0b4f6c;line-height:1.9}
+img{max-width:100%;height:auto;display:block;margin:10px auto}
+a{color:#0b6fa4;word-break:break-word}
+blockquote{border-right:4px solid #0b4f6c;margin-right:0;padding-right:14px;background:#f2f7f9}
+code{direction:ltr;unicode-bidi:embed} pre{direction:ltr;text-align:left;overflow-x:auto;background:#f6f6f6;padding:10px}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%} td,th{border:1px solid #ccc;padding:4px 8px}
+.toc{background:#f2f7f9;border:1px solid #cfe0e8;border-radius:8px;padding:10px 18px;margin:16px 0}
+.toc ul{margin:4px 0;padding-right:1.2em} .toc li{line-height:1.9}
+.cover{text-align:center;padding:28px 8px} .cover .t{font-size:30px;color:#0b4f6c;font-weight:bold} .cover .s{color:#555}
+@media(max-width:600px){body{font-size:17px;padding:12px} .cover .t{font-size:24px}}
+</style></head><body>
+<div class="cover"><div class="t">Dynamo Primer — اردو ترجمہ</div><div class="s">حصہ 3 — Revit (باب 7)</div></div>
+<nav class="toc"><h2>فہرست</h2><ul><li><a href="#7-revit-dynamo-dynamo-for-revit">باب 7: Revit کے لیے Dynamo (Dynamo for Revit)</a><ul><li><a href="#revit-dynamo">Revit کے لیے Dynamo</a></li><li><a href="#71-revit-the-revit-connection">7.1 Revit سے تعلق (The Revit Connection)</a></li><li><a href="#72-selecting">7.2 منتخب کرنا (Selecting)</a></li><li><a href="#exercise">مشق (Exercise)</a></li><li><a href="#editing">ترمیم (Editing)</a></li><li><a href="#creating">تخلیق (Creating)</a></li><li><a href="#customizing">حسبِ ضرورت تبدیلی (Customizing)</a></li><li><a href="#documenting">دستاویزی شکل دینا (Documenting)</a></li></ul></li></ul></nav>
+<h1 id="7-revit-dynamo-dynamo-for-revit">باب 7: Revit کے لیے Dynamo (Dynamo for Revit)</h1>
+<h2 id="revit-dynamo">Revit کے لیے Dynamo</h2>
+<p>ماخذ: https://primer2.dynamobim.org/7_dynamo_for_revit.md</p>
+<p>اگرچہ Dynamo ایک لچکدار environment ہے، جسے مختلف پروگراموں میں استعمال کے لیے تیار کیا گیا ہے، لیکن اصل میں اسے Revit کے ساتھ استعمال کرنے کے لیے بنایا گیا تھا۔ ایک visual program، Building Information Model (BIM) کے لیے مضبوط اختیارات پیدا کرتا ہے۔ Dynamo خاص طور پر Revit کے لیے تیار کیے گئے nodes کا پورا مجموعہ فراہم کرتا ہے، اس کے ساتھ ساتھ ایک فعال AEC community کی third-party libraries بھی دستیاب ہیں۔ یہ باب Revit میں Dynamo استعمال کرنے کی بنیادی باتوں پر توجہ دیتا ہے۔</p>
+<p><img alt="Revit کے لیے Dynamo" src="../images/ch7-01.jpg" /></p>
+<h2 id="71-revit-the-revit-connection">7.1 Revit سے تعلق (The Revit Connection)</h2>
+<p>ماخذ: https://primer2.dynamobim.org/7_dynamo_for_revit/1-the-revit-connection.md</p>
+<p><img alt="Revit سے تعلق" src="../images/ch7-02.jpg" /></p>
+<p>Dynamo for Revit، graphical algorithm editor کے data اور logic environment کے ذریعے building information modeling کو وسعت دیتا ہے۔ اس کی لچک، مضبوط Revit database کے ساتھ مل کر، BIM کے لیے ایک نیا نقطۂ نظر فراہم کرتی ہے۔</p>
+<p>یہ باب BIM کے لیے Dynamo workflows پر توجہ دیتا ہے۔ اس کے sections بنیادی طور پر exercise-based ہیں، کیونکہ BIM کے لیے graphical algorithm editor سے واقف ہونے کا بہترین طریقہ یہ ہے کہ براہِ راست کسی project میں کام شروع کیا جائے۔ لیکن پہلے، آئیے پروگرام کی ابتدا کے بارے میں بات کرتے ہیں۔</p>
+<h3 id="revit-revit-version-compatibility">Revit ورژن کی مطابقت (Revit Version Compatibility)</h3>
+<p>جیسے جیسے Revit اور Dynamo دونوں ترقی کرتے جا رہے ہیں، آپ کو معلوم ہو سکتا ہے کہ آپ جس Revit version کے ساتھ کام کر رہے ہیں، وہ آپ کی machine پر install کیے گئے Dynamo for Revit version کے ساتھ مطابقت نہیں رکھتا۔ ذیل میں بتایا گیا ہے کہ Dynamo for Revit کے کون سے versions، Revit کے ساتھ مطابقت رکھتے ہیں۔</p>
+<table>
+<thead>
+<tr>
+<th>Revit Version</th>
+<th>پہلا Stable Dynamo Version</th>
+<th>Dynamo for Revit کا آخری Supported Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.6.1.exe">0.6.1</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.6.3.exe">0.6.3</a></td>
+</tr>
+<tr>
+<td>2014</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.6.1.exe">0.6.1</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.8.2.exe">0.8.2</a></td>
+</tr>
+<tr>
+<td>2015</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.7.1.exe">0.7.1</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.2.1.exe">1.2.1</a></td>
+</tr>
+<tr>
+<td>2016</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.7.2.exe">0.7.2</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.3.2.exe">1.3.2</a></td>
+</tr>
+<tr>
+<td>2017</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.9.0.exe">0.9.0</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.3.4.exe">1.3.4</a> / <a href="https://downloads.dynamobuilds.com/DynamoInstall2.0.3.exe">2.0.3</a></td>
+</tr>
+<tr>
+<td>2018</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.3.0.exe">1.3.0</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.3.4.exe">1.3.4</a> / <a href="https://downloads.dynamobuilds.com/DynamoInstall2.0.3.exe">2.0.3</a></td>
+</tr>
+<tr>
+<td>2019</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.3.3.exe">1.3.3</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.3.4.exe">1.3.4</a> / <a href="https://downloads.dynamobuilds.com/DynamoInstall2.0.4.exe">2.0.4</a></td>
+</tr>
+<tr>
+<td>2020+</td>
+<td>2.1.0 - Revit 2020+ میں اب Dynamo شامل ہے اور اسے Revit کے ساتھ ہی updates ملتے ہیں۔</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dynamo-history-of-dynamo">Dynamo کی تاریخ (History of Dynamo)</h3>
+<p><img alt="تاریخ" src="../images/ch7-03.jpg" /></p>
+<p>Developers کی ایک مخصوص ٹیم اور ایک پُرجوش community کے ساتھ، یہ project اپنی سادہ ابتدا سے بہت آگے بڑھ چکا ہے۔</p>
+<p>Dynamo اصل میں Revit میں AEC workflows کو آسان اور مؤثر بنانے کے لیے تیار کیا گیا تھا۔ اگرچہ Revit ہر project کے لیے ایک مضبوط database بناتا ہے، لیکن ایک عام user کے لیے interface کی حدود سے باہر اس معلومات تک رسائی حاصل کرنا مشکل ہو سکتا ہے۔ Revit میں ایک جامع API (Application Program Interface) موجود ہے، جو third-party developers کو custom tools بنانے کی سہولت دیتی ہے۔ Programmers برسوں سے اس API کو استعمال کر رہے ہیں، لیکن text-based scripting ہر کسی کے لیے قابلِ رسائی نہیں ہے۔ Dynamo ایک آسان graphical algorithm editor کے ذریعے Revit data کو سب کے لیے قابلِ رسائی بنانے کی کوشش کرتا ہے۔</p>
+<p>Core Dynamo nodes کو custom Revit nodes کے ساتھ ملا کر استعمال کرتے ہوئے، ایک user interoperability، documentation، analysis اور generation کے لیے parametric workflows کو نمایاں طور پر وسعت دے سکتا ہے۔ Dynamo کے ساتھ، تھکا دینے والے workflows کو automate کیا جا سکتا ہے، جبکہ design explorations پروان چڑھ سکتی ہیں۔</p>
+<h3 id="revit-dynamo-running-dynamo-in-revit">Revit میں Dynamo چلانا (Running Dynamo in Revit)</h3>
+<p>کسی Revit project یا family editor میں، Add-ins پر جائیں اور Dynamo پر click کریں۔*</p>
+<blockquote>
+<p><strong>انتباہ:</strong> *Dynamo صرف اسی file میں چلے گا جس میں اسے کھولا گیا تھا۔</p>
+</blockquote>
+<p><img alt="Revit سے Dynamo شروع کرنا" src="../images/ch7-04.jpg" /></p>
+<p>جب Revit میں Dynamo کھولا جاتا ہے تو ایک نئی category "Revit" کے نام سے موجود ہوتی ہے۔ یہ UI میں ایک جامع اضافہ ہے جو خاص طور پر Revit workflows کے لیے nodes فراہم کرتا ہے۔*</p>
+<blockquote>
+<p><strong>انتباہ:</strong> *Revit کے مخصوص nodes کے مجموعے کو استعمال کرنے سے، Dynamo graph صرف اسی وقت کام کرے گا جب اسے Dynamo for Revit میں کھولا جائے۔ مثال کے طور پر، اگر Dynamo for Revit کا کوئی graph، Dynamo Sandbox میں کھولا جائے تو Revit nodes موجود نہیں ہوں گے۔</p>
+</blockquote>
+<p><img alt="Revit میں Dynamo چلانا" src="../images/ch7-05.jpg" /></p>
+<h3 id="nodes-freeze-freezing-nodes">Nodes کو Freeze کرنا (Freezing Nodes)</h3>
+<p>چونکہ Revit ایک ایسا platform ہے جو مضبوط project management فراہم کرتا ہے، اس لیے Dynamo میں parametric operations پیچیدہ ہو سکتی ہیں اور ان کا حساب لگانے میں وقت لگ سکتا ہے۔ اگر Dynamo کو nodes کا حساب لگانے میں زیادہ وقت لگ رہا ہو تو آپ اپنے graph کو تیار کرتے ہوئے Revit operations کے execution کو عارضی طور پر روکنے کے لیے "freeze" node کی functionality استعمال کرنا چاہیں گے۔</p>
+<blockquote>
+<p><strong>معلومات:</strong> آپ nodes کو freeze کرنے کے بارے میں مزید <a href="https://primer2.dynamobim.org/4_nodes_and_wires.md">Nodes and Wires</a> section میں پڑھ سکتے ہیں۔</p>
+</blockquote>
+<h3 id="community-dynamo-blog">Community اور Dynamo Blog</h3>
+<p>چونکہ Dynamo اصل میں AEC کے لیے تیار کیا گیا تھا، اس لیے اس کی بڑی اور بڑھتی ہوئی community، صنعت کے ماہرین سے سیکھنے اور ان سے جڑنے کا ایک عمدہ ذریعہ ہے۔ Dynamo کی community معماروں (architects)، engineers، programmers اور designers پر مشتمل ہے، جن سب کو بانٹنے اور بنانے کا شوق ہے۔</p>
+<p>Dynamo ایک open-source project ہے جو مسلسل ترقی کر رہا ہے، اور اس کی بہت سی development کا تعلق Revit سے ہے۔ اگر آپ اس میدان میں نئے ہیں تو discussion forum پر جائیں اور <a href="http://dynamobim.org/forums/forum/dyn/">سوالات post کرنا</a> شروع کریں! اگر آپ programmer ہیں اور Dynamo کی development میں شامل ہونا چاہتے ہیں تو <a href="https://github.com/DynamoDS/Dynamo">GitHub repository</a> دیکھیں۔ اس کے علاوہ، third-party libraries کے لیے ایک عمدہ ذریعہ <a href="http://dynamopackages.com">Dynamo package manager</a> ہے۔ ان میں سے بہت سے packages AEC کو مدنظر رکھ کر بنائے گئے ہیں، اور اس باب میں ہم panelization کے لیے third-party packages کا جائزہ لیں گے۔</p>
+<p>Dynamo ایک فعال blog بھی چلاتا ہے۔ تازہ ترین پیش رفت کے بارے میں جاننے کے لیے حالیہ posts پڑھیں!</p>
+<p><img alt="Blog" src="../images/ch7-06.png" /></p>
+<h2 id="72-selecting">7.2 منتخب کرنا (Selecting)</h2>
+<p>ماخذ: https://primer2.dynamobim.org/7_dynamo_for_revit/2-selecting.md</p>
+<h3 id="revit-elements-select-revit-elements">Revit Elements منتخب کرنا (Select Revit Elements)</h3>
+<p>Revit ایک data سے بھرپور environment ہے۔ یہ ہمیں انتخاب کی ایسی صلاحیتیں فراہم کرتا ہے جو "point-and-click" سے کہیں آگے تک پھیلی ہوئی ہیں۔ ہم Revit database سے معلومات حاصل کر سکتے ہیں اور parametric operations انجام دیتے ہوئے Revit elements کو Dynamo geometry کے ساتھ dynamically جوڑ سکتے ہیں۔</p>
+<p>UI میں Revit library ایک "Selection" category فراہم کرتی ہے جو geometry منتخب کرنے کے متعدد طریقے مہیا کرتی ہے۔</p>
+<p><img alt="Revit elements منتخب کرنا" src="../images/ch7-07.jpg" /></p>
+<h3 id="revit-revit-hierarchy">Revit کی درجہ بندی (Revit Hierarchy)</h3>
+<p>Revit elements کو درست طریقے سے منتخب کرنے کے لیے، Revit element hierarchy کو مکمل طور پر سمجھنا ضروری ہے۔ کسی project کی تمام دیواریں منتخب کرنا چاہتے ہیں؟ Category کے ذریعے منتخب کریں۔ اپنی mid-century modern lobby میں موجود ہر Eames chair منتخب کرنا چاہتے ہیں؟ Family کے ذریعے منتخب کریں۔</p>
+<p>آئیے Revit hierarchy کا ایک مختصر جائزہ لیتے ہیں۔</p>
+<p><img alt="Revit hierarchy" src="../images/ch7-08.png" /></p>
+<p>Biology کی درجہ بندی یاد ہے؟ Kingdom، Phylum، Class، Order، Family، Genus، Species؟ Revit elements کو بھی اسی طرح درجہ بند کیا جاتا ہے۔ بنیادی سطح پر، Revit hierarchy کو Categories، Families، Types* اور Instances میں تقسیم کیا جا سکتا ہے۔ Instance ایک انفرادی model element ہوتا ہے (جس کی ایک منفرد ID ہوتی ہے)، جبکہ category ایک عمومی گروپ کی وضاحت کرتی ہے (جیسے "walls" یا "floors")۔ Revit database کے اس انداز میں منظم ہونے سے، ہم ایک element منتخب کر سکتے ہیں اور hierarchy کی کسی مخصوص سطح کی بنیاد پر تمام ملتے جلتے elements منتخب کر سکتے ہیں۔</p>
+<blockquote>
+<p><strong>انتباہ:</strong> *Revit میں Types کی تعریف programming میں types سے مختلف ہے۔ Revit میں، type سے مراد hierarchy کی ایک شاخ ہے، نہ کہ کوئی "data type"۔</p>
+</blockquote>
+<h3 id="dynamo-nodes-database-database-navigation-with-dynamo-nodes">Dynamo Nodes کے ساتھ Database میں تلاش (Database Navigation with Dynamo nodes)</h3>
+<p>ذیل کی تین تصاویر Dynamo میں Revit element selection کی بنیادی categories کی وضاحت کرتی ہیں۔ یہ مل کر استعمال کرنے کے لیے عمدہ tools ہیں، اور ہم آنے والی exercises میں ان میں سے کچھ کا جائزہ لیں گے۔</p>
+<p><em>Point-and-click</em> کسی Revit element کو براہِ راست منتخب کرنے کا سب سے آسان طریقہ ہے۔ آپ مکمل model element، یا اس کی topology کے حصے (جیسے face یا edge) منتخب کر سکتے ہیں۔ یہ اس Revit object کے ساتھ dynamically منسلک رہتا ہے، اس لیے جب Revit file اس کی location یا parameters کو update کرتی ہے تو graph میں حوالہ دیا گیا Dynamo element بھی update ہو جائے گا۔</p>
+<p><img alt="Point-and-click کے ذریعے انتخاب" src="../images/ch7-09.jpg" /></p>
+<p><em>Dropdown menus</em> کسی Revit project میں تمام قابلِ رسائی elements کی فہرست بناتے ہیں۔ آپ اسے ان Revit elements کا حوالہ دینے کے لیے استعمال کر سکتے ہیں جو ضروری نہیں کہ کسی view میں نظر آ رہے ہوں۔ یہ موجودہ elements کے بارے میں معلومات حاصل کرنے یا کسی Revit project یا family editor میں نئے elements بنانے کے لیے ایک عمدہ tool ہے۔</p>
+<p><img alt="Dropdown menus کے ذریعے انتخاب" src="../images/ch7-10.jpg" /></p>
+<p>آپ <em>Revit hierarchy</em> کی مخصوص سطحوں کے ذریعے بھی Revit element منتخب کر سکتے ہیں۔ یہ documentation یا generative instantiation اور customization کی تیاری میں data کی بڑی arrays کو اپنی ضرورت کے مطابق بنانے کے لیے ایک طاقتور اختیار ہے۔</p>
+<p><img alt="Hierarchy کے ذریعے تمام elements منتخب کرنا" src="../images/ch7-11.jpg" /></p>
+<p>اوپر دی گئی تین تصاویر کو ذہن میں رکھتے ہوئے، آئیے ایک exercise شروع کرتے ہیں جس میں ایک بنیادی Revit project سے elements منتخب کیے جاتے ہیں، تاکہ اس باب کے باقی sections میں بنائی جانے والی parametric applications کی تیاری کی جا سکے۔</p>
+<h2 id="exercise">مشق (Exercise)</h2>
+<blockquote>
+<p>نیچے دیے گئے link پر click کر کے example file download کریں۔</p>
+<p>Example files کی مکمل فہرست Appendix میں مل سکتی ہے۔</p>
+</blockquote>
+
+<p>اس example Revit file میں، ہمارے پاس ایک سادہ building کے تین element types ہیں۔ ہم اسے Revit hierarchy کے تناظر میں Revit elements منتخب کرنے کی مثال کے طور پر استعمال کریں گے۔</p>
+<p><img alt="مشق: سادہ building کے elements" src="../images/ch7-12.jpg" /></p>
+<blockquote>
+<ol>
+<li>Building Mass</li>
+<li>Beams (Structural Framing)</li>
+<li>Trusses (Adaptive Components)</li>
+</ol>
+</blockquote>
+<p>Revit project view میں اس وقت موجود elements سے ہم کیا نتائج اخذ کر سکتے ہیں؟ اور مناسب elements منتخب کرنے کے لیے ہمیں hierarchy میں کتنی گہرائی تک جانے کی ضرورت ہے؟ ظاہر ہے، کسی بڑے project پر کام کرتے وقت یہ کام زیادہ پیچیدہ ہو جائے گا۔ بہت سے اختیارات دستیاب ہیں: ہم elements کو categories، levels، families، instances وغیرہ کے ذریعے منتخب کر سکتے ہیں۔</p>
+<h3 id="mass-surfaces-selecting-mass-and-surfaces">Mass اور Surfaces منتخب کرنا (Selecting Mass and Surfaces)</h3>
+<p><img alt="Mass منتخب کرنا" src="../images/ch7-13.jpg" /></p>
+<blockquote>
+<ol>
+<li>چونکہ ہم ایک بنیادی setup کے ساتھ کام کر رہے ہیں، آئیے Categories dropdown node میں <em>"Mass"</em> منتخب کر کے building mass کو منتخب کرتے ہیں۔ یہ Revit &gt; Selection tab میں مل سکتا ہے۔</li>
+<li>Mass category کا output صرف category خود ہی ہے۔ ہمیں elements منتخب کرنے کی ضرورت ہے۔ ایسا کرنے کے لیے، ہم <em>"All Elements of Category"</em> node استعمال کرتے ہیں۔</li>
+</ol>
+</blockquote>
+<p>اس مرحلے پر، غور کریں کہ ہمیں Dynamo میں کوئی geometry نظر نہیں آ رہی۔ ہم نے ایک Revit element منتخب کیا ہے، لیکن element کو Dynamo geometry میں تبدیل نہیں کیا۔ یہ ایک اہم فرق ہے۔ اگر آپ بڑی تعداد میں elements منتخب کریں تو آپ ان سب کو Dynamo میں preview نہیں کرنا چاہیں گے کیونکہ اس سے ہر چیز سست ہو جائے گی۔ Dynamo ایک ایسا tool ہے جو ضروری طور پر geometry operations انجام دیے بغیر Revit project کو manage کرتا ہے، اور ہم اس باب کے اگلے section میں اس کا جائزہ لیں گے۔</p>
+<p>اس صورت میں، ہم سادہ geometry کے ساتھ کام کر رہے ہیں، اس لیے ہم geometry کو Dynamo preview میں لانا چاہتے ہیں۔ اوپر watch node میں "BldgMass" کے ساتھ ایک سبز نمبر ہے۔ یہ element کی ID کو ظاہر کرتا ہے اور ہمیں بتاتا ہے کہ ہم کسی Revit element کے ساتھ کام کر رہے ہیں، Dynamo geometry کے ساتھ نہیں۔ اگلا مرحلہ اس Revit element کو Dynamo میں geometry میں تبدیل کرنا ہے۔</p>
+<p><img alt="Element.Faces کے ذریعے surfaces حاصل کرنا" src="../images/ch7-14.jpg" /></p>
+<blockquote>
+<ol>
+<li><em>Element.Faces</em> node استعمال کرتے ہوئے، ہمیں surfaces کی ایک فہرست ملتی ہے جو Revit Mass کے ہر face کو ظاہر کرتی ہے۔ اب ہم Dynamo viewport میں geometry دیکھ سکتے ہیں اور parametric operations کے لیے face کا حوالہ دینا شروع کر سکتے ہیں۔</li>
+</ol>
+</blockquote>
+<p>یہاں ایک متبادل طریقہ ہے۔ اس صورت میں، ہم Revit Hierarchy کے ذریعے انتخاب <em>("All Elements of Category")</em> سے ہٹ کر Revit میں واضح طور پر geometry منتخب کرنے کا انتخاب کر رہے ہیں۔</p>
+<p><img alt="Select Model Element کے ذریعے mass منتخب کرنا" src="../images/ch7-15.jpg" /></p>
+<blockquote>
+<ol>
+<li><em>"Select Model Element"</em> node استعمال کرتے ہوئے، <em>"select"</em> (یا <em>"change"</em>) button پر click کریں۔ Revit viewport میں، مطلوبہ element منتخب کریں۔ اس صورت میں، ہم building mass منتخب کر رہے ہیں۔</li>
+<li><em>Element.Faces</em> کے بجائے، ہم <em>Element.Geometry</em> استعمال کر کے مکمل mass کو ایک solid geometry کے طور پر منتخب کر سکتے ہیں۔ یہ اس mass کے اندر موجود تمام geometry منتخب کرتا ہے۔</li>
+<li><em>Geometry.Explode</em> استعمال کرتے ہوئے، ہم دوبارہ surfaces کی فہرست حاصل کر سکتے ہیں۔ یہ دو nodes، <em>Element.Faces</em> کی طرح ہی کام کرتے ہیں لیکن Revit element کی geometry میں گہرائی تک جانے کے لیے متبادل اختیارات فراہم کرتے ہیں۔</li>
+</ol>
+</blockquote>
+<p>کچھ بنیادی list operations استعمال کرتے ہوئے، ہم دلچسپی کے کسی face کے بارے میں معلومات حاصل کر سکتے ہیں۔</p>
+<p><img alt="List operations کے ذریعے face منتخب کرنا" src="../images/ch7-16.jpg" /></p>
+<blockquote>
+<ol>
+<li>سب سے پہلے، پہلے منتخب کیے گئے elements کو Element.Faces node میں output کریں۔</li>
+<li>اس کے بعد، <em>List.Count</em> node استعمال کرنے سے معلوم ہوتا ہے کہ ہم mass میں 23 surfaces کے ساتھ کام کر رہے ہیں۔</li>
+<li>اس نمبر کا حوالہ دیتے ہوئے، ہم ایک <em>integer slider</em> کی Maximum value کو <em>"22"</em> میں تبدیل کرتے ہیں۔</li>
+<li><em>List.GetItemAtIndex</em> استعمال کرتے ہوئے، ہم lists اور <em>index</em> کے لیے <em>integer slider</em> input کرتے ہیں۔ منتخب شدہ کے ساتھ slider کو حرکت دیتے ہوئے، ہم <em>index 9</em> پر پہنچ کر رک جاتے ہیں اور اس main facade کو الگ کر لیتے ہیں جس پر trusses موجود ہیں۔</li>
+</ol>
+</blockquote>
+<p>پچھلا مرحلہ کچھ مشکل تھا۔ ہم یہ کام <em>"Select Face"</em> node کے ساتھ بہت تیزی سے کر سکتے ہیں۔ یہ ہمیں ایک ایسے face کو الگ کرنے کی سہولت دیتا ہے جو خود Revit project میں کوئی element نہیں ہے۔ اس کا interaction <em>"Select Model Element"</em> جیسا ہی ہے، فرق صرف یہ ہے کہ ہم مکمل element کے بجائے surface منتخب کرتے ہیں۔</p>
+<p><img alt="Select Face node" src="../images/ch7-17.jpg" /></p>
+<p>فرض کریں ہم building کی main facade walls کو الگ کرنا چاہتے ہیں۔ ہم ایسا کرنے کے لیے <em>"Select Faces"</em> node استعمال کر سکتے ہیں۔ "Select" button پر click کریں اور پھر Revit میں چار main facades منتخب کریں۔</p>
+<p><img alt="Select Faces کے ذریعے چار facades منتخب کرنا" src="../images/ch7-18.jpg" /></p>
+<p>چار دیواریں منتخب کرنے کے بعد، یقینی بنائیں کہ آپ Revit میں "Finish" button پر click کریں۔</p>
+<p><img alt="Revit میں Finish button" src="../images/ch7-19.jpg" /></p>
+<p>اب faces، Dynamo میں surfaces کے طور پر import ہو چکے ہیں۔</p>
+<p><img alt="Dynamo میں import شدہ faces بطور surfaces" src="../images/ch7-20.jpg" /></p>
+<h3 id="beams-selecting-beams">Beams منتخب کرنا (Selecting Beams)</h3>
+<p>اب، آئیے atrium کے اوپر موجود beams کا جائزہ لیتے ہیں۔</p>
+<p><img alt="Atrium کے اوپر beams منتخب کرنا" src="../images/ch7-21.jpg" /></p>
+<blockquote>
+<ol>
+<li><em>"Select Model Element"</em> node استعمال کرتے ہوئے، beams میں سے ایک منتخب کریں۔</li>
+<li>Beam element کو <em>Element.Geometry</em> node میں لگائیں اور اب beam، Dynamo viewport میں موجود ہے۔</li>
+<li>ہم <em>Watch3D</em> node کے ساتھ geometry پر zoom in کر سکتے ہیں (اگر آپ کو Watch 3D میں beam نظر نہ آئے تو right click کریں اور "zoom to fit" پر click کریں)۔</li>
+</ol>
+</blockquote>
+<p>Revit/Dynamo workflows میں اکثر ایک سوال سامنے آ سکتا ہے: میں ایک element منتخب کر کے تمام ملتے جلتے elements کیسے حاصل کروں؟ چونکہ منتخب کردہ Revit element میں اس کی تمام hierarchical معلومات موجود ہوتی ہیں، اس لیے ہم اس کے family type کے بارے میں معلومات حاصل کر کے اس type کے تمام elements منتخب کر سکتے ہیں۔</p>
+<p><img alt="Element.ElementType کے ذریعے family type معلوم کرنا" src="../images/ch7-22.jpg" /></p>
+<blockquote>
+<ol>
+<li>Beam element کو <em>Element.ElementType</em> node میں لگائیں۔</li>
+<li><em>Watch</em> node ظاہر کرتا ہے کہ output اب Revit element کے بجائے ایک family symbol ہے۔</li>
+<li><em>Element.ElementType</em> ایک سادہ query ہے، اس لیے ہم یہ کام code block میں بھی اتنی ہی آسانی سے <code>x.ElementType;</code> کے ساتھ کر سکتے ہیں اور وہی نتائج حاصل کر سکتے ہیں۔</li>
+</ol>
+</blockquote>
+<p><img alt="All Elements of Family Type کے ذریعے باقی beams منتخب کرنا" src="../images/ch7-23.jpg" /></p>
+<blockquote>
+<ol>
+<li>باقی beams منتخب کرنے کے لیے، ہم <em>"All Elements of Family Type"</em> node استعمال کرتے ہیں۔</li>
+<li>Watch node ظاہر کرتا ہے کہ ہم نے پانچ Revit elements منتخب کیے ہیں۔</li>
+</ol>
+</blockquote>
+<p><img alt="پانچوں beams کو Dynamo geometry میں تبدیل کرنا" src="../images/ch7-24.jpg" /></p>
+<blockquote>
+<ol>
+<li>ہم ان پانچوں elements کو Dynamo geometry میں بھی تبدیل کر سکتے ہیں۔</li>
+</ol>
+</blockquote>
+<p>اگر ہمارے پاس 500 beams ہوں تو کیا ہوگا؟ ان تمام elements کو Dynamo geometry میں تبدیل کرنا واقعی بہت سست ہوگا۔ اگر Dynamo کو nodes کا حساب لگانے میں زیادہ وقت لگ رہا ہو تو آپ اپنے graph کو تیار کرتے ہوئے Revit operations کے execution کو عارضی طور پر روکنے کے لیے "freeze" node کی functionality استعمال کرنا چاہیں گے۔ Nodes کو freeze کرنے کے بارے میں مزید معلومات کے لیے، solids chapter میں "<a href="https://primer2.dynamobim.org/5_essential_nodes_and_concepts/5-2_geometry-for-computational-design/6-solids.md#freezing">Freezing</a>" section دیکھیں۔</p>
+<p>بہر حال، اگر ہم 500 beams import کریں تو کیا مطلوبہ parametric operation انجام دینے کے لیے ہمیں تمام surfaces کی ضرورت ہے؟ یا ہم beams سے بنیادی معلومات حاصل کر کے fundamental geometry کے ساتھ generative tasks انجام دے سکتے ہیں؟ یہ ایک ایسا سوال ہے جسے ہم اس باب میں آگے بڑھتے ہوئے ذہن میں رکھیں گے۔ مثال کے طور پر، آئیے اس کے بعد truss system کا جائزہ لیتے ہیں۔</p>
+<h3 id="trusses-selecting-trusses">Trusses منتخب کرنا (Selecting Trusses)</h3>
+<p>Nodes کے اسی graph کو استعمال کرتے ہوئے، beam element کے بجائے truss element منتخب کریں۔ ایسا کرنے سے پہلے، پچھلے مرحلے سے <strong>Element.Geometry</strong> کو delete کر دیں۔</p>
+<p><img alt="Truss element منتخب کرنا" src="../images/ch7-25.jpg" /></p>
+<p>اس کے بعد ہم trusses کے family type سے کچھ بنیادی معلومات حاصل کرنے کے لیے تیار ہیں۔</p>
+<p><img alt="Trusses سے بنیادی معلومات حاصل کرنا" src="../images/ch7-26.jpg" /></p>
+<blockquote>
+<ol>
+<li><em>Watch</em> node میں، ہم دیکھ سکتے ہیں کہ ہمارے پاس Revit سے منتخب کردہ adaptive components کی ایک فہرست ہے۔ ہم بنیادی معلومات حاصل کرنا چاہتے ہیں، اس لیے ہم adaptive points سے آغاز کر رہے ہیں۔</li>
+<li><em>"All Elements of Family Type"</em> node کو <em>"AdaptiveComponent.Location"</em> node میں لگائیں۔ اس سے ہمیں lists کی ایک list ملتی ہے، جن میں سے ہر ایک میں تین points ہوتے ہیں جو adaptive point locations کو ظاہر کرتے ہیں۔</li>
+<li>ایک <strong>Polygon.ByPoints</strong> node کو جوڑنے سے ایک polycurve حاصل ہوتا ہے۔ ہم اسے Dynamo viewport میں دیکھ سکتے ہیں۔ اس طریقے سے، ہم نے ایک element کی geometry کو visual شکل میں دکھایا ہے اور باقی elements کی array کی geometry کو abstract کیا ہے (جس کی تعداد اس مثال سے زیادہ ہو سکتی ہے)۔</li>
+</ol>
+<p><strong>معلومات:</strong> Tip: اگر آپ Dynamo میں کسی Revit element کے سبز نمبر پر click کریں تو Revit viewport اس element پر zoom کر جائے گا۔</p>
+</blockquote>
+<h2 id="editing">ترمیم (Editing)</h2>
+<p>ماخذ: https://primer2.dynamobim.org/7_dynamo_for_revit/3-editing.md</p>
+<p>Dynamo کی ایک طاقتور خصوصیت یہ ہے کہ آپ پیرامیٹرز (parameters) کو پیرامیٹرک (parametric) سطح پر ترمیم (edit) کر سکتے ہیں۔ مثال کے طور پر، کسی تخلیقی الگورتھم (generative algorithm) یا کسی سمولیشن (simulation) کے نتائج کو عناصر (elements) کی ایک صف (array) کے پیرامیٹرز چلانے کے لیے استعمال کیا جا سکتا ہے۔ اس طرح، ایک ہی فیملی (family) کے انسٹنسز (instances) کے ایک سیٹ کی آپ کے Revit پروجیکٹ میں حسبِ ضرورت خصوصیات (custom properties) ہو سکتی ہیں۔</p>
+<h3 id="type-instance-type-and-instance-parameters">Type اور Instance پیرامیٹرز (Type and Instance Parameters)</h3>
+<p><img alt="مشق: چھت کی سطح پر پینلز" src="../images/ch7-27.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Instance پیرامیٹرز چھت کی سطح پر پینلز کے اپرچر (aperture) کی تعریف کرتے ہیں، جو Aperture Ratio 0.1 سے 0.4 تک ہوتا ہے۔</p>
+</li>
+<li>
+<p>Type پر مبنی پیرامیٹرز سطح کے ہر عنصر پر لاگو ہوتے ہیں کیونکہ وہ ایک ہی فیملی ٹائپ (family type) ہیں۔ مثال کے طور پر، ہر پینل کے مٹیریل (material) کو type پر مبنی پیرامیٹر سے چلایا جا سکتا ہے۔</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="پیرامیٹرز" src="../images/ch7-28.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>اگر آپ نے پہلے کوئی Revit فیملی ترتیب دی ہے تو یاد رکھیں کہ آپ کو پیرامیٹر کی قسم (parameter type) مقرر کرنی ہوتی ہے (string، number، dimension وغیرہ)۔ Dynamo سے پیرامیٹرز مقرر کرتے وقت درست ڈیٹا ٹائپ (data type) استعمال کرنا یقینی بنائیں۔</p>
+</li>
+<li>
+<p>آپ Dynamo کو Revit فیملی کی خصوصیات میں تعریف شدہ پیرامیٹرک پابندیوں (parametric constraints) کے ساتھ ملا کر بھی استعمال کر سکتے ہیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p>Revit میں پیرامیٹرز کے مختصر جائزے کے طور پر، ہم یاد کرتے ہیں کہ type پیرامیٹرز اور instance پیرامیٹرز ہوتے ہیں۔ دونوں کو Dynamo سے ترمیم کیا جا سکتا ہے، لیکن نیچے دی گئی مشق میں ہم instance پیرامیٹرز کے ساتھ کام کریں گے۔</p>
+<blockquote>
+<p><strong>نوٹ (info):</strong> جیسے جیسے آپ پیرامیٹرز ترمیم کرنے کے وسیع اطلاق کو دریافت کریں گے، آپ Dynamo کے ساتھ Revit میں بڑی مقدار میں عناصر ترمیم کرنا چاہیں گے۔ یہ ایک <em>حسابی طور پر مہنگا (computationally expensive)</em> عمل ہو سکتا ہے، جس کا مطلب ہے کہ یہ سست ہو سکتا ہے۔ اگر آپ بڑی تعداد میں عناصر ترمیم کر رہے ہیں تو آپ "freeze" نوڈ کی فعالیت استعمال کرنا چاہیں گے تاکہ اپنے گراف (graph) کی تیاری کے دوران Revit آپریشنز کی تکمیل کو روک سکیں۔ نوڈز کو فریز (freeze) کرنے کے بارے میں مزید معلومات کے لیے، سولڈز (solids) باب کے "<a href="https://primer2.dynamobim.org/5_essential_nodes_and_concepts/5-2_geometry-for-computational-design/6-solids.md#freezing">Freezing</a>" سیکشن کو دیکھیں۔</p>
+</blockquote>
+<h3 id="units">اکائیاں (Units)</h3>
+<p>ورژن 0.8 سے، Dynamo بنیادی طور پر بغیر اکائی (unitless) ہے۔ اس سے Dynamo ایک تجریدی بصری پروگرامنگ ماحول (abstract visual programming environment) رہ سکتا ہے۔ Dynamo کے وہ نوڈز جو Revit کی پیمائشوں (dimensions) کے ساتھ تعامل کرتے ہیں، Revit پروجیکٹ کی اکائیوں کا حوالہ دیں گے۔ مثال کے طور پر، اگر آپ Dynamo سے Revit میں لمبائی کا پیرامیٹر مقرر کر رہے ہیں تو قدر کے لیے Dynamo میں عدد Revit پروجیکٹ کی طے شدہ اکائیوں (default units) کے مطابق ہوگا۔ نیچے دی گئی مشق میٹرز (meters) میں کام کرتی ہے۔</p>
+<p>اکائیوں کی فوری تبدیلی کے لیے، <em>"Convert Between Units"</em> نوڈ استعمال کریں۔ یہ Length، Area اور Volume اکائیوں کو موقع پر تبدیل کرنے کا ایک مفید آلہ ہے۔</p>
+<p><img alt="ترمیم — اکائیاں" src="../images/ch7-29.jpg" /></p>
+<h3 id="exercise_1">مشق (Exercise)</h3>
+<blockquote>
+<p>نیچے دیے گئے لنک پر کلک کر کے مثالی فائل (example file) ڈاؤن لوڈ کریں۔</p>
+<p>مثالی فائلوں کی مکمل فہرست Appendix میں مل سکتی ہے۔</p>
+</blockquote>
+
+<blockquote>
+<p><strong>انتباہ (warning):</strong> نیچے دی گئی مشق میٹرز میں کام کرتی ہے۔</p>
+</blockquote>
+<p>یہ مشق Dynamo میں جیومیٹرک آپریشن (geometric operation) کیے بغیر Revit عناصر کی ترمیم پر توجہ دیتی ہے۔ ہم یہاں Dynamo جیومیٹری درآمد (import) نہیں کر رہے، صرف Revit پروجیکٹ میں پیرامیٹرز ترمیم کر رہے ہیں۔ یہ مشق بنیادی ہے، اور زیادہ تجربہ کار Revit صارفین کے لیے نوٹ کریں کہ یہ ایک ماس (mass) کے instance پیرامیٹرز ہیں، لیکن یہی منطق عناصر کی ایک صف پر بڑے پیمانے پر حسبِ ضرورت بنانے کے لیے لاگو کی جا سکتی ہے۔ یہ سب "Element.SetParameterByName" نوڈ سے کیا جاتا ہے۔</p>
+<h4 id="editing-building-mass-parameters">عمارت کے ماس پیرامیٹرز کی ترمیم (Editing Building Mass Parameters)</h4>
+<p>اس سیکشن کی مثالی Revit فائل سے آغاز کریں۔ ہم نے پچھلے سیکشن سے ساختی عناصر (structural elements) اور اڈاپٹیو ٹرسز (adaptive trusses) ہٹا دیے ہیں۔ اس مشق میں، ہم Revit میں ایک پیرامیٹرک رِگ (parametric rig) اور Dynamo میں اسے چلانے پر توجہ دیں گے۔</p>
+<p>Revit میں Mass میں عمارت کو منتخب کرنے پر، ہم خصوصیات کے پینل (properties panel) میں instance پیرامیٹرز کی ایک صف دیکھتے ہیں۔</p>
+<p><img alt="ترمیم — مشق 01" src="../images/ch7-30.jpg" /></p>
+<p>Dynamo میں، ہم ہدف عنصر (targeting element) کو منتخب کر کے پیرامیٹرز حاصل کر سکتے ہیں۔</p>
+<p><img alt="ترمیم — مشق 02" src="../images/ch7-31.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>عمارت کے ماس کو <em>"Select Model Element"</em> نوڈ سے منتخب کریں۔</p>
+</li>
+<li>
+<p>ہم اس ماس کے تمام پیرامیٹرز <em>"Element.Parameters"</em> نوڈ سے معلوم کر سکتے ہیں۔ اس میں type اور instance پیرامیٹرز شامل ہیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="ترمیم — مشق 03" src="../images/ch7-32.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>ہدف پیرامیٹرز تلاش کرنے کے لیے <em>Element.Parameters</em> نوڈ کا حوالہ دیکھیں۔ ہم پچھلے مرحلے کے خصوصیات پینل کو بھی دیکھ کر منتخب کر سکتے ہیں کہ ہم کن پیرامیٹر ناموں کو ترمیم کرنا چاہتے ہیں۔ اس صورت میں، ہم ان پیرامیٹرز کو تلاش کر رہے ہیں جو عمارت کے ماس پر بڑی جیومیٹرک تبدیلیوں کو متاثر کرتے ہیں۔</p>
+</li>
+<li>
+<p>ہم Revit عنصر میں تبدیلیاں <em>Element.SetParameterByName</em> نوڈ استعمال کر کے کریں گے۔</p>
+</li>
+<li>
+<p>پیرامیٹرز کی فہرست تعریف کرنے کے لیے Code Block استعمال کریں، ہر آئٹم کے گرد کوٹس (quotes) لگا کر string ظاہر کریں۔ ہم List.Create نوڈ بھی استعمال کر سکتے ہیں جس میں متعدد ان پٹس سے جڑے <em>"string"</em> نوڈز کا سلسلہ ہو، لیکن Code block زیادہ تیز اور آسان ہے۔ یقینی بنائیں کہ string Revit کے عین نام سے ملتی ہو، حروف کی بڑی چھوٹی صورت سمیت (case-specific): <code>{"BldgWidth","BldgLength","BldgHeight", "AtriumOffset", "InsideOffset","LiftUp"};</code></p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="ترمیم — مشق 04" src="../images/ch7-33.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>ہم ہر پیرامیٹر کے لیے اقدار بھی مقرر کرنا چاہتے ہیں۔ کینوس (canvas) پر چھ <em>"integer sliders"</em> شامل کریں اور فہرست میں متعلقہ پیرامیٹر کے مطابق ان کا نام بدلیں۔ اس کے علاوہ، ہر سلائیڈر کی اقدار اوپر والی تصویر کے مطابق مقرر کریں۔ اوپر سے نیچے کی ترتیب میں: 62، 92، 25، 22، 8، 12</p>
+</li>
+<li>
+<p>ایک اور <em>code block</em> تعریف کریں جس کی فہرست کی لمبائی پیرامیٹر ناموں جتنی ہی ہو۔ اس صورت میں، ہم متغیرات (variables) کے نام رکھتے ہیں (بغیر کوٹس کے) جو <em>code block</em> کے لیے ان پٹس بناتے ہیں۔ <em>sliders</em> کو ان کے متعلقہ ان پٹ میں لگائیں: <code>{bw,bl,bh,ao,io,lu};</code></p>
+</li>
+<li>
+<p>Code Block کو "Element.SetParameterByName" کے value ان پٹ سے جوڑیں۔ run automatically منتخب ہونے کے ساتھ، ہم خود بخود نتائج دیکھیں گے۔</p>
+</li>
+</ol>
+<p><strong>انتباہ (warning):</strong> *یہ مظاہرہ instance پیرامیٹرز کے ساتھ کام کرتا ہے، لیکن type پیرامیٹرز کے ساتھ نہیں۔</p>
+</blockquote>
+<p>جیسا کہ Revit میں ہوتا ہے، ان میں سے بہت سے پیرامیٹرز ایک دوسرے پر منحصر ہیں۔ یقیناً ایسی صورتیں ہیں جہاں جیومیٹری ٹوٹ سکتی ہے۔ ہم اس مسئلے کا حل پیرامیٹر خصوصیات میں تعریف شدہ فارمولوں سے کر سکتے ہیں، یا Dynamo میں ریاضیاتی آپریشنز (math operations) کے ساتھ اسی طرح کی منطق ترتیب دے سکتے ہیں (اگر آپ مشق کو بڑھانا چاہیں تو یہ ایک اضافی چیلنج ہے)۔</p>
+<p><img alt="ترمیم — مشق 05" src="../images/ch7-34.jpg" /></p>
+<blockquote>
+<ol>
+<li>یہ امتزاج عمارت کے ماس کو ایک عجیب سا نیا ڈیزائن دیتا ہے: 100، 92، 100، 25، 13، 51۔</li>
+</ol>
+</blockquote>
+<h4 id="editing-facade-parameters">فیسیڈ پیرامیٹرز کی ترمیم (Editing Facade Parameters)</h4>
+<p>اگلا، آئیے دیکھتے ہیں کہ ہم اسی طرح کے عمل سے فیسیڈ (facade) کو کیسے ترمیم کر سکتے ہیں۔</p>
+<p><img alt="ترمیم — مشق 06" src="../images/ch7-35.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>گراف کی نقل (copy) بنائیں اور فیسیڈ گلیزنگ (facade glazing) پر توجہ دیں جو ٹرس سسٹم (truss system) کو رکھے گی۔ اس صورت میں ہم چار پیرامیٹرز الگ کرتے ہیں: <code>{"DblSkin_SouthOffset","DblSkin_MidOffset","DblSkin_NorthOffset","Facade Bend Location"};</code></p>
+</li>
+<li>
+<p>اس کے علاوہ، ہم <em>number sliders</em> بناتے ہیں اور مناسب پیرامیٹرز کے مطابق ان کا نام بدلتے ہیں۔ اوپر سے نیچے پہلے تین سلائیڈرز کو [0,10] کی ڈومین (domain) پر دوبارہ میپ (remap) کیا جانا چاہیے، جبکہ آخری سلائیڈر، <em>"Facade Bend Location"</em>، کو [0,1] کی ڈومین پر دوبارہ میپ کیا جانا چاہیے۔ یہ اقدار، اوپر سے نیچے، ان اقدار سے شروع ہونی چاہئیں (اگرچہ یہ اختیاری ہیں): 2.68، 2.64، 2.29، 0.5</p>
+</li>
+<li>
+<p>ایک نیا Code block تعریف کریں اور سلائیڈرز کو جوڑیں: <code>{so,mo,no,fbl};</code></p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="ترمیم — مشق 07" src="../images/ch7-36.jpg" /></p>
+<blockquote>
+<ol>
+<li>گراف کے اس حصے میں <em>sliders</em> تبدیل کر کے، ہم فیسیڈ گلیزنگ کو بہت زیادہ نمایاں بنا سکتے ہیں: 9.98، 10.0، 9.71، 0.31</li>
+</ol>
+</blockquote>
+<h2 id="creating">تخلیق (Creating)</h2>
+<p>ماخذ: https://primer2.dynamobim.org/7_dynamo_for_revit/4-creating.md</p>
+<p>آپ Dynamo میں Revit عناصر کی ایک صف مکمل پیرامیٹرک کنٹرول کے ساتھ تخلیق کر سکتے ہیں۔ Dynamo میں Revit نوڈز عام جیومیٹریوں (generic geometries) سے لے کر مخصوص کیٹیگری اقسام (category types) (جیسے دیواریں اور فرش) تک عناصر درآمد کرنے کی صلاحیت فراہم کرتے ہیں۔ اس سیکشن میں، ہم اڈاپٹیو کمپوننٹس (adaptive components) کے ساتھ پیرامیٹرک طور پر لچکدار عناصر درآمد کرنے پر توجہ دیں گے۔</p>
+<p><img alt="تخلیق — Dynamo نوڈز" src="../images/ch7-37.jpg" /></p>
+<h3 id="adaptive-components">اڈاپٹیو کمپوننٹس (Adaptive Components)</h3>
+<p>اڈاپٹیو کمپوننٹ ایک لچکدار فیملی کیٹیگری ہے جو تخلیقی اطلاقات (generative applications) کے لیے موزوں ہے۔ انسٹینشی ایشن (instantiation) پر، آپ ایک پیچیدہ جیومیٹرک عنصر تخلیق کر سکتے ہیں جو اڈاپٹیو پوائنٹس (adaptive points) کے بنیادی مقام سے چلتا ہے۔</p>
+<p>نیچے فیملی ایڈیٹر (family editor) میں تین پوائنٹ والے اڈاپٹیو کمپوننٹ کی مثال ہے۔ یہ ایک ٹرس (truss) پیدا کرتا ہے جو ہر اڈاپٹیو پوائنٹ کی پوزیشن سے تعریف ہوتا ہے۔ نیچے دی گئی مشق میں، ہم اس کمپوننٹ کو فیسیڈ کے پار ٹرسز کا سلسلہ پیدا کرنے کے لیے استعمال کریں گے۔</p>
+<p><img alt="اڈاپٹیو کمپوننٹ" src="../images/ch7-38.jpg" /></p>
+<h3 id="principles-of-interoperability">باہمی عمل پذیری کے اصول (Principles of Interoperability)</h3>
+<p>اڈاپٹیو کمپوننٹ باہمی عمل پذیری (interoperability) کے بہترین طریقوں کی اچھی مثال ہے۔ ہم بنیادی اڈاپٹیو پوائنٹس کی تعریف کر کے اڈاپٹیو کمپوننٹس کی ایک صف تخلیق کر سکتے ہیں۔ اس ڈیٹا کو دوسرے پروگراموں میں منتقل کرتے وقت، ہمارے پاس جیومیٹری کو سادہ ڈیٹا تک کم کرنے کی صلاحیت ہوتی ہے۔ Excel جیسے پروگرام کے ساتھ درآمد اور برآمد اسی منطق پر عمل کرتا ہے۔</p>
+<p>فرض کریں کہ ایک فیسیڈ کنسلٹنٹ (facade consultant) مکمل طور پر بیان کردہ جیومیٹری کو سمجھنے کی ضرورت کے بغیر ٹرس عناصر کا مقام جاننا چاہتا ہے۔ فیبریکیشن (fabrication) کی تیاری میں، کنسلٹنٹ اڈاپٹیو پوائنٹس کے مقام کا حوالہ دے کر Inventor جیسے پروگرام میں جیومیٹری دوبارہ پیدا کر سکتا ہے۔</p>
+<p>جو ورک فلو (workflow) ہم نیچے دی گئی مشق میں ترتیب دیں گے وہ ہمیں Revit عنصر کی تخلیق کی تعریف بناتے ہوئے اس تمام ڈیٹا تک رسائی دیتا ہے۔ اس عمل سے، ہم تصور سازی (conceptualization)، دستاویز سازی (documentation) اور فیبریکیشن کو ایک ہموار ورک فلو میں ضم کر سکتے ہیں۔ اس سے باہمی عمل پذیری کے لیے زیادہ ذہین اور مؤثر عمل بنتا ہے۔</p>
+<h3 id="multiple-elements-and-lists">متعدد عناصر اور فہرستیں (Multiple Elements and Lists)</h3>
+<p>نیچے دی گئی <a href="#مشق-عناصر-اور-فہرستیں-پیدا-کریں-exercise-generate-elements-and-lists">پہلی مشق</a> آپ کو بتائے گی کہ Dynamo Revit عنصر کی تخلیق کے لیے ڈیٹا کا حوالہ کیسے دیتا ہے۔ متعدد اڈاپٹیو کمپوننٹس پیدا کرنے کے لیے، ہم فہرستوں کی فہرست (list of lists) تعریف کرتے ہیں، جہاں ہر فہرست میں اڈاپٹیو کمپوننٹ کے ہر پوائنٹ کی نمائندگی کرنے والے تین پوائنٹس ہوتے ہیں۔ Dynamo میں ڈیٹا اسٹرکچرز (data structures) کا انتظام کرتے وقت ہم اسے ذہن میں رکھیں گے۔</p>
+<p><img alt="تخلیق — متعدد عناصر اور فہرستیں 01" src="../images/ch7-39.jpg" /></p>
+<h3 id="directshape-directshape-elements">DirectShape عناصر (DirectShape Elements)</h3>
+<p>پیرامیٹرک Dynamo جیومیٹری کو Revit میں درآمد کرنے کا ایک اور طریقہ DirectShape کے ساتھ ہے۔ خلاصے کے طور پر، DirectShape عنصر اور متعلقہ کلاسز Revit دستاویز میں بیرونی طور پر تخلیق کردہ جیومیٹرک شکلیں ذخیرہ کرنے کی صلاحیت کی حمایت کرتی ہیں۔ جیومیٹری میں بند سولڈز (closed solids) یا میشز (meshes) شامل ہو سکتے ہیں۔ DirectShape بنیادی طور پر دوسرے ڈیٹا فارمیٹس جیسے IFC یا STEP سے شکلیں درآمد کرنے کے لیے ہے جہاں "حقیقی" Revit عنصر تخلیق کرنے کے لیے کافی معلومات دستیاب نہیں ہوتیں۔ IFC اور STEP ورک فلو کی طرح، DirectShape فعالیت Dynamo سے تخلیق کردہ جیومیٹریوں کو Revit پروجیکٹس میں حقیقی عناصر کے طور پر درآمد کرنے کے ساتھ اچھی طرح کام کرتی ہے۔</p>
+<p>آئیے Dynamo جیومیٹری کو DirectShape کے طور پر اپنے Revit پروجیکٹ میں درآمد کرنے کے لیے <a href="#مشق-directshape-عناصر-exercise-directshape-elements">دوسری مشق</a> دیکھتے ہیں۔ اس طریقے کو استعمال کر کے، ہم درآمد شدہ جیومیٹری کی کیٹیگری، مٹیریل اور نام مقرر کر سکتے ہیں — یہ سب اپنے Dynamo گراف سے پیرامیٹرک لنک برقرار رکھتے ہوئے۔</p>
+<a id="مشق-عناصر-اور-فہرستیں-پیدا-کریں-exercise-generate-elements-and-lists"></a><h3 id="exercise-generate-elements-and-lists">مشق: عناصر اور فہرستیں پیدا کریں (Exercise: Generate Elements and Lists)</h3>
+<blockquote>
+<p>نیچے دیے گئے لنک پر کلک کر کے مثالی فائل ڈاؤن لوڈ کریں۔</p>
+<p>مثالی فائلوں کی مکمل فہرست Appendix میں مل سکتی ہے۔</p>
+</blockquote>
+
+<p>اس سیکشن کی مثالی فائل سے آغاز کرتے ہوئے (یا پچھلے سیشن کی Revit فائل سے جاری رکھتے ہوئے)، ہم وہی Revit ماس دیکھتے ہیں۔</p>
+<p><img alt="تخلیق — مشق 01" src="../images/ch7-40.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>یہ فائل کھلنے پر ایسی ہے۔</p>
+</li>
+<li>
+<p>یہ وہ ٹرس سسٹم ہے جو ہم نے Dynamo سے تخلیق کیا، جو Revit ماس سے ذہانت سے جڑا ہوا ہے۔</p>
+</li>
+</ol>
+</blockquote>
+<p>ہم نے <em>"Select Model Element"</em> اور <em>"Select Face"</em> نوڈز استعمال کیے ہیں، اب ہم جیومیٹری درجہ بندی (geometry hierarchy) میں ایک قدم مزید نیچے جا رہے ہیں اور <em>"Select Edge"</em> استعمال کر رہے ہیں۔ Dynamo سولور (solver) کے <em>"Automatic"</em> چلنے پر مقرر ہونے کے ساتھ، گراف Revit فائل میں تبدیلیوں پر مسلسل اپ ڈیٹ ہوگا۔ جو کنارہ (edge) ہم منتخب کر رہے ہیں وہ Revit عنصر کی ٹوپولوجی (topology) سے متحرک طور پر جڑا ہوا ہے۔ جب تک ٹوپولوجی* تبدیل نہیں ہوتی، Revit اور Dynamo کے درمیان رابطہ جڑا رہتا ہے۔</p>
+<p><img alt="تخلیق — مشق 02" src="../images/ch7-41.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>گلیزنگ فیسیڈ کی سب سے اوپر والی کرو (curve) منتخب کریں۔ یہ عمارت کی مکمل لمبائی پر پھیلی ہوئی ہے۔ اگر آپ کو کنارہ منتخب کرنے میں دشواری ہو رہی ہے تو یاد رکھیں کہ Revit میں انتخاب کنارے پر ہوور (hover) کر کے اور <em>"Tab"</em> دبا کر کریں جب تک مطلوبہ کنارہ نمایاں نہ ہو جائے۔</p>
+</li>
+<li>
+<p>دو <em>"Select Edge"</em> نوڈز استعمال کرتے ہوئے، فیسیڈ کے درمیان کے جھکاؤ (cant) کی نمائندگی کرنے والا ہر کنارہ منتخب کریں۔</p>
+</li>
+<li>
+<p>Revit میں فیسیڈ کے نیچے والے کناروں کے لیے بھی یہی کریں۔</p>
+</li>
+<li>
+<p><em>Watch</em> نوڈز ظاہر کرتے ہیں کہ اب ہمارے پاس Dynamo میں لائنز (lines) ہیں۔ یہ خود بخود Dynamo جیومیٹری میں تبدیل ہو جاتی ہے کیونکہ کنارے خود Revit عناصر نہیں ہیں۔ یہ کروز وہ حوالے ہیں جنہیں ہم فیسیڈ کے پار اڈاپٹیو ٹرسز انسٹینشی ایٹ کرنے کے لیے استعمال کریں گے۔</p>
+</li>
+</ol>
+<p><strong>نوٹ (info):</strong> *مستقل ٹوپولوجی برقرار رکھنے کے لیے، ہم ایک ایسے ماڈل کا حوالہ دے رہے ہیں جس میں اضافی فیسز (faces) یا کنارے شامل نہیں کیے گئے۔ جبکہ پیرامیٹرز اس کی شکل تبدیل کر سکتے ہیں، جس طرح یہ بنایا گیا ہے وہ مستقل رہتا ہے۔</p>
+</blockquote>
+<p>ہمیں پہلے کروز کو جوڑ کر ایک فہرست میں ضم کرنا ہوگا۔ اس طرح ہم جیومیٹری آپریشنز انجام دینے کے لیے کروز کو <em>"group"</em> کر سکتے ہیں۔</p>
+<p><img alt="تخلیق — مشق 03" src="../images/ch7-42.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>فیسیڈ کے درمیان کی دو کروز کے لیے ایک فہرست بنائیں۔</p>
+</li>
+<li>
+<p><em>List.Create</em> کمپوننٹ کو <em>Polycurve.ByJoinedCurves</em> نوڈ میں لگا کر دو کروز کو ایک Polycurve میں جوڑیں۔</p>
+</li>
+<li>
+<p>فیسیڈ کے نیچے کی دو کروز کے لیے ایک فہرست بنائیں۔</p>
+</li>
+<li>
+<p><em>List.Create</em> کمپوننٹ کو <em>Polycurve.ByJoinedCurves</em> نوڈ میں لگا کر دو کروز کو ایک Polycurve میں جوڑیں۔</p>
+</li>
+<li>
+<p>آخر میں، تین اہم کروز (ایک لائن اور دو پولی کروز) کو ایک فہرست میں جوڑیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p>ہم اوپر والی کرو کا فائدہ اٹھانا چاہتے ہیں، جو ایک لائن ہے اور فیسیڈ کے مکمل اسپین (span) کی نمائندگی کرتی ہے۔ ہم اس لائن کے ساتھ پلینز (planes) بنائیں گے تاکہ کروز کے اس سیٹ سے تقاطع (intersect) کریں جنہیں ہم نے ایک فہرست میں گروپ کیا ہے۔</p>
+<p><img alt="تخلیق — مشق 04" src="../images/ch7-43.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>ایک <em>code block</em> کے ساتھ، اس نحو (syntax) کا استعمال کرتے ہوئے ایک رینج (range) تعریف کریں: <code>0..1..#numberOfTrusses;</code></p>
+</li>
+<li>
+<p>ایک <em>integer slider</em> کو code block کے ان پٹ میں لگائیں۔ جیسا کہ آپ نے اندازہ لگایا ہوگا، یہ ٹرسز کی تعداد کی نمائندگی کرے گا۔ نوٹ کریں کہ سلائیڈر <em>0</em> سے <em>1</em> تک تعریف شدہ رینج میں آئٹمز کی تعداد کو کنٹرول کرتا ہے۔</p>
+</li>
+<li>
+<p><em>code block</em> کو <em>"Curve.PlaneAtParameter"</em> نوڈ کے <em>param</em> ان پٹ میں لگائیں، اور اوپر والے کنارے کو <em>curve</em> ان پٹ میں لگائیں۔ اس سے ہمیں دس پلینز ملیں گے، جو فیسیڈ کے اسپین میں یکساں طور پر تقسیم ہوں گے۔</p>
+</li>
+</ol>
+</blockquote>
+<p>پلین جیومیٹری کا ایک تجریدی ٹکڑا ہے، جو ایک دو جہتی فضا (two dimensional space) کی نمائندگی کرتا ہے جو لامحدود ہے۔ پلینز کنٹورنگ (contouring) اور تقاطع کے لیے بہترین ہیں، جیسا کہ ہم اس مرحلے میں ترتیب دے رہے ہیں۔</p>
+<p><img alt="تخلیق — مشق 05" src="../images/ch7-44.jpg" /></p>
+<blockquote>
+<ol>
+<li><em>Geometry.Intersect</em> نوڈ استعمال کرتے ہوئے (لیسنگ آپشن (lacing option) کو cross product پر مقرر کریں)، <em>Curve.PlaneAtParameter</em> کو <em>Geometry.Intersect</em> نوڈ کے <em>entity</em> ان پٹ میں لگائیں۔ اہم <em>List.Create</em> نوڈ کو <em>geometry</em> ان پٹ میں لگائیں۔ اب ہم Dynamo ویو پورٹ (viewport) میں پوائنٹس دیکھتے ہیں جو ہر کرو کے تعریف شدہ پلینز کے ساتھ تقاطع کی نمائندگی کرتے ہیں۔</li>
+</ol>
+</blockquote>
+<p>نوٹ کریں کہ آؤٹ پٹ فہرستوں کی فہرستوں کی فہرست ہے۔ ہمارے مقاصد کے لیے بہت زیادہ فہرستیں ہیں۔ ہم یہاں جزوی فلیٹن (partial flatten) کرنا چاہتے ہیں۔ ہمیں فہرست میں ایک قدم نیچے جا کر نتیجے کو فلیٹن کرنا ہوگا۔ ایسا کرنے کے لیے، ہم <em>List.Map</em> آپریشن استعمال کرتے ہیں، جیسا کہ پرائمر کے فہرست باب میں بحث کی گئی ہے۔</p>
+<p><img alt="تخلیق — مشق 06" src="../images/ch7-45.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><em>Geometry.Intersect</em> نوڈ کو <em>List.Map</em> کے list ان پٹ میں لگائیں۔</p>
+</li>
+<li>
+<p>ایک <em>Flatten</em> نوڈ کو <em>List.Map</em> کے f(x) ان پٹ میں لگائیں۔ نتیجہ 3 فہرستیں دیتا ہے، ہر ایک کی تعداد ٹرسز کی تعداد کے برابر ہے۔</p>
+</li>
+<li>
+<p>ہمیں اس ڈیٹا کو تبدیل کرنے کی ضرورت ہے۔ اگر ہم ٹرس کو انسٹینشی ایٹ کرنا چاہتے ہیں تو ہمیں اڈاپٹیو پوائنٹس کی وہی تعداد استعمال کرنی ہوگی جو فیملی میں تعریف شدہ ہے۔ یہ تین پوائنٹ والا اڈاپٹیو کمپوننٹ ہے، لہٰذا ہر ایک میں 10 آئٹمز والی تین فہرستوں (numberOfTrusses) کے بجائے، ہم ہر ایک میں تین آئٹمز والی 10 فہرستیں چاہتے ہیں۔ اس طرح ہم 10 اڈاپٹیو کمپوننٹس تخلیق کر سکتے ہیں۔</p>
+</li>
+<li>
+<p><em>List.Map</em> کو <em>List.Transpose</em> نوڈ میں لگائیں۔ اب ہمارے پاس مطلوبہ ڈیٹا آؤٹ پٹ ہے۔</p>
+</li>
+<li>
+<p>اس بات کی تصدیق کرنے کے لیے کہ ڈیٹا درست ہے، کینوس پر <em>Polygon.ByPoints</em> نوڈ شامل کریں اور Dynamo پری ویو (preview) سے دوبارہ جانچیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p>اسی طرح جیسے ہم نے پولی گونز (polygons) تخلیق کیے، ہم اڈاپٹیو کمپوننٹس کی صف بناتے ہیں۔</p>
+<p><img alt="تخلیق — مشق 07" src="../images/ch7-46.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>کینوس پر <em>AdaptiveComponent.ByPoints</em> نوڈ شامل کریں، <em>List.Transpose</em> نوڈ کو <em>points</em> ان پٹ میں لگائیں۔</p>
+</li>
+<li>
+<p><em>Family Types</em> نوڈ استعمال کرتے ہوئے، <em>"AdaptiveTruss"</em> فیملی منتخب کریں، اور اسے <em>AdaptiveComponent.ByPoints</em> نوڈ کے <em>FamilyType</em> ان پٹ میں لگائیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p>Revit میں، اب ہمارے پاس فیسیڈ کے پار یکساں فاصلے پر دس ٹرسز ہیں!</p>
+<p>گراف کو "Flex" کریں، ہم سلائیڈر تبدیل کر کے numberOfTrusses کو 30 تک بڑھاتے ہیں۔ بہت سے ٹرسز، بہت حقیقت پسندانہ نہیں، لیکن پیرامیٹرک لنک کام کر رہا ہے۔ تصدیق ہو جانے پر، numberOfTrusses کو 15 پر مقرر کریں۔</p>
+<p><img alt="تخلیق — مشق 08 (GIF)" src="../images/ch7-47.webp" /></p>
+<p>اور آخری ٹیسٹ کے لیے، Revit میں ماس کو منتخب کر کے اور instance پیرامیٹرز ترمیم کر کے، ہم عمارت کی شکل تبدیل کر سکتے ہیں اور ٹرس کو اس کے مطابق بدلتے دیکھ سکتے ہیں۔ یاد رکھیں، اس اپ ڈیٹ کو دیکھنے کے لیے یہ Dynamo گراف کھلا ہونا چاہیے، اور جیسے ہی یہ بند ہوگا لنک ٹوٹ جائے گا۔</p>
+<p><img alt="تخلیق — مشق 09" src="../images/ch7-48.jpg" /></p>
+<a id="مشق-directshape-عناصر-exercise-directshape-elements"></a><h3 id="directshape-exercise-directshape-elements">مشق: DirectShape عناصر (Exercise: DirectShape Elements)</h3>
+<blockquote>
+<p>نیچے دیے گئے لنک پر کلک کر کے مثالی فائل ڈاؤن لوڈ کریں۔</p>
+<p>مثالی فائلوں کی مکمل فہرست Appendix میں مل سکتی ہے۔</p>
+</blockquote>
+
+<p>اس سبق کے لیے نمونہ فائل کھول کر آغاز کریں — ARCH-DirectShape-BaseFile.rvt۔</p>
+<p><img alt="تخلیق — مشق II — 01" src="../images/ch7-49.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>3D ویو (view) میں، ہم پچھلے سبق سے اپنی عمارت کا ماس دیکھتے ہیں۔</p>
+</li>
+<li>
+<p>ایٹریم (atrium) کے کنارے کے ساتھ ایک حوالہ کرو (reference curve) ہے، ہم اسے Dynamo میں حوالہ دینے کے لیے کرو کے طور پر استعمال کریں گے۔</p>
+</li>
+<li>
+<p>ایٹریم کے مخالف کنارے کے ساتھ ایک اور حوالہ کرو ہے جس کا ہم Dynamo میں بھی حوالہ دیں گے۔</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="تخلیق — مشق II — 02" src="../images/ch7-50.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Dynamo میں اپنی جیومیٹری کا حوالہ دینے کے لیے، ہم Revit میں ہر ممبر کے لیے <em>Select Model Element</em> استعمال کریں گے۔ Revit میں ماس کو منتخب کریں اور <em>Element.Faces</em> استعمال کر کے جیومیٹری کو Dynamo میں درآمد کریں — ماس اب آپ کے Dynamo پری ویو میں نظر آنا چاہیے۔</p>
+</li>
+<li>
+<p>ایک حوالہ کرو کو <em>Select Model Element</em> اور <em>CurveElement.Curve</em> استعمال کر کے Dynamo میں درآمد کریں۔</p>
+</li>
+<li>
+<p>دوسری حوالہ کرو کو <em>Select Model Element</em> اور <em>CurveElement.Curve</em> استعمال کر کے Dynamo میں درآمد کریں۔</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="تخلیق — مشق II — 03" src="../images/ch7-51.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>نمونہ گراف میں زوم آؤٹ (zooming out) کر کے دائیں طرف پین (panning) کرتے ہوئے، ہم نوڈز کا ایک بڑا گروپ دیکھتے ہیں — یہ جیومیٹرک آپریشنز ہیں جو Dynamo پری ویو میں نظر آنے والے ٹریلس چھت کے ڈھانچے (trellis roof structure) کو پیدا کرتے ہیں۔ یہ نوڈز <em>Node to Code</em> فعالیت استعمال کر کے پیدا کیے جا رہے ہیں جیسا کہ پرائمر کے <a href="https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script/2-design-script-syntax.md">code block سیکشن</a> میں بحث کی گئی ہے۔</p>
+</li>
+<li>
+<p>ڈھانچہ تین اہم پیرامیٹرز سے چلتا ہے — Diagonal Shift، Camber، اور Radius۔</p>
+</li>
+</ol>
+</blockquote>
+<p>اس گراف کے پیرامیٹرز کا قریبی جائزہ لیتے ہوئے زوم کریں۔ ہم مختلف جیومیٹری آؤٹ پٹس حاصل کرنے کے لیے انہیں فلیکس (flex) کر سکتے ہیں۔</p>
+<p><img alt="تخلیق — مشق II — 04" src="../images/ch7-52.jpg" /></p>
+<p><img alt="تخلیق — مشق II — 05" src="../images/ch7-53.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><em>DirectShape.ByGeometry</em> نوڈ کو کینوس پر ڈالنے پر، ہم دیکھتے ہیں کہ اس کے چار ان پٹس ہیں: <em>geometry</em>، <em>category</em>، <em>material</em>، اور <em>name</em>۔</p>
+</li>
+<li>
+<p>Geometry وہ سولڈ ہوگی جو گراف کے جیومیٹری تخلیق والے حصے سے تخلیق کی گئی ہے۔</p>
+</li>
+<li>
+<p>category ان پٹ ڈراپ ڈاؤن <em>Categories</em> نوڈ استعمال کر کے منتخب کیا جاتا ہے۔ اس صورت میں ہم "Structural Framing" استعمال کریں گے۔</p>
+</li>
+<li>
+<p>material ان پٹ اوپر والے نوڈز کی صف کے ذریعے منتخب کیا جاتا ہے — اگرچہ اس صورت میں اسے زیادہ آسانی سے "Default" کے طور پر تعریف کیا جا سکتا ہے۔</p>
+</li>
+</ol>
+</blockquote>
+<p>Dynamo چلانے کے بعد، Revit میں واپس آ کر، ہمارے پروجیکٹ میں چھت پر درآمد شدہ جیومیٹری ہے۔ یہ ایک ساختی فریمنگ عنصر (structural framing element) ہے، نہ کہ عام ماڈل (generic model)۔ Dynamo سے پیرامیٹرک لنک برقرار رہتا ہے۔</p>
+<p><img alt="تخلیق — مشق II — 06" src="../images/ch7-54.jpg" /></p>
+<h2 id="customizing">حسبِ ضرورت تبدیلی (Customizing)</h2>
+<p>ماخذ: https://primer2.dynamobim.org/7_dynamo_for_revit/5-customizing.md</p>
+<p>پہلے ہم نے ایک بنیادی building mass میں ترمیم کرنا دیکھا تھا، اب ہم Dynamo/Revit کے تعلق میں مزید گہرائی میں جانا چاہتے ہیں اور ایک ہی بار میں بڑی تعداد میں elements میں ترمیم کرنا چاہتے ہیں۔ بڑے پیمانے پر حسبِ ضرورت تبدیلی (customizing) زیادہ پیچیدہ ہو جاتی ہے کیونکہ data structures کے لیے زیادہ جدید list operations درکار ہوتے ہیں۔ تاہم، ان کے عمل کے پیچھے بنیادی اصول بنیادی طور پر وہی رہتے ہیں۔ آئیے adaptive components کے ایک مجموعے سے تجزیے (analysis) کے کچھ مواقع کا مطالعہ کریں۔</p>
+<h3 id="point-location">نقطے کا مقام (Point Location)</h3>
+<p>فرض کریں کہ ہم نے adaptive components کی ایک range بنائی ہے اور ہم ان کے point locations کی بنیاد پر parameters میں ترمیم کرنا چاہتے ہیں۔ مثال کے طور پر، یہ points کسی thickness parameter کو چلا سکتے ہیں جو element کے رقبے سے متعلق ہو۔ یا، یہ کسی opacity parameter کو چلا سکتے ہیں جو پورے سال کے دوران سورج کی روشنی کی نمائش (solar exposure) سے متعلق ہو۔ Dynamo تجزیے کو چند آسان مراحل میں parameters سے جوڑنے کی اجازت دیتا ہے، اور ہم نیچے دی گئی مشق میں اس کی ایک بنیادی صورت کا جائزہ لیں گے۔</p>
+<p><img alt="نقطے کا مقام" src="../images/ch7-55.jpg" /></p>
+<blockquote>
+<p>منتخب adaptive component کے adaptive points کو <strong>AdaptiveComponent.Locations</strong> node استعمال کر کے معلوم کریں۔ اس سے ہمیں تجزیے کے لیے Revit element کی ایک تجریدی (abstracted) صورت کے ساتھ کام کرنے کا موقع ملتا ہے۔</p>
+</blockquote>
+<p>Adaptive components کے point location کو نکال کر، ہم اس element کے لیے مختلف قسم کے تجزیے چلا سکتے ہیں۔ مثال کے طور پر، چار نقاط والا adaptive component آپ کو کسی دیے گئے panel کے لیے plane سے انحراف (deviation from plane) کا مطالعہ کرنے کی اجازت دے گا۔</p>
+<h3 id="solar-orientation-analysis">شمسی سمت کا تجزیہ (Solar Orientation Analysis)</h3>
+<p><img alt="شمسی سمت کا تجزیہ" src="../images/ch7-56.jpg" /></p>
+<blockquote>
+<p>Data کے ایک مجموعے کو کسی parameter range میں map کرنے کے لیے remapping استعمال کریں۔ یہ parametric model میں استعمال ہونے والا ایک بنیادی tool ہے، اور ہم نیچے دی گئی مشق میں اس کا مظاہرہ کریں گے۔</p>
+</blockquote>
+<p>Dynamo استعمال کرتے ہوئے، adaptive components کے point locations کو ہر element کے لیے best-fit plane بنانے کے لیے استعمال کیا جا سکتا ہے۔ ہم Revit file میں سورج کی پوزیشن بھی معلوم کر سکتے ہیں اور دیگر adaptive components کے مقابلے میں plane کی سورج کے نسبت سمت (orientation) کا مطالعہ کر سکتے ہیں۔ آئیے نیچے دی گئی مشق میں ایک algorithmic roofscape بنا کر یہ ترتیب دیں۔</p>
+<h3 id="exercise_2">مشق (Exercise)</h3>
+<blockquote>
+<p>نیچے دیے گئے link پر click کر کے مثال والی file download کریں۔</p>
+<p>مثال والی files کی مکمل فہرست Appendix میں مل سکتی ہے۔</p>
+</blockquote>
+
+<p>یہ مشق پچھلے section میں دکھائی گئی تکنیکوں کو مزید آگے بڑھائے گی۔ اس صورت میں، ہم Revit elements سے ایک parametric surface کی تعریف کر رہے ہیں، چار نقاط والے adaptive components کو instantiate کر رہے ہیں اور پھر سورج کی سمت کی بنیاد پر ان میں ترمیم کر رہے ہیں۔</p>
+<p><img alt="مشق — مرحلہ 1" src="../images/ch7-57.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><em>"Select Edge"</em> node سے دو edges منتخب کر کے آغاز کریں۔ یہ دو edges atrium کے لمبے spans ہیں۔</p>
+</li>
+<li>
+<p><em>List.Create</em> node سے دونوں edges کو ایک list میں یکجا کریں۔</p>
+</li>
+<li>
+<p><em>Surface.ByLoft</em> سے دونوں edges کے درمیان ایک surface بنائیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="مشق — مرحلہ 2" src="../images/ch7-58.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><em>code block</em> استعمال کرتے ہوئے، 0 سے 1 تک کی range کی تعریف 10 یکساں فاصلے والی values کے ساتھ کریں: <code>0..1..#10;</code></p>
+</li>
+<li>
+<p><em>code block</em> کو <em>Surface.PointAtParameter</em> node کے <em>u</em> اور <em>v</em> inputs میں لگائیں، اور <em>Surface.ByLoft</em> node کو <em>surface</em> input میں لگائیں۔ Node پر right click کریں اور <em>lacing</em> کو <em>Cross Product</em> میں بدل دیں۔ اس سے آپ کو surface پر points کا ایک grid ملے گا۔</p>
+</li>
+</ol>
+</blockquote>
+<p>Points کا یہ grid parametrically متعین surface کے control points کے طور پر کام کرتا ہے۔ ہم ان میں سے ہر point کی u اور v positions نکالنا چاہتے ہیں تاکہ ہم انہیں ایک parametric formula میں لگا سکیں اور وہی data structure برقرار رکھ سکیں۔ یہ ہم ان points کے parameter locations معلوم کر کے کر سکتے ہیں جو ہم نے ابھی بنائے ہیں۔</p>
+<p><img alt="مشق — مرحلہ 3" src="../images/ch7-59.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Canvas پر ایک <em>Surface.ParameterAtPoint</em> node شامل کریں، inputs کو اوپر دکھائے گئے مطابق جوڑیں۔</p>
+</li>
+<li>
+<p>UV.U node سے ان parameters کی <em>u</em> values معلوم کریں۔</p>
+</li>
+<li>
+<p>UV.V node سے ان parameters کی <em>v</em> values معلوم کریں۔</p>
+</li>
+<li>
+<p>Outputs surface کے ہر point کے لیے متعلقہ <em>u</em> اور <em>v</em> values دکھاتے ہیں۔ اب ہمارے پاس ہر value کے لیے <em>0</em> سے <em>1</em> تک کی range درست data structure میں موجود ہے، لہٰذا ہم parametric algorithm لاگو کرنے کے لیے تیار ہیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="مشق — مرحلہ 4" src="../images/ch7-60.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Canvas پر ایک <em>code block</em> شامل کریں اور یہ code درج کریں: <code>Math.Sin(u*180)*Math.Sin(v*180)*w;</code> یہ ایک parametric function ہے جو ایک ہموار surface سے sine mound بناتا ہے۔</p>
+</li>
+<li>
+<p><em>UV.U</em> کو <em>u</em> input سے اور UV.V کو <em>v</em> input سے جوڑیں۔</p>
+</li>
+<li>
+<p><em>w</em> input شکل کی <em>amplitude</em> کو ظاہر کرتا ہے، لہٰذا ہم اس کے ساتھ ایک <em>number slider</em> لگا دیتے ہیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="مشق — مرحلہ 5" src="../images/ch7-61.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>اب، ہمارے پاس algorithm کے مطابق متعین values کی ایک list ہے۔ آئیے values کی اس list کو points کو <em>+Z</em> سمت میں اوپر منتقل کرنے کے لیے استعمال کریں۔ <em>Geometry.Translate</em> استعمال کرتے ہوئے، <em>code block</em> کو <em>zTranslation</em> میں اور <em>Surface.PointAtParameter</em> کو <em>geometry</em> input میں لگائیں۔ آپ کو نئے points Dynamo preview میں دکھائی دینے چاہئیں۔</p>
+</li>
+<li>
+<p>آخر میں، ہم <em>NurbsSurface.ByPoints</em> node سے ایک surface بناتے ہیں، پچھلے مرحلے والے node کو points input میں لگاتے ہوئے۔ ہمارے پاس ایک parametric surface تیار ہے۔ بلا جھجھک slider کو drag کر کے mound کو سکڑتے اور بڑھتے دیکھیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p>Parametric surface کے ساتھ، ہم اسے panelize کرنے کا ایک طریقہ متعین کرنا چاہتے ہیں تاکہ چار نقاط والے adaptive components کو array کیا جا سکے۔ Dynamo میں اب surface panelization کے لیے out-of-the-box functionality موجود ہے۔</p>
+<p>آپ کو preferences کے تحت experimental tab میں انہیں منتخب کر کے <strong>PanelSurface</strong> nodes کو enable کرنا ہوگا۔</p>
+<p><img alt="Experimental preferences" src="../images/ch7-62.jpg" /></p>
+<blockquote>
+<ol>
+<li><em>"PanelSurface"</em> تلاش کریں اور <em>"ByQuads"</em> منتخب کریں۔ Parametric surface کو <em>surface</em> input میں لگائیں اور <em>numU</em> اور <em>numV</em> divisions کو <em>15</em> پر مقرر کریں۔</li>
+</ol>
+</blockquote>
+<p><img alt="UV کے ذریعے surface کی تقسیم" src="../images/ch7-63.jpg" /></p>
+<blockquote>
+<p>Revit میں واپس جا کر، آئیے اس adaptive component پر ایک نظر ڈالیں جو ہم یہاں استعمال کر رہے ہیں۔ ساتھ ساتھ چلنے کی ضرورت نہیں، لیکن یہ وہ roof panel ہے جسے ہم instantiate کرنے جا رہے ہیں۔ یہ چار نقاط والا adaptive component ہے جو ETFE system کی ایک خام (crude) نمائندگی ہے۔ درمیانی خالی جگہ (void) کا aperture ایک parameter پر ہے جسے <em>"ApertureRatio"</em> کہتے ہیں۔</p>
+<ol>
+<li>
+<p>ہم Revit میں بہت سی geometry instantiate کرنے والے ہیں، لہٰذا یقینی بنائیں کہ Dynamo solver کو <em>"Manual"</em> پر رکھیں۔</p>
+</li>
+<li>
+<p>Canvas پر ایک <em>Family Types</em> node شامل کریں اور <em>"ROOF-PANEL-4PT"</em> منتخب کریں۔</p>
+</li>
+<li>
+<p>Canvas پر ایک <strong>PanelSurface.GetPoints</strong> شامل کریں اور <strong>PanelSurface.ByQuads</strong> سے <em>panelSurface</em> کو مماثل input سے جوڑیں۔</p>
+</li>
+<li>
+<p>Canvas پر ایک <strong>AdaptiveComponent.ByPoint</strong> node شامل کریں، <strong>PanelSurface.GetPanelPoints</strong> output سے <em>Panel Pts</em> کو <em>points</em> input میں جوڑیں۔ <em>Family Types</em> node کو <em>familyType</em> input سے جوڑیں۔</p>
+</li>
+<li>
+<p><em>Run</em> دبائیں۔ Geometry بنتے وقت Revit کو کچھ دیر <em>سوچنا</em> پڑے گا۔ اگر اس میں بہت زیادہ وقت لگے، تو <em>code block</em> کے <em>'15'</em> کو کم عدد میں بدل دیں۔ اس سے roof پر panels کی تعداد کم ہو جائے گی۔</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="Panelising script" src="../images/ch7-64.jpg" /></p>
+<p><em>نوٹ: اگر Dynamo کو nodes کا حساب لگانے میں لمبا وقت لگ رہا ہو، تو آپ اپنے graph کو تیار کرتے وقت Revit operations کے عمل کو روکنے کے لیے "freeze" node functionality استعمال کرنا چاہ سکتے ہیں۔ Nodes کو freeze کرنے کے بارے میں مزید معلومات کے لیے، solids chapter میں "Freezing" section دیکھیں۔</em></p>
+<blockquote>
+<p>Revit میں واپس جا کر، ہمارے پاس roof پر panels کا array موجود ہے۔</p>
+<p>Zoom in کر کے، ہم ان کی surface qualities کو قریب سے دیکھ سکتے ہیں۔</p>
+</blockquote>
+<p><img alt="Adaptive panels" src="../images/ch7-65.jpg" /></p>
+<h3 id="analysis">تجزیہ (Analysis)</h3>
+<blockquote>
+<ol>
+<li>
+<p>پچھلے مرحلے سے جاری رکھتے ہوئے، آئیے مزید آگے بڑھیں اور ہر panel کے aperture کو سورج کے سامنے اس کی نمائش کی بنیاد پر چلائیں۔ Revit میں zoom کریں اور ایک panel منتخب کریں، ہمیں properties bar میں نظر آتا ہے کہ ایک parameter ہے جسے <em>"Aperture Ratio"</em> کہتے ہیں۔ Family اس طرح setup کی گئی ہے کہ aperture تقریباً <em>0.05</em> سے <em>0.45</em> تک رہتا ہے۔</p>
+</li>
+<li>
+<p>اگر ہم solar path کو on کر دیں، تو ہم Revit میں سورج کا موجودہ مقام دیکھ سکتے ہیں۔</p>
+</li>
+<li>
+<p>ہم <em>SunSettings.Current</em> node استعمال کر کے سورج کے اس مقام کا حوالہ دے سکتے ہیں۔</p>
+</li>
+</ol>
+</blockquote>
+<ol>
+<li>Solar vector حاصل کرنے کے لیے Sun settings کو <em>Sunsetting.SunDirection</em> میں لگائیں۔</li>
+<li>Adaptive components بنانے کے لیے استعمال ہونے والے <em>Panel Pts</em> سے، component کے لیے plane کا اندازہ لگانے کے لیے <em>Plane.ByBestFitThroughPoints</em> استعمال کریں۔</li>
+<li>اس plane کا <em>normal</em> معلوم کریں۔</li>
+<li>شمسی سمت کا حساب لگانے کے لیے <em>dot product</em> استعمال کریں۔ Dot product ایک formula ہے جو یہ طے کرتا ہے کہ دو vectors کتنے متوازی (parallel) یا مخالف متوازی (anti-parallel) ہو سکتے ہیں۔ لہٰذا ہم ہر adaptive component کے plane normal کو لے کر اس کا solar vector سے موازنہ کر رہے ہیں تاکہ شمسی سمت کی تقریباً simulation کی جا سکے۔</li>
+<li>نتیجے کی <em>absolute value</em> لیں۔ اس سے یقینی ہوتا ہے کہ dot product درست رہے اگر plane normal مخالف سمت کی طرف ہو۔</li>
+<li><em>Run</em> دبائیں۔</li>
+</ol>
+<blockquote>
+<p>1) <em>Dot product</em> کو دیکھتے ہوئے، ہمارے پاس اعداد کی ایک وسیع range ہے۔ ہم ان کی نسبتی تقسیم استعمال کرنا چاہتے ہیں، لیکن ہمیں اعداد کو <em>"Aperture Ratio"</em> parameter کی مناسب range میں سمیٹنا ہوگا جس میں ہم ترمیم کرنے کا ارادہ رکھتے ہیں۔</p>
+</blockquote>
+<ol>
+<li><em>Math.RemapRange</em> اس کے لیے ایک بہترین tool ہے۔ یہ ایک input list لیتا ہے اور اس کی حدود کو دو target values میں remap کر دیتا ہے۔</li>
+<li>Target values کو ایک <em>code block</em> میں <em>0.15</em> اور <em>0.45</em> کے طور پر متعین کریں۔</li>
+<li><em>Run</em> دبائیں۔</li>
+</ol>
+<blockquote>
+<p>1) Remapped values کو ایک <em>Element.SetParameterByName</em> node میں جوڑیں۔</p>
+</blockquote>
+<ol>
+<li>String <em>"Aperture Ratio"</em> کو <em>parameterName</em> input میں جوڑیں۔</li>
+<li><em>Adaptive components</em> کو <em>element</em> input میں جوڑیں۔</li>
+<li><em>Run</em> دبائیں۔</li>
+</ol>
+<blockquote>
+<p>Revit میں واپس جا کر، دور سے ہم ETFE panels کے aperture پر شمسی سمت کا اثر دیکھ سکتے ہیں۔</p>
+<p>Zoom in کرنے پر، ہم دیکھتے ہیں کہ ETFE panels سورج کی طرف رخ کرتے ہوئے زیادہ بند ہو جاتے ہیں۔ یہاں ہمارا ہدف سورج کی نمائش سے زیادہ گرم ہونے (overheating) کو کم کرنا ہے۔ اگر ہم شمسی نمائش کی بنیاد پر زیادہ روشنی اندر آنے دینا چاہتے، تو ہمیں صرف <em>Math.RemapRange</em> پر domain کو بدلنا ہوگا۔</p>
+</blockquote>
+<h2 id="documenting">دستاویزی شکل دینا (Documenting)</h2>
+<p>ماخذ: https://primer2.dynamobim.org/7_dynamo_for_revit/6-documenting.md</p>
+<p>دستاویزات (documentation) کے لیے parameters میں ترمیم کرنا پچھلے sections میں سیکھے گئے اسباق کی پیروی کرتا ہے۔ اس section میں، ہم ان parameters میں ترمیم کرنے پر نظر ڈالیں گے جو کسی element کی geometric properties کو متاثر نہیں کرتے، بلکہ اس کے بجائے Revit file کو دستاویزات کے لیے تیار کرتے ہیں۔</p>
+<h3 id="deviation">انحراف (Deviation)</h3>
+<p>نیچے دی گئی مشق میں، ہم دستاویزات کے لیے ایک Revit sheet بنانے کے لیے plane سے انحراف (deviation from plane) کا ایک بنیادی node استعمال کریں گے۔ ہماری parametrically متعین roof structure کے ہر panel کی deviation کی قدر مختلف ہے، اور ہم رنگ کے ذریعے اور adaptive points کو schedule کر کے values کی range کو ظاہر کرنا چاہتے ہیں تاکہ انہیں کسی facade consultant، engineer، یا contractor کے حوالے کیا جا سکے۔</p>
+<p><img alt="انحراف" src="../images/ch7-66.jpg" /></p>
+<blockquote>
+<p>Deviation from plane node اس فاصلے کا حساب لگائے گا جس سے چار نقاط کا مجموعہ ان کے درمیان best-fit plane سے مختلف ہوتا ہے۔ یہ constructability کا مطالعہ کرنے کا ایک تیز اور آسان طریقہ ہے۔</p>
+</blockquote>
+<h3 id="exercise_3">مشق (Exercise)</h3>
+<h4 id="i-plane-node-panels-aperture-ratio-part-i-setting-panels-aperture-ratio-based-on-deviation-from-plane-node">حصہ I: Plane سے انحراف والے Node کی بنیاد پر Panels کا Aperture Ratio مقرر کرنا (Part I: Setting Panels Aperture Ratio Based on Deviation From Plane Node)</h4>
+<blockquote>
+<p>نیچے دیے گئے link پر click کر کے مثال والی file download کریں۔</p>
+<p>مثال والی files کی مکمل فہرست Appendix میں مل سکتی ہے۔</p>
+</blockquote>
+
+<p>اس section کے لیے Revit file سے آغاز کریں (یا پچھلے section سے جاری رکھیں)۔ اس file میں roof پر ETFE panels کا ایک array ہے۔ ہم اس مشق کے لیے ان panels کا حوالہ دیں گے۔</p>
+<p><img alt="مشق I — مرحلہ 1" src="../images/ch7-67.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Canvas پر ایک <em>Family Types</em> node شامل کریں اور <em>"ROOF-PANEL-4PT"</em> منتخب کریں۔</p>
+</li>
+<li>
+<p>اس node کو ایک <em>All Elements of Family Type</em> node میں لگائیں تاکہ Revit سے تمام elements Dynamo میں حاصل کیے جا سکیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="مشق I — مرحلہ 2" src="../images/ch7-68.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><em>AdaptiveComponent.Locations</em> node سے ہر element کے adaptive points کا مقام معلوم کریں۔</p>
+</li>
+<li>
+<p><em>Polygon.ByPoints</em> node سے ان چار نقاط سے ایک polygon بنائیں۔ غور کریں کہ اب ہمارے پاس Dynamo میں paneled system کی ایک تجریدی صورت موجود ہے، بغیر Revit element کی مکمل geometry درآمد کیے۔</p>
+</li>
+<li>
+<p><em>Polygon.PlaneDeviation</em> node سے planar deviation کا حساب لگائیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p>محض دلچسپی کے لیے، پچھلی مشق کی طرح، آئیے ہر panel کا aperture ratio اس کے planar deviation کی بنیاد پر مقرر کریں۔</p>
+<p><img alt="مشق I — مرحلہ 3" src="../images/ch7-69.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Canvas پر ایک <em>Element.SetParameterByName</em> node شامل کریں اور adaptive components کو <em>element</em> input سے جوڑیں۔ <em>"Aperture Ratio"</em> لکھا ہوا ایک <em>Code Block</em> <em>parameterName</em> input سے جوڑیں۔</p>
+</li>
+<li>
+<p>ہم deviation کے نتائج کو براہِ راست value input میں نہیں جوڑ سکتے کیونکہ ہمیں values کو parameter range میں remap کرنا ہوگا۔</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="مشق I — مرحلہ 4" src="../images/ch7-70.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><em>Math.RemapRange</em> استعمال کرتے ہوئے، deviation values کو 0.15 اور 0.45 کے درمیان domain میں remap کریں، <em>Code Block</em> میں <code>0.15; 0.45;</code> درج کر کے۔</p>
+</li>
+<li>
+<p>ان نتائج کو <em>Element.SetParameterByName</em> کے value input میں لگائیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p>Revit میں واپس جا کر ہم surface پر aperture کی تبدیلی کو <em>کسی حد تک</em> سمجھ سکتے ہیں۔</p>
+<p><img alt="مشق — aperture کی تبدیلی" src="../images/ch7-71.jpg" /></p>
+<p>Zoom in کرنے پر، یہ مزید واضح ہو جاتا ہے کہ بند panels surface کے کونوں کی طرف زیادہ ہیں۔ کھلے کونے اوپر کی طرف ہیں۔ کونے زیادہ deviation والے علاقوں کو ظاہر کرتے ہیں جبکہ ابھار (bulge) میں کم سے کم curvature ہے، لہٰذا یہ بات سمجھ میں آتی ہے۔</p>
+<p><img alt="مشق — قریب سے منظر" src="../images/ch7-72.jpg" /></p>
+<h4 id="ii-part-ii-color-and-documentation">حصہ II: رنگ اور دستاویزات (Part II: Color and Documentation)</h4>
+<p>Aperture Ratio مقرر کرنا roof پر panels کے deviation کو واضح طور پر ظاہر نہیں کرتا، اور ہم اصل element کی geometry بھی بدل رہے ہیں۔ فرض کریں کہ ہم صرف fabrication کی عملیت (feasibility) کے نقطۂ نظر سے deviation کا مطالعہ کرنا چاہتے ہیں۔ ہماری دستاویزات کے لیے deviation range کی بنیاد پر panels کو رنگ دینا مددگار ہوگا۔ ہم یہ نیچے دیے گئے مراحل کے سلسلے سے کر سکتے ہیں، اور اوپر والے مراحل سے بہت ملتے جلتے عمل میں۔</p>
+<p><img alt="مشق II — مرحلہ 1" src="../images/ch7-73.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><em>Element.SetParameterByName</em> اور اس کے input nodes کو ہٹا دیں اور <em>Element.OverrideColorInView</em> شامل کریں۔</p>
+</li>
+<li>
+<p>Canvas پر ایک <em>Color Range</em> node شامل کریں اور <em>Element.OverrideColorInView</em> کے color input میں لگائیں۔ Gradient بنانے کے لیے ہمیں اب بھی deviation values کو color range سے جوڑنا ہوگا۔</p>
+</li>
+<li>
+<p><em>Value</em> input پر hover کرتے ہوئے، ہم دیکھ سکتے ہیں کہ input کی values <em>0</em> اور <em>1</em> کے درمیان ہونی چاہئیں تاکہ ہر value کے لیے ایک رنگ map کیا جا سکے۔ ہمیں deviation values کو اس range میں remap کرنا ہوگا۔</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="مشق II — مرحلہ 2" src="../images/ch7-74.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><em>Math.RemapRange</em> استعمال کرتے ہوئے، planar deviation values کو <em>0</em> اور <em>1</em> کے درمیان range میں remap کریں (نوٹ: آپ source domain کی تعریف کے لیے <em>"MapTo"</em> node بھی استعمال کر سکتے ہیں)۔</p>
+</li>
+<li>
+<p>نتائج کو ایک <em>Color Range</em> node میں لگائیں۔</p>
+</li>
+<li>
+<p>غور کریں کہ ہمارا output اعداد کی range کے بجائے رنگوں کی range ہے۔</p>
+</li>
+<li>
+<p>اگر آپ Manual پر مقرر ہیں، تو <em>Run</em> دبائیں۔ اس مقام سے آگے آپ کو Automatic پر مقرر رہنے سے کام چل جانا چاہیے۔</p>
+</li>
+</ol>
+</blockquote>
+<p>Revit میں واپس جا کر، ہم ایک کہیں زیادہ واضح gradient دیکھتے ہیں جو ہمارے color range کی بنیاد پر planar deviation کو ظاہر کرتا ہے۔ لیکن اگر ہم رنگوں کو حسبِ ضرورت بنانا چاہیں تو کیا ہو؟ غور کریں کہ کم سے کم deviation values سرخ رنگ میں ظاہر کی گئی ہیں، جو ہماری توقع کے برعکس معلوم ہوتا ہے۔ ہم چاہتے ہیں کہ زیادہ سے زیادہ deviation سرخ ہو، اور کم سے کم deviation ایک پرسکون رنگ میں ظاہر ہو۔ آئیے Dynamo میں واپس جا کر اسے درست کریں۔</p>
+<p><img alt="رنگوں کا gradient — Revit میں" src="../images/ch7-75.jpg" /></p>
+<p><img alt="مشق II — مرحلہ 4" src="../images/ch7-76.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>ایک <em>code block</em> استعمال کرتے ہوئے، دو مختلف lines پر دو اعداد شامل کریں: <code>0;</code> اور <code>255;</code>۔</p>
+</li>
+<li>
+<p>مناسب values کو دو <em>Color.ByARGB</em> nodes میں لگا کر ایک سرخ اور ایک نیلا رنگ بنائیں۔</p>
+</li>
+<li>
+<p>ان دو رنگوں سے ایک list بنائیں۔</p>
+</li>
+<li>
+<p>اس list کو <em>Color Range</em> کے <em>colors</em> input میں لگائیں، اور custom color range کو update ہوتے دیکھیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p>Revit میں واپس جا کر، اب ہم کونوں میں زیادہ سے زیادہ deviation کے علاقوں کو بہتر طور پر سمجھ سکتے ہیں۔ یاد رکھیں، یہ node کسی view میں رنگ کو override کرنے کے لیے ہے، لہٰذا یہ بہت مددگار ہو سکتا ہے اگر ہمارے پاس drawings کے set میں کوئی خاص sheet ہو جو کسی خاص قسم کے تجزیے پر توجہ مرکوز کرتی ہو۔</p>
+<p><img alt="مشق — حسبِ ضرورت رنگ" src="../images/ch7-77.jpg" /></p>
+<h4 id="iii-schedule-part-iii-scheduling">حصہ III: Schedule بنانا (Part III: Scheduling)</h4>
+<p>Revit میں ایک ETFE panel منتخب کرتے ہوئے، ہم دیکھتے ہیں کہ چار instance parameters ہیں، XYZ1، XYZ2، XYZ3، اور XYZ4۔ یہ سب بنائے جانے کے بعد خالی ہوتے ہیں۔ یہ text-based parameters ہیں اور انہیں values درکار ہیں۔ ہم Dynamo استعمال کر کے adaptive point locations کو ہر parameter میں لکھیں گے۔ اس سے interoperability میں مدد ملتی ہے اگر geometry کو کسی engineer یا facade consultant کو بھیجنا ہو۔</p>
+<p><img alt="مشق III — مرحلہ 1" src="../images/ch7-78.jpg" /></p>
+<p>ایک نمونہ sheet میں، ہمارے پاس ایک بڑا، خالی schedule ہے۔ XYZ parameters Revit file میں shared parameters ہیں، جو ہمیں انہیں schedule میں شامل کرنے کی اجازت دیتا ہے۔</p>
+<p><img alt="مشق — نمونہ schedule" src="../images/ch7-79.jpg" /></p>
+<p>Zoom in کرنے پر، XYZ parameters ابھی بھرے جانے باقی ہیں۔ پہلے دو parameters کا خیال Revit رکھتا ہے۔</p>
+<p><img alt="مشق — خالی XYZ parameters" src="../images/ch7-80.jpg" /></p>
+<p>ان values کو لکھنے کے لیے، ہم ایک پیچیدہ list operation کریں گے۔ Graph بذاتِ خود سادہ ہے، لیکن تصورات list mapping پر بہت زیادہ مبنی ہیں جیسا کہ list chapter میں زیرِ بحث آیا ہے۔</p>
+<p><img alt="مشق III — مرحلہ 4" src="../images/ch7-81.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>دو nodes سے تمام adaptive components منتخب کریں۔</p>
+</li>
+<li>
+<p><em>AdaptiveComponent.Locations</em> سے ہر point کا مقام نکالیں۔</p>
+</li>
+<li>
+<p>ان points کو strings میں تبدیل کریں۔ یاد رکھیں، parameter text-based ہے لہٰذا ہمیں درست data type درج کرنا ہوگا۔</p>
+</li>
+<li>
+<p>ان چار strings کی ایک list بنائیں جو بدلنے والے parameters کی تعریف کرتی ہیں: <em>XYZ1، XYZ2، XYZ3،</em> اور <em>XYZ4</em>۔</p>
+</li>
+<li>
+<p>اس list کو <em>Element.SetParameterByName</em> کے <em>parameterName</em> input میں لگائیں۔</p>
+</li>
+<li>
+<p><em>Element.SetParameterByName</em> کو <em>List.Combine</em> کے <em>combinator</em> input میں جوڑیں۔ <em>Adaptive components</em> کو <em>list1</em> میں جوڑیں۔ <em>String from Object</em> کو <em>list2</em> میں جوڑیں۔</p>
+</li>
+</ol>
+</blockquote>
+<p>ہم یہاں list mapping کر رہے ہیں، کیونکہ ہم ہر element کے لیے چار values لکھ رہے ہیں، جو ایک پیچیدہ data structure بناتا ہے۔ <em>List.Combine</em> node data hierarchy میں ایک درجہ نیچے operation کی تعریف کرتا ہے۔ یہی وجہ ہے کہ <em>Element.SetParameterByName</em> کے element اور value inputs خالی چھوڑے گئے ہیں۔ <em>List.Combine</em> اپنے inputs کی sublists کو <em>Element.SetParameterByName</em> کے خالی inputs سے جوڑ رہا ہے، اس ترتیب کی بنیاد پر جس میں وہ جوڑے گئے ہیں۔</p>
+<p>Revit میں ایک panel منتخب کرتے ہوئے، ہم اب دیکھتے ہیں کہ ہر parameter کے لیے ہمارے پاس string values موجود ہیں۔ حقیقت پسندانہ طور پر، ہم ایک point (X,Y,Z) لکھنے کے لیے ایک سادہ format بنائیں گے۔ یہ Dynamo میں string operations سے کیا جا سکتا ہے، لیکن ہم اس chapter کے دائرہ کار میں رہنے کے لیے یہاں اسے چھوڑ رہے ہیں۔</p>
+<p><img alt="بھرے ہوئے parameters والا panel" src="../images/ch7-82.jpg" /></p>
+<p>Parameters بھرے ہوئے نمونہ schedule کا ایک منظر۔</p>
+<p><img alt="بھرا ہوا schedule" src="../images/ch7-83.jpg" /></p>
+<p>اب ہر ETFE panel کے لیے ہر adaptive point کے XYZ coordinates لکھے گئے ہیں، جو fabrication کے لیے ہر panel کے کونوں کو ظاہر کرتے ہیں۔</p>
+</body></html>
