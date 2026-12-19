@@ -1,0 +1,3419 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Primer — الترجمة العربية — part6-coding-best-practices-ch11-12</title><style>
+body{font-family:'Noto Naskh Arabic',serif;font-size:18px;line-height:2.0;max-width:900px;margin:auto;padding:20px;color:#1a1a1a;direction:rtl;text-align:right}
+h1{color:#0b4f6c;border-bottom:2px solid #0b4f6c;line-height:1.6} h2,h3,h4{color:#0b4f6c;line-height:1.7}
+img{max-width:100%;height:auto;display:block;margin:10px auto}
+a{color:#0b6fa4;direction:ltr;unicode-bidi:embed;word-break:break-all}
+blockquote{border-right:4px solid #0b4f6c;margin-right:0;padding-right:14px;background:#f2f7f9}
+code{direction:ltr;unicode-bidi:embed;font-size:14px}
+pre{direction:ltr;text-align:left;background:#f6f6f6;padding:10px;overflow-x:auto;line-height:1.45}
+table{border-collapse:collapse;margin:10px 0} td,th{border:1px solid #ccc;padding:4px 8px}
+@page{size:A4;margin:15mm}
+@media print{body{font-size:13.5pt;max-width:none} img{max-height:240mm;object-fit:contain} h1{page-break-before:always} h1:first-of-type{page-break-before:auto}}
+a{text-decoration:none}a:hover{text-decoration:underline}</style></head><body><h1 id="11-dynamo-coding-in-dynamo">الفصل 11: البرمجة في Dynamo (Coding in Dynamo)</h1>
+<h2 id="dynamo-coding-in-dynamo">البرمجة في Dynamo (Coding in Dynamo)</h2>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo.md</p>
+<p>يُعدّ Dynamo بوابة ممتازة لبدء البرمجة في عالم AEC. قد تهمّك هذه الأقسام لبدء رحلتك في البرمجة:</p>
+<ul>
+<li><a href="part6-coding-best-practices-ch11-12.html">Code Blocks and DesignScript</a></li>
+<li><a href="part6-coding-best-practices-ch11-12.html">Geometry with DesignScript</a></li>
+<li><a href="part6-coding-best-practices-ch11-12.html">Python</a></li>
+</ul>
+<p><img alt="البرمجة في Dynamo" src="../images/ch11-001.png" /></p>
+<h2 id="code-blocks-designscript-code-blocks-and-designscript">Code Blocks وDesignScript (Code Blocks and DesignScript)</h2>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script.md</p>
+<p>يُعدّ Code Block ميزة فريدة في Dynamo تربط بيئة البرمجة المرئية بالبيئة النصية ربطًا ديناميكيًا. يستطيع Code Block الوصول إلى جميع عقد Dynamo، ويمكنه تعريف رسم بياني (graph) كامل داخل عقدة واحدة. اقرأ هذا الفصل بعناية، لأن Code Block هو لبنة أساسية في Dynamo.</p>
+<p><img alt="Code Blocks" src="../images/ch11-002.jpg" /></p>
+<h3 id="code-block-whats-a-code-block">ما هو Code Block؟ (What's a Code Block)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script/1-what-is-a-code-block.md</p>
+<p>تُعدّ Code Blocks نافذة تطلّ على أعماق DesignScript — لغة البرمجة التي تقع في قلب Dynamo. صُمّمت DesignScript من جديد لدعم سير عمل التصميم الاستكشافي، وهي لغة مقروءة وموجزة تمنح تغذية راجعة فورية على مقتطفات صغيرة من الكود، وتتوسّع أيضًا لتشمل تفاعلات أكبر وأكثر تعقيدًا. كما تُعدّ DesignScript العمود الفقري للمحرك الذي يشغّل معظم جوانب Dynamo «under the hood». ولأنّ كل الوظائف الموجودة تقريبًا في عقد Dynamo وتفاعلاتها لها علاقة واحد-لواحد مع لغة البرمجة النصية، توجد فرص فريدة للانتقال بسلاسة بين التفاعلات القائمة على العقد والبرمجة النصية.</p>
+<p><img alt="Code Block" src="../images/ch11-003.jpg" /></p>
+<p>بالنسبة للمبتدئين، يمكن تحويل العقد تلقائيًا إلى صيغة نصية للمساعدة في تعلّم DesignScript أو تقليل حجم أقسام كبيرة من الرسوم البيانية. ويتم ذلك عبر عملية تُسمّى «Node to Code»، وترد تفاصيلها في <a href="part6-coding-best-practices-ch11-12.html">قسم DesignScript Syntax</a>. ويمكن للمستخدمين الأكثر خبرة استخدام Code Blocks لبناء مزيج مخصّص من الوظائف الموجودة والعلاقات التي ينشئها المستخدم عبر عدّة أنماط برمجية قياسية. وبين المبتدئ والمستخدم المتقدّم، يوجد عدد هائل من الاختصارات ومقتطفات الكود التي ستسرّع تصاميمك. ورغم أن مصطلح «code block» قد يبدو مخيفًا بعض الشيء لغير المبرمجين، فهو سهل الاستخدام وقوي في آن واحد. يستطيع المبتدئ استخدام Code Block بفاعلية بحدّ أدنى من البرمجة، ويستطيع المستخدم المتقدّم تعريف تعريفات مبرمجة نصيًا واستدعاءها في مكان آخر من تعريف Dynamo.</p>
+<h4 id="code-block-code-block-a-brief-overview">Code Block: نظرة عامة موجزة (Code Block: A Brief Overview)</h4>
+<p>باختصار، Code Blocks هي واجهة برمجة نصية داخل بيئة برمجة مرئية. يمكن استخدامها كأرقام وسلاسل نصية وصيغ وأنواع بيانات أخرى. صُمّم Code Block من أجل Dynamo، لذا يمكن تعريف متغيرات اختيارية فيه، وتصبح تلك المتغيرات تلقائيًا جزءًا من مدخلات العقدة:</p>
+<p>مع Code Blocks، يتمتّع المستخدم بحرية تحديد المدخلات كما يشاء. فيما يلي عدّة طرق مختلفة لإنشاء نقطة أساسية بالإحداثيات <em>(10, 5, 0)</em>:</p>
+<p><img alt="Code Block — نظرة عامة موجزة" src="../images/ch11-004.jpg" /></p>
+<p>كلّما تعلّمت مزيدًا من الدوال المتاحة في المكتبة، قد تلاحظ أيضًا أن كتابة «Point.ByCoordinates» أسرع من البحث في المكتبة عن العقدة الصحيحة. فعندما تكتب على سبيل المثال <em>«Point.»</em>، يعرض Dynamo قائمة بالدوال الممكنة التي يمكن تطبيقها على Point. وهذا يجعل البرمجة النصية أكثر بديهية وسيساعدك على تعلّم كيفية تطبيق الدوال في Dynamo.</p>
+<h4 id="code-block-creating-code-block-nodes">إنشاء عقد Code Block (Creating Code Block Nodes)</h4>
+<p>يمكن العثور على Code Block في <em>Core&gt;Input&gt;Actions&gt;Code Block</em>. لكن الطريقة الأسرع هي النقر المزدوج على اللوحة (canvas) ببساطة، وسيظهر Code Block. تُستخدم هذه العقدة بكثرة لدرجة أنها مُنحت امتيازات النقر المزدوج الكاملة.</p>
+<p><img alt="إنشاء عقد Code Block" src="../images/ch11-005.jpg" /></p>
+<h4 id="numbers-strings-and-formulas">الأرقام والسلاسل النصية والصيغ (Numbers, Strings and Formulas)</h4>
+<p>تتسم Code Blocks بالمرونة أيضًا فيما يخص أنواع البيانات. يستطيع المستخدم تعريف الأرقام والسلاسل النصية والصيغ بسرعة، وسيقدّم Code Block المخرجات المطلوبة.</p>
+<p>في الصورة أدناه يمكنك أن ترى أن الطريقة «old school» طويلة نوعًا ما: يبحث المستخدم عن العقدة المطلوبة في الواجهة، ويضيف العقدة إلى اللوحة، ثم يُدخل البيانات. أما مع Code Block، فيستطيع المستخدم النقر المزدوج على اللوحة لإخراج العقدة وكتابة نوع البيانات الصحيح بصيغة أساسية.</p>
+<p>تُعدّ عقدتا Number وString مثالين على عقد Dynamo التي أصبحت arguably obsolete (غير ضرورية) مقارنة بـ Code Block.</p>
+<p><img alt="الطريقة القديمة مقابل Code Blocks" src="../images/ch11-006.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>«Old-school»</p>
+</li>
+<li>
+<p>Code Blocks</p>
+</li>
+</ol>
+</blockquote>
+<h3 id="designscript-designscript-syntax">صيغة DesignScript (DesignScript Syntax)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script/2-design-script-syntax.md</p>
+<p>ربما لاحظت سمة مشتركة في أسماء العقد في Dynamo: كل عقدة تستخدم صيغة <em>«.»</em> من دون مسافات. والسبب هو أن النص الموجود أعلى كل عقدة يُظهر في الواقع الصيغة الأصلية للبرمجة النصية، وأن <em>«.»</em> (أو <em>dot notation</em>) يفصل عنصرًا عن الأساليب الممكنة التي يمكننا استدعاؤها. وهذا يخلق ترجمة سهلة من البرمجة المرئية إلى البرمجة النصية.</p>
+<p><img alt="أسماء العقد" src="../images/ch11-007.jpg" /></p>
+<p>كمثال عام على dot notation، كيف يمكننا التعامل مع تفاحة بارامترية في Dynamo؟ فيما يلي بعض الأساليب التي سنطبّقها على التفاحة قبل أن نقرر أكلها. (ملاحظة: هذه ليست أساليب Dynamo حقيقية):</p>
+<table>
+<thead>
+<tr>
+<th>Human Readable (بلغة الإنسان)</th>
+<th>Dot Notation</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ما لون التفاحة؟ (What color is the apple?)</td>
+<td>Apple.color</td>
+<td>red</td>
+</tr>
+<tr>
+<td>هل التفاحة ناضجة؟ (Is the apple ripe?)</td>
+<td>Apple.isRipe</td>
+<td>true</td>
+</tr>
+<tr>
+<td>كم وزن التفاحة؟ (How much does the apple weigh?)</td>
+<td>Apple.weight</td>
+<td>6 oz.</td>
+</tr>
+<tr>
+<td>من أين جاءت التفاحة؟ (Where did the apple come from?)</td>
+<td>Apple.parent</td>
+<td>tree</td>
+</tr>
+<tr>
+<td>ماذا تنتج التفاحة؟ (What does the apple create?)</td>
+<td>Apple.children</td>
+<td>seeds</td>
+</tr>
+<tr>
+<td>هل زُرعت هذه التفاحة محليًا؟ (Is this apple locally grown?)</td>
+<td>Apple.distanceFromOrchard</td>
+<td>60 mi.</td>
+</tr>
+</tbody>
+</table>
+<p>لا أعرف رأيك، لكن بالنظر إلى مخرجات الجدول أعلاه يبدو أنها تفاحة لذيذة. أظن أنني سأفعل بها <em>Apple.eat()</em>.</p>
+<h4 id="dot-notation-code-block-dot-notation-in-code-block">Dot Notation في Code Block (Dot Notation in Code Block)</h4>
+<p>مع وضع مثال التفاحة في الاعتبار، لننظر إلى <em>Point.ByCoordinates</em> ونُظهر كيف يمكننا إنشاء نقطة باستخدام Code Block.</p>
+<p>تعطي صيغة <em>Code Block</em> ‏<code>Point.ByCoordinates(0,10);</code> النتيجة نفسها التي تعطيها عقدة <em>Point.ByCoordinates</em> في Dynamo، والفرق الوحيد هو أننا نستطيع إنشاء النقطة باستخدام عقدة واحدة فقط. وهذا أكثر كفاءة من توصيل عقد منفصلة في <em>«X»</em> و<em>«Y»</em>.</p>
+<p><img alt="Dot Notation في Code Block" src="../images/ch11-008.jpg" /></p>
+<blockquote>
+<ol>
+<li>باستخدام <em>Point.ByCoordinates</em> في Code Block، نحدّد المدخلات بالترتيب نفسه كما في العقدة الجاهزة <em>(X,Y)</em>.</li>
+</ol>
+</blockquote>
+<h4 id="create-actions-query-calling-nodes-create-actions-query">استدعاء العقد — Create وActions وQuery (Calling Nodes - Create, Actions, Query)</h4>
+<p>يمكنك استدعاء أي عقدة عادية في المكتبة عبر Code Block، بشرط ألا تكون العقدة عقدة <em>«UI»</em> خاصة: أي تلك التي تحتوي على ميزة خاصة في واجهة المستخدم. على سبيل المثال، يمكنك استدعاء <em>Circle.ByCenterPointRadius</em>، لكن استدعاء عقدة <em>Watch 3D</em> لن يكون له معنى كبير.</p>
+<p>تندرج العقد العادية (معظم عقد مكتبتك) عادةً في ثلاث فئات. وستلاحظ أن المكتبة منظّمة مع وضع هذه الفئات في الاعتبار. وتُعامل هذه الأنواع الثلاثة من الأساليب، أو العقد، معاملة مختلفة عند استدعائها داخل Code Block.</p>
+<p><img alt="فئات Action وCreate وQuery" src="../images/ch11-009.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><strong>Create</strong> - إنشاء (أو بناء) شيء ما</p>
+</li>
+<li>
+<p><strong>Action</strong> - تنفيذ إجراء على شيء ما</p>
+</li>
+<li>
+<p><strong>Query</strong> - الحصول على خاصية شيء موجود مسبقًا</p>
+</li>
+</ol>
+</blockquote>
+<h5 id="create">Create</h5>
+<p>ستبني فئة «Create» الهندسة من جديد. نُدخل القيم في Code Block من اليسار إلى اليمين. وتكون هذه المدخلات بالترتيب نفسه الذي تظهر به المدخلات على العقدة من الأعلى إلى الأسفل.</p>
+<p>إذا قارنّا عقدة <em>Line.ByStartPointEndPoint</em> بالصيغة المقابلة لها في Code Block، نحصل على النتائج نفسها.</p>
+<p><img alt="Create" src="../images/ch11-010.jpg" /></p>
+<h5 id="action">Action</h5>
+<p>الإجراء (Action) هو ما تفعله بهذا النوع من الكائنات. يستخدم Dynamo <em>dot notation</em> — الشائع في كثير من لغات البرمجة — لتطبيق إجراء على شيء ما. فعندما يكون الشيء بحوزتك، اكتب نقطة ثم اسم الإجراء. ويوضع مُدخل الأسلوب من نوع Action بين قوسين كما في أساليب نوع Create، والفرق الوحيد هو أنك لا تحتاج إلى تحديد أول مُدخل يظهر على العقدة المقابلة. وبدلًا من ذلك، نحدّد العنصر الذي ننفّذ عليه الإجراء:</p>
+<p><img alt="DesignScript — Action" src="../images/ch11-011.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>عقدة <strong>Point.Add</strong> هي عقدة من نوع Action، لذا تعمل الصيغة بطريقة مختلفة قليلًا.</p>
+</li>
+<li>
+<p>المدخلات هي (1) <em>point</em>، و(2) <em>vector</em> المراد إضافته إليه. في <strong>Code Block</strong>، سمّينا النقطة (الشيء) <em>«pt»</em>. ولإضافة متجه يُسمّى «vec» إلى <em>«pt»</em>، نكتب <em>pt.Add(vec)</em>، أي: الشيء، ثم نقطة، ثم الإجراء. لإجراء Add مُدخل واحد فقط، أو جميع مدخلات عقدة <strong>Point.Add</strong> ناقص أول مُدخل. وأول مُدخل في عقدة <strong>Point.Add</strong> هو النقطة نفسها.</p>
+</li>
+</ol>
+</blockquote>
+<h5 id="query">Query</h5>
+<p>تحصل الأساليب من نوع Query على خاصية كائن ما. ولأن الكائن نفسه هو المُدخل، فلن تحتاج إلى تحديد أي مدخلات. ولا حاجة إلى الأقواس.</p>
+<p><img alt="Query" src="../images/ch11-012.jpg" /></p>
+<h4 id="lacing-how-about-lacing">ماذا عن Lacing؟ (How About Lacing?)</h4>
+<p>يختلف Lacing مع العقد قليلًا عن Lacing مع Code Block. فمع العقد، ينقر المستخدم بزر الفأرة الأيمن على العقدة ويختار خيار Lacing المراد تنفيذه. أما مع Code Block، فلدى المستخدم تحكّم أكبر بكثير في كيفية تنظيم البيانات. تستخدم طريقة الاختصار في Code Block <em>replication guides</em> لتعيين كيفية إقران عدّة قوائم أحادية البعد. وتُعرّف الأرقام الموجودة بين القوسين الزاويين «&lt;&gt;» التسلسل الهرمي للقائمة المتداخلة الناتجة: &lt;1&gt;،&lt;2&gt;،&lt;3&gt;، إلخ.</p>
+<p><img alt="DesignScript — Lacing" src="../images/ch11-013.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>في هذا المثال، نستخدم الاختصار لتعريف نطاقين (المزيد عن الاختصار في القسم التالي من هذا الفصل). باختصار، <code>0..1;</code> يساوي <code>{0,1}</code> و<code>-3..-7</code> يساوي <code>{-3,-4,-5,-6,-7}</code>. وتمنحنا النتيجة قائمتين: قيمتا x وخمس قيم y. وإذا لم نستخدم replication guides مع هذه القوائم غير المتطابقة، نحصل على قائمة من نقطتين، وهي طول أصغر قائمة. وباستخدام replication guides، يمكننا إيجاد جميع التركيبات الممكنة لإحداثيات 2 و5 (أي Cross Product).</p>
+</li>
+<li>
+<p>باستخدام الصيغة <strong>Point.ByCoordinates</strong>‏<code>(x_vals&lt;1&gt;,y_vals&lt;2&gt;);</code> نحصل على <em>قائمتين</em> في كل منهما <em>خمسة</em> عناصر.</p>
+</li>
+<li>
+<p>وباستخدام الصيغة <strong>Point.ByCoordinates</strong>‏<code>(x_vals&lt;2&gt;,y_vals&lt;1&gt;);</code> نحصل على <em>خمس</em> قوائم في كل منها <em>عنصران</em>.</p>
+</li>
+</ol>
+</blockquote>
+<p>بهذا الترميز، يمكننا أيضًا تحديد أي قائمة ستكون المهيمنة (dominant): قائمتان من 5 أشياء أو 5 قوائم من شيئين. وفي المثال، يؤدي تغيير ترتيب replication guides إلى جعل النتيجة قائمة من صفوف النقاط في الشبكة أو قائمة من أعمدة النقاط.</p>
+<h4 id="node-to-code">Node to Code</h4>
+<p>رغم أن الاعتياد على أساليب Code Block المذكورة أعلاه قد يستغرق بعض الوقت، فإن في Dynamo ميزة تُسمّى «Node to Code» ستسهّل هذه العملية. لاستخدام هذه الميزة، حدّد مجموعة من العقد في رسم Dynamo البياني، وانقر بزر الفأرة الأيمن على اللوحة واختر «Node to Code». سيكثّف Dynamo تلك العقد في Code Block واحد مع جميع المدخلات والمخرجات! وهذا ليس أداة ممتازة لتعلّم Code Block فحسب، بل يتيح لك أيضًا العمل برسم Dynamo بياني أكثر كفاءة وبارامترية. سنختتم التمرين أدناه باستخدام «Node to Code»، فلا تتخطَّه.</p>
+<p><img alt="DesignScript — Node to Code" src="../images/ch11-014.jpg" /></p>
+<h4 id="surface-attractor-exercise-surface-attractor">تمرين: Surface Attractor (Exercise: Surface Attractor)</h4>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في Appendix.</p>
+</blockquote>
+
+<p>لإظهار قوة Code Block، سنترجم تعريف حقل جاذب (attractor field) موجودًا إلى صيغة Code Block. يبيّن العمل مع تعريف موجود كيفية ارتباط Code Block بالبرمجة المرئية، وهو مفيد لتعلّم صيغة DesignScript.</p>
+<p>ابدأ بإعادة إنشاء التعريف الموجود في الصورة أعلاه (أو بفتح ملف العيّنة).</p>
+<p><img alt="DesignScript — تمرين — 01" src="../images/ch11-015.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>لاحظ أن Lacing في <strong>Point.ByCoordinates</strong> مضبوط على <em>Cross Product</em>.</p>
+</li>
+<li>
+<p>تُنقل كل نقطة في الشبكة إلى الأعلى في اتجاه Z بناءً على بعدها عن النقطة المرجعية.</p>
+</li>
+<li>
+<p>يُعاد إنشاء سطح ويُثخَّن، مما يخلق انتفاخًا (bulge) في الهندسة بحسب البعد عن النقطة المرجعية.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="DesignScript — تمرين — 02" src="../images/ch11-016.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>بدءًا من البداية، لنعرّف أولًا النقطة المرجعية: <strong>Point.ByCoordinates</strong>‏<code>(x,y,0);</code> نستخدم صيغة <strong>Point.ByCoordinates</strong> نفسها المحدّدة أعلى عقدة النقطة المرجعية.</p>
+</li>
+<li>
+<p>تُدخَل المتغيرات <em>x</em> و<em>y</em> في <strong>Code Block</strong> حتى نتمكّن من تحديثها ديناميكيًا باستخدام المنزلقات (sliders).</p>
+</li>
+<li>
+<p>أضف بعض <em>المنزلقات</em> إلى مدخلات <strong>Code Block</strong> بنطاق من -50 إلى 50. وبهذه الطريقة، يمكننا الانتشار على شبكة Dynamo الافتراضية.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="DesignScript — تمرين — 03" src="../images/ch11-017.jpg" /></p>
+<blockquote>
+<ol>
+<li>في السطر الثاني من <strong>Code Block</strong>، نعرّف اختصارًا ليحلّ محل عقدة تسلسل الأرقام: <code>coordsXY = (-50..50..#11);</code> سنتحدث عن هذا أكثر في القسم التالي. في الوقت الحالي، لاحظ أن هذا الاختصار يعادل عقدة <strong>Number Sequence</strong> في النص البرمجي المرئي.</li>
+</ol>
+</blockquote>
+<p><img alt="DesignScript — تمرين — 04" src="../images/ch11-018.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>الآن، نريد إنشاء شبكة من النقاط من تسلسل <em>coordsXY</em>. ولهذا، نريد استخدام صيغة <strong>Point.ByCoordinates</strong>، لكن يجب أيضًا بدء <em>Cross Product</em> للقائمة بالطريقة نفسها التي فعلناها في النص البرمجي المرئي. ولهذا، نكتب هذا السطر: <code>gridPts = Point.ByCoordinates(coordsXY&lt;1&gt;,coordsXY&lt;2&gt;,0);</code> وتُظهر الأقواس الزاوية مرجع Cross Product.</p>
+</li>
+<li>
+<p>لاحظ في عقدة <strong>Watch3D</strong> أن لدينا شبكة من النقاط على شبكة Dynamo.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="DesignScript — تمرين — 05" src="../images/ch11-019.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>الآن الجزء الصعب: نريد نقل شبكة النقاط إلى الأعلى بناءً على بعدها عن النقطة المرجعية. أولًا، لنسمِّ مجموعة النقاط الجديدة هذه <em>transPts</em>. ولأن النقل (translation) إجراء على عنصر موجود، فبدلًا من استخدام <code>Geometry.Translate...</code>، نستخدم <code>gridPts.Translate</code></p>
+</li>
+<li>
+<p>بقراءة العقدة الأصلية على اللوحة، نرى أن هناك ثلاثة مدخلات. لقد أُعلنت الهندسة المراد نقلها مسبقًا لأننا ننفّذ الإجراء على ذلك العنصر (باستخدام <em>gridPts.Translate</em>). وسيُدخَل المُدخلان المتبقيان بين قوسي الدالة: الاتجاه و<em>distance</em>.</p>
+</li>
+<li>
+<p>الاتجاه سهل جدًا، نستخدم <code>Vector.ZAxis()</code> للنقل عموديًا.</p>
+</li>
+<li>
+<p>لم يُحسب بعد البعد بين النقطة المرجعية وكل نقطة في الشبكة، لذا نفعل ذلك بوصفه إجراءً على النقطة المرجعية بالطريقة نفسها: <code>refPt.DistanceTo(gridPts)</code></p>
+</li>
+<li>
+<p>يعطينا السطر الأخير من الكود النقاط المنقولة: <code>transPts=gridPts.Translate(Vector.ZAxis(),refPt.DistanceTo(gridPts));</code></p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="DesignScript — تمرين — 06" src="../images/ch11-020.jpg" /></p>
+<blockquote>
+<ol>
+<li>الآن لدينا شبكة النقاط ببنية بيانات مناسبة لإنشاء Nurbs Surface. نبني السطح باستخدام <code>srf = NurbsSurface.ByControlPoints(transPts);</code></li>
+</ol>
+</blockquote>
+<p><img alt="DesignScript — تمرين — 07" src="../images/ch11-021.jpg" /></p>
+<blockquote>
+<ol>
+<li>وأخيرًا، لإضافة بعض العمق إلى السطح، نبني مجسّمًا باستخدام <code>solid = srf.Thicken(5);</code>. في هذه الحالة ثخّنّا السطح في الكود بمقدار 5 وحدات، لكن يمكننا دائمًا إعلانه متغيرًا (بتسميته thickness على سبيل المثال) ثم التحكّم في تلك القيمة بمنزلق.</li>
+</ol>
+</blockquote>
+<h5 id="node-to-code-simplify-the-graph-with-node-to-code">تبسيط الرسم البياني باستخدام «Node to Code» (Simplify the Graph with "Node to Code")</h5>
+<p>تؤتمت ميزة «Node to Code» هذا التمرين بأكمله، الذي أكملناه للتو، بنقرة زر واحدة. وهذا ليس قويًا لإنشاء تعريفات مخصّصة وCode Blocks قابلة لإعادة الاستخدام فحسب، بل هو أيضًا أداة مفيدة حقًا لتعلّم البرمجة النصية في Dynamo:</p>
+<p><img alt="DesignScript — تمرين — 08" src="../images/ch11-022.jpg" /></p>
+<blockquote>
+<ol>
+<li>ابدأ بالنص البرمجي المرئي الموجود من الخطوة 1 من التمرين. حدّد جميع العقد، وانقر بزر الفأرة الأيمن على اللوحة، واختر <em>«Node to Code»</em>. الأمر بهذه البساطة.</li>
+</ol>
+</blockquote>
+<p>لقد أنشأ Dynamo تلقائيًا نسخة نصية من الرسم البياني المرئي، مع كل شيء بما في ذلك Lacing. جرّب ذلك على نصوصك البرمجية المرئية وأطلق قوة Code Block!</p>
+<p><img alt="DesignScript — تمرين — 09" src="../images/ch11-023.jpg" /></p>
+<h3 id="shorthand">الاختصار (Shorthand)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script/3-shorthand.md</p>
+<h4 id="shorthand_1">الاختصار (Shorthand)</h4>
+<p>توجد في Code Block عدّة أساليب اختصار أساسية تجعل إدارة البيانات، بعبارة بسيطة، <em>أسهل بكثير</em>. سنشرح الأساسيات أدناه ونتحدث عن كيفية استخدام هذا الاختصار لإنشاء البيانات والاستعلام عنها على حدّ سواء.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Data Type</strong></th>
+<th><strong>Standard Dynamo</strong></th>
+<th><strong>Code Block Equivalent</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Numbers</td>
+<td><img alt="عقدة — أرقام" src="../images/ch11-024.jpg" /></td>
+<td><img alt="Code Block — أرقام" src="../images/ch11-025.jpg" /></td>
+</tr>
+<tr>
+<td>Strings</td>
+<td><img alt="عقدة — سلسلة نصية" src="../images/ch11-026.jpg" /></td>
+<td><img alt="Code Block — سلسلة نصية" src="../images/ch11-027.jpg" /></td>
+</tr>
+<tr>
+<td>Sequences</td>
+<td><img alt="عقدة — تسلسل" src="../images/ch11-028.jpg" /></td>
+<td><img alt="Code Block — تسلسل" src="../images/ch11-029.jpg" /></td>
+</tr>
+<tr>
+<td>Ranges</td>
+<td><img alt="عقدة — نطاق" src="../images/ch11-030.jpg" /></td>
+<td><img alt="Code Block — نطاق" src="../images/ch11-031.jpg" /></td>
+</tr>
+<tr>
+<td>Get Item at Index</td>
+<td><img alt="عقدة — الحصول على عنصر من قائمة" src="../images/ch11-032.jpg" /></td>
+<td><img alt="Code Block — الحصول على عنصر من قائمة" src="../images/ch11-033.jpg" /></td>
+</tr>
+<tr>
+<td>Create List</td>
+<td><img alt="عقدة — إنشاء قائمة" src="../images/ch11-034.jpg" /></td>
+<td><img alt="Code Block — إنشاء قائمة" src="../images/ch11-035.jpg" /></td>
+</tr>
+<tr>
+<td>Concatenate Strings</td>
+<td><img alt="عقدة — دمج سلاسل نصية" src="../images/ch11-036.jpg" /></td>
+<td><img alt="Code Block — دمج سلاسل نصية" src="../images/ch11-037.jpg" /></td>
+</tr>
+<tr>
+<td>Conditional Statements</td>
+<td><img alt="عقدة — شرطية" src="../images/ch11-038.jpg" /></td>
+<td><img alt="Code Block — شرطية" src="../images/ch11-039.jpg" /></td>
+</tr>
+</tbody>
+</table>
+<h4 id="additional-syntax">صيغة إضافية (Additional Syntax)</h4>
+<table>
+<thead>
+<tr>
+<th><strong>Node(s)</strong></th>
+<th><strong>Code Block Equivalent</strong></th>
+<th><strong>Note (ملاحظة)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any operator (+, &amp;&amp;, &gt;=, Not, etc.)</td>
+<td>+, &amp;&amp;, &gt;=, !, etc.</td>
+<td>لاحظ أن «Not» تصبح «!» لكن العقدة تُسمّى «Not» للتمييز عن «Factorial»</td>
+</tr>
+<tr>
+<td>Boolean True</td>
+<td>true;</td>
+<td>لاحظ الأحرف الصغيرة</td>
+</tr>
+<tr>
+<td>Boolean False</td>
+<td>false;</td>
+<td>لاحظ الأحرف الصغيرة</td>
+</tr>
+</tbody>
+</table>
+<h4 id="ranges-and-sequences">النطاقات والتسلسلات (Ranges and Sequences)</h4>
+<p>يمكن اختزال أسلوب تعريف النطاقات والتسلسلات إلى اختصار أساسي. استخدم الصورة أدناه دليلًا لصيغة «..» لتعريف قائمة من البيانات الرقمية باستخدام Code Block. وبعد الاعتياد على هذا الترميز، يصبح إنشاء البيانات الرقمية عملية فعّالة حقًا:</p>
+<p><img alt="الاختصار — النطاقات والتسلسلات" src="../images/ch11-040.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>في هذا المثال، تحلّ صيغة <strong>Code Block</strong> الأساسية التي تعرّف <code>beginning..end..step-size;</code> محل نطاق الأرقام. وبالتعبير عنها رقميًا نحصل على: <code>0..10..1;</code></p>
+</li>
+<li>
+<p>لاحظ أن الصيغة <code>0..10..1;</code> تساوي <code>0..10;</code>. حجم الخطوة 1 هو القيمة الافتراضية لترميز الاختصار. لذا سيعطيك <code>0..10;</code> تسلسلًا من 0 إلى 10 بحجم خطوة 1.</p>
+</li>
+<li>
+<p>مثال <em>التسلسل</em> مشابه، والفرق هو أننا نستخدم «#» للإشارة إلى أننا نريد 15 قيمة في القائمة، بدلًا من قائمة تصل إلى 15. في هذه الحالة، نعرّف: <code>beginning..#ofSteps..step-size:</code> والصيغة الفعلية للتسلسل هي <code>0..#15..2</code></p>
+</li>
+<li>
+<p>باستخدام <em>«#»</em> من الخطوة السابقة، نضعه الآن في جزء <em>«step-size»</em> من الصيغة. الآن لدينا <em>نطاق أرقام</em> يمتد من <em>«beginning»</em> إلى <em>«end»</em> ويقسّم ترميز <em>«step-size»</em> عدد القيم بينهما بالتساوي: <code>beginning..end..#ofSteps</code></p>
+</li>
+</ol>
+</blockquote>
+<h4 id="advanced-ranges">النطاقات المتقدّمة (Advanced Ranges)</h4>
+<p>يتيح لنا إنشاء النطاقات المتقدّمة العمل مع قائمة من القوائم بأسلوب سهل. في الأمثلة أدناه، نفصل متغيرًا عن ترميز النطاق الأساسي، وننشئ نطاقًا آخر لتلك القائمة.</p>
+<p><img alt="الاختصار — نطاق متقدّم 01" src="../images/ch11-041.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>عند إنشاء نطاقات متداخلة، قارن الترميز الذي يحتوي على «#» بالترميز الذي لا يحتوي على «#». ينطبق المنطق نفسه كما في النطاقات الأساسية، والفرق الوحيد هو أنه يصبح أكثر تعقيدًا بعض الشيء.</p>
+</li>
+<li>
+<p>يمكننا تعريف نطاق فرعي في أي مكان داخل النطاق الأساسي، ولاحظ أنه يمكن أن يكون لدينا أيضًا نطاقان فرعيان.</p>
+</li>
+<li>
+<p>بالتحكّم في قيمة «end» في النطاق، ننشئ مزيدًا من النطاقات بأطوال مختلفة.</p>
+</li>
+</ol>
+</blockquote>
+<p>كتمرين منطقي، قارن الاختصارين أعلاه وحاول فهم كيفية قيادة <em>النطاقات الفرعية</em> وترميز <em>#</em> للمخرجات الناتجة.</p>
+<p><img alt="الاختصار — نطاق متقدّم 02" src="../images/ch11-042.jpg" /></p>
+<h4 id="make-lists-and-get-items-from-a-list">إنشاء القوائم والحصول على عناصر من قائمة (Make Lists and Get Items From a List)</h4>
+<p>إضافة إلى إنشاء القوائم بالاختصار، يمكننا أيضًا إنشاء القوائم في الحال. يمكن أن تحتوي هذه القوائم على مجموعة واسعة من أنواع العناصر ويمكن أيضًا الاستعلام عنها (تذكّر، القوائم نفسها كائنات). باختصار، باستخدام Code Block تنشئ القوائم بالأقواس (أي «الأقواس المربعة») وتستعلم عن عناصر من قائمة:</p>
+<p><img alt="الاختصار — قائمة والحصول من قائمة 01" src="../images/ch11-043.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>أنشئ قوائم بسرعة باستخدام السلاسل النصية واستعلم عنها باستخدام فهرس العنصر.</p>
+</li>
+<li>
+<p>أنشئ قوائم باستخدام المتغيرات واستعلم عنها باستخدام ترميز اختصار النطاق.</p>
+</li>
+</ol>
+</blockquote>
+<p>إدارة القوائم المتداخلة عملية مشابهة. انتبه إلى ترتيب القائمة واستدعِها باستخدام مجموعات متعددة من الأقواس المربعة:</p>
+<p><img alt="الاختصار — قائمة والحصول من قائمة 02" src="../images/ch11-044.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>عرّف قائمة من القوائم.</p>
+</li>
+<li>
+<p>استعلم عن قائمة بترميز قوس واحد.</p>
+</li>
+<li>
+<p>استعلم عن عنصر بترميز قوسين.</p>
+</li>
+</ol>
+</blockquote>
+<h4 id="sine-surface-exercise-sine-surface">تمرين: Sine Surface (Exercise: Sine Surface)</h4>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في Appendix.</p>
+</blockquote>
+
+<p>في هذا التمرين، سنختبر مهاراتنا الجديدة في الاختصار لإنشاء سطح بيضوي الشكل رائع ومثير (funky-cool eggshell) معرّف بالنطاقات والصيغ. خلال هذا التمرين، لاحظ كيف نستخدم Code Blocks وعقد Dynamo الموجودة جنبًا إلى جنب: نستخدم Code Blocks لرفع البيانات الثقيل بينما تُرتَّب عقد Dynamo بصريًا من أجل وضوح التعريف.</p>
+<p>ابدأ بإنشاء السطح بتوصيل العقد أعلاه. بدلًا من استخدام عقدة رقم لتعريف العرض والطول، انقر نقرًا مزدوجًا على اللوحة واكتب <code>100;</code> في Code Block</p>
+<p><img alt="الاختصار — تمرين 01" src="../images/ch11-045.jpg" /></p>
+<p><img alt="الاختصار — تمرين 02" src="../images/ch11-046.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>عرّف نطاقًا بـ 50 تقسيمًا بين 0 و1 بكتابة <code>0..1..#50</code> في <strong>Code Block</strong>.</p>
+</li>
+<li>
+<p>وصّل النطاق بـ <strong>Surface.PointAtParameter</strong>، الذي يأخذ قيمتي u وv بين 0 و1 على السطح. تذكّر تغيير Lacing إلى Cross Product بالنقر بزر الفأرة الأيمن على عقدة <strong>Surface.PointAtParameter</strong>.</p>
+</li>
+</ol>
+</blockquote>
+<p>في هذه الخطوة، نستخدم أول دالة لدينا لنقل شبكة النقاط إلى الأعلى في Z. ستقود هذه الشبكة السطح المولّد بناءً على الدالة الأساسية. أضف عقدًا جديدة وفقًا للصورة أدناه</p>
+<p><img alt="الاختصار — تمرين 03" src="../images/ch11-047.jpg" /></p>
+<blockquote>
+<ol>
+<li>نستخدم <strong>Code Block</strong> بهذا السطر: <code>(0..Math.Sin(x*360)..#50)*5;</code>. لفهمه بسرعة، نعرّف نطاقًا بداخله صيغة. هذه الصيغة هي دالة الجيب (Sine). تتلقّى دالة الجيب في Dynamo مدخلات بالدرجات، لذا للحصول على موجة جيبية كاملة، نضرب قيم x لدينا (هذا مُدخل النطاق من 0 إلى 1) في 360. بعد ذلك، نحتاج إلى عدد التقسيمات نفسه كنقاط شبكة التحكّم في كل صف، لذا نعرّف خمسين تقسيمًا فرعيًا بـ #50. وأخيرًا، مضاعِف 5 يزيد سعة النقل فقط حتى نتمكّن من رؤية التأثير في Dynamo Preview.</li>
+</ol>
+</blockquote>
+<p><img alt="الاختصار — تمرين 04" src="../images/ch11-048.jpg" /></p>
+<blockquote>
+<ol>
+<li>رغم أن <strong>Code Block</strong> السابق كان يعمل جيدًا، فإنه لم يكن بارامتريًا بالكامل. نريد قيادة معلماته ديناميكيًا، لذا سنستبدل سطر الخطوة السابقة بـ <code>(0..Math.Sin(x*360*cycles)..#List.Count(x))*amp;</code>. وهذا يمنحنا القدرة على تعريف هذه القيم بناءً على المدخلات.</li>
+</ol>
+</blockquote>
+<p>بتغيير المنزلقات (في نطاق من 0 إلى 10)، نحصل على بعض النتائج المثيرة للاهتمام.</p>
+<p><img alt="الاختصار — تمرين 05" src="../images/ch11-049.webp" /></p>
+<p><img alt="الاختصار — تمرين 06" src="../images/ch11-050.jpg" /></p>
+<blockquote>
+<ol>
+<li>بنقل (transpose) نطاق الأرقام، نعكس اتجاه موجة الستارة: <code>transposeList = List.Transpose(sineList);</code></li>
+</ol>
+</blockquote>
+<p><img alt="الاختصار — تمرين 07" src="../images/ch11-051.jpg" /></p>
+<blockquote>
+<ol>
+<li>عندما نجمع sineList وtransposeList نحصل على السطح البيضوي المشوّه (distorted): <code>eggShellList = sineList+transposeList;</code></li>
+</ol>
+</blockquote>
+<p>لنغيّر قيم المنزلقات المحدّدة أدناه من أجل «تهدئة مياه» هذه الخوارزمية.</p>
+<p><img alt="الاختصار — تمرين 08" src="../images/ch11-052.jpg" /></p>
+<p>أخيرًا، لنستعلم عن أجزاء منفصلة من البيانات باستخدام Code Block. لإعادة إنشاء السطح بنطاق محدّد من النقاط، أضف Code Block أعلاه بين عقدتي <strong>Geometry.Translate</strong> و<strong>NurbsSurface.ByPoints</strong>. يحتوي على سطر النص هذا: <code>sineStrips[0..15..1];</code>. وسيختار هذا أول 16 صفًا من النقاط (من 50). وبإعادة إنشاء السطح، يمكننا أن نرى أننا ولّدنا جزءًا منفصلًا من شبكة النقاط.</p>
+<p><img alt="الاختصار — تمرين 09" src="../images/ch11-053.jpg" /></p>
+<p><img alt="الاختصار — تمرين 10" src="../images/ch11-054.jpg" /></p>
+<blockquote>
+<ol>
+<li>في الخطوة الأخيرة، لجعل <strong>Code Block</strong> هذا أكثر بارامترية، نقود الاستعلام باستخدام منزلق بنطاق من 0 إلى 1. نفعل ذلك بسطر الكود هذا: <code>sineStrips[0..((List.Count(sineStrips)-1)*u)];</code>. قد يبدو هذا مربكًا، لكن سطر الكود هذا يمنحنا طريقة سريعة لقياس طول القائمة إلى مضاعِف بين 0 و1.</li>
+</ol>
+</blockquote>
+<p>تنشئ قيمة <code>0.53</code> على المنزلق سطحًا يتجاوز قليلًا نقطة منتصف الشبكة.</p>
+<p><img alt="الاختصار — تمرين 11" src="../images/ch11-055.jpg" /></p>
+<p>وكما هو متوقّع، ينشئ منزلق <code>1</code> سطحًا من شبكة النقاط الكاملة.</p>
+<p><img alt="الاختصار — تمرين 12" src="../images/ch11-056.jpg" /></p>
+<p>بالنظر إلى الرسم البياني المرئي، يمكننا إبراز Code Blocks ورؤية وظيفة كل منها.</p>
+<p><img alt="الاختصار — تمرين 13" src="../images/ch11-057.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>يحلّ <strong>Code Block</strong> الأول محل عقدة <strong>Number</strong>.</p>
+</li>
+<li>
+<p>يحلّ <strong>Code Block</strong> الثاني محل عقدة <strong>Number Range</strong>.</p>
+</li>
+<li>
+<p>يحلّ <strong>Code Block</strong> الثالث محل عقد <strong>List.Transpose</strong> و<strong>List.Count</strong> و<strong>Number Range</strong>.</p>
+</li>
+<li>
+<p>يستعلم <strong>Code Block</strong> الرابع عن قائمة من القوائم، ليحلّ محل عقدة <strong>List.GetItemAtIndex</strong>.</p>
+</li>
+</ol>
+</blockquote>
+<h3 id="functions">الدوال (Functions)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-1_code-blocks-and-design-script/4-functions.md</p>
+<p>يمكن إنشاء الدوال في Code Block واستدعاؤها في مكان آخر من تعريف Dynamo. وهذا يخلق طبقة أخرى من التحكّم في ملف بارامتري، ويمكن النظر إليه بوصفه نسخة نصية من عقدة مخصّصة. في هذه الحالة، يكون Code Block «الأب» (parent) سهل الوصول إليه ويمكن أن يقع في أي مكان على الرسم البياني. لا حاجة إلى الأسلاك!</p>
+<h4 id="parent">الأب (Parent)</h4>
+<p>تحتوي الكلمة المفتاحية في السطر الأول على «def»، ثم اسم الدالة، ثم أسماء المدخلات بين قوسين. وتعرّف الأقواس المعقوفة جسم الدالة. أعِد قيمة باستخدام «return =». لا تحتوي Code Blocks التي تعرّف دالة على منافذ إدخال أو إخراج لأنها تُستدعى من Code Blocks أخرى.</p>
+<p><img alt="الدوال — تعريف الأب" src="../images/ch11-058.jpg" /></p>
+<pre><code class="language-js">/*This is a multi-line comment,
+which continues for
+multiple lines*/
+def FunctionName(in1,in2)
+{
+//This is a comment
+sum = in1+in2;
+return sum;
+};
+</code></pre>
+<h4 id="children">الأبناء (Children)</h4>
+<p>استدعِ الدالة باستخدام Code Block آخر في الملف نفسه بإعطاء الاسم وعدد الوسائط نفسه. يعمل هذا تمامًا مثل العقد الجاهزة في مكتبتك.</p>
+<p><img alt="الدوال — استدعاء الأبناء للتعريف" src="../images/ch11-059.jpg" /></p>
+<pre><code class="language-c#">FunctionName(in1,in2);
+</code></pre>
+<h4 id="sphere-by-z-exercise-sphere-by-z">تمرين: Sphere By Z (Exercise: Sphere By Z)</h4>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في Appendix.</p>
+</blockquote>
+
+<p>في هذا التمرين، سننشئ تعريفًا عامًا يبني كرات من قائمة نقاط مُدخلة. ويُقاد نصف قطر هذه الكرات بخاصية Z لكل نقطة.</p>
+<p>لنبدأ بنطاق أرقام من عشر قيم يمتد من 0 إلى 100. وصّلها بعقد <strong>Point.ByCoordinates</strong> لإنشاء خط قطري.</p>
+<p><img alt="الدوال — تمرين — 01" src="../images/ch11-060.jpg" /></p>
+<p>أنشئ <strong>Code Block</strong> وقدّم تعريفنا.</p>
+<p><img alt="الدوال — تمرين — 02" src="../images/ch11-061.jpg" /></p>
+<blockquote>
+<ol>
+<li>استخدم سطور الكود هذه:</li>
+</ol>
+<p><code>py
+   def sphereByZ(inputPt)
+   {
+   };</code></p>
+<p><em>inputPt</em> هو الاسم الذي أعطيناه لتمثيل النقاط التي ستقود الدالة. حتى الآن، لا تفعل الدالة شيئًا، لكننا سنبني هذه الدالة في الخطوات القادمة.</p>
+</blockquote>
+<p><img alt="الدوال — تمرين — 03" src="../images/ch11-062.jpg" /></p>
+<blockquote>
+<ol>
+<li>بإضافة دالة <strong>Code Block</strong>، نضع تعليقًا ومتغير <em>sphereRadius</em> يستعلم عن موضع <em>Z</em> لكل نقطة. تذكّر، لا يحتاج <em>inputPt.Z</em> إلى أقواس كأسلوب. هذا <em>استعلام</em> عن خصائص عنصر موجود، لذا لا يلزم أي مدخلات:</li>
+</ol>
+<p><code>py
+def sphereByZ(inputPt,radiusRatio)
+{
+//get Z Value, ise ot to drive radius of sphere
+sphereRadius=inputPt.Z;
+};</code></p>
+</blockquote>
+<p><img alt="الدوال — تمرين — 04" src="../images/ch11-063.jpg" /></p>
+<blockquote>
+<ol>
+<li>الآن، لنستدعِ الدالة التي أنشأناها في <strong>Code Block</strong> آخر. إذا نقرنا نقرًا مزدوجًا على اللوحة لإنشاء <em>code block</em> جديد، وكتبنا <em>sphereB</em>، نرى أن Dynamo يقترح دالة <em>sphereByZ</em> التي عرّفناها. لقد أُضيفت دالتك إلى مكتبة intellisense! رائع جدًا.</li>
+</ol>
+</blockquote>
+<p><img alt="الدوال — تمرين — 05" src="../images/ch11-064.jpg" /></p>
+<blockquote>
+<ol>
+<li>الآن نستدعي الدالة وننشئ متغيرًا يُسمّى <em>Pt</em> لتوصيل النقاط التي أُنشئت في الخطوات السابقة:</li>
+</ol>
+<p><code>py
+   sphereByZ(Pt)</code></p>
+<ol>
+<li>نرى من المخرجات أن لدينا جميع القيم null. لماذا ذلك؟ عندما عرّفنا الدالة، كنا نحسب متغير <em>sphereRadius</em>، لكننا لم نعرّف ما يجب أن <em>تُعيده</em> الدالة كمخرجات <em>output</em>. يمكننا إصلاح ذلك في الخطوة التالية.</li>
+</ol>
+</blockquote>
+<p><img alt="الدوال — تمرين — 06" src="../images/ch11-065.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>خطوة مهمة، علينا تعريف مخرجات الدالة بإضافة سطر <code>return = sphereRadius;</code> إلى دالة <em>sphereByZ</em>.</p>
+</li>
+<li>
+<p>الآن نرى أن مخرجات Code Block تعطينا إحداثيات Z لكل نقطة.</p>
+</li>
+</ol>
+</blockquote>
+<p>لنحرّر الآن دالة <em>Parent</em> لبناء الكرات الفعلية.</p>
+<p><img alt="الدوال — تمرين — 07" src="../images/ch11-066.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>نعرّف أولًا كرة بسطر الكود هذا: <code>sphere=Sphere.ByCenterPointRadius(inputPt,sphereRadius);</code></p>
+</li>
+<li>
+<p>بعد ذلك، نغيّر قيمة الإرجاع إلى <em>sphere</em> بدلًا من <em>sphereRadius</em>: <code>return = sphere;</code> وهذا يعطينا بعض الكرات الكبيرة جدًا في معاينة Dynamo لدينا!</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="الدوال — تمرين — 08" src="../images/ch11-067.jpg" /></p>
+<blockquote>
+<ol>
+<li>للتحكّم في حجم هذه الكرات، لنحدّث قيمة sphereRadius بإضافة مقسّم: <code>sphereRadius = inputPt.Z/20;</code> الآن يمكننا رؤية كرات منفصلة والبدء في فهم العلاقة بين نصف القطر وقيمة Z.</li>
+</ol>
+</blockquote>
+<p><img alt="الدوال — تمرين — 09" src="../images/ch11-068.jpg" /></p>
+<blockquote>
+<ol>
+<li>بتغيير Lacing على عقدة <strong>Point.ByCoordinates</strong> من Shortest List إلى Cross Product، ننشئ شبكة من النقاط. لا تزال دالة <em>sphereByZ</em> فعّالة بالكامل، لذا تنشئ جميع النقاط كرات بأنصاف أقطار بناءً على قيم Z.</li>
+</ol>
+</blockquote>
+<p><img alt="الدوال — تمرين — 10" src="../images/ch11-069.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>وفقط لاختبار المياه، نوصّل قائمة الأرقام الأصلية بمُدخل X في <strong>Point.ByCoordinates</strong>. الآن لدينا مكعّب من الكرات.</p>
+</li>
+<li>
+<p>ملاحظة: إذا استغرق حساب ذلك وقتًا طويلًا على حاسوبك، فحاول تغيير <em>#10</em> إلى شيء مثل <em>#5</em>.</p>
+</li>
+</ol>
+</blockquote>
+<p>تذكّر، دالة <em>sphereByZ</em> التي أنشأناها دالة عامة، لذا يمكننا استدعاء الحلزون (helix) من الدرس السابق وتطبيق الدالة عليه.</p>
+<p><img alt="الدوال — تمرين — 11" src="../images/ch11-070.jpg" /></p>
+<p>خطوة أخيرة: لنقُد نسبة نصف القطر بمعلمة يعرّفها المستخدم. ولهذا، علينا إنشاء مُدخل جديد للدالة واستبدال مقسّم <em>20</em> أيضًا بمعلمة.</p>
+<p><img alt="الدوال — تمرين — 12" src="../images/ch11-071.jpg" /></p>
+<blockquote>
+<ol>
+<li>حدّث تعريف <em>sphereByZ</em> كما يلي:</li>
+</ol>
+<p><code>py
+   def sphereByZ(inputPt,radiusRatio)
+   {
+   # Get Z Value, use it to drive radius of sphere
+   sphereRadius=inputPt.Z/radiusRatio;
+   # Define Sphere Geometry
+   sphere=Sphere.ByCenterPointRadius(inputPt,sphereRadius);
+   # Define output for function
+   return sphere;
+   };</code></p>
+<ol>
+<li>حدّث <strong>Code Block</strong> الأبناء بإضافة متغير النسبة إلى المُدخل: <code>sphereByZ(Pt,ratio);</code> وصّل منزلقًا بمُدخل <strong>Code Block</strong> المنشأ حديثًا وغيّر حجم أنصاف الأقطار بناءً على نسبة نصف القطر.</li>
+</ol>
+</blockquote>
+<h2 id="designscript-geometry-with-designscript">الهندسة باستخدام DesignScript (Geometry with DesignScript)</h2>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-2_geometry-with-design-script.md</p>
+<p>في هذا القسم، ستجد سلسلة من الدروس حول إنشاء الهندسة باستخدام DesignScript. تابع بنسخ مثال DesignScript إلى Dynamo Code Blocks.</p>
+<pre><code class="language-js">// copy this code into a Code Block
+// to start writing DesignScript
+x = &quot;Let's create some geometry!&quot;;
+</code></pre>
+<h3 id="designscript-designscript-geometry-basics">أساسيات هندسة DesignScript (DesignScript Geometry Basics)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-2_geometry-with-design-script/1-designscript-geometry-basics.md</p>
+<h4 id="point">النقطة (Point)</h4>
+<p>أبسط كائن هندسي في مكتبة هندسة Dynamo القياسية هو نقطة. تُنشأ كل الهندسة باستخدام دوال خاصة تُسمّى المنشئات (constructors)، يُعيد كل منها نسخة جديدة من نوع الهندسة الخاص ذلك. في Dynamo، تبدأ المنشئات باسم نوع الكائن، وفي هذه الحالة Point، يليه أسلوب الإنشاء. لإنشاء نقطة ثلاثية الأبعاد محدّدة بإحداثيات Cartesian ‏x وy وz، استخدم منشئ <em>ByCoordinates</em>:</p>
+<p><img alt="أساسيات الهندسة 01" src="../images/ch11-072.png" /></p>
+<pre><code class="language-js">// create a point with the following x, y, and z
+// coordinates:
+x = 10;
+y = 2.5;
+z = -6;
+p = Point.ByCoordinates(x, y, z);
+</code></pre>
+<p>يُشار إلى المنشئات في Dynamo عمومًا ببادئة «<em>By</em>»، ويؤدي استدعاء هذه الدوال إلى إرجاع الكائن المنشأ حديثًا من ذلك النوع. ويُخزَّن هذا الكائن المنشأ حديثًا في المتغير المسمّى على الجانب الأيسر من علامة التساوي.</p>
+<p>لدى معظم الكائنات منشئات مختلفة كثيرة، ويمكننا إنشاء نقطة تقع على كرة باستخدام منشئ <em>BySphericalCoordinates</em>، المحدّد بنصف قطر الكرة، وزاوية الدوران الأولى، وزاوية الدوران الثانية (المحدّدة بالدرجات):</p>
+<p><img alt="أساسيات الهندسة 02" src="../images/ch11-073.png" /></p>
+<pre><code class="language-js">// create a point on a sphere with the following radius,
+// theta, and phi rotation angles (specified in degrees)
+radius = 5;
+theta = 75.5;
+phi = 120.3;
+cs = CoordinateSystem.Identity();
+p = Point.BySphericalCoordinates(cs, radius, theta,
+    phi);
+</code></pre>
+<h4 id="from-point-to-line">من النقطة إلى الخط (From Point to Line)</h4>
+<p>يمكن استخدام النقاط لبناء هندسة ذات أبعاد أعلى مثل الخطوط. يمكننا استخدام منشئ <em>ByStartPointEndPoint</em> لإنشاء كائن Line بين نقطتين:</p>
+<p><img alt="أساسيات الهندسة 03" src="../images/ch11-074.png" /></p>
+<pre><code class="language-js">// create two points:
+p1 = Point.ByCoordinates(3, 10, 2);
+p2 = Point.ByCoordinates(-15, 7, 0.5);
+// construct a line between p1 and p2
+l = Line.ByStartPointEndPoint(p1, p2);
+</code></pre>
+<h4 id="from-line-to-surface">من الخط إلى السطح (From Line to Surface)</h4>
+<p>وبالمثل، يمكن استخدام الخطوط لإنشاء هندسة سطح ذات أبعاد أعلى، على سبيل المثال باستخدام منشئ <em>Loft</em>، الذي يأخذ سلسلة من الخطوط أو المنحنيات ويستوفي سطحًا بينها.</p>
+<p><img alt="أساسيات الهندسة 04" src="../images/ch11-075.png" /></p>
+<pre><code class="language-js">// create points:
+p1 = Point.ByCoordinates(3, 10, 2);
+p2 = Point.ByCoordinates(-15, 7, 0.5);
+p3 = Point.ByCoordinates(5, -3, 5);
+p4 = Point.ByCoordinates(-5, -6, 2);
+p5 = Point.ByCoordinates(9, -10, -2);
+p6 = Point.ByCoordinates(-11, -12, -4);
+// create lines:
+l1 = Line.ByStartPointEndPoint(p1, p2);
+l2 = Line.ByStartPointEndPoint(p3, p4);
+l3 = Line.ByStartPointEndPoint(p5, p6);
+// loft between cross section lines:
+surf = Surface.ByLoft([l1, l2, l3]);
+</code></pre>
+<h4 id="from-surface-to-solid">من السطح إلى المجسّم (From Surface to Solid)</h4>
+<p>يمكن أيضًا استخدام الأسطح لإنشاء هندسة مجسّمة ذات أبعاد أعلى، على سبيل المثال بتثخين سطح إلى مسافة محدّدة. ترتبط بكثير من الكائنات دوال تُسمّى الأساليب (methods)، تتيح للمبرمج تنفيذ أوامر على ذلك الكائن الخاص. وتشمل الأساليب المشتركة بين كل قطع الهندسة <em>Translate</em> و<em>Rotate</em>، اللذين ينقلان الهندسة (يحرّكانها) ويدوّرانها على التوالي بمقدار محدّد. وللأسطح أسلوب <em>Thicken</em>، الذي يأخذ مُدخلًا واحدًا، رقمًا يحدّد السماكة الجديدة للسطح.</p>
+<p><img alt="أساسيات الهندسة 05" src="../images/ch11-076.png" /></p>
+<pre><code class="language-js">p1 = Point.ByCoordinates(3, 10, 2);
+p2 = Point.ByCoordinates(-15, 7, 0.5);
+p3 = Point.ByCoordinates(5, -3, 5);
+p4 = Point.ByCoordinates(-5, -6, 2);
+l1 = Line.ByStartPointEndPoint(p1, p2);
+l2 = Line.ByStartPointEndPoint(p3, p4);
+surf = Surface.ByLoft([l1, l2]);
+// true indicates to thicken both sides of the Surface:
+solid = surf.Thicken(4.75, true);
+</code></pre>
+<h4 id="intersect">التقاطع (Intersect)</h4>
+<p>يمكن لأوامر <em>Intersection</em> استخراج هندسة ذات أبعاد أدنى من كائنات ذات أبعاد أعلى. ويمكن أن تصبح هذه الهندسة المستخرجة ذات الأبعاد الأدنى أساسًا لهندسة ذات أبعاد أعلى، في عملية دورية من الإنشاء الهندسي والاستخراج وإعادة الإنشاء. في هذا المثال، نستخدم المجسّم المولّد لإنشاء سطح، ونستخدم السطح لإنشاء منحنى.</p>
+<p><img alt="أساسيات الهندسة 06" src="../images/ch11-077.png" /></p>
+<pre><code class="language-js">p1 = Point.ByCoordinates(3, 10, 2);
+p2 = Point.ByCoordinates(-15, 7, 0.5);
+p3 = Point.ByCoordinates(5, -3, 5);
+p4 = Point.ByCoordinates(-5, -6, 2);
+l1 = Line.ByStartPointEndPoint(p1, p2);
+l2 = Line.ByStartPointEndPoint(p3, p4);
+surf = Surface.ByLoft([l1, l2]);
+solid = surf.Thicken(4.75, true);
+p = Plane.ByOriginNormal(Point.ByCoordinates(2, 0, 0),
+    Vector.ByCoordinates(1, 1, 1));
+int_surf = solid.Intersect(p);
+int_line = int_surf.Intersect(Plane.ByOriginNormal(
+    Point.ByCoordinates(0, 0, 0),
+    Vector.ByCoordinates(1, 0, 0)));
+</code></pre>
+<h3 id="geometric-primitives">العناصر الهندسية الأولية (Geometric Primitives)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-2_geometry-with-design-script/2-geometric-primitives.md</p>
+<h4 id="coordinatesystem">CoordinateSystem</h4>
+<p>رغم أن Dynamo قادر على إنشاء أشكال هندسية معقّدة مختلفة، فإن العناصر الهندسية الأولية البسيطة تشكّل العمود الفقري لأي تصميم حسابي: إما بالظهور مباشرة في الشكل المصمّم النهائي، أو بالاستخدام كسقالة تُولَّد منها هندسة أكثر تعقيدًا.</p>
+<p>رغم أنه ليس قطعة هندسة بالمعنى الدقيق، فإن CoordinateSystem أداة مهمة لبناء الهندسة. يتتبّع كائن CoordinateSystem الموضع والتحويلات الهندسية مثل الدوران والقصّ (sheer) والقياس على حدّ سواء.</p>
+<p>لإنشاء CoordinateSystem متمركز عند نقطة x = 0، y = 0، z = 0، من دون أي تحويلات دوران أو قياس أو قصّ، لا يلزم سوى استدعاء منشئ Identity:</p>
+<p><img alt="العناصر الهندسية الأولية 01" src="../images/ch11-078.png" /></p>
+<pre><code class="language-js">// create a CoordinateSystem at x = 0, y = 0, z = 0,
+// no rotations, scaling, or sheering transformations
+cs = CoordinateSystem.Identity();
+</code></pre>
+<p>تقع CoordinateSystems ذات التحويلات الهندسية خارج نطاق هذا الفصل، رغم أن منشئًا آخر يتيح لك إنشاء نظام إحداثيات عند نقطة محدّدة، وهو <em>CoordinateSystem.ByOriginVectors</em>:</p>
+<p><img alt="العناصر الهندسية الأولية 02" src="../images/ch11-079.png" /></p>
+<pre><code class="language-js">// create a CoordinateSystem at a specific location,
+// no rotations, scaling, or sheering transformations
+x_pos = 3.6;
+y_pos = 9.4;
+z_pos = 13.0;
+origin = Point.ByCoordinates(x_pos, y_pos, z_pos);
+identity = CoordinateSystem.Identity();
+cs = CoordinateSystem.ByOriginVectors(origin,
+    identity.XAxis, identity.YAxis, identity.ZAxis);
+</code></pre>
+<h4 id="point_1">النقطة (Point)</h4>
+<p>أبسط عنصر هندسي أولي هو Point، الذي يمثّل موقعًا صفري الأبعاد في فضاء ثلاثي الأبعاد. وكما ذُكر سابقًا، توجد طرق مختلفة كثيرة لإنشاء نقطة في نظام إحداثيات معيّن: ينشئ <em>Point.ByCoordinates</em> نقطة بإحداثيات x وy وz محدّدة؛ وينشئ <em>Point.ByCartesianCoordinates</em> نقطة بإحداثيات x وy وz محدّدة في نظام إحداثيات محدّد؛ وينشئ <em>Point.ByCylindricalCoordinates</em> نقطة تقع على أسطوانة بنصف قطر وزاوية دوران وارتفاع؛ وينشئ <em>Point.BySphericalCoordinates</em> نقطة تقع على كرة بنصف قطر وزاويتي دوران.</p>
+<p>يُظهر هذا المثال نقاطًا أُنشئت على أنظمة إحداثيات مختلفة:</p>
+<p><img alt="العناصر الهندسية الأولية 03" src="../images/ch11-080.png" /></p>
+<pre><code class="language-js">// create a point with x, y, and z coordinates
+x_pos = 1;
+y_pos = 2;
+z_pos = 3;
+pCoord = Point.ByCoordinates(x_pos, y_pos, z_pos);
+// create a point in a specific coordinate system
+cs = CoordinateSystem.Identity();
+pCoordSystem = Point.ByCartesianCoordinates(cs, x_pos, y_pos, z_pos);
+// create a point on a cylinder with the following
+// radius and height
+radius = 5;
+height = 15;
+theta = 75.5;
+pCyl = Point.ByCylindricalCoordinates(cs, radius, theta, height);
+// create a point on a sphere with radius and two angles
+phi = 120.3;
+pSphere = Point.BySphericalCoordinates(cs, radius, theta, phi);
+</code></pre>
+<h4 id="line">الخط (Line)</h4>
+<p>العنصر الأولي التالي ذو الأبعاد الأعلى في Dynamo هو قطعة خط، تمثّل عددًا لا نهائيًا من النقاط بين نقطتي طرف. يمكن إنشاء الخطوط ببيان نقطتي الحدود صراحةً بمنشئ <em>Line.ByStartPointEndPoint</em>، أو بتحديد نقطة بداية واتجاه وطول في ذلك الاتجاه، باستخدام <em>Line.ByStartPointDirectionLength</em>.</p>
+<p><img alt="العناصر الهندسية الأولية 04" src="../images/ch11-081.png" /></p>
+<pre><code class="language-js">p1 = Point.ByCoordinates(-2, -5, -10);
+p2 = Point.ByCoordinates(6, 8, 10);
+// a line segment between two points
+l2pts = Line.ByStartPointEndPoint(p1, p2);
+// a line segment at p1 in direction 1, 1, 1 with
+// length 10
+lDir = Line.ByStartPointDirectionLength(p1,
+    Vector.ByCoordinates(1, 1, 1), 10);
+</code></pre>
+<h4 id="cuboid-cone-cylinder-sphere-3d-primitives-cuboid-cone-cylinder-sphere-etc">العناصر الأولية ثلاثية الأبعاد — Cuboid وCone وCylinder وSphere، إلخ (3D Primitives - Cuboid, Cone, Cylinder, Sphere, etc)</h4>
+<p>لدى Dynamo كائنات تمثّل أبسط أنواع العناصر الهندسية الأولية في ثلاثة أبعاد: Cuboids، التي تُنشأ بـ <em>Cuboid.ByLengths</em>؛ وCones، التي تُنشأ بـ <em>Cone.ByPointsRadius</em> و<em>Cone.ByPointsRadii</em>؛ وCylinders، التي تُنشأ بـ <em>Cylinder.ByRadiusHeight</em>؛ وSpheres، التي تُنشأ بـ <em>Sphere.ByCenterPointRadius</em>.</p>
+<p><img alt="العناصر الهندسية الأولية 05" src="../images/ch11-082.png" /></p>
+<pre><code class="language-js">// create a cuboid with specified lengths
+cs = CoordinateSystem.Identity();
+cub = Cuboid.ByLengths(cs, 5, 15, 2);
+// create several cones
+p1 = Point.ByCoordinates(0, 0, 10);
+p2 = Point.ByCoordinates(0, 0, 20);
+p3 = Point.ByCoordinates(0, 0, 30);
+cone1 = Cone.ByPointsRadii(p1, p2, 10, 6);
+cone2 = Cone.ByPointsRadii(p2, p3, 6, 0);
+// make a cylinder
+cylCS = cs.Translate(10, 0, 0);
+cyl = Cylinder.ByRadiusHeight(cylCS, 3, 10);
+// make a sphere
+centerP = Point.ByCoordinates(-10, -10, 0);
+sph = Sphere.ByCenterPointRadius(centerP, 5);
+</code></pre>
+<h3 id="vector-math">رياضيات المتجهات (Vector Math)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-2_geometry-with-design-script/3-vector-math.md</p>
+<p>نادرًا ما تُنشأ الكائنات في التصاميم الحسابية صراحةً في موضعها وشكلها النهائيين، وتُنقل وتُدوَّر وتُوضع بخلاف ذلك في الغالب بناءً على هندسة موجودة. تعمل رياضيات المتجهات كنوع من السقالات الهندسية لمنح الهندسة اتجاهًا وتوجيهًا، ولتصوّر الحركات في الفضاء ثلاثي الأبعاد من دون تمثيل مرئي في الوقت نفسه.</p>
+<p>في أبسط صوره، يمثّل المتجه موضعًا في الفضاء ثلاثي الأبعاد، وغالبًا ما يُفهم بوصفه نقطة نهاية سهم من الموضع (0, 0, 0) إلى ذلك الموضع. يمكن إنشاء المتجهات بمنشئ <em>ByCoordinates</em>، الذي يأخذ موضع x وy وz لكائن Vector المنشأ حديثًا. لاحظ أن كائنات Vector ليست كائنات هندسية، ولا تظهر في نافذة Dynamo. ومع ذلك، يمكن طباعة معلومات عن متجه منشأ حديثًا أو معدّل في نافذة وحدة التحكّم (console):</p>
+<p><img alt="رياضيات المتجهات 01" src="../images/ch11-083.jpg" /></p>
+<pre><code class="language-js">// construct a Vector object
+v = Vector.ByCoordinates(1, 2, 3);
+s = v.X + &quot; &quot; + v.Y + &quot; &quot; + v.Z;
+</code></pre>
+<p>تُعرَّف مجموعة من العمليات الرياضية على كائنات Vector، تتيح لك جمع الكائنات وطرحها وضربها وتحريكها بخلاف ذلك في الفضاء ثلاثي الأبعاد كما تحرّك الأعداد الحقيقية على خط الأعداد في الفضاء أحادي البعد.</p>
+<h4 id="vector-addition">جمع المتجهات (Vector Addition)</h4>
+<p>يُعرَّف جمع المتجهات بأنه مجموع مكوّنات متجهين، ويمكن فهمه بوصفه المتجه الناتج إذا وُضع سهمَا المتجهين المكوّنين «tip to tail». يُنفَّذ جمع المتجهات بأسلوب <em>Add</em>، ويُوضَّح بالرسم على اليسار.</p>
+<p><img alt="رياضيات المتجهات 02" src="../images/ch11-084.png" /></p>
+<pre><code class="language-js">a = Vector.ByCoordinates(5, 5, 0);
+b = Vector.ByCoordinates(4, 1, 0);
+// c has value x = 9, y = 6, z = 0
+c = a.Add(b);
+</code></pre>
+<h4 id="vector-subtraction">طرح المتجهات (Vector Subtraction)</h4>
+<p>وبالمثل، يمكن طرح كائني Vector أحدهما من الآخر بأسلوب <em>Subtract</em>. ويمكن فهم طرح المتجهات بوصفه الاتجاه من المتجه الأول إلى المتجه الثاني.</p>
+<p><img alt="رياضيات المتجهات 03" src="../images/ch11-085.png" /></p>
+<pre><code class="language-js">a = Vector.ByCoordinates(5, 5, 0);
+b = Vector.ByCoordinates(4, 1, 0);
+// c has value x = 1, y = 4, z = 0
+c = a.Subtract(b);
+</code></pre>
+<h4 id="vector-multiplication">ضرب المتجهات (Vector Multiplication)</h4>
+<p>يمكن فهم ضرب المتجهات بوصفه تحريك نقطة نهاية المتجه في اتجاهه نفسه بعامل قياس معيّن.</p>
+<p><img alt="رياضيات المتجهات 04" src="../images/ch11-086.png" /></p>
+<pre><code class="language-js">a = Vector.ByCoordinates(4, 4, 0);
+// c has value x = 20, y = 20, z = 0
+c = a.Scale(5);
+</code></pre>
+<h4 id="normalize-vector-length">تطبيع طول المتجه (Normalize Vector Length)</h4>
+<p>غالبًا ما يكون مرغوبًا عند قياس متجه أن يكون طول المتجه الناتج مساويًا تمامًا للمقدار المقاس. ويتحقّق ذلك بسهولة بتطبيع المتجه أولًا، أي بعبارة أخرى بتعيين طول المتجه مساويًا لواحد تمامًا.</p>
+<p><img alt="رياضيات المتجهات 05" src="../images/ch11-087.jpg" /></p>
+<pre><code class="language-js">a = Vector.ByCoordinates(1, 2, 3);
+a_len = a.Length;
+// set the a's length equal to 1.0
+b = a.Normalized();
+c = b.Scale(5);
+// len is equal to 5
+len = c.Length;
+</code></pre>
+<p>لا يزال c يشير إلى الاتجاه نفسه كـ a ‏(1, 2, 3)، رغم أن طوله الآن يساوي 5 تمامًا.</p>
+<h4 id="cross-product">الضرب الاتجاهي (Cross Product)</h4>
+<p>يوجد أسلوبان إضافيان في رياضيات المتجهات لا يوجد لهما نظير واضح في الرياضيات أحادية البعد، وهما الضرب الاتجاهي (cross product) والضرب النقطي (dot product). الضرب الاتجاهي وسيلة لتوليد Vector متعامد (orthogonal) (بزاوية 90 درجة) على Vectorين موجودين. على سبيل المثال، الضرب الاتجاهي لمحوري x وy هو محور z، رغم أن Vectorي الإدخال لا يلزم أن يكونا متعامدين أحدهما على الآخر. يُحسب متجه الضرب الاتجاهي بأسلوب <em>Cross</em>.</p>
+<p><img alt="رياضيات المتجهات 06" src="../images/ch11-088.png" /></p>
+<pre><code class="language-js">a = Vector.ByCoordinates(1, 0, 1);
+b = Vector.ByCoordinates(0, 1, 1);
+// c has value x = -1, y = -1, z = 1
+c = a.Cross(b);
+</code></pre>
+<h4 id="dot-product">الضرب النقطي (Dot Product)</h4>
+<p>دالة إضافية في رياضيات المتجهات، وإن كانت أكثر تقدّمًا بعض الشيء، هي الضرب النقطي. الضرب النقطي بين متجهين عدد حقيقي (وليس كائن Vector) يرتبط بالزاوية بين المتجهين، لكنه ليس الزاوية نفسها تمامًا. ومن الخصائص المفيدة للضرب النقطي أن الضرب النقطي بين متجهين سيكون 0 إذا وفقط إذا كانا متعامدين. يُحسب الضرب النقطي بأسلوب <em>Dot</em>.</p>
+<p><img alt="رياضيات المتجهات 07" src="../images/ch11-089.jpg" /></p>
+<pre><code class="language-js">a = Vector.ByCoordinates(1, 2, 1);
+b = Vector.ByCoordinates(5, -8, 4);
+// d has value -7
+d = a.Dot(b);
+</code></pre>
+<h3 id="curves-interpolated-and-control-points">المنحنيات: نقاط الاستيفاء ونقاط التحكّم (Curves: Interpolated and Control Points)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-2_geometry-with-design-script/4-curves.md</p>
+<p>توجد طريقتان أساسيتان لإنشاء منحنيات حرة الشكل في Dynamo: تحديد مجموعة من النقاط وجعل Dynamo يستوفي منحنى أملس بينها، أو تحديد نقاط التحكّم الأساسية لمنحنى بدرجة معيّنة عبر أسلوب أكثر انخفاضًا في المستوى. تكون المنحنيات المستوفاة مفيدة عندما يعرف المصمّم بالضبط الشكل الذي يجب أن يتّخذه الخط، أو إذا كانت في التصميم قيود محدّدة على الأماكن التي يمكن أن يمرّ بها المنحنى والتي لا يمكنه المرور بها. أما المنحنيات المحدّدة بنقاط التحكّم فهي في الواقع سلسلة من قطع الخطوط المستقيمة يملّسها الخوارزم إلى شكل المنحنى النهائي. وقد يكون تحديد منحنى بنقاط التحكّم مفيدًا لاستكشاف أشكال منحنيات بدرجات مختلفة من التمليس، أو عندما تكون الاستمرارية الملساء بين قطع المنحنى مطلوبة.</p>
+<h4 id="interpolated-curve">منحنى الاستيفاء (Interpolated Curve)</h4>
+<p>لإنشاء منحنى استيفاء، مرّر ببساطة مجموعة من النقاط إلى أسلوب <em>NurbsCurve.ByPoints</em>.</p>
+<p><img alt="المنحنيات 01" src="../images/ch11-090.png" /></p>
+<pre><code class="language-js">num_pts = 6;
+s = Math.Sin(0..360..#num_pts) * 4;
+pts = Point.ByCoordinates(1..30..#num_pts, s, 0);
+int_curve = NurbsCurve.ByPoints(pts);
+</code></pre>
+<p>يتقاطع المنحنى المولّد مع كل نقطة مُدخلة، ويبدأ وينتهي عند أول نقطة وآخر نقطة في المجموعة على التوالي. ويمكن استخدام معلمة periodic الاختيارية لإنشاء منحنى دوري مغلق (closed). سيملأ Dynamo تلقائيًا القطعة المفقودة، لذا لا يلزم وجود نقطة نهاية مكرّرة (مماثلة لنقطة البداية).</p>
+<p><img alt="المنحنيات 02" src="../images/ch11-091.png" /></p>
+<pre><code class="language-js">pts = Point.ByCoordinates(Math.Cos(0..350..#10),
+    Math.Sin(0..350..#10), 0);
+// create an closed curve
+crv = NurbsCurve.ByPoints(pts, true);
+// the same curve, if left open:
+crv2 = NurbsCurve.ByPoints(pts.Translate(5, 0, 0),
+    false);
+</code></pre>
+<h4 id="control-points-curve">منحنى نقاط التحكّم (Control Points Curve)</h4>
+<p>تُولَّد NurbsCurves في الغالب بالطريقة نفسها، إذ تمثّل النقاط المُدخلة نقاط نهاية قطعة خط مستقيم، وتحدّد المعلمة الثانية مقدار ونوع التمليس الذي يمرّ به المنحنى، ويُسمّى الدرجة.* لا يحتوي منحنى بدرجة 1 على أي تمليس؛ إنه خط متعدد (polyline).</p>
+<p><img alt="المنحنيات 03" src="../images/ch11-092.png" /></p>
+<pre><code class="language-js">num_pts = 6;
+pts = Point.ByCoordinates(1..30..#num_pts,
+    Math.Sin(0..360..#num_pts) * 4, 0);
+// a B-Spline curve with degree 1 is a polyline
+ctrl_curve = NurbsCurve.ByControlPoints(pts, 1);
+</code></pre>
+<p>يُملَّس منحنى بدرجة 2 بحيث يتقاطع المنحنى مع نقطة منتصف قطع الخط المتعدد ويكون مماسًا لها:</p>
+<p><img alt="المنحنيات 04" src="../images/ch11-093.png" /></p>
+<pre><code class="language-js">num_pts = 6;
+pts = Point.ByCoordinates(1..30..#num_pts,
+    Math.Sin(0..360..#num_pts) * 4, 0);
+// a B-Spline curve with degree 2 is smooth
+ctrl_curve = NurbsCurve.ByControlPoints(pts, 2);
+</code></pre>
+<p>يدعم Dynamo منحنيات NURBS ‏(Non-uniform rational B-spline) حتى الدرجة 20، ويُظهر النص البرمجي التالي تأثير مستويات التمليس المتزايدة على شكل المنحنى:</p>
+<p><img alt="المنحنيات 05" src="../images/ch11-094.png" /></p>
+<pre><code class="language-js">num_pts = 6;
+pts = Point.ByCoordinates(1..30..#num_pts,
+    Math.Sin(0..360..#num_pts) * 4, 0);
+def create_curve(pts : Point[], degree : int)
+{
+    return = NurbsCurve.ByControlPoints(pts,
+        degree);
+}
+ctrl_crvs = create_curve(pts, 1..11);
+</code></pre>
+<p>لاحظ أنه يجب أن يكون لديك على الأقل نقطة تحكّم واحدة أكثر من درجة المنحنى.</p>
+<p>ومن مزايا بناء المنحنيات من رؤوس التحكّم الأخرى القدرة على الحفاظ على التماس بين قطع المنحنى الفردية. ويتم ذلك باستخراج الاتجاه بين آخر نقطتي تحكّم، ومتابعة ذلك الاتجاه مع أول نقطتي تحكّم في المنحنى التالي. ينشئ المثال التالي منحنيي NURBS منفصلين ومع ذلك فهما أملسان بقدر منحنى واحد:</p>
+<p><img alt="المنحنيات 06" src="../images/ch11-095.png" /></p>
+<pre><code class="language-js">pts_1 = {};
+pts_1[0] = Point.ByCoordinates(0, 0, 0);
+pts_1[1] = Point.ByCoordinates(1, 1, 0);
+pts_1[2] = Point.ByCoordinates(5, 0.2, 0);
+pts_1[3] = Point.ByCoordinates(9, -3, 0);
+pts_1[4] = Point.ByCoordinates(11, 2, 0);
+crv_1 = NurbsCurve.ByControlPoints(pts_1, 3);
+pts_2 = {};
+pts_2[0] = pts_1[4];
+end_dir = pts_1[4].Subtract(pts_1[3].AsVector());
+pts_2[1] = Point.ByCoordinates(pts_2[0].X + end_dir.X,
+    pts_2[0].Y + end_dir.Y, pts_2[0].Z + end_dir.Z);
+pts_2[2] = Point.ByCoordinates(15, 1, 0);
+pts_2[3] = Point.ByCoordinates(18, -2, 0);
+pts_2[4] = Point.ByCoordinates(21, 0.5, 0);
+crv_2 = NurbsCurve.ByControlPoints(pts_2, 3);
+</code></pre>
+<p>{% hint style="info" %}
+*هذا شرح مبسّط جدًا لهندسة منحنى NURBS، ولمناقشة أكثر دقة وتفصيلًا انظر في المراجع Pottmann, et al, 2007.
+{% endhint %}</p>
+<h3 id="translation-rotation-and-other-transformations">النقل والدوران والتحويلات الأخرى (Translation, Rotation, and Other Transformations)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-2_geometry-with-design-script/5-translation-rotation-and-other-transformations.md</p>
+<p>يمكن إنشاء بعض كائنات الهندسة ببيان إحداثيات x وy وz صراحةً في الفضاء ثلاثي الأبعاد. ومع ذلك، في الغالب، تُنقل الهندسة إلى موضعها النهائي باستخدام تحويلات هندسية على الكائن نفسه أو على Coordinate System الأساسي الخاص به.</p>
+<h4 id="translation">النقل (Translation)</h4>
+<p>أبسط تحويل هندسي هو النقل، الذي يحرّك الكائن بعدد محدّد من الوحدات في اتجاهات x وy وz.</p>
+<p><img alt="التحويلات 01" src="../images/ch11-096.png" /></p>
+<pre><code class="language-js">// create a point at x = 1, y = 2, z = 3
+p = Point.ByCoordinates(1, 2, 3);
+// translate the point 10 units in the x direction,
+// -20 in y, and 50 in z
+// p2’s new position is x = 11, y = -18, z = 53
+p2 = p.Translate(10, -20, 50);
+</code></pre>
+<h4 id="rotation">الدوران (Rotation)</h4>
+<p>رغم أنه يمكن نقل جميع الكائنات في Dynamo بإضافة أسلوب <em>.Translate</em> إلى نهاية اسم الكائن، فإن التحويلات الأكثر تعقيدًا تتطلّب تحويل الكائن من Coordinate System أساسي إلى Coordinate System جديد. على سبيل المثال، لتدوير كائن بمقدار 45 درجة حول محور x، سنحوّل الكائن من Coordinate System الحالي الخاص به، من دون دوران، إلى Coordinate System دُوِّر بمقدار 45 درجة حول محور x، باستخدام أسلوب <em>.Transform</em>:</p>
+<p><img alt="التحويلات 02" src="../images/ch11-097.png" /></p>
+<pre><code class="language-js">cube = Cuboid.ByLengths(CoordinateSystem.Identity(),
+    10, 10, 10);
+new_cs = CoordinateSystem.Identity();
+new_cs2 = new_cs.Rotate(Point.ByCoordinates(0, 0),
+    Vector.ByCoordinates(1,0,0.5), 25);
+// get the existing coordinate system of the cube
+old_cs = CoordinateSystem.Identity();
+cube2 = cube.Transform(old_cs, new_cs2);
+</code></pre>
+<h4 id="scale">القياس (Scale)</h4>
+<p>إضافة إلى النقل والدوران، يمكن أيضًا جعل Coordinate Systems مقاسة أو مقصوصة. يمكن قياس Coordinate System بأسلوب <em>.Scale</em>:</p>
+<p><img alt="التحويلات 03" src="../images/ch11-098.png" /></p>
+<pre><code class="language-js">cube = Cuboid.ByLengths(CoordinateSystem.Identity(),
+    10, 10, 10);
+new_cs = CoordinateSystem.Identity();
+new_cs2 = new_cs.Scale(20);
+old_cs = CoordinateSystem.Identity();
+cube2 = cube.Transform(old_cs, new_cs2);
+</code></pre>
+<p>تُنشأ Coordinate Systems المقصوصة بإدخال متجهات غير متعامدة في منشئ Coordinate System.</p>
+<p><img alt="التحويلات 04" src="../images/ch11-099.png" /></p>
+<pre><code class="language-js">new_cs = CoordinateSystem.ByOriginVectors(
+    Point.ByCoordinates(0, 0, 0),
+    Vector.ByCoordinates(-1, -1, 1),
+    Vector.ByCoordinates(-0.4, 0, 0));
+old_cs = CoordinateSystem.Identity();
+cube = Cuboid.ByLengths(CoordinateSystem.Identity(),
+    5, 5, 5);
+new_curves = cube.Transform(old_cs, new_cs);
+</code></pre>
+<p>يُعدّ القياس والقصّ تحويلات هندسية أكثر تعقيدًا نسبيًا من الدوران والنقل، لذا لا يستطيع كل كائن في Dynamo المرور بهذه التحويلات. يُظهر الجدول التالي أي كائنات Dynamo يمكن أن يكون لها Coordinate Systems مقاسة بصورة غير منتظمة، وCoordinate Systems مقصوصة.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Non-Uniformly Scaled Coordinate System</th>
+<th>Sheared Coordinate System</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arc</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>NurbsCurve</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>NurbsSurface</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Circle</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Line</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Plane</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Point</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Polygon</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Solid</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Surface</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h3 id="loft-revolve-surfaces-interpolated-control-points-loft-revolve">الأسطح: الاستيفاء ونقاط التحكّم وLoft وRevolve (Surfaces: Interpolated, Control Points, Loft, Revolve)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-2_geometry-with-design-script/6-surfaces.md</p>
+<p>النظير ثنائي الأبعاد لـ NurbsCurve هو NurbsSurface، وكما هو الحال مع NurbsCurve حرة الشكل، يمكن بناء NurbsSurfaces بأسلوبين أساسيين: إدخال مجموعة من نقاط الأساس وجعل Dynamo يستوفي بينها، وتحديد نقاط تحكّم السطح صراحةً. وكما هو الحال مع المنحنيات حرة الشكل، تكون الأسطح المستوفاة مفيدة عندما يعرف المصمّم بالضبط الشكل الذي يجب أن يتّخذه السطح، أو إذا تطلّب التصميم مرور السطح بنقاط قيود. ومن ناحية أخرى، قد تكون الأسطح المنشأة بنقاط التحكّم أكثر فائدة للتصاميم الاستكشافية بمستويات تمليس مختلفة.</p>
+<h4 id="interpolated-surface">سطح الاستيفاء (Interpolated Surface)</h4>
+<p>لإنشاء سطح استيفاء، ولّد ببساطة مجموعة ثنائية الأبعاد من النقاط تقدّر شكل السطح. يجب أن تكون المجموعة مستطيلة، أي غير متعرّجة (jagged). يبني أسلوب <em>NurbsSurface.ByPoints</em> سطحًا من هذه النقاط.</p>
+<p><img alt="الأسطح 01" src="../images/ch11-100.png" /></p>
+<pre><code class="language-js">// python_points_1 is a set of Points generated with
+// a Python script found in Chapter 12, Section 10
+surf = NurbsSurface.ByPoints(python_points_1);
+</code></pre>
+<h4 id="control-points-surface">سطح نقاط التحكّم (Control Points Surface)</h4>
+<p>يمكن أيضًا إنشاء NurbsSurfaces حرة الشكل بتحديد نقاط التحكّم الأساسية للسطح. وكما هو الحال مع NurbsCurves، يمكن فهم نقاط التحكّم بوصفها تمثيلًا لشبكة رباعية الأضلاع ذات قطع مستقيمة، تُملَّس إلى شكل السطح النهائي بحسب درجة السطح. لإنشاء NurbsSurface من نقاط التحكّم، أضف معلمتين إضافيتين إلى <em>NurbsSurface.ByPoints</em>، تمثّلان درجتي المنحنيات الأساسية في كلا اتجاهي السطح.</p>
+<p><img alt="الأسطح 02" src="../images/ch11-101.png" /></p>
+<pre><code class="language-js">// python_points_1 is a set of Points generated with
+// a Python script found in Chapter 12, Section 10
+// create a surface of degree 2 with smooth segments
+surf = NurbsSurface.ByPoints(python_points_1, 2, 2);
+</code></pre>
+<p>يمكننا زيادة درجة NurbsSurface لتغيير هندسة السطح الناتجة:</p>
+<p><img alt="الأسطح 03" src="../images/ch11-102.png" /></p>
+<pre><code class="language-js">// python_points_1 is a set of Points generated with
+// a Python script found in Chapter 12, Section 10
+// create a surface of degree 6
+surf = NurbsSurface.ByPoints(python_points_1, 6, 6);
+</code></pre>
+<h4 id="loft-loft-surface">سطح Loft (Loft Surface)</h4>
+<p>كما يمكن إنشاء الأسطح بالاستيفاء بين مجموعة من النقاط المُدخلة، يمكن أيضًا إنشاؤها بالاستيفاء بين مجموعة من منحنيات الأساس. ويُسمّى ذلك lofting. يُنشأ منحنى Lofted باستخدام منشئ <em>Surface.ByLoft</em>، مع مجموعة منحنيات الإدخال بوصفها المعلمة الوحيدة.</p>
+<p><img alt="الأسطح 04" src="../images/ch11-103.png" /></p>
+<pre><code class="language-js">// python_points_2, 3, and 4 are generated with
+// Python scripts found in Chapter 12, Section 10
+c1 = NurbsCurve.ByPoints(python_points_2);
+c2 = NurbsCurve.ByPoints(python_points_3);
+c3 = NurbsCurve.ByPoints(python_points_4);
+loft = Surface.ByLoft([c1, c2, c3]);
+</code></pre>
+<h4 id="revolve-revolve-surface">سطح Revolve (Revolve Surface)</h4>
+<p>أسطح الدوران نوع إضافي من الأسطح يُنشأ بمسح منحنى أساس حول محور مركزي. إذا كانت الأسطح المستوفاة هي النظير ثنائي الأبعاد للمنحنيات المستوفاة، فإن أسطح الدوران هي النظير ثنائي الأبعاد للدوائر والأقواس.</p>
+<p>تُحدَّد أسطح الدوران بمنحنى الأساس، الذي يمثّل «حافة» السطح؛ وأصل المحور، نقطة أساس السطح؛ واتجاه المحور، اتجاه «اللب» المركزي؛ وزاوية بداية المسح؛ وزاوية نهاية المسح. وتُستخدم هذه مدخلاتٍ لمنشئ <em>Surface.Revolve</em>.</p>
+<p><img alt="الأسطح 05" src="../images/ch11-104.png" /></p>
+<pre><code class="language-js">pts = {};
+pts[0] = Point.ByCoordinates(4, 0, 0);
+pts[1] = Point.ByCoordinates(3, 0, 1);
+pts[2] = Point.ByCoordinates(4, 0, 2);
+pts[3] = Point.ByCoordinates(4, 0, 3);
+pts[4] = Point.ByCoordinates(4, 0, 4);
+pts[5] = Point.ByCoordinates(5, 0, 5);
+pts[6] = Point.ByCoordinates(4, 0, 6);
+pts[7] = Point.ByCoordinates(4, 0, 7);
+crv = NurbsCurve.ByPoints(pts);
+axis_origin = Point.ByCoordinates(0, 0, 0);
+axis = Vector.ByCoordinates(0, 0, 1);
+surf = Surface.ByRevolve(crv, axis_origin, axis, 0, 360);
+</code></pre>
+<h3 id="geometric-parameterization">التحديد البارامتري الهندسي (Geometric Parameterization)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-2_geometry-with-design-script/7-geometric-parameterization.md</p>
+<p>في التصاميم الحسابية، غالبًا ما تُستخدم المنحنيات والأسطح سقالةً أساسية لبناء هندسة لاحقة. ولاستخدام هذه الهندسة الأولية أساسًا لهندسة لاحقة، يجب أن يكون النص البرمجي قادرًا على استخراج خصائص مثل الموضع والتوجيه عبر مساحة الكائن بأكملها. يدعم كل من المنحنيات والأسطح هذا الاستخراج، ويُسمّى التحديد البارامتري (parameterization).</p>
+<p>يمكن فهم جميع النقاط على منحنى بأن لها معلمة فريدة من 0 إلى 1. إذا أنشأنا NurbsCurve بناءً على عدّة نقاط تحكّم أو نقاط استيفاء، فستكون معلمة أول نقطة 0، ومعلمة آخر نقطة 1. ومن المستحيل معرفة المعلمة الدقيقة لنقطة وسيطة مسبقًا، وهو ما قد يكون قيدًا شديدًا لكنه يخفّ بسلسلة من دوال المساعدة. التحديد البارامتري للأسطح مماثل للمنحنيات، رغم أنه بمعلمتين بدلًا من واحدة، تُسمّيان u وv. إذا أنشأنا سطحًا بالنقاط التالية:</p>
+<pre><code class="language-js">pts = [ [p1, p2, p3],
+        [p4, p5, p6],
+        [p7, p8, p9] ];
+</code></pre>
+<p>ستكون معلمة p1 هي u = 0 وv = 0، بينما ستكون معلمتا p9 هما u = 1 وv = 1.</p>
+<p>لا يكون التحديد البارامتري مفيدًا بصفة خاصة عند تحديد النقاط المستخدمة لتوليد المنحنيات، واستخدامه الحقيقي هو تحديد مواقع النقاط الوسيطة المولّدة من منشئي NurbsCurve وNurbsSurface.</p>
+<p>للمنحنيات أسلوب <em>PointAtParameter</em>، يأخذ وسيطًا مزدوجًا (double) بين 0 و1، ويعيد كائن Point عند تلك المعلمة. على سبيل المثال، يجد هذا النص البرمجي نقاطًا عند المعلمات 0 و.1 و.2 و.3 و.4 و.5 و.6 و.7 و.8 و.9 و1:</p>
+<p><img alt="التحديد البارامتري الهندسي 01" src="../images/ch11-105.png" /></p>
+<pre><code class="language-js">pts = {};
+pts[0] = Point.ByCoordinates(4, 0, 0);
+pts[1] = Point.ByCoordinates(6, 0, 1);
+pts[2] = Point.ByCoordinates(4, 0, 2);
+pts[3] = Point.ByCoordinates(4, 0, 3);
+pts[4] = Point.ByCoordinates(4, 0, 4);
+pts[5] = Point.ByCoordinates(3, 0, 5);
+pts[6] = Point.ByCoordinates(4, 0, 6);
+crv = NurbsCurve.ByPoints(pts);
+pts_at_param = crv.PointAtParameter(0..1..#11);
+// draw Lines to help visualize the points
+lines = Line.ByStartPointEndPoint(pts_at_param,
+    Point.ByCoordinates(4, 6, 0));
+</code></pre>
+<p>وبالمثل، للأسطح أسلوب <em>PointAtParameter</em> يأخذ وسيطين، معلمتي u وv للنقطة المراد توليدها.</p>
+<p>رغم أن استخراج نقاط فردية على منحنى وسطح قد يكون مفيدًا، فإن النصوص البرمجية غالبًا ما تحتاج إلى معرفة خصائص هندسية محدّدة عند معلمة، مثل الاتجاه الذي يواجهه المنحنى أو السطح. يجد أسلوب <em>CoordinateSystemAtParameter</em> لا الموضع فحسب، بل أيضًا CoordinateSystem موجّهًا عند معلمة المنحنى أو السطح. على سبيل المثال، يستخرج النص البرمجي التالي CoordinateSystems موجّهة مع سطح مُدار (revolved)، ويستخدم توجيه CoordinateSystems لتوليد خطوط بارزة إلى الخارج نحو ناظم السطح:</p>
+<p><img alt="التحديد البارامتري الهندسي 02" src="../images/ch11-106.png" /></p>
+<pre><code class="language-js">pts = {};
+pts[0] = Point.ByCoordinates(4, 0, 0);
+pts[1] = Point.ByCoordinates(3, 0, 1);
+pts[2] = Point.ByCoordinates(4, 0, 2);
+pts[3] = Point.ByCoordinates(4, 0, 3);
+pts[4] = Point.ByCoordinates(4, 0, 4);
+pts[5] = Point.ByCoordinates(5, 0, 5);
+pts[6] = Point.ByCoordinates(4, 0, 6);
+pts[7] = Point.ByCoordinates(4, 0, 7);
+crv = NurbsCurve.ByPoints(pts);
+axis_origin = Point.ByCoordinates(0, 0, 0);
+axis = Vector.ByCoordinates(0, 0, 1);
+surf = Surface.ByRevolve(crv, axis_origin, axis, 90, 140);
+cs_array = surf.CoordinateSystemAtParameter(
+    (0..1..#7)&lt;1&gt;, (0..1..#7)&lt;2&gt;);
+def make_line(cs : CoordinateSystem) {
+    lines_start = cs.Origin;
+    lines_end = cs.Origin.Translate(cs.ZAxis, -0.75);
+    return = Line.ByStartPointEndPoint(lines_start, lines_end);
+}
+lines = make_line(Flatten(cs_array));
+</code></pre>
+<p>وكما ذُكر سابقًا، لا يكون التحديد البارامتري دائمًا منتظمًا على طول المنحنى أو السطح، أي أن المعلمة 0.5 لا تتوافق دائمًا مع نقطة المنتصف، و0.25 لا تتوافق دائمًا مع نقطة ربع الطريق على المنحنى أو السطح. ولتجنّب هذا القيد، لدى المنحنيات مجموعة إضافية من أوامر التحديد البارامتري تتيح لك العثور على نقطة عند أطوال محدّدة على طول المنحنى.</p>
+<h3 id="intersection-and-trim">التقاطع والقصّ (Intersection and Trim)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-2_geometry-with-design-script/8-intersection-and-trim.md</p>
+<p>ركّزت كثير من الأمثلة حتى الآن على بناء هندسة ذات أبعاد أعلى من كائنات ذات أبعاد أدنى. تتيح أساليب التقاطع لهذه الهندسة ذات الأبعاد الأعلى توليد كائنات ذات أبعاد أدنى، بينما تتيح أوامر القصّ (trim) وقصّ الاختيار (select trim) للنص البرمجي تعديل الأشكال الهندسية تعديلًا كبيرًا بعد تشكيلها.</p>
+<p>يُعرَّف أسلوب <em>Intersect</em> على جميع قطع الهندسة في Dynamo، أي أنه نظريًا يمكن تقاطع أي قطعة هندسة مع أي قطعة هندسة أخرى. وبطبيعة الحال، بعض التقاطعات لا معنى لها، مثل التقاطعات المتعلقة بالنقاط، لأن الكائن الناتج سيكون دائمًا نقطة الإدخال نفسها. وتُبيَّن التركيبات الممكنة الأخرى للتقاطعات بين الكائنات في المخطط التالي. يبيّن المخطط التالي نتيجة عمليات التقاطع المختلفة:</p>
+<h4 id="intersect_1"><strong>Intersect</strong></h4>
+<table>
+<thead>
+<tr>
+<th><em>With:</em></th>
+<th>Surface</th>
+<th>Curve</th>
+<th>Plane</th>
+<th>Solid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Surface</strong></td>
+<td>Curve</td>
+<td>Point</td>
+<td>Point, Curve</td>
+<td>Surface</td>
+</tr>
+<tr>
+<td><strong>Curve</strong></td>
+<td>Point</td>
+<td>Point</td>
+<td>Point</td>
+<td>Curve</td>
+</tr>
+<tr>
+<td><strong>Plane</strong></td>
+<td>Curve</td>
+<td>Point</td>
+<td>Curve</td>
+<td>Curve</td>
+</tr>
+<tr>
+<td><strong>Solid</strong></td>
+<td>Surface</td>
+<td>Curve</td>
+<td>Curve</td>
+<td>Solid</td>
+</tr>
+</tbody>
+</table>
+<p>يُظهر المثال البسيط جدًا التالي تقاطع مستوى مع NurbsSurface. يولّد التقاطع مصفوفة NurbsCurve، يمكن استخدامها كأي NurbsCurve أخرى.</p>
+<p><img alt="التقاطع والقصّ 01" src="../images/ch11-107.png" /></p>
+<pre><code class="language-js">// python_points_5 is a set of Points generated with
+// a Python script found in Chapter 12, Section 10
+
+surf = NurbsSurface.ByPoints(python_points_5, 3, 3);
+WCS = CoordinateSystem.Identity();
+pl = Plane.ByOriginNormal(WCS.Origin.Translate(0, 0,
+    0.5), WCS.ZAxis);
+// intersect surface, generating three closed curves
+crvs = surf.Intersect(pl);
+crvs_moved = crvs.Translate(0, 0, 10);
+</code></pre>
+<p>تشبه طريقة <em>Trim</em> كثيرًا طريقة Intersect، من حيث إنها معرَّفة لكل قطعة هندسة تقريبًا. ومع ذلك، توجد على <em>Trim</em> قيود أكثر بكثير مما على <em>Intersect</em>.</p>
+<h4 id="trim"><strong>Trim</strong></h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><em>Using:</em> Point</th>
+<th>Curve</th>
+<th>Plane</th>
+<th>Surface</th>
+<th>Solid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>On:</em> Curve</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Polygon</td>
+<td>-</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Surface</td>
+<td>-</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Solid</td>
+<td>-</td>
+<td>-</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>أحد الأمور التي يجب ملاحظتها بشأن طرق <em>Trim</em> هو الحاجة إلى نقطة "select"، وهي نقطة تحدّد أيّ هندسة يجب التخلص منها، وأيّ قطع يجب الاحتفاظ بها. يبحث Dynamo عن أقرب هندسة مقصوصة (trimmed) إلى نقطة الاختيار ويتخلص منها.</p>
+<p><img alt="Intersection and Trim 02" src="../images/ch11-108.png" /></p>
+<pre><code class="language-js">// python_points_5 is a set of Points generated with
+// a Python script found in Chapter 12, Section 10
+surf = NurbsSurface.ByPoints(python_points_5, 3, 3);
+tool_pts = Point.ByCoordinates((-10..20..10)&lt;1&gt;,
+    (-10..20..10)&lt;2&gt;, 1);
+tool = NurbsSurface.ByPoints(tool_pts);
+pick_point = Point.ByCoordinates(8, 1, 3);
+result = surf.Trim(tool, pick_point);
+</code></pre>
+<h3 id="geometric-booleans">Geometric Booleans</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-2_geometry-with-design-script/9-geometric-booleans.md</p>
+<p>تُستخدَم <em>Intersect</em> و<em>Trim</em> و<em>SelectTrim</em> أساسًا على هندسة ذات أبعاد أدنى مثل Points وCurves وSurfaces. ومن ناحية أخرى، تمتلك هندسة Solid مجموعة إضافية من الطرق لتعديل الشكل بعد بنائها، سواء بطرح المادة بأسلوب يشبه <em>Trim</em> أو بدمج العناصر معًا لتكوين مجموع أكبر.</p>
+<h4 id="union">Union</h4>
+<p>تأخذ طريقة <em>Union</em> جسمين صلبين وتصنع جسمًا صلبًا واحدًا من الفراغ الذي يشغله الجسمان معًا. يندمج الفراغ المتداخل بين الجسمين في الشكل النهائي. تجمع هذه المثال Sphere وCuboid في شكل صلب واحد Sphere-Cube:</p>
+<p><img alt="Geometric Booleans 01" src="../images/ch11-109.png" /></p>
+<pre><code class="language-js">s1 = Sphere.ByCenterPointRadius(
+    CoordinateSystem.Identity().Origin, 6);
+s2 = Sphere.ByCenterPointRadius(
+    CoordinateSystem.Identity().Origin.Translate(4, 0,
+    0), 6);
+combined = s1.Union(s2);
+</code></pre>
+<h4 id="difference">Difference</h4>
+<p>تقوم طريقة <em>Difference</em>، مثل <em>Trim</em>، بطرح محتويات الجسم الصلب الأداة المُدخَل من الجسم الصلب الأساسي. في هذه المثال ننحت تجويفًا صغيرًا من الكرة:</p>
+<p><img alt="Geometric Booleans 02" src="../images/ch11-110.png" /></p>
+<pre><code class="language-js">s = Sphere.ByCenterPointRadius(
+    CoordinateSystem.Identity().Origin, 6);
+tool = Sphere.ByCenterPointRadius(
+    CoordinateSystem.Identity().Origin.Translate(10, 0,
+    0), 6);
+result = s.Difference(tool);
+</code></pre>
+<h4 id="intersect_2">Intersect</h4>
+<p>تُعيد طريقة <em>Intersect</em> الجسم الصلب المتداخل بين مدخلين صلبين. في المثال التالي، استُبدلت <em>Difference</em> بـ <em>Intersect</em>، والجسم الصلب الناتج هو الفراغ المفقود الذي نُحت في البداية:</p>
+<p><img alt="Geometric Booleans 03" src="../images/ch11-111.png" /></p>
+<pre><code class="language-js">s = Sphere.ByCenterPointRadius(
+    CoordinateSystem.Identity().Origin, 6);
+tool = Sphere.ByCenterPointRadius(
+    CoordinateSystem.Identity().Origin.Translate(10, 0,
+    0), 6);
+result = s.Intersect(tool);
+</code></pre>
+<h3 id="python-point-generators">Python Point Generators</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-2_geometry-with-design-script/10-python-point-generators.md</p>
+<p>تولّد سكربتات Python التالية مصفوفات نقاط لعدة أمثلة. ينبغي لصقها في عقدة Python Script على النحو التالي:</p>
+<p><img alt="Python Points 01" src="../images/ch11-112.png" /></p>
+<p><strong>python_points_1</strong></p>
+<pre><code class="language-python">out_points = []
+for i in range(11):
+    sub_points = []
+    for j in range(11):
+        z = 0
+        if (i == 5 and j == 5):
+            z = 1
+        elif (i == 8 and j == 2):
+            z = 1
+        sub_points.append(Point.ByCoordinates(i, j, z))
+    out_points.append(sub_points)
+OUT = out_points
+</code></pre>
+<p><strong>python_points_2</strong></p>
+<pre><code class="language-python">out_points = []
+for i in range(11):
+    z = 0
+    if (i == 2):
+        z = 1
+    out_points.append(Point.ByCoordinates(i, 0, z))
+OUT = out_points
+</code></pre>
+<p><strong>python_points_3</strong></p>
+<pre><code class="language-python">out_points = []
+for i in range(11):
+    z = 0
+    if (i == 7):
+        z = -1
+    out_points.append(Point.ByCoordinates(i, 5, z))
+OUT = out_points
+</code></pre>
+<p><strong>python_points_4</strong></p>
+<pre><code class="language-python">out_points = []
+for i in range(11):
+    z = 0
+    if (i == 5):
+        z = 1
+    out_points.append(Point.ByCoordinates(i, 10, z))
+OUT = out_points
+</code></pre>
+<p><strong>python_points_5</strong></p>
+<pre><code class="language-python">out_points = []
+for i in range(11):
+    sub_points = []
+    for j in range(11):
+        z = 0
+        if (i == 1 and j == 1):
+            z = 2
+        elif (i == 8 and j == 1):
+            z = 2
+        elif (i == 2 and j == 6):
+            z = 2
+        sub_points.append(Point.ByCoordinates(i, j, z))
+    out_points.append(sub_points)
+OUT = out_points
+</code></pre>
+<h2 id="python">Python</h2>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-3_python.md</p>
+<p>Python لغة برمجة مستخدمة على نطاق واسع، ويرتبط كثير من شعبيتها بأسلوب صياغتها. فهي قابلة للقراءة بدرجة عالية، مما يجعل تعلّمها أسهل مقارنة بكثير من اللغات الأخرى. تدعم Python الوحدات والحزم ويمكن تضمينها في التطبيقات الموجودة. للحصول على معلومات حول البدء مع Python، تُعدّ صفحة <a href="https://www.python.org/about/gettingstarted/">"Getting Started"</a> على <a href="https://www.python.org">Python.org</a> مصدرًا جيدًا</p>
+<p><img alt="Python logo" src="../images/ch11-113.jpg" /></p>
+<h3 id="python-nodes">Python Nodes</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-3_python/1-python.md</p>
+<p>لماذا قد تستخدم البرمجة النصية في بيئة البرمجة المرئية في Dynamo؟ للـ<a href="part8-developer-ai-appendix-ch14-15.html">برمجة المرئية</a> فوائد كثيرة. فهي تتيح لك بناء البرامج في واجهة مرئية بديهية دون تعلّم صياغة خاصة. ومع ذلك، يمكن أن يصبح البرنامج المرئي مزدحمًا (cluttered)، وقد تنقصه الوظائف أحيانًا. فعلى سبيل المثال، تقدّم Python طرقًا أكثر قابلية للتحقيق بكثير لكتابة العبارات الشرطية (if/then) والتكرار. Python أداة قوية يمكنها توسيع قدرات Dynamo وإتاحة استبدال عقد كثيرة ببضعة أسطر موجزة من الكود.</p>
+<p><strong>Visual Program:</strong></p>
+<p><img alt="عقدة Python — البرمجة المرئية مقابل البرمجة النصية" src="../images/ch11-114.jpg" /></p>
+<p><strong>Textual Program:</strong></p>
+<pre><code class="language-py">import clr
+clr.AddReference('ProtoGeometry')
+from Autodesk.DesignScript.Geometry import *
+solid = IN[0]
+seed = IN[1]
+xCount = IN[2]
+yCount = IN[3]
+solids = []
+yDist = solid.BoundingBox.MaxPoint.Y-solid.BoundingBox.MinPoint.Y
+xDist = solid.BoundingBox.MaxPoint.X-solid.BoundingBox.MinPoint.X
+for i in xRange:
+    for j in yRange:
+        fromCoord = solid.ContextCoordinateSystem
+        toCoord = fromCoord.Rotate(solid.ContextCoordinateSystem.Origin,Vector.ByCoordinates(0,0,1),(90*(i+j%val)))
+        vec = Vector.ByCoordinates((xDist*i),(yDist*j),0)
+        toCoord = toCoord.Translate(vec)
+        solids.append(solid.Transform(fromCoord,toCoord))
+OUT = solids
+</code></pre>
+<h4 id="python-the-python-node">عقدة Python (The Python Node)</h4>
+<p>مثل كتل الكود، تُعدّ عقد Python أيضًا واجهة برمجة نصية داخل بيئة البرمجة المرئية. يمكن العثور على عقدة Python في المكتبة تحت Script&gt;Editor&gt;Python Script.</p>
+<p><img alt="عقدة Python — عقدة Python 01" src="../images/ch11-115.png" /></p>
+<p>يؤدي النقر المزدوج على العقدة إلى فتح محرّر سكربت python (يمكنك أيضًا النقر بزر الفأرة الأيمن على العقدة واختيار <em>Edit...</em>). سترى في الأعلى بعض النصوص النمطية (boilerplate)، التي تهدف إلى مساعدتك في الإشارة إلى المكتبات التي ستحتاجها. تُخزَّن المدخلات في مصفوفة IN. وتُعاد القيم إلى Dynamo بتعيينها لمتغير OUT.</p>
+<p><img alt="عقدة Python — عقدة Python 02" src="../images/ch11-116.png" /></p>
+<p>تتيح لك مكتبة Autodesk.DesignScript.Geometry استخدام ترميز النقطة (dot notation) المشابه لكتل الكود. لمزيد من المعلومات حول صياغة Dynamo، راجع <a href="part6-coding-best-practices-ch11-12.html">DesignScript Syntax</a> وكذلك <a href="https://dynamobim.org/wp-content/links/DesignScriptGuide.pdf">DesignScript Guide</a> (لتنزيل مستند PDF هذا، يُرجى النقر بزر الفأرة الأيمن على الرابط واختيار "Save link as..."). سيؤدي كتابة نوع هندسة مثل 'Point' إلى ظهور قائمة بالطرق لإنشاء النقاط والاستعلام عنها.</p>
+<p><img alt="عقدة Python — عقدة Python 03" src="../images/ch11-117.png" /></p>
+<blockquote>
+<p>تشمل الطرق منشئات مثل <em>ByCoordinates</em>، وإجراءات مثل <em>Add</em>، واستعلامات مثل إحداثيات <em>X</em> و<em>Y</em> و<em>Z</em>.</p>
+</blockquote>
+<h4 id="python-exercise-custom-node-with-python-script-for-creating-patterns-from-solid-module">تمرين: عقدة مخصصة بسكربت Python لإنشاء أنماط من وحدة صلبة (Exercise: Custom Node with Python Script for Creating Patterns from Solid Module)</h4>
+<h5 id="python-part-i-setting-up-python-script">الجزء الأول: إعداد سكربت Python (Part I: Setting Up Python Script)</h5>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في الملحق.</p>
+</blockquote>
+
+<p>في هذه المثال، سنكتب سكربت python ينشئ أنماطًا من وحدة صلبة، ونحوّله إلى عقدة مخصصة. أولًا، لنبنِ وحدتنا الصلبة باستخدام عقد Dynamo.</p>
+<p><img alt="عقدة Python — التمرين الجزء الأول-01" src="../images/ch11-118.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><strong>Rectangle.ByWidthLength:</strong> أنشئ مستطيلًا سيكون قاعدة جسمنا الصلب.</p>
+</li>
+<li>
+<p><strong>Surface.ByPatch:</strong> صِل المستطيل بمدخل '<em>closedCurve</em>' لإنشاء السطح السفلي.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="عقدة Python — التمرين الجزء الأول-02" src="../images/ch11-119.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><strong>Geometry.Translate:</strong> حرّك المستطيل إلى الأعلى بتوصيله بمدخل '<em>geometry</em>'، مستخدمًا كتلة كود لتحديد سماكة قاعدة جسمنا الصلب.</p>
+</li>
+<li>
+<p><strong>Polygon.Points:</strong> استعلم عن المستطيل المنقول لاستخراج نقاط الزوايا.</p>
+</li>
+<li>
+<p><strong>Geometry.Translate:</strong> استخدم كتلة كود لإنشاء قائمة من أربع قيم تقابل النقاط الأربع، ناقلًا إحدى زوايا الجسم الصلب إلى الأعلى.</p>
+</li>
+<li>
+<p><strong>Polygon.ByPoints:</strong> استخدم النقاط المنقولة لإعادة إنشاء المضلع العلوي.</p>
+</li>
+<li>
+<p><strong>Surface.ByPatch:</strong> صِل المضلع لإنشاء السطح العلوي.</p>
+</li>
+</ol>
+</blockquote>
+<p>الآن بعد أن أصبح لدينا السطحان العلوي والسفلي، لنقم بعمل loft بين المقطعين لإنشاء جوانب الجسم الصلب.</p>
+<p><img alt="عقدة Python — التمرين الجزء الأول-03" src="../images/ch11-120.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><strong>List.Create:</strong> صِل المستطيل السفلي والمضلع العلوي بمدخلات الفهرس.</p>
+</li>
+<li>
+<p><strong>Surface.ByLoft:</strong> اعمل loft للمقطعين لإنشاء جوانب الجسم الصلب.</p>
+</li>
+<li>
+<p><strong>List.Create:</strong> صِل الأسطح العلوية والجانبية والسفلية بمدخلات الفهرس لإنشاء قائمة أسطح.</p>
+</li>
+<li>
+<p><strong>Solid.ByJoinedSurfaces:</strong> ادمج الأسطح لإنشاء الوحدة الصلبة.</p>
+</li>
+</ol>
+</blockquote>
+<p>الآن بعد أن أصبح لدينا الجسم الصلب، لنضع عقدة Python Script على مساحة العمل.</p>
+<p><img alt="عقدة Python — التمرين الجزء الأول-04" src="../images/ch11-121.jpg" /></p>
+<blockquote>
+<ol>
+<li>لإضافة مدخلات إضافية إلى العقدة، انقر على أيقونة + على العقدة. تُسمّى المدخلات IN[0] وIN[1] إلخ للإشارة إلى أنها تمثّل عناصر في قائمة.</li>
+</ol>
+</blockquote>
+<p>لنبدأ بتعريف مدخلاتنا ومخرجنا. انقر نقرًا مزدوجًا على العقدة لفتح محرّر Python. اتبع الكود أدناه لتعديل الكود في المحرّر.</p>
+<p><img alt="عقدة Python — التمرين الجزء الأول-05" src="../images/ch11-122.png" /></p>
+<pre><code class="language-py"># Load the Python Standard and DesignScript Libraries
+import sys
+import clr
+clr.AddReference('ProtoGeometry')
+from Autodesk.DesignScript.Geometry import *
+# The inputs to this node will be stored as a list in the IN variables.
+# The solid module to be arrayed
+solid = IN[0]
+# A Number that determines which rotation pattern to use
+seed = IN[1]
+# The number of solids to array in the X and Y axes
+xCount = IN[2]
+yCount = IN[3]
+# Create an empty list for the arrayed solids
+solids = []
+# Place your code below this line
+# Assign your output to the OUT variable.
+OUT = solids
+</code></pre>
+<p>سيصبح هذا الكود أكثر معنى كلما تقدّمنا في التمرين. بعد ذلك نحتاج إلى التفكير في المعلومات اللازمة لتكرار وحدتنا الصلبة في مصفوفة. أولًا، نحتاج إلى معرفة أبعاد الجسم الصلب لتحديد مسافة النقل. وبسبب خطأ في صندوق الإحاطة (bounding box)، سنحتاج إلى استخدام هندسة منحنيات الحواف لبناء صندوق الإحاطة.</p>
+<p><img alt="Python 07" src="../images/ch11-123.png" /></p>
+<blockquote>
+<p>انظر إلى عقدة Python في Dynamo. لاحظ أننا نستخدم الصياغة نفسها التي نراها في عناوين العقد في Dynamo. انظر الكود المعلَّق عليه أدناه.</p>
+</blockquote>
+<pre><code class="language-py"># Load the Python Standard and DesignScript Libraries
+import sys
+import clr
+clr.AddReference('ProtoGeometry')
+from Autodesk.DesignScript.Geometry import *
+# The inputs to this node will be stored as a list in the IN variables.
+#The solid module to be arrayed
+solid = IN[0]
+# A number that determines which rotation pattern to use
+seed = IN[1]
+# The number of solids to array in the X and Y axes
+xCount = IN[2]
+yCount = IN[3]
+# Create an empty list for the arrayed solids
+solids = []
+# Create an empty list for the edge curves
+crvs = []
+# Place your code below this line
+# Loop through edges an append corresponding curve geometry to the list
+for edge in solid.Edges:
+    crvs.append(edge.CurveGeometry)
+# Get the bounding box of the curves
+bbox = BoundingBox.ByGeometry(crvs)
+# Get the x and y translation distance based on the bounding box
+yDist = bbox.MaxPoint.Y-bbox.MinPoint.Y
+xDist = bbox.MaxPoint.X-bbox.MinPoint.X
+# Assign your output to the OUT variable.
+OUT = solids
+</code></pre>
+<p>بما أننا سننقل الوحدات الصلبة وندوّرها معًا، فلنستخدم عملية Geometry.Transform. بالنظر إلى عقدة Geometry.Transform، نعلم أننا سنحتاج إلى نظام إحداثيات مصدر ونظام إحداثيات هدف لتحويل الجسم الصلب. المصدر هو نظام إحداثيات سياق جسمنا الصلب، بينما سيكون الهدف نظام إحداثيات مختلفًا لكل وحدة مكررة. وهذا يعني أننا سنحتاج إلى التكرار عبر قيم x وy لتحويل نظام الإحداثيات بشكل مختلف في كل مرة.</p>
+<p><img alt="عقدة Python — التمرين الجزء الأول-06" src="../images/ch11-124.png" /></p>
+<pre><code class="language-py"># Load the Python Standard and DesignScript Libraries
+import sys
+import clr
+clr.AddReference('ProtoGeometry')
+from Autodesk.DesignScript.Geometry import *
+# The inputs to this node will be stored as a list in the IN variables.
+#The solid module to be arrayed
+solid = IN[0]
+# A Number that determines which rotation pattern to use
+seed = IN[1]
+# The number of solids to array in the X and Y axes
+xCount = IN[2]
+yCount = IN[3]
+# Create an empty list for the arrayed solids
+solids = []
+# Create an empty list for the edge curves
+crvs = []
+# Place your code below this line
+# Loop through edges an append corresponding curve geometry to the list
+for edge in solid.Edges:
+    crvs.append(edge.CurveGeometry)
+# Get the bounding box of the curves
+bbox = BoundingBox.ByGeometry(crvs)
+# Get the x and y translation distance based on the bounding box
+yDist = bbox.MaxPoint.Y-bbox.MinPoint.Y
+xDist = bbox.MaxPoint.X-bbox.MinPoint.X
+# Get the source coordinate system
+fromCoord = solid.ContextCoordinateSystem
+# Loop through x and y
+for i in range(xCount):
+    for j in range(yCount):
+        #Rotate and translate the coordinate system
+        toCoord = fromCoord.Rotate(solid.ContextCoordinateSystem.Origin, Vector.ByCoordinates(0,0,1), (90*(i+j%seed)))
+        vec = Vector.ByCoordinates((xDist*i),(yDist*j),0)
+        toCoord = toCoord.Translate(vec)
+        #Transform the solid from the source coord syste, to the target coord system and append to the list
+        solids.append(solid.Transform(fromCoord,toCoord))
+# Assign your output to the OUT variable.
+OUT = solids
+</code></pre>
+<p>انقر على Run ثم احفظ الكود. صِل عقدة Python بسكربتنا الحالي على النحو التالي.</p>
+<p><img alt="عقدة Python — التمرين الجزء الأول-07" src="../images/ch11-125.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>صِل مخرج <strong>Solid.ByJoinedSurfaces</strong> كأول مدخل لعقدة Python واستخدم كتلة كود (Code Block) لتعريف المدخلات الأخرى.</p>
+</li>
+<li>
+<p>أنشئ عقدة <strong>Topology.Edges</strong> واستخدم مخرج عقدة Python كمدخل لها.</p>
+</li>
+<li>
+<p>أخيرًا، أنشئ عقدة <strong>Edge.CurveGeometry</strong> واستخدم مخرج Topology.Edges كمدخل لها.</p>
+</li>
+</ol>
+</blockquote>
+<p>جرّب تغيير قيمة seed لإنشاء أنماط مختلفة. يمكنك أيضًا تغيير معلمات الوحدة الصلبة نفسها لتأثيرات مختلفة.</p>
+<p><img alt="Python 10" src="../images/ch11-126.png" /></p>
+<h5 id="python-part-ii-turn-your-python-script-node-into-custom-node">الجزء الثاني: حوّل عقدة سكربت Python إلى عقدة مخصصة (Part II: Turn Your Python Script Node into Custom Node)</h5>
+<p>الآن بعد أن أنشأنا سكربت python مفيدًا، لنحفظه كعقدة مخصصة. حدّد عقدة سكربت Python، وانقر بزر الفأرة الأيمن على مساحة العمل (Workspace) واختر 'Create Custom Node'.</p>
+<p><img alt="عقدة Python — التمرين الجزء الثاني-01" src="../images/ch11-127.jpg" /></p>
+<p>عيّن اسمًا ووصفًا وفئة.</p>
+<p><img alt="عقدة Python — التمرين الجزء الثاني-02" src="../images/ch11-128.jpg" /></p>
+<p>سيفتح هذا مساحة عمل جديدة يمكن فيها تحرير العقدة المخصصة.</p>
+<p><img alt="عقدة Python — التمرين الجزء الثاني-03" src="../images/ch11-129.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><strong>Inputs:</strong> غيّر أسماء المدخلات لتكون أكثر وصفًا وأضف أنواع البيانات والقيم الافتراضية.</p>
+</li>
+<li>
+<p><strong>Output:</strong> غيّر اسم المخرج</p>
+</li>
+</ol>
+</blockquote>
+<p>احفظ العقدة كملف .dyf وينبغي أن ترى أن العقدة المخصصة تعكس التغييرات التي أجريناها للتو.</p>
+<p><img alt="عقدة Python — التمرين الجزء الثاني-04" src="../images/ch11-130.jpg" /></p>
+<h3 id="python-revit-python-and-revit">Python وRevit (Python and Revit)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-3_python/2-python-revit.md</p>
+<h4 id="python-revit-python-and-revit_1">Python وRevit (Python and Revit)</h4>
+<p>الآن بعد أن أظهرنا كيفية استخدام سكربتات Python في Dynamo، لننظر في ربط مكتبات Revit ببيئة البرمجة النصية. تذكّر، استوردنا Python Standard وعقد Dynamo الأساسية لدينا بالأسطر الأربعة الأولى من كتلة الكود أدناه. لاستيراد عقد Revit وعناصر Revit ومدير مستندات Revit، نحتاج فقط إلى إضافة بضعة أسطر أخرى:</p>
+<pre><code class="language-py">import sys
+import clr
+clr.AddReference('ProtoGeometry')
+from Autodesk.DesignScript.Geometry import *
+# Import RevitNodes
+clr.AddReference(&quot;RevitNodes&quot;)
+import Revit
+# Import Revit elements
+from Revit.Elements import *
+# Import DocumentManager
+clr.AddReference(&quot;RevitServices&quot;)
+import RevitServices
+from RevitServices.Persistence import DocumentManager
+import System
+</code></pre>
+<p>يمنحنا هذا الوصول إلى Revit API ويقدّم برمجة نصية مخصصة لأي مهمة في Revit. ومن خلال الجمع بين عملية البرمجة المرئية والبرمجة النصية لـ Revit API، يتحسّن التعاون وتطوير الأدوات بشكل ملحوظ. فعلى سبيل المثال، يمكن لمدير BIM ومصمم المخططات العمل معًا على الرسم البياني نفسه. وفي هذا التعاون، يمكنهما تحسين تصميم النموذج وتنفيذه.</p>
+<p><img alt="Python وRevit — 01" src="../images/ch11-131.jpg" /></p>
+<h4 id="platform-specific-apis">Platform Specific APIs</h4>
+<p>الخطة وراء مشروع Dynamo هي توسيع نطاق تنفيذ المنصة. ومع إضافة Dynamo لمزيد من البرامج إلى القائمة، سيحصل المستخدمون على وصول إلى واجهات برمجة تطبيقات خاصة بالمنصة (platform-specific APIs) من بيئة برمجة Python النصية. وعلى الرغم من أن Revit هو دراسة الحالة لهذا القسم، يمكننا أن نتوقع في المستقبل مزيدًا من الفصول التي تقدّم دروسًا شاملة حول البرمجة النصية في منصات أخرى. بالإضافة إلى ذلك، توجد الآن مكتبات <a href="http://ironpython.net">IronPython</a> كثيرة يمكن استيرادها إلى Dynamo!</p>
+<p>توضّح الأمثلة أدناه طرق تنفيذ عمليات خاصة بـ Revit من Dynamo باستخدام Python. للحصول على نظرة أكثر تفصيلًا حول علاقة Python بـ Dynamo وRevit، راجع <a href="https://github.com/DynamoDS/Dynamo/wiki/Python-0.6.3-to-0.7.x-Migration">صفحة Dynamo Wiki</a>. ومصدر مفيد آخر لـ Python وRevit هو مشروع <a href="https://github.com/architecture-building-systems/revitpythonshell">Revit Python Shell</a>.</p>
+<h4 id="exercise-1">Exercise 1</h4>
+<blockquote>
+<p>أنشئ مشروع Revit جديدًا.</p>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في الملحق.</p>
+</blockquote>
+
+<p>في هذه التمارين، سنستكشف سكربتات Python الأولية في Dynamo for Revit. سيركّز التمرين على التعامل مع ملفات وعناصر Revit وكذلك التواصل بين Revit وDynamo.</p>
+<p>هذه طريقة مباشرة للحصول على <em>doc</em> و<em>uiapp</em> و<em>app</em> لملف Revit المرتبط بجلسة Dynamo الخاصة بك. قد يرى المبرمجون الذين عملوا سابقًا في Revit API العناصر في قائمة المراقبة. وإذا لم تبدُ هذه العناصر مألوفة، فلا بأس؛ سنستخدم أمثلة أخرى في التمارين أدناه.</p>
+<p>إليك كيفية استيرادنا Revit Services وحصولنا على بيانات المستند في Dynamo.</p>
+<p><img alt="Python وRevit — التمرين 01 — 01" src="../images/ch11-132.png" /></p>
+<p>انظر إلى عقدة Python في Dynamo. يمكنك أيضًا العثور على الكود من الأسفل:</p>
+<pre><code class="language-py"># Load the Python Standard and DesignScript Libraries
+import sys
+import clr
+# Import DocumentManager
+clr.AddReference(&quot;RevitServices&quot;)
+import RevitServices
+from RevitServices.Persistence import DocumentManager
+# Place your code below this line
+doc = DocumentManager.Instance.CurrentDBDocument
+uiapp = DocumentManager.Instance.CurrentUIApplication
+app = uiapp.Application
+# Assign your output to the OUT variable
+OUT = [doc,uiapp,app]
+</code></pre>
+<h4 id="exercise-2">Exercise 2</h4>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في الملحق.</p>
+</blockquote>
+
+<p>في هذا التمرين، سننشئ Model Curve بسيطًا في Revit باستخدام عقدة Dynamo Python.</p>
+<p>ابدأ بإنشاء عائلة Conceptual Mass جديدة في Revit.</p>
+<p><img alt="Python وRevit — التمرين 02 — 01" src="../images/ch11-133.png" /></p>
+<p>افتح <em>Conceptual Mass Folder</em> واستخدم ملف القالب <em>Metric Mass.rft</em>.</p>
+<p><img alt="Python وRevit — التمرين 02 — 02" src="../images/ch11-134.jpg" /></p>
+<p>في Revit، استخدم اختصار لوحة المفاتيح <strong><code>un</code></strong> لإحضار إعدادات وحدات المشروع (Project Unit)، وغيّر وحدة الطول إلى الأمتار.</p>
+<p><img alt="Python وRevit — التمرين 02 — 03" src="../images/ch11-135.jpg" /></p>
+<p>شغّل Dynamo وأنشئ مجموعة العقد في الصورة أدناه. سننشئ أولًا نقطتي مرجع في Revit من عقد Dynamo.</p>
+<p><img alt="Python وRevit — التمرين 02 — 04" src="../images/ch11-136.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>أنشئ <strong>Code Block</strong> وأعطه القيمة <code>"0;"</code></p>
+</li>
+<li>
+<p>صِل هذه القيمة في عقدة <strong>ReferencePoint.ByCoordinates</strong> لمدخلات X وY وZ.</p>
+</li>
+<li>
+<p>أنشئ ثلاثة منزلقات، في نطاق من -100 إلى 100 بحجم خطوة 1.</p>
+</li>
+<li>
+<p>صِل كل منزلق بعقدة <strong>ReferencePoint.ByCoordinates</strong>.</p>
+</li>
+<li>
+<p>أضف عقدة <strong>Python</strong> إلى مساحة العمل، وانقر على زر "+" على العقدة لإضافة مدخل ثانٍ وصِل نقطتي المرجع بكل مدخل. افتح عقدة <strong>Python</strong>.</p>
+</li>
+</ol>
+</blockquote>
+<p>انظر إلى عقدة Python في Dynamo. اعثر على الكود الكامل أدناه.</p>
+<p><img alt="Python وRevit — التمرين 02 — 05" src="../images/ch11-137.png" /></p>
+<blockquote>
+<ol>
+<li><strong>System.Array:</strong> يتطلب Revit <strong>System Array</strong> كمدخل (بدلًا من قائمة Python). هذا مجرد سطر آخر من الكود، لكن الانتباه إلى أنواع الوسائط سيجعل برمجة Python في Revit أسهل.</li>
+</ol>
+</blockquote>
+<pre><code class="language-py">import sys
+import clr
+# Import RevitNodes
+clr.AddReference(&quot;RevitNodes&quot;)
+import Revit
+#Import Revit elements
+from Revit.Elements import *
+import System
+# Define inputs
+startRefPt = IN[0]
+endRefPt = IN[1]
+# Define system array to match with required inputs
+refPtArray = System.Array[ReferencePoint]([startRefPt, endRefPt])
+# Create curve by reference points in Revit
+OUT = CurveByPoints.ByReferencePoints(refPtArray)
+</code></pre>
+<p>في Dynamo، أنشأنا نقطتي مرجع يصلهما خط باستخدام Python. لنتقدّم بهذا قليلًا في التمرين التالي.</p>
+<p><img alt="Python وRevit — التمرين 02 — 06" src="../images/ch11-138.png" /></p>
+<h4 id="exercise-3">Exercise 3</h4>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في الملحق.</p>
+</blockquote>
+
+<p>يبقي هذا التمرين الأمر بسيطًا، لكنه يرسّخ موضوعات ربط البيانات والهندسة من Revit إلى Dynamo وبالعكس. لنبدأ بفتح Revit-StructuralFraming.rvt. وبمجرد فتحه، شغّل Dynamo وافتح الملف Revit-StructuralFraming.dyn.</p>
+<p><img alt="Python وRevit — التمرين 03 — 01" src="../images/ch11-139.jpg" /></p>
+<p>ملف Revit هذا أساسي بقدر ما يمكن أن يكون. منحنيان مرجعيان: أحدهما مرسوم على Level 1 والآخر مرسوم على Level 2. نريد إحضار هذين المنحنيين إلى Dynamo والحفاظ على رابط حي.</p>
+<p>في هذا الملف لدينا مجموعة عقد تتصل بالمدخلات الخمسة لعقدة Python.</p>
+<p><img alt="Python وRevit — التمرين 03 — 02" src="../images/ch11-140.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p><strong>Select Model Element Nodes:</strong> اضغط زر التحديد لكل منها وحدّد المنحنى المقابل في Revit.</p>
+</li>
+<li>
+<p><strong>Code Block:</strong> باستخدام الصياغة <code>0..1..#x;</code>، صِل منزلق أعداد صحيحة بنطاق من 0 إلى 20 بمدخل <em>x</em>. وهذا يمثّل عدد العوارض التي ستُرسم بين المنحنيين.</p>
+</li>
+<li>
+<p><strong>Structural Framing Types:</strong> سنحدّد هنا عارضة W12x26 الافتراضية من القائمة المنسدلة.</p>
+</li>
+<li>
+<p><strong>Levels:</strong> حدّد "Level 1".</p>
+</li>
+</ol>
+</blockquote>
+<p>كود Python هنا أكثر كثافة بعض الشيء، لكن التعليقات داخل الكود تصف ما يحدث في العملية.</p>
+<p><img alt="Python وRevit — التمرين 03 — 03" src="../images/ch11-141.png" /></p>
+<pre><code class="language-py">import clr
+# Import Dynamo Geometry
+clr.AddReference('ProtoGeometry')
+from Autodesk.DesignScript.Geometry import *
+# Import RevitNodes
+clr.AddReference(&quot;RevitNodes&quot;)
+import Revit
+# Import Revit elements
+from Revit.Elements import *
+import System
+# Query Revit elements and convert them to Dynamo Curves
+crvA=IN[0].Curves[0]
+crvB=IN[1].Curves[0]
+# Define input Parameters
+framingType=IN[3]
+designLevel=IN[4]
+# Define &quot;out&quot; as a list
+OUT=[]
+for val in IN[2]:
+    # Define Dynamo Points on each curve
+    ptA=Curve.PointAtParameter(crvA,val)
+    ptB=Curve.PointAtParameter(crvB,val)
+    # Create Dynamo line
+    beamCrv=Line.ByStartPointEndPoint(ptA,ptB)
+    # Create Revit Element from Dynamo Curves
+    beam = StructuralFraming.BeamByCurve(beamCrv,designLevel,framingType)
+    # Convert Revit Element into list of Dynamo Surfaces
+    OUT.append(beam.Faces)
+</code></pre>
+<p>في Revit، لدينا مصفوفة عوارض ممتدة على منحنيين كعناصر إنشائية. ملاحظة: ليست هذه مثالًا واقعيًا... تُستخدَم العناصر الإنشائية كمثال على مثيلات Revit الأصلية المنشأة من Dynamo.</p>
+<p>في Dynamo، يمكننا أيضًا رؤية النتائج. تشير العوارض في عقدة <strong>Watch3D</strong> إلى الهندسة المستعلَم عنها من عناصر Revit.</p>
+<p><img alt="Python وRevit — التمرين 03 — 05" src="../images/ch11-142.jpg" /></p>
+<p>لاحظ أن لدينا عملية مستمرة لترجمة البيانات من بيئة Revit إلى بيئة Dynamo. وباختصار، إليك كيف تسير العملية:</p>
+<ol>
+<li>حدّد عنصر Revit</li>
+<li>حوّل عنصر Revit إلى Dynamo Curve</li>
+<li>قسّم منحنى Dynamo إلى سلسلة من نقاط Dynamo</li>
+<li>أنشئ خطوط Dynamo باستخدام نقاط Dynamo بين المنحنيين</li>
+<li>أنشئ عوارض Revit بالإشارة إلى خطوط Dynamo</li>
+<li>استعلم عن هندسة عوارض Revit لإخراج أسطح Dynamo</li>
+</ol>
+<p>قد يبدو هذا مرهقًا بعض الشيء، لكن السكربت يجعله ببساطة تحرير منحنى في Revit وإعادة تشغيل الحلّال (مع أنك قد تحتاج إلى حذف العوارض السابقة عند القيام بذلك). <em>والسبب في ذلك أننا نحتفظ بالعوارض في python، وبالتالي نكسر الارتباط الذي تمتلكه عقد OOTB.</em></p>
+<p>مع تحديث المنحنيات المرجعية في Revit، نحصل على مصفوفة عوارض جديدة.</p>
+<p><img alt="Python وRevit — التمرين 03 — 06" src="../images/ch11-143.webp" /></p>
+<h3 id="python-setup-your-own-python-template">إعداد قالب Python الخاص بك (Setup Your Own Python Template)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/8-3_python/3-python-templates.md</p>
+<p>مع Dynamo 2.0 لدينا القدرة على تحديد قالب افتراضي <code>(.py extension)</code> يُستخدَم عند فتح نافذة python لأول مرة. وقد كان هذا طلبًا مرغوبًا منذ زمن طويل لأنه يسرّع استخدام Python داخل Dynamo. وبامتلاك القدرة على استخدام قالب، يمكننا تجهيز الاستيرادات الافتراضية عندما نريد تطوير سكربت Python مخصص.</p>
+<p>يوجد موقع هذا القالب في موقع <code>APPDATA</code> لتثبيت Dynamo الخاص بك.</p>
+<p>وعادة ما يكون على نحو <code>( %appdata%\Dynamo\Dynamo Core\{version}\ )</code>.</p>
+<p><img alt="قوالب Python — موقع مجلد appdata" src="../images/ch11-144.jpg" /></p>
+<h4 id="setting-up-the-template">إعداد القالب (Setting Up The Template)</h4>
+<p>لاستخدام هذه الوظيفة سنحتاج إلى إضافة السطر التالي إلى ملف <code>DynamoSettings.xml</code> الخاص بنا. <em>(حرّره في Notepad)</em></p>
+<p><img alt="قوالب Python — ملف xml لإعدادات Dynamo" src="../images/ch11-145.png" /></p>
+<p>حيث نرى <code>&lt;PythonTemplateFilePath /&gt;</code>، يمكننا ببساطة استبداله بما يلي:</p>
+<pre><code>&lt;PythonTemplateFilePath&gt;
+&lt;string&gt;C:\Users\CURRENTUSER\AppData\Roaming\Dynamo\Dynamo Core\2.0\PythonTemplate.py&lt;/string&gt;
+&lt;/PythonTemplateFilePath&gt;
+</code></pre>
+<p>{% hint style="warning" %}
+<em>ملاحظة: استبدل CURRENTUSER باسم المستخدم الخاص بك</em>
+{% endhint %}</p>
+<p>بعد ذلك سنحتاج إلى إنشاء قالب بالوظيفة التي نريد استخدامها مدمجة. وفي حالتنا لنضمّن الاستيرادات المتعلقة بـ Revit وبعض العناصر الشائعة الأخرى عند العمل مع Revit.</p>
+<p>يمكنك بدء مستند notepad فارغ ولصق الكود التالي داخله:</p>
+<pre><code class="language-py">import clr
+clr.AddReference('RevitAPI')
+from Autodesk.Revit.DB import *
+from Autodesk.Revit.DB.Structure import *
+clr.AddReference('RevitAPIUI')
+from Autodesk.Revit.UI import *
+clr.AddReference('System')
+from System.Collections.Generic import List
+clr.AddReference('RevitNodes')
+import Revit
+clr.ImportExtensions(Revit.GeometryConversion)
+clr.ImportExtensions(Revit.Elements)
+clr.AddReference('RevitServices')
+import RevitServices
+from RevitServices.Persistence import DocumentManager
+from RevitServices.Transactions import TransactionManager
+doc = DocumentManager.Instance.CurrentDBDocument
+uidoc=DocumentManager.Instance.CurrentUIApplication.ActiveUIDocument
+# Preparing input from dynamo to revit
+element = UnwrapElement(IN[0])
+# Do some action in a Transaction
+TransactionManager.Instance.EnsureInTransaction(doc)
+TransactionManager.Instance.TransactionTaskDone()
+OUT = element
+</code></pre>
+<p>وبمجرد الانتهاء من ذلك، احفظ هذا الملف باسم <code>PythonTemplate.py</code> في موقع <code>APPDATA</code>.</p>
+<h4 id="python-python-script-behavior-after">سلوك سكربت Python بعد ذلك (Python Script Behavior After)</h4>
+<p>بمجرد تعريف قالب Python، سيبحث Dynamo عنه في كل مرة توضع فيها عقدة Python. وإذا لم يُعثر عليه فسيبدو مثل نافذة Python الافتراضية.</p>
+<p><img alt="قوالب Python — قبل إعداد القالب" src="../images/ch11-146.png" /></p>
+<p>وإذا عُثر على قالب Python (مثل قالب Revit الخاص بنا على سبيل المثال) فسترى كل العناصر الافتراضية التي دمَجتها.</p>
+<p><img alt="قوالب Python — بعد إعداد القالب" src="../images/ch11-147.png" /></p>
+<p>يمكن العثور على معلومات إضافية حول هذه الإضافة العظيمة من Radu Gidei هنا. <a href="https://github.com/DynamoDS/Dynamo/pull/8122">https://github.com/DynamoDS/Dynamo/pull/8122</a></p>
+<h3 id="language-changes">تغييرات اللغة (Language Changes)</h3>
+<p>المصدر: https://primer2.dynamobim.org/8_coding_in_dynamo/1-dynamo-2.0-language-changes.md</p>
+<p>يقدّم قسم تغييرات اللغة نظرة عامة على التحديثات والتعديلات التي أُجريت على اللغة في Dynamo في كل إصدار. يمكن أن تؤثر هذه التغييرات على الوظائف والأداء والاستخدام، وسيساعد هذا الدليل المستخدمين على فهم متى ولماذا يتكيّفون مع هذه التحديثات.</p>
+<h4 id="dynamo-20-language-changes">Dynamo 2.0 Language Changes</h4>
+<ol>
+<li>
+<p>غيّر صياغة List\@level من "@-1" إلى "@L1".</p>
+</li>
+<li>
+<p>الصياغة الجديدة لـ List\@level، باستخدام list\@L1 بدلًا من list\@-1.</p>
+</li>
+<li>
+<p>الدافع: مواءمة صياغة الكود مع المعاينة/واجهة المستخدم، إذ يُظهر اختبار المستخدم أن هذه الصياغة الجديدة أكثر قابلية للفهم.</p>
+</li>
+<li>
+<p>نفّذ نوعي Int وDouble في TS للمواءمة مع أنواع Dynamo.</p>
+</li>
+<li>
+<p>لا تسمح بالدوال المحمّلة زائدًا (overloaded) حيث تختلف الوسائط في العددية (cardinality) فقط.</p>
+</li>
+<li>
+<p>ينبغي أن تعود الرسوم البيانية القديمة التي تستخدم التحميلات الزائدة المحذوفة افتراضيًا إلى التحميلات الزائدة ذات الرتبة الأعلى.</p>
+</li>
+<li>
+<p>الدافع: إزالة الغموض حول أي دالة محددة تُنفَّذ.</p>
+</li>
+<li>
+<p>تعطيل ترقية المصفوفة (array promotion) مع أدلة النسخ (replication guides).</p>
+</li>
+<li>
+<p>جعل المتغيرات في الكتل الأمرية (imperative blocks) محلية لنطاق الكتلة الأمرية.</p>
+</li>
+<li>
+<p>لن تتغيّر قيم المتغيرات المعرَّفة داخل كتل الكود الأمرية بالتغييرات داخل الكتل الأمرية التي تشير إليها.</p>
+</li>
+<li>
+<p>جعل المتغيرات غير قابلة للتغيير (immutable) لتعطيل التحديث الترابطي (associative update) في عقد كتل الكود.</p>
+</li>
+<li>تجميع كل عقد واجهة المستخدم إلى طرق ثابتة (static methods).</li>
+<li>
+<p>دعم عبارات الإرجاع (return statements) دون إسناد.</p>
+</li>
+<li>
+<p>لا تتطلب تعريفات الدوال ولا الكود الأمري "=".</p>
+</li>
+<li>
+<p>ترحيل أسماء الطرق القديمة في CBN's.</p>
+</li>
+<li>
+<p>أُعيدت تسمية عقد كثيرة لزيادة الوضوح والموضع في واجهة مستخدم متصفح المكتبة.</p>
+</li>
+<li>
+<p>تنظيف القائمة كقاموس (List as dictionary cleanup).</p>
+</li>
+</ol>
+<hr />
+<p>المشكلات المعروفة:</p>
+<ul>
+<li>تسبّب تعارضات مساحات الأسماء (Namespace conflicts) في الكتل الأمرية ظهور منافذ مدخلات غير متوقعة. لمزيد من المعلومات راجع <a href="https://github.com/DynamoDS/Dynamo/issues/8796">مشكلة GitHub</a>. ولتجنّب ذلك، عرّف الدالة خارج الكتلة الأمرية على النحو التالي:</li>
+</ul>
+<pre><code>pnt = Autodesk.Point.ByCoordinates;
+lne = Autodesk.Line.ByStartPointEndPoint;
+[Imperative]
+{
+    x = 1;
+    start = pnt(0,0,0);
+    end = pnt(x,x,x);
+    line = lne(start,end);
+    return = line;
+};
+</code></pre>
+<h4 id="dynamo-20-dynamo-20-language-changes-explained">شرح تغييرات لغة Dynamo 2.0 (Dynamo 2.0 Language Changes Explained)</h4>
+<p>أُجريت تحسينات متعددة على اللغة لإصدار Dynamo 2.0. وكانت أهدافها الرئيسية تبسيط اللغة. وكان التركيز على جعل DesignScript أكثر قابلية للفهم وأسهل في الاستخدام، بهدف تحسين قابلية فهم المستخدم النهائي، لصالح جعله أكثر قوة ومرونة.</p>
+<p>فيما يلي شرح لقائمة التغييرات في 2.0:</p>
+<ul>
+<li>Simplified List\@Level syntax</li>
+<li>الدوال المحمّلة زائدًا التي تختلف معلماتها في الرتبة فقط غير قانونية</li>
+<li>جُمعت كل عقد واجهة المستخدم كطرق ثابتة</li>
+<li>عُطّلت ترقية القائمة عند استخدامها مع أدلة النسخ/الربط (lacing)</li>
+<li>جُعلت المتغيرات في الكتل الترابطية غير قابلة للتغيير لمنع التحديث الترابطي</li>
+<li>جُعلت المتغيرات في الكتل الأمرية محلية للنطاق الأمري</li>
+<li>فُصلت القوائم والقواميس</li>
+</ul>
+<h4 id="1-simplified-listlevel-syntax">1. Simplified list\@level syntax</h4>
+<p>الصياغة الجديدة لـ List\@level، باستخدام <code>list@L1</code> بدلًا من <code>list@-1</code>
+<img alt="Language Changes 1" src="../images/ch11-148.png" /></p>
+<h4 id="2-overloaded-functions-with-parameters-that-only-differ-by-rank-are-illegal">2. الدوال المحمّلة زائدًا التي تختلف معلماتها في الرتبة فقط غير قانونية (Overloaded functions with parameters that only differ by rank are illegal)</h4>
+<p>الدوال المحمّلة زائدًا مشكلة لأسباب متعددة:</p>
+<ul>
+<li>قد لا تكون الدالة المحمّلة زائدًا التي تظهر من عقدة واجهة المستخدم في الرسم البياني هي التحميل الزائد نفسه الذي يُنفَّذ وقت التشغيل</li>
+<li>حلّ الطرق (Method resolution) مكلف ولا يعمل جيدًا مع الدوال المحمّلة زائدًا</li>
+<li>يصعب فهم سلوك النسخ للدوال المحمّلة زائدًا</li>
+</ul>
+<p>خذ <code>BoundingBox.ByGeometry</code> كمثال (كان في إصدارات Dynamo القديمة دالتان محمّلتان زائدًا)، إحداهما تأخذ وسيط قيمة مفردة والأخرى تأخذ قائمة هندسات كوسيط:</p>
+<pre><code>BoundingBox BoundingBox.ByGeometry(geometry: Geometry) {...}
+BoundingBox BoundingBox.ByGeometry(geometry: Geometry[]) {...}
+</code></pre>
+<p>إذا وضع المستخدم العقدة الأولى على لوحة الرسم ووصّل قائمة هندسات، فسيتوقع أن يبدأ النسخ لكنه لن يحدث أبدًا لأنه وقت التشغيل سيُستدعى بدلًا من ذلك التحميل الزائد الثاني كما هو موضّح:
+<img alt="Language Changes 2" src="../images/ch11-149.png" /></p>
+<p>في 2.0 لا نسمح لهذا السبب بالدوال المحمّلة زائدًا التي تختلف فقط في عددية المعلمة. وهذا يعني أنه بالنسبة للدوال المحمّلة زائدًا التي لها عدد وأنواع المعلمات نفسها لكن تختلف معلمة واحدة أو أكثر في الرتبة فقط، فإن التحميل الزائد الذي يُعرَّف أولًا يفوز دائمًا بينما يتخلص المترجم من البقية. والفائدة الرئيسية لهذا التبسيط هي تبسيط منطق حلّ الطرق، بوجود مسار سريع لاختيار مرشحي الدوال.</p>
+<p>بالنسبة لمكتبة الهندسة في 2.0، أُهمل التحميل الزائد الأول في مثال <code>BoundingBox.ByGeometry</code> واحتُفظ بالثاني، لذا إذا كان مقصودًا بالعقدة أن تُنسخ، أي أن تُستخدم في سياق الأولى، فسيتعيّن استخدامها مع خيار الربط الأقصر (أو الأطول)، أو في كتلة كود مع أدلة نسخ:</p>
+<pre><code>BoundingBox.ByGeometry(geometry&lt;1&gt;);
+</code></pre>
+<p>يمكننا أن نرى في هذا المثال أن العقدة ذات الرتبة الأعلى يمكن استخدامها في الاستدعاء المنسوخ وغير المنسوخ معًا ولذلك تُفضَّل دائمًا على التحميل الزائد ذي الرتبة الأدنى. ولذلك، كمبدأ، <strong>يُنصح مؤلفو العقد دائمًا بترك التحميلات الزائدة ذات الرتبة الأدنى لصالح الطرق ذات الرتبة الأعلى</strong> حتى يستدعي مترجم DesignScript دائمًا الطريقة ذات الرتبة الأعلى كأولى ووحيدة يجدها.</p>
+<h5 id="examples">أمثلة: (Examples:)</h5>
+<p>في المثال التالي، عُرّف تحميلان زائدان للدالة <code>foo</code>. في 1.x، يكون غامضًا أي تحميل زائد يُنفَّذ وقت التشغيل. قد يتوقع المستخدم تنفيذ التحميل الزائد الثاني <code>foo(a:int, b:int)</code>، وفي هذه الحالة يُتوقع أن تُنسخ الطريقة ثلاث مرات وتُعيد قيمة <code>10</code> ثلاث مرات. وما يُعاد فعليًا هو قيمة مفردة <code>10</code> لأنه يُستدعى بدلًا من ذلك التحميل الزائد الأول بمعلمة قائمة.</p>
+<h5 id="20-second-overload-is-omitted-in-20">حُذف التحميل الزائد الثاني في 2.0: (Second overload is omitted in 2.0:)</h5>
+<p>في 2.0، تُختار دائمًا الطريقة الأولى التي تُعرَّف على البقية. يفوز من يأتي أولًا يُخدَم أولًا.</p>
+<p><img alt="Language Changes 3" src="../images/ch11-150.png" /></p>
+<p>لكل من الحالات التالية، سيُؤخذ أول تحميل زائد يُعرَّف. لاحظ أن هذا يعتمد صرفًا على ترتيب تعريف الدوال لا على رتب المعلمات، مع أنه يُنصح للعقد المعرَّفة من المستخدم وعقد zero touch بتفضيل الطرق ذات المعلمات الأعلى رتبة.</p>
+<pre><code>1)
+foo(a: int[], b: int); ✓
+foo(a: int, b: int); ✕
+</code></pre>
+<pre><code>2) 
+foo(x: int, y: int); ✓
+foo(x: int[], y: int[]); ✕
+</code></pre>
+<h4 id="3-compile-all-ui-nodes-to-static-methods">3. تجميع كل عقد واجهة المستخدم إلى طرق ثابتة (Compile all UI nodes to static methods)</h4>
+<p>في Dynamo 1.x كانت عقد واجهة المستخدم (غير كتل الكود) تُجمَع إلى طرق مثيل وخصائص على التوالي. فعلى سبيل المثال، كانت عقدة <code>Point.X</code> تُجمَع إلى <code>pt.X</code> وكانت <code>Curve.PointAtParameter</code> تُجمَع إلى <code>curve.PointAtParameter(param)</code>. وكان لهذا السلوك مشكلتان:</p>
+<p><strong>A. لم تكن الدالة التي تمثّلها عقدة واجهة المستخدم دائمًا الدالة نفسها التي تُنفَّذ وقت التشغيل</strong></p>
+<p>المثال الشائع هو عقدة <code>Translate</code>. توجد عقد <code>Translate</code> متعددة تأخذ عدد وأنواع الوسائط نفسها مثل: <code>Geometry.Translate</code> و<code>Mesh.Translate</code> و<code>FamilyInstance.Translate</code>. وبسبب أن العقد كانت تُجمَع كطرق مثيل، فإن تمرير <code>FamilyInstance</code> إلى عقدة <code>Geometry.Translate</code> كان يعمل بشكل مفاجئ رغم ذلك لأنه وقت التشغيل كان يرسل الاستدعاء إلى طريقة مثيل <code>Translate</code> على <code>FamilyInstance</code>. وهذا يضلّل المستخدمين بوضوح لأن العقدة لا تفعل ما تقوله.</p>
+<p><strong>B. كانت المشكلة الثانية أن طرق المثيل لا تعمل مع المصفوفات غير المتجانسة</strong></p>
+<p>وقت التشغيل، يحتاج محرك التنفيذ إلى البحث عن أي دالة ينبغي إرسالها. وإذا كان المدخل قائمة، قل <code>list.Translate()</code>، فبما أن المرور عبر كل عنصر في القائمة والبحث عن طرق على نوعه مكلف، كان منطق حلّ الطرق يفترض بسهولة أن النوع الهدف هو النوع نفسه للعنصر الأول، ويحاول البحث عن الطريقة <code>Translate()</code> المعرَّفة على ذلك النوع. ونتيجة لذلك إذا لم يطابق نوع العنصر الأول النوع الهدف للطريقة (أو حتى إذا كان <code>null</code> أو قائمة فارغة)، كانت القائمة بأكملها تفشل حتى لو وُجدت في القائمة أنواع أخرى مطابقة.</p>
+<p>فعلى سبيل المثال، إذا مُرّرت قائمة مدخلات بالأنواع التالية <code>[Arc, Line]</code> إلى <code>Arc.CenterPoint</code>، فستشمل النتيجة نقطة مركز للقوس وقيمة <code>null</code> للخط كما هو متوقع. ومع ذلك، إذا عُكس الترتيب، كانت النتيجة بأكملها null لأن العنصر الأول فشل في فحص حلّ الطرق:</p>
+<h5 id="dynamo-1x-dynamo-1x-tests-only-first-element-of-input-list-for-method-resolution-check">Dynamo 1.x: يختبر العنصر الأول فقط من قائمة المدخلات لفحص حلّ الطرق (Dynamo 1.x: Tests only first element of input list for method resolution check)</h5>
+<p><img alt="Language Changes 4" src="../images/ch11-151.png" /></p>
+<pre><code>x = [arc, line];
+y = x.CenterPoint; // y = [centerpoint, null] ✓
+</code></pre>
+<pre><code>x = [line, arc];
+y = x.CenterPoint; // y = null ✕
+</code></pre>
+<p>في 2.0، حُلّت هاتان المشكلتان بتجميع عقد واجهة المستخدم كخصائص ثابتة وطرق ثابتة.</p>
+<p>مع الطرق الثابتة يكون حلّ الطرق وقت التشغيل أكثر مباشرة ويُكرَّر على كل عناصر قائمة المدخلات. فعلى سبيل المثال:</p>
+<p>تتطلب دلالات <code>foo.Bar()</code> (طريقة مثيل) فحص نوع <code>foo</code> وأيضًا فحص ما إذا كانت قائمة أم لا ثم مطابقتها مع الدوال المرشحة. وهذا مكلف. ومن ناحية أخرى تتطلب دلالات <code>Foo.Bar(foo)</code> (طريقة ثابتة) فحص دالة واحدة فقط بنوع معلمة <code>foo</code>!</p>
+<p>هذا ما يحدث في 2.0:</p>
+<ul>
+<li>تُجمَع عقدة خاصية واجهة المستخدم إلى أداة وصول ثابتة (static getter): يولّد المحرك نسخة ثابتة من أداة الوصول لكل خاصية. فعلى سبيل المثال، تُجمَع عقدة <code>Point.X</code> إلى أداة الوصول الثابتة <code>Point.get_X(pt)</code>. لاحظ أنه يمكن أيضًا استدعاء أداة الوصول الثابتة باستخدام اسمها المستعار: <code>Point.X(pt)</code> في عقدة كتلة كود.</li>
+<li>تُجمَع عقدة طريقة واجهة المستخدم إلى نسخة ثابتة: يولّد المحرك الطريقة الثابتة المقابلة للعقدة. فعلى سبيل المثال، تُجمَع عقدة <code>Curve.PointAtParameter</code> إلى <code>Curve.PointAtParameter(curve: Curve, parameter:double)</code> بدلًا من <code>curve.PointAtParameter(parameter)</code>.</li>
+</ul>
+<p><strong>ملاحظة:</strong> لم نزل دعم طرق المثيل مع هذا التغيير، لذا فإن طرق المثيل الموجودة المستخدمة في CBN's مثل <code>pt.X</code> و<code>curve.PointAtParameter(parameter)</code> في الأمثلة أعلاه ستظل تعمل.</p>
+<p>كانت هذه المثال تعمل سابقًا في 1.x لأن الرسم البياني كان يُجمَع إلى <code>point.X;</code> وكان يجد خاصية <code>X</code> على كائن النقطة. وهي تفشل الآن في 2.0 لأن الكود المجمَّع - <code>Vector.X(point)</code> يتوقع نوع <code>Vector</code> فقط:</p>
+<p><img alt="Language Changes 5" src="../images/ch11-152.png" /></p>
+<h5 id="advantages">المزايا: (Advantages:)</h5>
+<p><strong>Coherent/Understandable:</strong> تزيل الطرق الثابتة أي غموض حول أي طريقة ستُنفَّذ وقت التشغيل. تطابق الطريقة دائمًا عقدة واجهة المستخدم المستخدمة في الرسم البياني التي يتوقع المستخدم استدعاءها.</p>
+<p><strong>Compatible:</strong> توجد علاقة أفضل بين الكود والبرنامج المرئي.</p>
+<p><strong>Instructional:</strong> تمرير مدخلات قوائم غير متجانسة إلى العقد يعطي الآن قيمًا غير null للأنواع التي تقبلها العقدة وقيم null للأنواع التي لا تنفّذ العقدة. النتائج أكثر قابلية للتنبؤ وتعطي مؤشرًا أفضل على الأنواع المسموح بها للعقدة.</p>
+<h5 id="caveat-unsolved-ambiguities-with-overloaded-methods">تحذير: غموضات غير محلولة مع الطرق المحمّلة زائدًا (Caveat: Unsolved ambiguities with overloaded methods)</h5>
+<p>بما أن Dynamo يدعم تحميلات الدوال الزائدة عمومًا، يمكن أن يظل مرتبكًا إذا وُجدت دالة محمّلة زائدًا أخرى بعدد المعلمات نفسه. فعلى سبيل المثال، في الرسم البياني التالي إذا وصّلنا قيمة رقمية بمدخل <code>direction</code> لـ <code>Curve.Extrude</code> ومتجهًا بمدخل <code>distance</code> لـ <code>Curve.Extrude</code>، تظل كلتا العقدتين تعملان، وهو أمر غير متوقع. وفي هذه الحالة مع أن العقد تُجمَع إلى طرق ثابتة، يظل المحرك غير قادر على التمييز وقت التشغيل ويختار إحداها بحسب نوع المدخل.
+<img alt="Language Changes 6" src="../images/ch11-153.png" /></p>
+<h5 id="solved-issues">المشكلات المحلولة: (Solved Issues:)</h5>
+<p>أدخل الانتقال إلى دلالات الطرق الثابتة الآثار الجانبية التالية التي تستحق الذكر كتغييرات لغة 2.0 ذات صلة.</p>
+<p><strong>1. فقدان السلوك متعدد الأشكال (Polymorphic Behavior):</strong></p>
+<p>لننظر في مثال من عقد <code>TSpline</code> في <code>ProtoGeometry</code> (لاحظ أن <code>TSplineTopology</code> يرث من نوع <code>Topology</code> الأساسي): عقدة <code>Topology.Edges</code> التي كانت تُجمَع سابقًا إلى طريقة مثيل، <code>object.Edges</code>، تُجمَع الآن إلى طريقة ثابتة، <code>Topology.Edges(object)</code>. وكانت المكالمة السابقة تُحلّ بشكل متعدد الأشكال إلى طريقة الفئة المشتقة، <code>TsplineTopology.Edges</code> بعد إرسال الطريقة على نوع وقت التشغيل للكائن.</p>
+<p><img alt="Language Changes 7" src="../images/ch11-154.png" /></p>
+<p>بينما أُجبر السلوك الثابت الجديد على استدعاء طريقة الفئة الأساسية، <code>Topology.Edges</code>. ونتيجة لذلك أعادت هذه العقدة كائنات الفئة الأساسية، <code>Edge</code> بدلًا من كائنات الفئة المشتقة من نوع <code>TSplineEdge</code>.</p>
+<p><img alt="Language Changes 8" src="../images/ch11-155.png" /></p>
+<p>كان هذا تراجعًا لأن عقد <code>TSpline</code> اللاحقة التي تتوقع <code>TSplineEdges</code> بدأت تفشل.</p>
+<p>حُلّت المشكلة بإضافة فحص وقت تشغيل إلى منطق إرسال الطرق لفحص نوع المثيل مقابل نوع المعلمة الأولى للطريقة أو نوع فرعي منها. وفي حالة قائمة مدخلات بسّطنا إرسال الطرق بفحص نوع العنصر الأول فقط. وهكذا كان الحل النهائي تسوية بين بحث الطرق الثابت جزئيًا والديناميكي جزئيًا.</p>
+<p><strong>السلوك متعدد الأشكال الجديد في 2.0:</strong></p>
+<p><img alt="Language Changes 9" src="../images/ch11-156.png" /></p>
+<p>في هذه الحالة بما أن العنصر الأول <code>a</code> هو <code>TSpline</code>، فإن طريقة <code>TSplineTopology.Edges</code> المشتقة هي التي تُستدعى وقت التشغيل. ونتيجة لذلك تُعيد <code>null</code> لنوع <code>Topology</code> الأساسي <code>b</code>.</p>
+<p>وفي الحالة الثانية، بما أن نوع <code>Topology</code> العام <code>b</code> هو العنصر الأول، تُستدعى طريقة <code>Topology.Edges</code> الأساسية. وبما أن <code>Topology.Edges</code> تقبل أيضًا نوع <code>TSplineTopology</code> المشتق، <code>a</code> كمدخل، فإنها تُعيد <code>Edges</code> لكلا المدخلين، <code>a</code> و<code>b</code>.</p>
+<p><img alt="Language Changes 10" src="../images/ch11-157.png" /></p>
+<p><strong>2. تراجعات من إنشاء قوائم خارجية زائدة</strong></p>
+<p>يوجد فرق أساسي بين طرق المثيل والطرق الثابتة فيما يتعلق بسلوك أدلة النسخ. فمع طرق المثيل، لا تُرقّى مدخلات القيمة المفردة ذات أدلة النسخ إلى قوائم بينما تُرقّى للطرق الثابتة.</p>
+<p>انظر مثال عقدة <code>Surface.PointAtParameter</code> مع الربط المتقاطع (cross-lacing) ومع مدخل سطح مفرد ومصفوفات قيم معلمتي <code>u</code> و<code>v</code>. تُجمَع طريقة المثيل إلى:</p>
+<pre><code>surface&lt;1&gt;.PointAtParameter(u&lt;1&gt;, v&lt;2&gt;);
+</code></pre>
+<p>مما يؤدي إلى مصفوفة نقاط ثنائية الأبعاد.</p>
+<p>وتُجمَع الطريقة الثابتة إلى:</p>
+<pre><code>Surface.PointAtParameter(surface&lt;1&gt;, u&lt;2&gt;, v&lt;3&gt;);
+</code></pre>
+<p>مما يؤدي إلى قائمة نقاط ثلاثية الأبعاد مع قائمة خارجية زائدة.</p>
+<p>يمكن أن يسبّب هذا الأثر الجانبي لتجميع عقد واجهة المستخدم إلى طرق ثابتة تراجعات في حالات استخدام موجودة كهذه. حُلّت هذه المشكلة بتعطيل ترقية مدخلات القيمة المفردة إلى قائمة عند استخدامها مع أدلة النسخ/الربط (انظر العنصر التالي).</p>
+<p><strong>3. عُطّلت ترقية القائمة مع أدلة النسخ/الربط</strong></p>
+<p>في 1.x كانت هناك حالتان تُرقّى فيهما القيم المفردة إلى قوائم:</p>
+<ul>
+<li>عندما تُمرَّر مدخلات ذات رتبة أدنى إلى دوال تتوقع مدخلات ذات رتبة أعلى</li>
+<li>عندما تُمرَّر مدخلات ذات رتبة أدنى إلى دوال تتوقع الرتبة نفسها لكن حيث تُزيَّن وسائط المدخلات بأدلة نسخ أو تستخدم الربط</li>
+</ul>
+<p>في 2.0 لم نعد ندعم الحالة الأخيرة بمنع ترقية القائمة في مثل هذه السيناريوهات.</p>
+<p>في رسم 1.x البياني التالي، فرضت مستوى واحد من دليل النسخ لكل من <code>y</code> و<code>z</code> ترقية مصفوفة رتبة 1 لكل منهما، ولهذا كانت رتبة النتيجة 3 (1 لكل من <code>x</code> و<code>y</code> و<code>z</code>). وبدلًا من ذلك سيتوقع المستخدم أن تكون النتيجة من رتبة 1 لأنه ليس واضحًا بما يكفي أن وجود أدلة نسخ لمدخلات قيمة مفردة سيضيف مستويات إلى النتيجة.</p>
+<pre><code>x = 1..5;
+y = 0;
+z = 0;
+p = Point.ByCoordinates(x&lt;1&gt;, y&lt;2&gt;, z&lt;3&gt;); // cross-lacing
+</code></pre>
+<h5 id="dynamo-1x-dynamo-1x-3d-list-of-points">Dynamo 1.x: قائمة نقاط ثلاثية الأبعاد (Dynamo 1.x: 3D list of points)</h5>
+<p><img alt="Language Changes 11" src="../images/ch11-158.png" /></p>
+<p>في 2.0، لا يسبّب وجود أدلة نسخ لكل من وسيطي القيمة المفردة <code>y</code> و<code>z</code> ترقية، مما يؤدي إلى بُعد قائمة مماثل لقائمة المدخلات أحادية البعد لـ <code>x</code>.</p>
+<h5 id="dynamo-20-dynamo-20-1d-list-of-points">Dynamo 2.0: قائمة نقاط أحادية البعد (Dynamo 2.0: 1D list of points)</h5>
+<p><img alt="Language Changes 12" src="../images/ch11-159.png" /></p>
+<p>حُلّ أيضًا بهذا التغيير في اللغة التراجع المذكور أعلاه الذي حدث بسبب تجميع الطرق الثابتة مع توليد قوائم خارجية زائدة.</p>
+<p>ومواصلةً للمثال نفسه أعلاه، رأينا أن استدعاء طريقة ثابتة مثل:</p>
+<pre><code>Surface.PointAtParameter(surface&lt;1&gt;, u&lt;2&gt;, v&lt;3&gt;); 
+</code></pre>
+<p>أنتج قائمة نقاط ثلاثية الأبعاد في Dynamo 1.x. وحدث هذا بسبب ترقية وسيط القيمة المفردة الأول surface إلى قائمة عند استخدامه مع دليل نسخ.</p>
+<h5 id="dynamo-1x-dynamo-1x-list-promotion-of-argument-with-replication-guide">Dynamo 1.x: ترقية قائمة وسيط ذي دليل نسخ (Dynamo 1.x: List promotion of argument with replication guide)</h5>
+<p><img alt="Language Changes 13" src="../images/ch11-160.png" /></p>
+<p>في 2.0، عطّلنا ترقية وسائط القيمة المفردة إلى قوائم عند استخدامها مع أدلة نسخ أو ربط. ولذلك فإن الاستدعاء الآن:</p>
+<pre><code>Surface.PointAtParameter(surface&lt;1&gt;, u&lt;2&gt;, v&lt;3&gt;);
+</code></pre>
+<p>يُعيد بسهولة قائمة ثنائية الأبعاد لأن surface لا تُرقّى.</p>
+<h5 id="dynamo-20-dynamo-20-disabled-list-promotion-of-single-value-argument-with-replication-guide">Dynamo 2.0: عُطّلت ترقية قائمة وسيط قيمة مفردة ذي دليل نسخ (Dynamo 2.0: Disabled list promotion of single value argument with replication guide)</h5>
+<p><img alt="Language Changes 14" src="../images/ch11-161.png" /></p>
+<p>يزيل هذا التغيير الآن إضافة مستوى قائمة زائد ويحلّ أيضًا التراجع الناتج عن الانتقال إلى تجميع الطرق الثابتة.</p>
+<h5 id="advantages_1">المزايا: (Advantages:)</h5>
+<p><strong>Legible:</strong> النتائج مطابقة لتوقعات المستخدم وسهلة الفهم</p>
+<p><strong>Compatible:</strong> تعطي عقد واجهة المستخدم (مع خيار الربط) وCBN's التي تستخدم أدلة النسخ نتائج متوافقة</p>
+<p><strong>Consistent:</strong></p>
+<ul>
+<li>طرق المثيل والطرق الثابتة متسقة (يحلّ مشكلات دلالات الطرق الثابتة)</li>
+<li>تتصرف العقد ذات المدخلات وذات الوسائط الافتراضية بشكل متسق (انظر أدناه)</li>
+</ul>
+<p><img alt="Language Changes 15" src="../images/ch11-162.png" /></p>
+<h4 id="5-variables-are-immutable-in-code-block-nodes-to-prevent-associative-update">5. المتغيرات غير قابلة للتغيير في عقد كتل الكود لمنع التحديث الترابطي (Variables are immutable in Code Block Nodes to prevent Associative update)</h4>
+<p>تدعم DesignScript تاريخيًا نموذجي برمجة - البرمجة الترابطية والأمرية. يبني الكود الترابطي رسمًا بيانيًا للاعتماد من عبارات البرنامج حيث تعتمد المتغيرات على بعضها. يمكن أن يؤدي تحديث متغير إلى تشغيل تحديثات لكل المتغيرات الأخرى التي تعتمد على ذلك المتغير. وهذا يعني أن ترتيب تنفيذ العبارات في كتلة ترابطية لا يعتمد على ترتيبها بل على علاقات الاعتماد بين المتغيرات.</p>
+<p>في المثال التالي، ترتيب تنفيذ الكود هو الأسطر 1 -&gt; 2 -&gt; 3 -&gt; 2. وبما أن <code>b</code> يعتمد على <code>a</code>، عندما يُحدَّث <code>a</code> في السطر 3، يقفز التنفيذ مرة أخرى إلى السطر 2 لتحديث <code>b</code> بقيمة <code>a</code> الجديدة.</p>
+<pre><code>1. a = 1; 
+2. b = a * 2;
+3. a = 2;
+</code></pre>
+<p>وعلى النقيض إذا نُفّذ الكود نفسه في سياق أمري، تُنفَّذ العبارات في تدفق خطي من الأعلى إلى الأسفل. ولذلك تناسب كتل الكود الأمرية التنفيذ التسلسلي لبنى كود مثل الحلقات وشروط if-else.</p>
+<h5 id="ambiguities-of-associative-update">غموضات التحديث الترابطي: (Ambiguities of associative update:)</h5>
+<p><strong>1. متغيرات ذات اعتماد دوري:</strong></p>
+<p>في بعض الحالات، قد لا يكون الاعتماد الدوري بين المتغيرات واضحًا كما في الحالة التالية. وفي الحالات التي لا يستطيع فيها المترجم اكتشاف الدورة بشكل ثابت، يمكن أن يؤدي هذا إلى دورة وقت تشغيل غير محددة.</p>
+<pre><code>a = 1;
+b = a;
+a = b;
+</code></pre>
+<p><strong>2. متغيرات تعتمد على نفسها:</strong></p>
+<p>إذا اعتمد متغير على نفسه، فهل ينبغي أن تتراكم قيمته أم تُعاد إلى قيمته الأصلية عند كل تحديث؟</p>
+<pre><code>a = 1;
+b = 1;
+b = b + a + 2; // b = 4
+a = 4;         // b = 10 or b = 7?
+</code></pre>
+<p>في مثال الهندسة هذا، بما أن المكعب <code>b</code> يعتمد على نفسه وعلى الأسطوانة، <code>a</code>، فهل ينبغي أن يؤدي تحريك المنزلق إلى تحريك الثقب مع الكتلة أم ينبغي أن ينتج أثرًا تراكميًا لعمل ثقوب متعددة في مساره لكل تحديث لموضع المنزلق؟</p>
+<p><img alt="Language Changes 16" src="../images/ch11-163.webp" /></p>
+<p><strong>3. تحديث خصائص المتغيرات:</strong></p>
+<pre><code>1: def foo(x: A) { x.prop = ...; return x; }
+2: a = A.A();
+3: p = a.prop;
+4: a1 = foo(a);  // will p update?
+</code></pre>
+<p><strong>4. تحديث الدوال:</strong></p>
+<pre><code>1: def foo(v: double) { return v * 2; }// define “foo”
+2: x = foo(5);                         // first definition of “foo” called
+3: def foo(v: int) { return v * 3; }   // overload of “foo” defined, will x update?
+</code></pre>
+<p>وجدنا من التجربة أن التحديث الترابطي لا يثبت فائدته في عقد كتل الكود في سياق رسم بياني لتدفق البيانات قائم على العقد. وقبل توفر بيئة برمجة مرئية، كانت الطريقة الوحيدة لاستكشاف الخيارات هي تغيير قيم بعض المتغيرات في البرنامج صراحة. يمتلك البرنامج النصي التاريخ الكامل لتحديثات متغير بينما تُعرَض في بيئة البرمجة المرئية أحدث قيمة للمتغير فقط.</p>
+<p>وإذا استخدمه بعض المستخدمين فقد استخدموه على الأرجح دون علم مما سبّب ضررًا أكثر من النفع. ولذلك قررنا إخفاء الترابطية في استخدام عقد كتل الكود بجعل المتغيرات غير قابلة للتغيير في 2.0 بينما نواصل الاحتفاظ بالتحديث الترابطي كميزة أصلية لمحرك DS فقط. وهذا تغيير آخر أُجري بهدف تسهيل تجربة البرمجة النصية للمستخدمين.</p>
+<p><strong>عُطّل التحديث الترابطي في CBN's بمنع إعادة تعريف المتغيرات:</strong>
+<img alt="Language Changes 17" src="../images/ch11-164.png" /></p>
+<p><strong>ما تزال فهرسة القائمة في كتل الكود مسموحة</strong></p>
+<p>أُجري استثناء لفهرسة القائمة وما تزال مسموحة في 2.0 مع إسناد عامل الفهرس.</p>
+<p>في هذا المثال التالي نرى أن القائمة <code>a</code> تُهيَّأ لكن يمكن الكتابة فوقها لاحقًا بإسناد عامل الفهرس وأن أي متغيرات تعتمد على <code>a</code> ستُحدَّث بشكل ترابطي كما يمكن رؤيته من قيمة <code>c</code>. كما تُظهر معاينة العقدة قيم <code>a</code> المحدَّثة بعد إعادة تعريف عنصر واحد أو أكثر منها.</p>
+<p><img alt="Language Changes 18" src="../images/ch11-165.png" /></p>
+<h4 id="6-variables-in-imperative-blocks-are-local-to-imperative-block-scope">6. المتغيرات في الكتل الأمرية محلية لنطاق الكتلة الأمرية (Variables in imperative blocks are local to imperative block scope)</h4>
+<p>أجرينا تغييرات على قاعدة النطاق الأمري في 2.0 لتعطيل سيناريوهات التحديث المعقدة عبر اللغات.</p>
+<p>في Dynamo 1.x، سيكون ترتيب تنفيذ السكربت التالي الأسطر 1 -&gt; 2 -&gt; 4 -&gt; 6 -&gt; 4، حيث ينتشر التغيير من نطاقات اللغة الخارجية إلى الداخلية. وبما أن <code>y</code> يُحدَّث في الكتلة الترابطية الخارجية وبما أن <code>x</code> في الكتلة الأمرية يعتمد على <code>y</code>، ينتقل التحكم من البرنامج الترابطي الخارجي إلى اللغة الأمرية في السطر 4.</p>
+<pre><code>1: x = 1;
+2: y = 2;
+3: [Imperative] {
+4:     x = 2 * y;
+5: }
+6: y = 3;
+</code></pre>
+<p>في هذا المثال التالي سيكون ترتيب التنفيذ الأسطر: 1 -&gt; 2 -&gt; 4 -&gt; 2 حيث ينتشر التغيير من نطاق اللغة الداخلي إلى الخارجي.</p>
+<pre><code>1: x = 1;
+2: y = x * 2;
+3: [Imperative] {
+4:     x = 3;
+5: }
+</code></pre>
+<p>تشير السيناريوهات أعلاه إلى التحديث عبر اللغات، الذي مثل التحديث الترابطي ليس مفيدًا جدًا في عقد كتل الكود. ولتعطيل سيناريوهات التحديث المعقدة عبر اللغات، جعلنا المتغيرات في النطاق الأمري محلية.</p>
+<p>في المثال التالي في Dynamo 2.0:</p>
+<pre><code>x = 1;
+y = x * 2;
+i = [Imperative] {
+     x = 3;
+     return x;
+}
+</code></pre>
+<ul>
+<li><code>x</code> المعرَّف في الكتلة الأمرية محلي الآن للنطاق الأمري</li>
+<li>تبقى قيمتا <code>x</code> و<code>y</code> في النطاق الخارجي <code>1</code> و<code>2</code> على التوالي</li>
+</ul>
+<p>يجب إرجاع أي متغير محلي داخل الكتلة الأمرية إذا كان يجب الوصول إلى قيمته في النطاق الخارجي.</p>
+<p>انظر المثال التالي:</p>
+<pre><code>1: x = 1;
+2: y = 2;
+3: [Imperative] {
+4:     x = 2 * y;
+5: }
+6: y = 3; // x = 1, y = 3
+</code></pre>
+<ul>
+<li>يُنسخ <code>y</code> محليًا داخل النطاق الأمري</li>
+<li>قيمة <code>x</code> المحلي للنطاق الأمري هي <code>4</code></li>
+<li>ما يزال تحديث قيمة <code>y</code> في النطاق الخارجي يسبّب تحديث <code>x</code> بسبب التحديث عبر اللغات لكنه معطّل في كتل الكود في 2.0 بسبب عدم قابلية المتغيرات للتغيير</li>
+<li>تبقى قيمتا <code>x</code> و<code>y</code> في النطاق الترابطي الخارجي <code>1</code> و<code>2</code> على التوالي</li>
+</ul>
+<h4 id="7-lists-and-dictionaries">7. القوائم والقواميس (Lists and Dictionaries)</h4>
+<p>في Dynamo 1.x، كانت القوائم والقواميس تُمثَّل بحاوية واحدة موحّدة، يمكن فهرستها بفهرس عدد صحيح وكذلك بمفتاح غير عددي صحيح. يلخّص الجدول التالي الفصل بين القوائم والقواميس في 2.0 وقواعد نوع بيانات Dictionary الجديد:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>1.x</th>
+<th>2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>List Initialization</strong></td>
+<td><code>a = {1, 2, 3};</code></td>
+<td><code>a = [1, 2, 3];</code></td>
+</tr>
+<tr>
+<td><strong>Empty list</strong></td>
+<td><code>a = {};</code></td>
+<td><code>a = [];</code></td>
+</tr>
+<tr>
+<td><strong>Dictionary Initialization</strong></td>
+<td><strong>كان يمكن الإلحاق ديناميكيًا بالقاموس نفسه:</strong></td>
+<td><strong>يمكن إنشاء قواميس جديدة فقط:</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><code>a = {};</code></td>
+<td><code>a = {“foo” : 1, “bar” : 2};</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>a[“foo”] = 1;</code></td>
+<td><code>b = {“foo” : 1, “bar” : 2, “baz” : 3};</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>a[“bar”] = 2;</code></td>
+<td><code>a = {};</code> // Creates an empty Dictionary</td>
+</tr>
+<tr>
+<td></td>
+<td><code>a[“baz”] = 3;</code></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Dictionary Indexing</strong></td>
+<td><strong>Key Indexing</strong></td>
+<td><strong>تبقى صياغة الفهرسة كما هي</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><code>b = a[“bar”];</code></td>
+<td><code>b = a[“bar”];</code></td>
+</tr>
+<tr>
+<td><strong>Dictionary Keys</strong></td>
+<td><strong>كان أي نوع مفتاح قانونيًا</strong></td>
+<td><strong>مفاتيح السلاسل النصية فقط قانونية</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><code>a = {};</code></td>
+<td><code>a = {“false” : 23, “point” : 12};</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>a[false] = 23;</code></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><code>a[point] = 12;</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h5 id="new-list-syntax">صياغة القائمة <code>[]</code> الجديدة (New <code>[]</code> List Syntax)</h5>
+<p>غُيّرت صياغة تهيئة القائمة في 2.0 من الأقواس المعقوفة <code>{}</code> إلى القوس المربع، <code>[]</code>. تُرحَّل كل سكربتات 1.x تلقائيًا إلى الصياغة الجديدة عند فتحها في 2.0.</p>
+<p><strong>ملاحظة حول سمات الوسائط الافتراضية على عقد Zero Touch:</strong></p>
+<p>لاحظ أن الترحيل التلقائي لن يعمل مع ذلك مع الصياغة القديمة المستخدمة في سمات الوسائط الافتراضية. سيتعيّن على مؤلفي العقد تحديث تعريفات طرق zero-touch الخاصة بهم يدويًا لاستخدام الصياغة الجديدة في سمات الوسائط الافتراضية <code>DefaultArgumentAttribute</code> عند الحاجة.</p>
+<p><strong>ملاحظة حول الفهرسة:</strong></p>
+<p>تغيّر سلوك الفهرسة الجديد في بعض الحالات. الفهرسة في قائمة/قاموس بقائمة عشوائية من الفهارس/المفاتيح باستخدام عامل <code>[]</code>، تحافظ الآن على بنية قائمة قائمة مدخلات الفهارس/المفاتيح. وسابقًا كانت تُعيد دائمًا قائمة قيم أحادية البعد:</p>
+<pre><code>Given:
+a = {“foo” : 1, “bar” : 2};
+1.x:
+b = a[{“foo”, {“bar”}}];
+returns {1, 2}
+2.0:
+b = a[[“foo”, [“bar”]]];
+returns [1, [2]];
+</code></pre>
+<h5 id="dictionary-initialization-syntax">Dictionary Initialization Syntax:</h5>
+<p>يمكن استخدام <code>{}</code> (صياغة القوس المعقوف) لتهيئة القاموس فقط في</p>
+<pre><code>dict = {&lt;key&gt; : &lt;value&gt;, …}; 
+</code></pre>
+<p>تنسيق زوج مفتاح-قيمة حيث يُسمح بسلسلة نصية فقط لـ <code>&lt;key&gt;</code>، وتُفصل أزواج مفتاح-قيمة متعددة بفواصل.</p>
+<p><img alt="Language Changes 19" src="../images/ch11-166.png" /></p>
+<p>يمكن استخدام طريقة zero-touch <code>Dictionary.ByKeysValues</code> كطريقة أكثر تنوعًا لتهيئة قاموس بتمرير قائمة مفاتيح وقيم على التوالي وامتلاك كل تسهيلات استخدام طرق zero-touch مثل أدلة النسخ إلخ.</p>
+<p><img alt="Language Changes 20" src="../images/ch11-167.png" /></p>
+<h5 id="why-did-we-not-use-arbitrary-expressions-for-dictionary-initialization-syntax">لماذا لم نستخدم تعبيرات عشوائية لصياغة تهيئة القاموس؟ (Why did we not use arbitrary expressions for Dictionary initialization syntax?)</h5>
+<p>جرّبنا فكرة استخدام تعبيرات عشوائية لمفاتيح في صياغة تهيئة مفتاح-قيمة القاموس ووجدنا أن هذا يمكن أن يؤدي إلى نتائج مربكة، خاصة عندما تتداخل صياغة مثل <code>{keys : vals}</code> (<code>keys</code> و<code>vals</code> كلاهما يمثّل قوائم) مع ميزات لغة DesignScript الأخرى مثل النسخ وتنتج نتائج مختلفة عن عقدة مهيئ zero touch.</p>
+<p>فعلى سبيل المثال، يمكن أن توجد حالات أخرى مثل هذه العبارة حيث سيكون من الصعب توضيح السلوك المتوقع:</p>
+<pre><code>dict = {[&quot;foo&quot;, &quot;bar&quot;] : &quot;baz&quot; };
+</code></pre>
+<p>وإضافة صياغة دليل النسخ إلخ إلى المزيج، وليس المعرفات فقط، ستتعارض مع فكرة البساطة في اللغة.</p>
+<p><em>يمكننا</em> توسيع مفاتيح القاموس في المستقبل لدعم تعبيرات عشوائية لكن سيتعيّن علينا أيضًا التأكد من أن التفاعل مع ميزات اللغة الأخرى متسق وقابل للفهم، على حساب جعل النظام أقل قوة بقليل لكن أسهل في الفهم. ونظرًا إلى أنه توجد دائمًا طريقة بديلة لحلّ هذا باستخدام طريقة <code>Dictionary.ByKeysValues(keyList, valueList)</code>، وهي ليست قفزة كبيرة.</p>
+<h5 id="zero-touch-interaction-with-zero-touch-nodes">التفاعل مع عقد Zero Touch: (Interaction with Zero Touch nodes:)</h5>
+<p><strong>1. تُعاد عقدة Zero Touch التي تُعيد .NET Dictionary كقاموس Dynamo</strong></p>
+<p><strong>انظر طريقة C# zero-touch التالية التي تُعيد IDictionary:</strong>
+<img alt="Language Changes 21" src="../images/ch11-168.png" /></p>
+<p><strong>تُنقَل قيمة إرجاع عقدة ZT المقابلة كقاموس Dynamo:</strong>
+<img alt="Language Changes 22" src="../images/ch11-169.png" /></p>
+<p><strong>2. تُعايَن عقد الإرجاع المتعدد كقواميس</strong></p>
+<p><strong>تُعيد عقدة Zero Touch التي تُعيد IDictionary مع سمة الإرجاع المتعدد قاموس Dynamo:</strong>
+<img alt="Language Changes 23" src="../images/ch11-170.png" /></p>
+<p><img alt="Language Changes 24" src="../images/ch11-171.png" /></p>
+<p><strong>3. يمكن تمرير قاموس Dynamo كمدخل إلى عقدة Zero-touch تقبل .NET Dictionary</strong></p>
+<p><strong>طريقة ZT بمعلمة IDictionary:</strong>
+<img alt="Language Changes 25" src="../images/ch11-172.png" /></p>
+<p><strong>تقبل عقدة ZT قاموس Dynamo كمدخل:</strong>
+<img alt="Language Changes 26" src="../images/ch11-173.png" /></p>
+<h5 id="dictionary-preview-in-multi-return-nodes">معاينة القاموس في عقد الإرجاع المتعدد (Dictionary preview in Multi-Return Nodes)</h5>
+<p>القواميس أزواج مفتاح-قيمة غير مرتبة. وتماشيًا مع هذه الفكرة، فإن معاينات أزواج مفتاح-قيمة للعقد التي تُعيد قواميس لا يُضمن لذلك أن تكون مرتبة بترتيب قيم إرجاع العقد.</p>
+<p>ومع ذلك أجرينا استثناءً لعقد الإرجاع المتعدد التي عُرّفت لها <code>MultiReturnAttribute</code>'s. في المثال التالي، عقدة <code>DateTime.Components</code> هي عقدة "Multi-Return" وتُظهر معاينة العقدة أزواج مفتاح-قيمة الخاصة بها بالترتيب نفسه لمنافذ المخرجات على العقدة، وهو أيضًا الترتيب نفسه الذي تُحدَّد به المخرجات بناءً على <code>MultiReturnAttribute</code>'s على تعريف العقدة.</p>
+<p>لاحظ أيضًا أن معاينات كتل الكود ليست مرتبة على عكس عقدة واجهة المستخدم لأن معلومات منفذ المخرجات (في شكل سمة إرجاع متعدد) غير موجودة لعقدة كتلة الكود:
+<img alt="Language Changes 27" src="../images/ch11-174.png" /></p>
+<h1 id="12-best-practices">الفصل 12: أفضل الممارسات (Best Practices)</h1>
+<blockquote>
+<p>المصدر: https://primer2.dynamobim.org/9_best_practices.md</p>
+</blockquote>
+<p>نُظّم هذا الجزء من Primer بروح مجلة متخصصة في "أفضل الممارسات" (best practices). وهو يسلّط الضوء على عدد من الاستراتيجيات التي تعلّمنا من التجربة والبحث أنها الأكثر فائدة لسير العمل البارامتري (parametric workflows) عالي الجودة. وبوصفنا مصممين ومبرمجين، فإن معيارنا للجودة يتعلق أساسًا بقابلية أدواتنا للصيانة (maintainability)، وموثوقيتها (dependability)، وسهولة استخدامها (usability)، وكفاءتها (efficiency). ورغم أن هذه الممارسات الفضلى تتضمن أمثلة خاصة بالبرمجة النصية المرئية أو القائمة على النص، فإن مبادئها تنطبق على جميع بيئات البرمجة ويمكن أن توجّه العديد من مسارات العمل الحاسوبية.</p>
+<p><img alt="أفضل الممارسات" src="../images/ch12-01.png" /></p>
+<h2 id="121-graph-strategies">12.1 استراتيجيات الرسم البياني (Graph Strategies)</h2>
+<blockquote>
+<p>المصدر: https://primer2.dynamobim.org/9_best_practices/1-graph-strategies.md</p>
+</blockquote>
+<p>قبل هذا الفصل، شرح Primer كيفية تنفيذ قدرات Dynamo القوية في البرمجة النصية المرئية (visual-scripting). إن الفهم الجيد لهذه القدرات هو أساس متين والخطوة الأولى لبناء برامج مرئية قوية. وعندما نستخدم برامجنا المرئية في الميدان، أو نشاركها مع الزملاء، أو نشخّص أعطالها (troubleshoot)، أو نختبر حدودها، نواجه مشكلات إضافية. فإذا كان شخص آخر سيستخدم برنامجك، أو كنت تتوقع فتحه بعد ستة أشهر، فيجب أن يتمتع بوضوح رسومي ومنطقي فوري. لدى Dynamo أدوات كثيرة للتعامل مع تعقيد برنامجك، وسيقدّم هذا الفصل إرشادات حول وقت استخدامها.</p>
+<p><img alt="Groups" src="../images/ch12-02.jpg" /></p>
+<h3 id="reduce-complexity">تقليل التعقيد (Reduce Complexity)</h3>
+<p>عندما تطوّر رسم Dynamo البياني وتجرّب الأفكار، يمكن أن ينمو بسرعة من حيث الحجم والتعقيد. ورغم أهمية بناء برنامج يعمل، فمن المهم بالقدر نفسه جعله بسيطًا قدر الإمكان. فلن يعمل الرسم البياني بسرعة أكبر وبصورة أكثر قابلية للتنبؤ فحسب، بل ستتمكن أنت والمستخدمون الآخرون لاحقًا من فهم منطقه. فيما يلي عدة طرق تساعد على توضيح منطق الرسم البياني الخاص بك.</p>
+<h4 id="groups-modularize-with-groups">التقسيم إلى وحدات باستخدام Groups (Modularize with Groups)</h4>
+<ul>
+<li>تتيح لك Groups <strong>إنشاء أجزاء منفصلة وظيفيًا</strong> أثناء بناء البرنامج</li>
+<li>تتيح لك Groups <strong>نقل أجزاء كبيرة من البرنامج</strong> مع الحفاظ على النمطية (modularity) والمحاذاة</li>
+<li>يمكنك <strong>تغيير لون المجموعة</strong> للإشارة إلى ما تفعله Groups (المدخلات مقابل الوظائف)</li>
+<li>يمكنك استخدام المجموعات <strong>لبدء تنظيم الرسم البياني لتبسيط عملية إنشاء Custom Node</strong></li>
+</ul>
+<p><img alt="ألوان Groups" src="../images/ch12-03.png" /></p>
+<blockquote>
+<p>في هذا البرنامج، تحدّد الألوان غرض كل مجموعة. ويمكن استخدام هذه الاستراتيجية لبناء تسلسل هرمي (hierarchy) في أي معايير رسومية أو قوالب تطوّرها.</p>
+<ol>
+<li>مجموعة الوظائف Function group (أزرق)</li>
+<li>مجموعة المدخلات Input group (برتقالي)</li>
+<li>مجموعة البرنامج النصي Script group (أخضر)</li>
+</ol>
+<p>لمعرفة كيفية استخدام Groups، راجع <a href="http://primer.dynamobim.org/en/03_Anatomy-of-a-Dynamo-Definition/3-4_best_practices.html">Managing Your Program</a>.</p>
+</blockquote>
+<h4 id="code-blocks-develop-efficiently-with-code-blocks">التطوير بكفاءة باستخدام Code Blocks (Develop efficiently with Code Blocks)</h4>
+<ul>
+<li>أحيانًا يمكنك باستخدام Code Block <strong>كتابة رقم أو طريقة عقدة بسرعة أكبر من البحث عنها</strong> (Point.ByCoordinates، Number، String، Formula)</li>
+<li>تكون Code Blocks مفيدة <strong>عندما تريد تعريف وظائف مخصصة في DesignScript لتقليل عدد العقد في الرسم البياني</strong></li>
+</ul>
+<p><img alt="Code Block مقابل العقد" src="../images/ch12-04.png" /></p>
+<blockquote>
+<p>يؤدي كل من 1 و2 العمل نفسه. وكانت كتابة بضعة أسطر من التعليمات البرمجية أسرع بكثير من البحث عن كل عقدة وإضافتها على حدة. كما أن كتلة التعليمات البرمجية أكثر إيجازًا بكثير.</p>
+<ol>
+<li>Design Script مكتوب في Code Block</li>
+<li>البرنامج المكافئ بالعقد</li>
+</ol>
+<p>لمعرفة كيفية استخدام Code Block، راجع <a href="part6-coding-best-practices-ch11-12.html">What's a Code Block</a>.</p>
+</blockquote>
+<h4 id="node-to-code-condense-with-node-to-code">التكثيف باستخدام Node to Code (Condense with Node to Code)</h4>
+<ul>
+<li>يمكنك <strong>تقليل تعقيد الرسم البياني باستخدام Node to Code</strong>، الذي يأخذ مجموعة من العقد البسيطة ويكتب DesignScript المقابل لها في Code Block واحد</li>
+<li>يمكن لـ Node to Code <strong>تكثيف التعليمات البرمجية دون إزالة وضوح البرنامج</strong></li>
+<li><strong>مزايا</strong> استخدام Node to Code هي:</li>
+<li>يكثّف التعليمات البرمجية بسهولة في مكوّن ما يزال قابلًا للتحرير</li>
+<li>يمكنه تبسيط جزء كبير من الرسم البياني</li>
+<li>مفيد إذا لم يكن 'mini-program' يُحرَّر كثيرًا</li>
+<li>مفيد لإضافة وظائف أخرى لكتلة التعليمات البرمجية، مثل الوظائف</li>
+<li><strong>عيوب</strong> استخدام Node to Code هي:</li>
+<li>يصبح أقل قابلية للقراءة بسبب الأسماء العامة</li>
+<li>يصبح فهمه أصعب على المستخدمين الآخرين</li>
+<li>لا توجد طريقة سهلة للعودة إلى صورة البرمجة المرئية</li>
+</ul>
+<p><img alt="Node to Code" src="../images/ch12-05.png" /></p>
+<blockquote>
+<ol>
+<li>البرنامج الحالي</li>
+<li>Code Block أُنشئ بواسطة Node to Code</li>
+</ol>
+<p>لمعرفة كيفية استخدام Node to Code، راجع <a href="part6-coding-best-practices-ch11-12.html">Design Script Syntax</a>.</p>
+</blockquote>
+<h4 id="listlevel-access-data-flexibly-with-listlevel">الوصول إلى البيانات بمرونة باستخدام List@Level (Access data flexibly with List@Level)</h4>
+<ul>
+<li>يمكن أن يساعدك استخدام List@Level على <strong>تقليل تعقيد الرسم البياني باستبدال عقدتي List.Map وList.Combine</strong>، اللتين يمكن أن تشغلا مساحة كبيرة من لوحة العمل</li>
+<li>يوفّر List@Level <strong>طريقة أسرع لبناء منطق العقد من List.Map/List.Combine</strong> بمنحك الوصول إلى البيانات عند أي مستوى في قائمة مباشرة من منفذ إدخال العقدة</li>
+</ul>
+<p><img alt="List@Level" src="../images/ch12-06.png" /></p>
+<blockquote>
+<p>يمكننا التحقق من عدد قيم True التي يعيدها <em>BoundingBox.Contains</em> وفي أي قوائم، بتفعيل List@Level لإدخال "list" الخاص بـ CountTrue. يتيح List@Level للمستخدم تحديد المستوى الذي سيأخذ منه الإدخال البيانات. ويُوصى بشدة باستخدام List@Level بوصفه مرنًا وفعالًا مقارنة بالطرق الأخرى التي تستخدم <em>List.Map</em> و<em>List.Combine</em>.</p>
+<ol>
+<li>عدّ قيم true عند List Level 2</li>
+<li>عدّ قيم true عند List Level 3</li>
+</ol>
+<p>لمعرفة كيفية استخدام List@Level، راجع <a href="http://primer.dynamobim.org/en/06_Designing-with-Lists/6-3_lists-of-lists.html#list@level">Lists of Lists</a>.</p>
+</blockquote>
+<h3 id="maintain-readability">الحفاظ على سهولة القراءة (Maintain Readability)</h3>
+<p>إلى جانب جعل الرسم البياني بسيطًا وفعالًا قدر الإمكان، اسعَ إلى الوضوح الرسومي. فعلى الرغم من أفضل جهودك لجعل الرسم البياني بديهيًا بتجميعات منطقية، قد لا تظهر العلاقات بسهولة. ويمكن لملاحظة بسيطة داخل مجموعة أو إعادة تسمية منزلق أن تجنّبك أو تجنّب مستخدمًا آخر ارتباكًا لا داعي له أو تحريكًا ذهابًا وإيابًا في الرسم البياني. فيما يلي عدة طرق تساعد على فرض الاتساق الرسومي داخل الرسوم البيانية وفيما بينها.</p>
+<h4 id="visual-continuity-with-node-alignment">الاستمرارية البصرية بمحاذاة العقد (Visual continuity with Node Alignment)</h4>
+<ul>
+<li>لتقليل عملك بعد بناء الرسم البياني، ينبغي أن تحاول التأكد من أن تخطيط العقد قابل للقراءة <strong>بمحاذاة العقد كثيرًا وباستمرار</strong></li>
+<li>إذا كان آخرون سيعملون على الرسم البياني الخاص بك، فينبغي <strong>التأكد قبل إرساله من أن تخطيط العقد والأسلاك يتدفق بسهولة</strong></li>
+<li>للمساعدة في المحاذاة، <strong>استخدم ميزة "Cleanup Node Layout" لمحاذاة الرسم البياني تلقائيًا</strong>، وإن كان ذلك بدقة أقل من القيام به بنفسك</li>
+</ul>
+<p><img alt="محاذاة العقد" src="../images/ch12-07.png" /></p>
+<blockquote>
+<ol>
+<li>رسم بياني غير منظّم</li>
+<li>رسم بياني مُحاذى</li>
+</ol>
+<p>لمعرفة كيفية استخدام محاذاة العقد، راجع <a href="part6-coding-best-practices-ch11-12.html">Managing Your Program</a>.</p>
+</blockquote>
+<h4 id="descriptive-labeling-by-renaming">التسمية الوصفية بإعادة التسمية (Descriptive labeling by renaming)</h4>
+<ul>
+<li>يمكن أن تساعد إعادة تسمية المدخلات الآخرين على فهم الرسم البياني بسهولة، <strong>خاصة إذا كان ما تتصل به خارج الشاشة</strong></li>
+<li><strong>كن حذرًا عند إعادة تسمية العقد غير المدخلات.</strong> والبديل هو إنشاء عقدة مخصصة من مجموعة عقد وإعادة تسميتها؛ وسيفهم أن فيها شيئًا آخر</li>
+</ul>
+<p><img alt="إعادة تسمية المدخلات" src="../images/ch12-08.png" /></p>
+<blockquote>
+<ol>
+<li>مدخلات لمعالجة السطح Surface manipulation</li>
+<li>مدخلات للمعلمات المعمارية Architectural parameters</li>
+<li>مدخلات لبرنامج محاكاة التصريف Drainage simulation script</li>
+</ol>
+<p>لإعادة تسمية عقدة، انقر بزر الفأرة الأيمن على اسمها واختر "Rename Node...".</p>
+</blockquote>
+<h4 id="explain-with-notes">الشرح بالملاحظات (Explain with Notes)</h4>
+<ul>
+<li>ينبغي إضافة Note إذا كان شيء في الرسم البياني <strong>يحتاج إلى شرح بلغة بسيطة</strong> لا تستطيع العقد إظهاره</li>
+<li>ينبغي إضافة Note إذا كانت <strong>مجموعة العقد أو Group كبيرة أو معقدة جدًا ولا يمكن فهمها بسهولة على الفور</strong></li>
+</ul>
+<p><img alt="Notes" src="../images/ch12-09.png" /></p>
+<blockquote>
+<ol>
+<li>Note يشرح جزء البرنامج الذي يعيد مسافات الإزاحة الخام raw translation distances</li>
+<li>Note يشرح التعليمات البرمجية التي تربط تلك القيم بموجة Sine</li>
+</ol>
+<p>لمعرفة كيفية إضافة Note، راجع <a href="http://primer.dynamobim.org/en/03_Anatomy-of-a-Dynamo-Definition/3-4_best_practices.html">Managing Your Program</a>.</p>
+</blockquote>
+<h3 id="flex-continuously">الاختبار المستمر (Flex Continuously)</h3>
+<p>عند بناء البرنامج النصي المرئي، من المهم التحقق من أن ما يعود هو ما توقعته. فلن تتسبب جميع الأخطاء أو المشكلات في فشل البرنامج فورًا، خاصة قيم null أو zero التي يمكن أن تؤثر في مكان بعيد لاحقًا. وقد نوقشت هذه الاستراتيجية أيضًا في سياق البرمجة النصية في <a href="part6-coding-best-practices-ch11-12.html">Scripting Strategies</a>. وستساعد الممارسة التالية على ضمان حصولك على ما توقعته.</p>
+<h4 id="watch-preview-bubbles-monitor-data-with-watch-and-preview-bubbles">مراقبة البيانات باستخدام Watch وPreview Bubbles (Monitor data with Watch and Preview Bubbles)</h4>
+<ul>
+<li>استخدم Watch أو Preview Bubbles أثناء بناء البرنامج <strong>للتحقق من أن المخرجات المهمة تعيد ما توقعته</strong></li>
+</ul>
+<p><img alt="عقد Watch" src="../images/ch12-10.png" /></p>
+<blockquote>
+<p>تُستخدم عقد Watch للمقارنة بين:</p>
+<ol>
+<li>مسافات الإزاحة الخام Raw translation distances</li>
+<li>القيم الممررة عبر معادلة Sine</li>
+</ol>
+<p>لمعرفة كيفية استخدام Watch، راجع <a href="part1-foundations-ch1-4.html">Library</a>.</p>
+</blockquote>
+<h3 id="ensure-reusability">ضمان قابلية إعادة الاستخدام (Ensure Reusability)</h3>
+<p>من المرجح جدًا أن يفتح شخص آخر برنامجك في مرحلة ما، حتى لو كنت تعمل مستقلًا. وينبغي أن يفهم بسرعة من مدخلاته ومخرجاته ما يحتاجه البرنامج وما ينتجه. وهذا مهم خاصة عند تطوير Custom Node للمشاركة مع مجتمع Dynamo وللاستخدام في برنامج شخص آخر. وتؤدي هذه الطرق إلى برامج وعقد قوية قابلة لإعادة الاستخدام.</p>
+<h4 id="manage-the-io">إدارة المدخلات والمخرجات (Manage the I/O)</h4>
+<ul>
+<li>لضمان سهولة القراءة وقابلية التوسع، ينبغي أن تحاول <strong>تقليل المدخلات والمخرجات قدر الإمكان</strong></li>
+<li>ينبغي أن <strong>ترسم مخططًا وتضع استراتيجية لكيفية بناء المنطق قبل إضافة عقدة واحدة إلى لوحة العمل</strong> حول كيفية عمل المنطق. وعند إعداد المخطط، ينبغي أن تراقب المدخلات والمخرجات التي ستدخل في البرامج النصية</li>
+</ul>
+<h4 id="presets-use-presets-to-embed-input-values">استخدام Presets لتضمين قيم المدخلات (Use Presets to embed input values)</h4>
+<ul>
+<li>إذا كانت هناك <strong>خيارات أو شروط خاصة تريد تضمينها في الرسم البياني</strong>، فينبغي استخدام Presets للوصول السريع</li>
+<li>يمكنك أيضًا استخدام Presets <strong>لتقليل التعقيد بتخزين قيم منزلقات محددة مؤقتًا في رسم بياني ذي أزمنة تشغيل طويلة</strong></li>
+</ul>
+<blockquote>
+<p>لمعرفة كيفية استخدام Presets، راجع <a href="#use-presets-to-embed-input-values">Managing Your Data with Presets</a>.</p>
+</blockquote>
+<h4 id="custom-nodes-contain-programs-with-custom-nodes">احتواء البرامج باستخدام Custom Nodes (Contain programs with Custom Nodes)</h4>
+<ul>
+<li>ينبغي استخدام Custom Node إذا أمكن <strong>جمع برنامجك في حاوية واحدة</strong></li>
+<li>ينبغي استخدام Custom Node <strong>عندما سيُعاد استخدام جزء من الرسم البياني كثيرًا في برامج أخرى</strong></li>
+<li>ينبغي استخدام Custom Node إذا أردت <strong>مشاركة وظيفة مع مجتمع Dynamo</strong></li>
+</ul>
+<p><img alt="Custom Node" src="../images/ch12-11.png" /></p>
+<blockquote>
+<p>إن جمع برنامج إزاحة النقاط في Custom Node يجعل برنامجًا قويًا وفريدًا قابلًا للتكرار وأسهل بكثير في الفهم. وستساعد منافذ الإدخال المسماة جيدًا المستخدمين الآخرين على فهم كيفية استخدام العقدة. تذكّر إضافة أوصاف وأنواع البيانات المطلوبة لكل إدخال.</p>
+<ol>
+<li>برنامج الجاذب الحالي attractor program</li>
+<li>Custom Node الذي يجمع هذا البرنامج، PointGrid</li>
+</ol>
+<p>لمعرفة كيفية استخدام Custom Nodes، راجع <a href="part2-core-skills-ch5-6.html">Custom Node Introduction</a>.</p>
+</blockquote>
+<h4 id="build-templates">بناء القوالب (Build templates)</h4>
+<ul>
+<li>يمكنك <strong>وضع معايير رسومية في رسومك البيانية المرئية ببناء قوالب بحيث يكون لدى الزملاء طريقة معيارية لفهم الرسم البياني</strong></li>
+<li>عند بناء قالب، يمكنك توحيد <strong>ألوان المجموعات وأحجام الخطوط</strong> لتصنيف أنواع سير العمل أو إجراءات البيانات.</li>
+<li>عند بناء قالب، يمكنك أيضًا توحيد كيفية <strong>تسمية الفرق بين سير العمل في الواجهة الأمامية والخلفية أو تلوينه أو تنسيقه</strong> في الرسم البياني.</li>
+</ul>
+<p><img alt="Template" src="../images/ch12-12.png" /></p>
+<blockquote>
+<ol>
+<li>واجهة مستخدم البرنامج، أو الواجهة الأمامية، التي تتضمن اسم المشروع ومنزلقات الإدخال وهندسة الاستيراد.</li>
+<li>الواجهة الخلفية للبرنامج.</li>
+<li>فئات ألوان المجموعات (التصميم العام، المدخلات، برمجة Python النصية، الهندسة المستوردة).</li>
+</ol>
+</blockquote>
+<h3 id="exercise-architectural-roof">تمرين — السقف المعماري (Exercise - Architectural Roof)</h3>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على قائمة كاملة بملفات الأمثلة في Appendix.</p>
+</blockquote>
+<p>الآن بعد أن وضعنا عدة ممارسات فضلى، لنطبّقها على برنامج جُمّع على عجل. ورغم أن البرنامج نجح في بناء سقف، فإن حالة الرسم البياني هي "خريطة ذهنية" للمؤلف. فليس فيه أي تنظيم أو شرح لاستخدامه. وسنمر بممارساتنا الفضلى لتنظيم البرنامج ووصفه وتحليله حتى يفهم المستخدمون الآخرون كيفية استخدامه.</p>
+<p><img alt="رسم بياني غير منظّم" src="../images/ch12-13.png" /></p>
+<blockquote>
+<p>البرنامج يعمل، لكن الرسم البياني غير منظّم.</p>
+</blockquote>
+<p>لنبدأ بتحديد البيانات والهندسة التي يعيدها البرنامج.</p>
+<p><img alt="مراجعة البيانات" src="../images/ch12-14.png" /></p>
+<blockquote>
+<p>إن فهم متى تحدث تغيرات كبيرة في البيانات أمر بالغ الأهمية لوضع تقسيم منطقي، أو نمطية. وقبل المتابعة، راجع بقية البرنامج بعقد Watch لترى إن كنت تستطيع تحديد المجموعات.</p>
+<ol>
+<li>يبدو أن <strong>Code Block</strong> هذا ذا المعادلة الرياضية هو الجزء المهم من البرنامج. وتُظهر عقدة <strong>Watch</strong> أنه يعيد قوائم مسافات الإزاحة.</li>
+<li>غرض هذه المنطقة غير واضح بسهولة. ويشير تسلسل قيم True عند مستوى القائمة L2 من <strong>BoundingBox.Contains</strong> ووجود <strong>List.FilterByBoolMask</strong> إلى أننا نأخذ عينة من جزء من شبكة النقاط.</li>
+</ol>
+</blockquote>
+<p>عندما نفهم الأجزاء الأساسية للبرنامج، لنضعها في Groups.</p>
+<p><img alt="التقسيم إلى Groups" src="../images/ch12-15.png" /></p>
+<blockquote>
+<p>تتيح Groups للمستخدم فصل أجزاء البرنامج بصريًا.</p>
+<ol>
+<li>استيراد نموذج الموقع ثلاثي الأبعاد 3D site model</li>
+<li>إزاحة شبكة النقاط بناءً على معادلة Sine</li>
+<li>أخذ عينة من جزء من شبكة النقاط</li>
+<li>بناء سطح السقف المعماري</li>
+<li>بناء جدار ستائري زجاجي Glass curtain wall</li>
+</ol>
+</blockquote>
+<p>بعد وضع Groups، حاذِ العقد لإنشاء استمرارية بصرية في الرسم البياني.</p>
+<p><img alt="رسم بياني مُحاذى" src="../images/ch12-16.png" /></p>
+<blockquote>
+<p>تساعد الاستمرارية البصرية المستخدم على رؤية تدفق البرنامج والعلاقات الضمنية بين العقد.</p>
+</blockquote>
+<p>اجعل البرنامج أكثر قابلية للوصول بإضافة طبقة أخرى من التحسينات الرسومية. أضف Notes لبيان كيفية عمل منطقة معينة من البرنامج، وأعطِ المدخلات أسماء مخصصة، وخصّص ألوانًا لأنواع مختلفة من المجموعات.</p>
+<p><img alt="Notes والألوان" src="../images/ch12-17.png" /></p>
+<blockquote>
+<p>تخبر هذه التحسينات الرسومية المستخدم بما يفعله البرنامج. وتساعد ألوان المجموعات المختلفة على فصل المدخلات عن الوظائف.</p>
+<ol>
+<li>Notes</li>
+<li>مدخلات بأسماء وصفية</li>
+</ol>
+</blockquote>
+<p>قبل أن نبدأ في تكثيف البرنامج، لنجد مكانًا استراتيجيًا لتقديم محاكي تصريف ببرنامج Python النصي. وصّل مخرج سطح السقف المُقاس الأول بإدخال البرمجة النصية المقابل.</p>
+<p><img alt="محاكي تصريف Python" src="../images/ch12-18.png" /></p>
+<blockquote>
+<p>اخترنا إضافة البرمجة النصية عند هذه النقطة حتى يمكن تشغيل محاكاة التصريف على سطح السقف الأصلي الوحيد. ولا تُعرض معاينة لهذا السطح المحدد، لكنه يجنّبنا اختيار السطح العلوي من Polysurface المشطوف.</p>
+<ol>
+<li>هندسة المصدر لإدخال البرنامج النصي</li>
+<li>عقدة Python</li>
+<li>منزلقات الإدخال</li>
+<li>"مفتاح" تشغيل/إيقاف</li>
+</ol>
+</blockquote>
+<p>الآن بعد أن أصبح كل شيء في مكانه، لنبسّط الرسم البياني.</p>
+<p><img alt="رسم بياني مكثّف" src="../images/ch12-19.png" /></p>
+<blockquote>
+<p>قلّل تكثيف برنامجنا باستخدام Node to Code وCustom Node حجم الرسم البياني كثيرًا. وحُوّلت المجموعات التي تبني سطح السقف والجدران إلى تعليمات برمجية لأنها خاصة جدًا بهذا البرنامج. ووُضعت مجموعة إزاحة النقاط في Custom Node لأنه يمكن استخدامها في برنامج آخر. وفي ملف المثال، أنشئ عقدتك المخصصة من مجموعة translate points.</p>
+<ol>
+<li>Custom Node لاحتواء مجموعة "translate point grid"</li>
+<li>Node to Code لتكثيف مجموعتي "create architectural roof surface and curtain wall"</li>
+</ol>
+</blockquote>
+<p>وكخطوة أخيرة، أنشئ إعدادات مسبقة لأشكال سقف مثالية.</p>
+<p><img alt="Presets" src="../images/ch12-20.png" /></p>
+<blockquote>
+<p>هذه المدخلات هي المحركات الأساسية لشكل السقف وستساعد المستخدمين على رؤية قدرة البرنامج.</p>
+</blockquote>
+<p>برنامجنا مع عروض إعدادين مسبقين.</p>
+<p><img alt="عرض الإعداد المسبق 1" src="../images/ch12-21.png" /></p>
+<p><img alt="عرض الإعداد المسبق 2" src="../images/ch12-22.png" /></p>
+<blockquote>
+<p>تمنح أنماط تصريف السقف المستخدم منظرًا تحليليًا للإعدادات المسبقة المقابلة.</p>
+</blockquote>
+<h2 id="122-scripting-strategies">12.2 استراتيجيات البرمجة النصية (Scripting Strategies)</h2>
+<blockquote>
+<p>المصدر: https://primer2.dynamobim.org/9_best_practices/2-scripting-strategies.md</p>
+</blockquote>
+<p>تتيح البرمجة النصية القائمة على النص داخل بيئة البرمجة النصية المرئية إقامة علاقات قوية وبصرية باستخدام DesignScript وPython وZeroTouch (C#). ويمكن للمستخدم إظهار عناصر مثل منزلقات الإدخال، وتكثيف العمليات الكبيرة في DesignScript، والوصول إلى أدوات ومكتبات قوية عبر Python أو C# داخل مساحة العمل نفسها. وإذا أُديرت بفعالية، يمكن أن يجلب الجمع بين هذه الاستراتيجيات قدرًا كبيرًا من التخصيص والوضوح والكفاءة إلى البرنامج الكلي. فيما يلي مجموعة إرشادات تساعدك على تعزيز برنامجك النصي المرئي ببرنامج نصي قائم على النص.</p>
+<p><img alt="البرمجة النصية القائمة على النص" src="../images/ch12-23.jpg" /></p>
+<h3 id="know-when-to-script">اعرف متى تكتب برنامجًا نصيًا (Know When to Script)</h3>
+<p>يمكن للبرمجة النصية القائمة على النص إقامة علاقات أكثر تعقيدًا من البرمجة المرئية، ومع ذلك تتداخل قدراتهما تداخلًا كبيرًا. وهذا منطقي لأن العقد هي في الواقع تعليمات برمجية مُعدّة مسبقًا، وربما نستطيع كتابة برنامج Dynamo كامل في DesignScript أو Python. غير أننا نستخدم البرمجة النصية المرئية لأن واجهة العقد والأسلاك تنشئ تدفقًا بديهيًا للمعلومات الرسومية. وستمنحك معرفة أين تتجاوز قدرات البرمجة النصية القائمة على النص البرمجة النصية المرئية مؤشرات كبيرة حول وقت استخدامها دون التخلي عن الطبيعة البديهية للعقد والأسلاك. فيما يلي إرشادات حول متى تكتب برنامجًا نصيًا وأي لغة تستخدم.</p>
+<p><strong>استخدم البرمجة النصية القائمة على النص من أجل:</strong></p>
+<ul>
+<li>التكرار الحلقي Looping</li>
+<li>الاستدعاء الذاتي Recursion</li>
+<li>الوصول إلى المكتبات الخارجية External libraries</li>
+</ul>
+<p><strong>اختر لغة:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Looping</strong></th>
+<th><strong>Recursion</strong></th>
+<th><strong>Condense Nodes</strong></th>
+<th><strong>Ext. Libraries</strong></th>
+<th><strong>Shorthand</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DesignScript</strong></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Partially</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>ZeroTouch (C#)</strong></td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 لقائمة بما تتيح لك كل مكتبة Dynamo الوصول إليه، راجع <a href="part6-coding-best-practices-ch11-12.html">Scripting Reference</a>.</p>
+</blockquote>
+<h3 id="think-parametrically">فكّر بارامتريًا (Think Parametrically)</h3>
+<p>عند البرمجة النصية في Dynamo، وهي بيئة بارامترية بطبيعتها، من الحكمة ترتيب التعليمات البرمجية وفق إطار العقد والأسلاك الذي ستعيش فيه. عامل العقدة التي تحتوي برنامجك النصي القائم على النص كأي عقدة أخرى في البرنامج لها بضعة مدخلات محددة ووظيفة ومخرج متوقع. وهذا يمنح التعليمات البرمجية داخل عقدتك فورًا مجموعة صغيرة من المتغيرات للعمل بها، وهو مفتاح نظام بارامتري نظيف. فيما يلي بعض الإرشادات لدمج التعليمات البرمجية بصورة أفضل في البرنامج المرئي.</p>
+<p><strong>حدّد المتغيرات الخارجية:</strong></p>
+<ul>
+<li>حاول تحديد المعلمات المعطاة في مشكلة التصميم حتى تتمكن من بناء نموذج يستند مباشرة إلى تلك البيانات.</li>
+<li>حدّد المتغيرات قبل كتابة التعليمات البرمجية:</li>
+<li>الحد الأدنى من مجموعة المدخلات</li>
+<li>المخرج المطلوب</li>
+<li>الثوابت Constants</li>
+</ul>
+<p><img alt="المتغيرات البارامترية" src="../images/ch12-24.jpg" /></p>
+<blockquote>
+<p>وُضعت عدة متغيرات قبل كتابة التعليمات البرمجية.</p>
+<ol>
+<li>السطح الذي سنحاكي المطر عليه.</li>
+<li>عدد قطرات المطر (الوكلاء agents) التي نريدها.</li>
+<li>المدى الذي نريد أن تسافره قطرات المطر.</li>
+<li>مفتاح تبديل بين النزول عبر أشد المنحدرات انحدارًا وعبور السطح.</li>
+<li>عقدة Python بعدد مقابل من المدخلات.</li>
+<li>Code Block لتلوين المنحنيات المعادة بالأزرق.</li>
+</ol>
+</blockquote>
+<p><strong>صمّم العلاقات الداخلية:</strong></p>
+<ul>
+<li>تسمح البارامترية بتعديل بعض المعلمات أو المتغيرات لتغيير النتيجة النهائية لمعادلة أو نظام أو تحويلها.</li>
+<li>كلما كانت الكيانات في برنامجك النصي مرتبطة منطقيًا، اهدف إلى تعريفها كوظائف لبعضها بعضًا. وهكذا عندما يُعدَّل أحدها يمكن أن يتحدّث الآخر تناسبيًا.</li>
+<li>قلّل عدد المدخلات بإظهار المعلمات المهمة فقط:</li>
+<li>إذا أمكن اشتقاق مجموعة معلمات من معلمات أصلية أكثر، فأظهر المعلمات الأصلية فقط كمدخلات للبرنامج النصي. وهذا يزيد سهولة استخدام برنامجك النصي بتقليل تعقيد واجهته.</li>
+</ul>
+<p><img alt="وحدات التعليمات البرمجية" src="../images/ch12-25.jpg" /></p>
+<blockquote>
+<p>وحدات "modules" التعليمات البرمجية من مثال <a href="part6-coding-best-practices-ch11-12.html">Python Node</a>.</p>
+<ol>
+<li>المدخلات.</li>
+<li>المتغيرات الداخلية للبرنامج النصي.</li>
+<li>حلقة تستخدم هذه المدخلات والمتغيرات لأداء عملها.</li>
+</ol>
+<p>💡 Tip: ركّز على العملية بقدر تركيزك على الحل.</p>
+</blockquote>
+<h3 id="dry-dont-repeat-yourself-the-dry-principle">لا تكرر نفسك (مبدأ DRY) (Don't repeat yourself (the DRY principle))</h3>
+<ul>
+<li>عندما تكون في برنامجك النصي طرق متعددة لتمثيل الشيء نفسه، ستخرج التمثيلات المكررة في مرحلة ما عن التزامن مع بعضها بعضًا مما قد يخلق كوابيس صيانة، وعواملية سيئة، وتناقضات داخلية.</li>
+<li>يُصاغ مبدأ DRY كما يلي: "يجب أن يكون لكل قطعة معرفة تمثيل واحد لا لبس فيه وموثوق داخل نظام ما":</li>
+<li>عندما يُطبَّق هذا المبدأ بنجاح، تتغير جميع العناصر ذات الصلة في برنامجك النصي بصورة قابلة للتنبؤ وموحدة، ولا يكون لجميع العناصر غير ذات الصلة أي تأثير منطقي في بعضها بعضًا.</li>
+</ul>
+<pre><code>### BAD
+
+for i in range(4):
+
+  for j in range(4):
+
+    point = Point.ByCoordinates(3*i, 3*j, 0)
+
+    points.append(point)
+</code></pre>
+<pre><code>### GOOD
+
+count = IN[0]
+
+pDist = IN[1]
+
+
+for i in range(count):
+
+  for j in range(count):
+
+    point = Point.ByCoordinates(pDist*i, pDist*j, 0)
+
+    points.append(point)
+</code></pre>
+<blockquote>
+<p>💡 Tip: قبل تكرار الكيانات في برنامجك النصي (مثل الثابت في المثال أعلاه)، اسأل نفسك إن كنت تستطيع الارتباط بالمصدر بدلًا من ذلك.</p>
+</blockquote>
+<h3 id="structure-modularly">نظّم بصورة نمطية (Structure Modularly)</h3>
+<p>كلما طالت تعليماتك البرمجية وازدادت تعقيدًا، أصبحت "الفكرة الكبيرة"، أو الخوارزمية الكلية، غير قابلة للقراءة بسرعة. ويصبح أيضًا من الأصعب تتبّع ما تفعله أشياء محددة (وأين)، والعثور على الأخطاء عندما تسوء الأمور، وإضافة تعليمات برمجية أخرى، وتفويض مهام التطوير. ولتجنب هذه المتاعب، من الحكمة كتابة التعليمات البرمجية في وحدات، وهي استراتيجية تنظيمية تقسّم التعليمات البرمجية بناءً على العمل الذي تؤديه. فيما يلي بعض الاقتراحات لجعل برامجك النصية أكثر قابلية للإدارة عبر النمطية.</p>
+<p><strong>اكتب التعليمات البرمجية في وحدات:</strong></p>
+<ul>
+<li>"Module" هي مجموعة تعليمات برمجية تؤدي عملًا محددًا، مثل عقدة Dynamo في مساحة العمل.</li>
+<li>يمكن أن تكون أي شيء ينبغي فصله بصريًا عن التعليمات البرمجية المجاورة (وظيفة، أو فئة، أو مجموعة مدخلات، أو المكتبات التي تستوردها).</li>
+<li>يمنح تطوير التعليمات البرمجية في وحدات الجودة البصرية البديهية للعقد إلى جانب العلاقات المعقدة التي لا تستطيع تحقيقها إلا البرمجة النصية القائمة على النص.</li>
+</ul>
+<p><img alt="وحدات التعليمات البرمجية مرة أخرى" src="../images/ch12-25.jpg" /></p>
+<blockquote>
+<p>تستدعي هذه الحلقات فئة تسمى "agent" سنطوّرها في التمرين.</p>
+<ol>
+<li>وحدة تعليمات برمجية تعرّف نقطة بدء كل وكيل.</li>
+<li>وحدة تعليمات برمجية تحدّث الوكيل.</li>
+<li>وحدة تعليمات برمجية ترسم أثرًا لمسار الوكيل.</li>
+</ol>
+</blockquote>
+<p><strong>مؤشرات إعادة استخدام التعليمات البرمجية:</strong></p>
+<ul>
+<li>إذا رأيت أن تعليماتك البرمجية تؤدي العمل نفسه (أو عملًا مشابهًا جدًا) في أكثر من مكان، فابحث عن طرق لجمعها في وظيفة يمكن استدعاؤها.</li>
+<li>تتحكم وظائف "Manager" في تدفق البرنامج وتتكون أساسًا من استدعاءات لوظائف "Worker" التي تتعامل مع التفاصيل منخفضة المستوى، مثل نقل البيانات بين البنى.</li>
+</ul>
+<p>ينشئ هذا المثال كرات ذات أنصاف أقطار وألوان بناءً على قيمة Z لنقاط المركز.</p>
+<p><img alt="إعادة استخدام التعليمات البرمجية" src="../images/ch12-26.jpg" /></p>
+<blockquote>
+<ol>
+<li>وظيفتان أصليتان "worker": واحدة تنشئ كرات بأنصاف أقطار وألوان عرض بناءً على قيمة Z لنقطة المركز.</li>
+<li>وظيفة أصلية "manager" تجمع وظيفتي worker. وسيؤدي استدعاؤها إلى استدعاء كلتا الوظيفتين داخلها.</li>
+</ol>
+</blockquote>
+<p><strong>أظهر فقط ما يجب إظهاره:</strong></p>
+<ul>
+<li>تكشف واجهة الوحدة العناصر التي توفرها الوحدة وتتطلبها.</li>
+<li>بمجرد تعريف الواجهات بين الوحدات، يمكن أن يتقدم التصميم التفصيلي لكل وحدة على حدة.</li>
+</ul>
+<p><strong>قابلية الفصل/قابلية الاستبدال Separability/Replaceability:</strong></p>
+<ul>
+<li>لا تعرف الوحدات بعضها بعضًا ولا تهتم ببعضها بعضًا.</li>
+</ul>
+<p><strong>الأشكال العامة للنمطية:</strong></p>
+<ul>
+<li>تجميع التعليمات البرمجية Code Grouping:</li>
+</ul>
+<p>```
+  # IMPORT LIBRARIES</p>
+<p>import random</p>
+<p>import math</p>
+<p>import clr</p>
+<p>clr.AddReference('ProtoGeometry')</p>
+<p>from Autodesk.DesignScript.Geometry import *</p>
+<p># DEFINE PARAMETER INPUTS</p>
+<p>surfIn = IN[0]</p>
+<p>maxSteps = IN[1]
+  ```</p>
+<ul>
+<li>الوظائف Functions:</li>
+</ul>
+<p>```
+  def get_step_size():</p>
+<pre><code>area = surfIn.Area
+
+stepSize = math.sqrt(area)/100
+
+return stepSize
+</code></pre>
+<p>stepSize = get_step_size()
+  ```</p>
+<ul>
+<li>الفئات Classes:</li>
+</ul>
+<p>```
+  class MyClass:</p>
+<pre><code>i = 12345
+
+def f(self):
+
+  return 'hello world'
+</code></pre>
+<p>numbers = MyClass.i</p>
+<p>greeting = MyClass.f
+  ```</p>
+<h3 id="flex-continuously_1">الاختبار المستمر (Flex Continuously)</h3>
+<p>عند تطوير البرامج النصية القائمة على النص في Dynamo، من الحكمة التأكد باستمرار من أن ما يُبنى فعليًا يطابق توقعاتك. وسيضمن هذا اكتشاف الأحداث غير المتوقعة، وأخطاء الصياغة، والاختلافات المنطقية، وأخطاء القيم، والمخرجات غير العادية، وما إلى ذلك، وحلّها مبكرًا بمجرد ظهورها، بدلًا من تجمعها في النهاية. ولأن البرامج النصية القائمة على النص تعيش داخل عقد على لوحة العمل، فهي مدرجة أصلًا في تدفق بيانات برنامجك المرئي. وهذا يجعل مراقبة برنامجك النصي باستمرار بسهولة تعيين البيانات للمخرج، وتشغيل البرنامج، ومراجعة ما يتدفق خارج البرنامج النصي باستخدام عقدة Watch. فيما يلي بعض الاقتراحات لمراجعة برامجك النصية باستمرار أثناء بنائها.</p>
+<p><strong>اختبر أثناء التقدم:</strong></p>
+<ul>
+<li>كلما أكملت مجموعة وظائف:</li>
+<li>تراجع وراجع تعليماتك البرمجية.</li>
+<li>كن ناقدًا. هل يستطيع زميل فهم ما تفعله؟ هل أحتاج إلى فعل هذا؟ هل يمكن تنفيذ هذه الوظيفة بكفاءة أكبر؟ هل أنشئ تكرارات أو تبعيات غير ضرورية؟</li>
+<li>اختبر مبكرًا للتأكد من أنها تعيد بيانات "منطقية".</li>
+<li>عيّن أحدث البيانات التي تعمل عليها في برنامجك النصي كمخرج حتى تُخرج العقدة دائمًا بيانات ذات صلة عند تحديث البرنامج النصي:</li>
+</ul>
+<p><img alt="الاختبار المستمر" src="../images/ch12-27.jpg" /></p>
+<blockquote>
+<ol>
+<li>تحقق من إعادة جميع حواف المجسّم كمنحنيات حتى يمكن بناء مربع إحاطة حولها.</li>
+<li>تحقق من تحويل مدخلات Count بنجاح إلى Ranges.</li>
+<li>تحقق من إزاحة أنظمة الإحداثيات وتدويرها بصورة مناسبة في هذه الحلقة.</li>
+</ol>
+</blockquote>
+<p><strong>توقّع "الحالات الحدّية Edge cases":</strong></p>
+<ul>
+<li>أثناء البرمجة النصية، تحقق بتوسيع معلمات الإدخال إلى قيمها الدنيا والقصوى في مجالها المحدد مما إذا كان البرنامج يعمل حتى في الظروف القصوى.</li>
+<li>حتى لو كان البرنامج يعمل عند حدوده القصوى، تحقق مما إذا كان يعيد قيم null/empty/zero غير مقصودة.</li>
+<li>أحيانًا لن تظهر الأخطاء والأعطال التي تكشف مشكلة أساسية في برنامجك النصي إلا أثناء هذه الحالات الحدّية.</li>
+<li>افهم سبب الخطأ ثم قرّر ما إذا كان يحتاج إلى إصلاح داخليًا أو ما إذا كان مجال المعلمة يحتاج إلى إعادة تعريف لتجنب المشكلة.</li>
+</ul>
+<blockquote>
+<p>💡 Tip: افترض دائمًا أن المستخدم سيستخدم كل تركيبة من كل قيمة إدخال كُشفت له. وسيساعد هذا على القضاء على المفاجآت غير المرغوبة.</p>
+</blockquote>
+<h3 id="debug-efficiently">صحّح الأخطاء بكفاءة (Debug Efficiently)</h3>
+<p>تصحيح الأخطاء Debugging هو عملية إزالة "الأخطاء bugs" من برنامجك النصي. ويمكن أن تكون الأخطاء أعطالًا، أو أوجه قصور، أو هفوات، أو أي نتائج غير مقصودة. وقد يكون حل خطأ بسيطًا كتصحيح اسم متغير مكتوب خطأً، وقد يكون مشكلات هيكلية أوسع. ومن الناحية المثالية، سيساعد اختبار برنامجك النصي أثناء بنائه على التقاط هذه المشكلات المحتملة مبكرًا، وإن لم يكن ضمانًا لخلوه من الأخطاء. فيما يلي مراجعة لعدة ممارسات فضلى موصوفة أعلاه ستساعدك على حل الأخطاء بصورة منهجية.</p>
+<p><strong>استخدم فقاعة Watch:</strong></p>
+<ul>
+<li>تحقق من البيانات المعادة عند نقاط مختلفة في التعليمات البرمجية، بتعيينها إلى متغير OUT، على غرار مفهوم اختبار البرنامج.</li>
+</ul>
+<p><strong>اكتب تعليقات ذات معنى:</strong></p>
+<ul>
+<li>سيكون تصحيح أخطاء وحدة تعليمات برمجية أسهل بكثير إذا ذُكرت نتيجتها المقصودة بوضوح.</li>
+</ul>
+<pre><code class="language-py"># Loop through X and Y
+
+for i in range(xCount):
+
+  for j in range(yCount):
+
+    # Rotate and translate the coordinate system
+
+    toCoord = fromCoord.Rotate(solid.ContextCoordinateSystem.Origin, Vector.ByCoordinates(0,0,1), (90*(i+j%seed)))
+
+    vec = Vector.ByCoordinates((xDist*i), (yDist*j), 0)
+
+    toCoord = toCoord.Translate(vec)
+
+    # Transform the solid from the source coord system to the target coord system and append to the list
+
+    solids.append(solid.Transform(fromCoord,toCoord))
+</code></pre>
+<blockquote>
+<p>عمومًا ستكون هذه كمية مفرطة من التعليقات والأسطر الفارغة، لكن عند تصحيح الأخطاء قد يكون من المفيد تقسيم الأمور إلى أجزاء قابلة للإدارة.</p>
+</blockquote>
+<p><strong>استفد من نمطية التعليمات البرمجية:</strong></p>
+<ul>
+<li>يمكن حصر مصدر مشكلة في وحدات محددة.</li>
+<li>بمجرد تحديد الوحدة المعيبة، يصبح إصلاح المشكلة سهلًا إلى حد ما.</li>
+<li>عندما يلزم تعديل برنامج، سيكون تغيير التعليمات البرمجية المطوّرة في وحدات أسهل بكثير:</li>
+<li>يمكنك إدخال وحدات جديدة أو مصححة الأخطاء في البرنامج الحالي بثقة أن بقية البرنامج لن تتغير.</li>
+</ul>
+<p><img alt="الاستفادة من نمطية التعليمات البرمجية" src="../images/ch12-28.jpg" /></p>
+<blockquote>
+<p>تصحيح أخطاء ملف المثال من <a href="part6-coding-best-practices-ch11-12.html">Python Node</a>.</p>
+<ol>
+<li>تعيد هندسة الإدخال مربع إحاطة أكبر من نفسها، كما نرى بتعيين xDist وyDist إلى OUT.</li>
+<li>تعيد منحنيات حواف هندسة الإدخال مربع إحاطة مناسبًا بمسافات صحيحة لـ xDist وyDist.</li>
+<li>وحدة "module" التعليمات البرمجية التي أدخلناها لحل مشكلة قيمتي xDist وyDist.</li>
+</ol>
+</blockquote>
+<h3 id="exercise-steepest-path">تمرين: المسار الأشد انحدارًا (Exercise: Steepest Path)</h3>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على قائمة كاملة بملفات الأمثلة في Appendix.</p>
+</blockquote>
+<p>مع وضع ممارساتنا الفضلى للبرمجة النصية القائمة على النص في الاعتبار، لنكتب برنامج محاكاة المطر النصي. ورغم أننا استطعنا تطبيق الممارسات الفضلى على برنامج مرئي غير منظّم في Graph Strategies، فإن فعل ذلك مع البرمجة النصية القائمة على النص أصعب بكثير. فالعلاقات المنطقية الموضوعة في البرمجة النصية القائمة على النص أقل وضوحًا وقد يستحيل تقريبًا فكّها في تعليمات برمجية عشوائية. ومع قوة البرمجة النصية القائمة على النص تأتي مسؤولية تنظيم كبيرة. وسنمر بكل خطوة ونطبّق الممارسات الفضلى أثناء التقدم.</p>
+<p>برنامجنا النصي مطبّقًا على سطح شوّهه جاذب.</p>
+<p><img alt="تمرين المسار الأشد انحدارًا 1" src="../images/ch12-29.jpg" /></p>
+<p>أول شيء علينا فعله هو استيراد مكتبات Dynamo اللازمة. وسيمنح فعل ذلك أولًا وصولًا عامًا إلى وظائف Dynamo في Python.</p>
+<p>يجب استيراد جميع المكتبات التي ننوي استخدامها هنا.</p>
+<p><img alt="استيراد المكتبات" src="../images/ch12-30.jpg" /></p>
+<p>بعد ذلك علينا تعريف مدخلات البرنامج النصي ومخرجه، التي ستظهر كمنافذ إدخال على العقدة. وهذه المدخلات الخارجية هي أساس برنامجنا النصي ومفتاح إنشاء بيئة بارامترية.</p>
+<p>علينا تعريف مدخلات تقابل متغيرات في برنامج Python النصي وتحديد المخرج المطلوب:</p>
+<p><img alt="المدخلات والمخرج" src="../images/ch12-31.jpg" /></p>
+<blockquote>
+<ol>
+<li>السطح الذي نريد النزول عليه.</li>
+<li>عدد الوكلاء Agents الذين نريد تشغيلهم.</li>
+<li>الحد الأقصى لعدد الخطوات المسموح للوكلاء بأخذها.</li>
+<li>خيار أخذ أقصر مسار أسفل السطح أو عبوره.</li>
+<li>عقدة Python ذات معرّفات إدخال تقابل المدخلات في البرنامج النصي (IN[0], IN[1]).</li>
+<li>منحنيات المخرج التي يمكن إظهارها بلون مختلف.</li>
+</ol>
+</blockquote>
+<p>الآن لنستخدم عملية النمطية ونبنِ جسم برنامجنا النصي. إن محاكاة أقصر مسار أسفل سطح لنقاط بدء متعددة مهمة كبيرة تتطلب عدة وظائف. وبدلًا من استدعاء وظائف مختلفة في أنحاء البرنامج النصي، يمكننا جعل تعليماتنا البرمجية نمطية بجمعها في فئة واحدة، وكيلنا. ويمكن استدعاء الوظائف المختلفة لهذه الفئة أو "الوحدة" بمتغيرات مختلفة أو حتى إعادة استخدامها في برنامج نصي آخر.</p>
+<p>سنحتاج إلى تعريف فئة، أو مخطط، لوكيل ينوي النزول على سطح، باختيار السفر في أشد اتجاه ممكن انحدارًا كلما خطا:</p>
+<p><img alt="فئة الوكيل" src="../images/ch12-32.jpg" /></p>
+<blockquote>
+<ol>
+<li>الاسم.</li>
+<li>السمات العامة Global attributes التي يشترك فيها جميع الوكلاء.</li>
+<li>سمات المثيل Instance attributes الفريدة لكل وكيل.</li>
+<li>وظيفة للخطو.</li>
+<li>وظيفة لتسجيل موضع كل خطوة في قائمة الأثر.</li>
+</ol>
+</blockquote>
+<p>لنبدأ الوكلاء بتعريف موقع بدئهم. وهذه فرصة جيدة لاختبار برنامجنا النصي والتأكد من أن فئة الوكيل تعمل.</p>
+<p>سنحتاج إلى إنشاء مثيلات لجميع الوكلاء الذين نريد رؤيتهم يمشون على السطح وتعريف سماتهم الأولية:</p>
+<p><img alt="بدء الوكلاء" src="../images/ch12-33.jpg" /></p>
+<blockquote>
+<ol>
+<li>قائمة أثر فارغة جديدة.</li>
+<li>أين سيبدؤون رحلتهم على السطح.</li>
+<li>عيّنّا قائمة الوكلاء كمخرج للتحقق مما يعيده البرنامج النصي هنا. ويُعاد العدد الصحيح من الوكلاء، لكننا سنحتاج إلى اختبار البرنامج النصي مرة أخرى لاحقًا للتحقق من الهندسة التي يعيدها.</li>
+</ol>
+</blockquote>
+<p>حدّث كل وكيل عند كل خطوة. ثم علينا الدخول في حلقة متداخلة حيث، لكل وكيل ولكل خطوة، نحدّث موضعه ونسجّله في قائمة أثره. وعند كل خطوة سنتأكد أيضًا من أن الوكيل لم يصل إلى نقطة على السطح لا يستطيع عندها أخذ خطوة أخرى تتيح له النزول. وإذا تحقق ذلك الشرط، فسننهي رحلة ذلك الوكيل.</p>
+<p><img alt="تحديث الوكلاء" src="../images/ch12-34.jpg" /></p>
+<p>الآن بعد تحديث وكلائنا بالكامل، لنعد هندسة تمثلهم. فبعد أن يصل جميع الوكلاء إما إلى حد النزول أو إلى الحد الأقصى لعدد خطواتهم، سنبني منحنى متعددًا polycurve من النقاط في قائمة أثرهم ونُخرج آثار المنحنيات المتعددة.</p>
+<p><img alt="رسم الآثار" src="../images/ch12-35.jpg" /></p>
+<p>برنامجنا النصي للعثور على أشد المسارات انحدارًا.</p>
+<p><img alt="برنامج أشد المسارات انحدارًا النصي" src="../images/ch12-36.jpg" /></p>
+<blockquote>
+<ol>
+<li>إعداد مسبق يحاكي المطر على السطح الأساسي.</li>
+<li>بدلًا من العثور على أشد مسار انحدارًا، يمكن تبديل الوكلاء لعبور السطح الأساسي.</li>
+</ol>
+</blockquote>
+<p>برنامج Python النصي الكامل.</p>
+<pre><code>### STEEPEST PATH ALGORITHM
+
+
+# IMPORT LIBRARIES
+
+import sys
+
+sys.path.append('C:\Program Files (x86)\IronPython 2.7\Lib')
+
+import random
+
+import math
+
+import clr
+
+clr.AddReference('ProtoGeometry')
+
+from Autodesk.DesignScript.Geometry import *
+
+
+# DEFINE PARAMETER INPUTS
+
+surfIn = IN[0]
+
+numAgents = IN[1]
+
+maxSteps = IN[2]
+
+decendBoo = IN[3]
+
+
+# DEFINE AGENT CLASS
+
+class Agent(object):
+
+    def get_step_size():
+
+        area = surfIn.Area
+
+        stepSize = math.sqrt(area)/100
+
+        return stepSize
+
+    zVec = Vector.ZAxis()
+
+    stepSize = get_step_size()
+
+    dupTol = 0.001
+
+
+    def __init__(self,u,v):
+
+        self.endBoo = False
+
+        self.U = u
+
+        self.V = v
+
+        self.Z = None
+
+        self.trailPts = []
+
+        self.update_trail()
+
+    def update(self):
+
+        if not self.endBoo:
+
+            positionPt01 = self.trailPts[-1]
+
+            normalVec = surfIn.NormalAtParameter(self.U,self.V)
+
+            gradientVec = Vector.Cross(self.zVec, normalVec)
+
+            if decendBoo:
+
+                gradientVec = gradientVec.Rotate(normalVec,-90)
+
+            gradientVec = gradientVec.Normalized()
+
+            gradientVec = gradientVec.Scale(self.stepSize)
+
+            positionPt02 = positionPt01.Add(gradientVec)
+
+            newPt = surfIn.ClosestPointTo(positionPt02)
+
+            newUV = surfIn.UVParameterAtPoint(newPt)
+
+            newU, newV = newUV.U, newUV.V
+
+            newZ = newPt.Z
+
+            if decendBoo and (self.Z &lt;= newZ):
+
+                self.endBoo = True
+
+            else:
+
+                if ((abs(self.U-newU) &lt;= self.dupTol) and (abs(self.V-newV) &lt;= self.dupTol)):
+
+                    self.endBoo = True
+
+                else:
+
+                    self.U, self.V = newU, newV
+
+                    self.update_trail()
+
+    def update_trail(self):
+
+        trailPt = surfIn.PointAtParameter(self.U,self.V)
+
+        self.trailPts.append(trailPt)
+
+        self.Z = trailPt.Z
+
+
+# INITIALIZE AGENTS
+
+agents = []
+
+for i in range(numAgents):
+
+    u = float(random.randrange(1000))/1000
+
+    v = float(random.randrange(1000))/1000
+
+    agent = Agent(u,v)
+
+    agents.append(agent)
+
+
+# UPDATE AGENTS
+
+for i in range(maxSteps):
+
+    for eachAgent in agents:
+
+        eachAgent.update()
+
+
+# DRAW TRAILS
+
+trails = []
+
+for eachAgent in agents:
+
+    trailPts = eachAgent.trailPts
+
+    if (len(trailPts) &gt; 1):
+
+        trail = PolyCurve.ByPoints(trailPts)
+
+        trails.append(trail)
+
+
+# OUTPUT TRAILS
+
+OUT = trails
+</code></pre>
+<h2 id="123-scripting-reference">12.3 مرجع البرمجة النصية (Scripting Reference)</h2>
+<blockquote>
+<p>المصدر: https://primer2.dynamobim.org/9_best_practices/3-scripting-reference.md</p>
+</blockquote>
+<p>تأخذ صفحة المرجع هذه الممارسات الفضلى الموصوفة في Scripting Strategies إلى مزيد من التفصيل حول مكتبات التعليمات البرمجية والتسمية والتنسيق. وسنستخدم Python لشرح المفاهيم أدناه، لكن المبادئ نفسها ستنطبق في Python وC# (Zerotouch) بصياغة مختلفة.</p>
+<h3 id="which-libraries-to-use">أي المكتبات تستخدم (Which Libraries to Use)</h3>
+<p>توجد المكتبات القياسية خارج Dynamo وفي لغتي برمجة Python وC# (Zerotouch). ولدى Dynamo أيضًا مجموعة مكتباته الخاصة التي تقابل مباشرة تسلسله الهرمي للعقد، مما يمكّن المستخدم من بناء كل ما يمكن بناؤه بالعقد والأسلاك في التعليمات البرمجية. فيما يلي إرشادات حول ما تتيح لك كل مكتبة Dynamo الوصول إليه ومتى تستخدم مكتبة قياسية.</p>
+<p><img alt="البرمجة النصية" src="../images/ch12-37.jpg" /></p>
+<p><strong>المكتبات القياسية ومكتبات Dynamo</strong></p>
+<ul>
+<li>يمكن استخدام المكتبات القياسية لـ Python وC# لبناء بنى بيانات وتدفق متقدمة في بيئة Dynamo.</li>
+<li>تقابل مكتبات Dynamo مباشرة التسلسل الهرمي للعقد لبناء الهندسة وكائنات Dynamo الأخرى.</li>
+</ul>
+<p><strong>مكتبات Dynamo</strong></p>
+<ol>
+<li>ProtoGeometry*</li>
+<li>الوظائف Functionality: Arc, Bounding Box, Circle, Cone, Coordinate System, Cuboid, Curve, Cylinder, Edge, Ellipse, Ellipse Arc, Face, Geometry, Helix, Index Group, Line, Mesh, Nurbs Curve, Nurbs Surface, Plane, Point, Polygon, Rectangle, Solid, Sphere, Surface, Topology, TSpline, UV, Vector, Vertex.</li>
+<li>كيفية الاستيراد: <code>import Autodesk.DesignScript.Geometry</code></li>
+<li>DSCoreNodes</li>
+<li>الوظائف Functionality: Color, Color Range 2D, Date Time, Time Span, IO, Formula, Logic, List, Math, Quadtree, String, Thread.</li>
+<li>كيفية الاستيراد: <code>import DSCore</code></li>
+<li>Tessellation</li>
+<li>الوظائف Functionality: Convex Hull, Delaunay, Voronoi.</li>
+<li>كيفية الاستيراد: <code>import Tessellation</code></li>
+<li>DSOffice</li>
+<li>الوظائف Functionality: Excel.</li>
+<li>كيفية الاستيراد: <code>import DSOffice</code></li>
+</ol>
+<blockquote>
+<p>⚠️ *ملاحظة: عند استخدام <strong>ProtoGeometry</strong> عبر Python أو C#، فإنك تنشئ كائنات غير مُدارة، تحتاج ذاكرتها إلى إدارة يدوية — لمزيد من المعلومات راجع القسم أدناه: <strong>Unmanaged Objects</strong>.</p>
+</blockquote>
+<h3 id="label-carefully">سمِّ بعناية (Label Carefully)</h3>
+<p>أثناء البرمجة النصية، نستخدم المعرّفات باستمرار لتمثيل أشياء مثل المتغيرات والأنواع والوظائف والكيانات الأخرى. وعبر نظام التدوين الرمزي هذا، يمكننا بسهولة الإشارة إلى المعلومات بالتسميات عند بناء الخوارزميات، التي تتكون عادة من تسلسل حروف. وتلعب تسمية الأشياء جيدًا دورًا مهمًا في كتابة تعليمات برمجية يستطيع الآخرون وذاتك المستقبلية قراءتها وفهمها بسهولة! فيما يلي بعض الاقتراحات التي ينبغي وضعها في الاعتبار عند تسمية الأشياء في برنامجك النصي:</p>
+<p><strong>لا بأس باستخدام الاختصارات، لكن اشرح الاختصار بتعليق:</strong></p>
+<pre><code>### BAD
+
+csfX = 1.6
+
+csfY= 1.3
+
+csfZ = 1.0
+</code></pre>
+<pre><code>### GOOD
+
+# column scale factor (csf)
+
+csfX = 1.6
+
+csfY= 1.3
+
+csfZ = 1.0
+</code></pre>
+<p><strong>تجنب التسمية غير الضرورية:</strong></p>
+<pre><code>### BAD
+
+import car
+
+seat = car.CarSeat()
+
+tire = car.CarTire()
+</code></pre>
+<pre><code>### GOOD
+
+import car
+
+seat = car.Seat()
+
+tire = car.Tire()
+</code></pre>
+<p><strong>استخدم منطقًا إيجابيًا بدلًا من منطق سلبي لأسماء متغيراتك:</strong></p>
+<pre><code>### BAD
+
+if 'mystring' not in text:
+
+    print 'not found'
+
+else:
+
+    print 'found'
+
+    print 'processing'
+</code></pre>
+<pre><code>### GOOD
+
+if 'mystring' in text:
+
+    print 'found'
+
+    print 'processing'
+
+else:
+
+    print 'not found'
+</code></pre>
+<p><strong>فضّل "التدوين العكسي Reverse notation":</strong></p>
+<pre><code>### BAD
+
+agents = …
+
+active_agents = …
+
+dead_agents ...
+</code></pre>
+<pre><code>### GOOD
+
+agents = …
+
+agents_active = …
+
+agents_dead = ...
+</code></pre>
+<blockquote>
+<p>هيكليًا هذا أكثر منطقية.</p>
+</blockquote>
+<p><strong>ينبغي استخدام الأسماء المستعارة Aliases لتقصير السلاسل الطويلة جدًا والمتكررة كثيرًا:</strong></p>
+<pre><code>### BAD
+
+from RevitServices.Persistence import DocumentManager
+
+
+DocumentManager = DM
+
+
+doc = DM.Instance.CurrentDBDocument
+
+uiapp = DM.Instance.CurrentUIApplication
+</code></pre>
+<pre><code>### GOOD
+
+from RevitServices.Persistence import DocumentManager as DM
+
+
+doc = DM.Instance.CurrentDBDocument
+
+uiapp = DM.Instance.CurrentUIApplication
+</code></pre>
+<blockquote>
+<p>يمكن أن يؤدي إعطاء الأسماء المستعارة بسرعة إلى برامج مربكة جدًا وغير قياسية.</p>
+</blockquote>
+<p><strong>استخدم الكلمات الضرورية فقط:</strong></p>
+<pre><code>### BAD
+
+rotateToCoord = rotateFromCoord.Rotate(solid.ContextCoordinateSystem.Origin,Vector.ByCoordinates(0,0,1),5)
+</code></pre>
+<pre><code>### GOOD
+
+toCoord = fromCoord.Rotate(solid.ContextCoordinateSystem.Origin,Vector.ByCoordinates(0,0,1),5)
+</code></pre>
+<blockquote>
+<p>"يجب جعل كل شيء بسيطًا قدر الإمكان، لكن ليس أبسط من ذلك." – Albert Einstein</p>
+</blockquote>
+<h3 id="style-consistently">نسّق باتساق (Style Consistently)</h3>
+<p>عمومًا، توجد أكثر من طريقة لبرمجة أي شيء تقريبًا، لذا فإن "أسلوبك الشخصي" في البرمجة النصية هو نتيجة القرارات الصغيرة التي لا تُحصى التي تتخذها (أو لا تتخذها) في الطريق. ومع ذلك، فإن سهولة قراءة تعليماتك البرمجية وقابليتها للصيانة نتيجة مباشرة لاتساقها الداخلي وكذلك الالتزام باتفاقيات التنسيق العامة. وكقاعدة، يجب أن تؤدي التعليمات البرمجية التي تبدو متماثلة في مكانين العمل نفسه أيضًا. فيما يلي بعض الاقتراحات لكتابة تعليمات برمجية واضحة ومتسقة.</p>
+<p><strong>اتفاقيات التسمية:</strong> (اختر واحدة من الاتفاقيات أدناه لكل نوع كيان في تعليماتك البرمجية والتزم بها!)</p>
+<ul>
+<li>المتغيرات، الوظائف، الطرق، الحزم، الوحدات Variables, functions, methods, packages, modules:\
+  <code>lower_case_with_underscores</code></li>
+<li>الفئات والاستثناءات Classes and Exceptions:\
+  <code>CapWords</code></li>
+<li>الطرق المحمية والوظائف الداخلية Protected methods and internal functions:\
+  <code>_single_leading_underscore(self, ...)</code></li>
+<li>الطرق الخاصة Private methods:\
+  <code>__double_leading_underscore(self, ...)</code></li>
+<li>الثوابت Constants:\
+  <code>ALL_CAPS_WITH_UNDERSCORES</code></li>
+</ul>
+<blockquote>
+<p>Tip: تجنب المتغيرات ذات الحرف الواحد (خاصة l, O, I)، إلا في كتل صغيرة جدًا، عندما يكون المعنى واضحًا بصورة جلية من السياق الفوري.</p>
+</blockquote>
+<p><strong>استخدام الأسطر الفارغة:</strong></p>
+<ul>
+<li>ضع سطرين فارغين حول تعريفات الوظائف والفئات في المستوى الأعلى.</li>
+<li>توجد سطر فارغ واحد حول تعريفات الطرق داخل فئة.</li>
+<li>يمكن استخدام أسطر فارغة إضافية (باقتصاد) لفصل مجموعات الوظائف ذات الصلة.</li>
+</ul>
+<p><strong>تجنب المسافات البيضاء الإضافية:</strong></p>
+<ul>
+<li>داخل الأقواس أو الأقواس المعقوفة أو الأقواس المتعرجة مباشرة:</li>
+</ul>
+<p>```
+  ### BAD</p>
+<p>function( apples[ 1 ], { oranges: 2 } )
+  ```</p>
+<p>```
+  ### GOOD:</p>
+<p>function(apples[1], {oranges: 2})
+  ```</p>
+<ul>
+<li>قبل الفاصلة أو الفاصلة المنقوطة أو النقطتين مباشرة:</li>
+</ul>
+<p>```
+  ### BAD</p>
+<p>if x == 2 : print x , y ; x , y = y , x
+  ```</p>
+<p>```
+  ### GOOD</p>
+<pre><code>if x == 2: print x, y; x, y = y, x
+</code></pre>
+<p>```</p>
+<ul>
+<li>قبل القوس المفتوح الذي يبدأ قائمة وسائط استدعاء وظيفة مباشرة:</li>
+</ul>
+<p>```
+  ### BAD</p>
+<p>function (1)
+  ```</p>
+<p>```
+  ### GOOD</p>
+<p>function(1)
+  ```</p>
+<ul>
+<li>قبل القوس المفتوح الذي يبدأ الفهرسة أو التقطيع مباشرة:</li>
+</ul>
+<p>```
+  ### BAD</p>
+<p>dict ['key'] = list [index]
+  ```</p>
+<p>```
+  ### GOOD</p>
+<p>dict['key'] = list[index]
+  ```</p>
+<ul>
+<li>ضع دائمًا مسافة واحدة على جانبي عوامل التشغيل الثنائية هذه:</li>
+</ul>
+<p>```
+  assignment ( = )</p>
+<p>augmented assignment ( += , -= etc.)</p>
+<p>comparisons ( == , &lt; , &gt; , != , &lt;&gt; , &lt;= , &gt;= , in , not in , is , is not )</p>
+<p>Booleans ( and , or , not )
+  ```</p>
+<p><strong>انتبه إلى طول السطر:</strong></p>
+<ul>
+<li>لا تقلق بشأن هذا \~ 79 حرفًا.</li>
+<li>يتيح تقييد عرض نافذة المحرر المطلوب فتح عدة ملفات جنبًا إلى جنب، ويعمل جيدًا عند استخدام أدوات مراجعة التعليمات البرمجية التي تقدّم النسختين في عمودين متجاورين.</li>
+<li>يمكن تقسيم الأسطر الطويلة إلى عدة أسطر بلفّ التعبيرات بين قوسين:</li>
+</ul>
+<p><strong>تجنب التعليقات الواضحة وغير الضرورية:</strong></p>
+<ul>
+<li>أحيانًا تجعل تعليقات أقل التعليمات البرمجية أكثر قابلية للقراءة. خاصة إذا أجبرتك على استخدام أسماء رموز ذات معنى بدلًا من ذلك.</li>
+<li>يقلّل تبنّي عادات برمجة جيدة الاعتماد على التعليقات:</li>
+</ul>
+<p>```
+  ### BAD</p>
+<pre><code># get the country code
+
+country_code = get_country_code(address)
+
+
+# if country code is US
+
+if (country_code == 'US'):
+
+  # display the form input for state
+
+  print form_input_state()
+</code></pre>
+<p>```</p>
+<p>```
+  ### GOOD</p>
+<pre><code># display state selection for US users
+
+country_code = get_country_code(address)
+
+
+if (country_code == 'US'):
+
+  print form_input_state()
+</code></pre>
+<p>```</p>
+<blockquote>
+<p>Tip: التعليقات تخبر لماذا، والتعليمات البرمجية تخبر كيف.</p>
+</blockquote>
+<p><strong>انظر إلى تعليمات برمجية مفتوحة المصدر:</strong></p>
+<ul>
+<li>تُبنى مشاريع Open Source بجهود تعاونية. وتحتاج هذه المشاريع إلى الحفاظ على مستوى عالٍ من سهولة قراءة التعليمات البرمجية حتى يعمل الفريق معًا بفعالية. لذا، من الجيد النظر إلى التعليمات البرمجية المصدرية لهذه المشاريع لترى ما يفعله هؤلاء المطورون.</li>
+<li>حسّن اتفاقياتك:</li>
+<li>تساءل عما إذا كانت كل اتفاقية تعمل للاحتياجات الحالية.</li>
+<li>هل تتأثر الوظائف/الكفاءة؟</li>
+</ul>
+<h3 id="c-zerotouch-c-zerotouch-standards">معايير C# (Zerotouch) (C# (Zerotouch) Standards)</h3>
+<p><strong>لإرشادات حول كتابة C# لـ Zerotouch والمساهمة في Dynamo، راجع صفحات wiki هذه:</strong></p>
+<ul>
+<li>يغطي wiki هذا بعض معايير البرمجة العامة لتوثيق تعليماتك البرمجية واختبارها: <a href="https://github.com/DynamoDS/Dynamo/wiki/Coding-Standards">https://github.com/DynamoDS/Dynamo/wiki/Coding-Standards</a></li>
+<li>يغطي wiki هذا تحديدًا معايير التسمية للمكتبات والفئات وأسماء العقد وأسماء المنافذ والاختصارات: <a href="https://github.com/DynamoDS/Dynamo/wiki/Naming-Standards">https://github.com/DynamoDS/Dynamo/wiki/Naming-Standards</a></li>
+</ul>
+<p><strong>الكائنات غير المُدارة Unmanaged Objects:</strong></p>
+<p>عند استخدام مكتبة هندسة Dynamo <em>(ProtoGeometry)</em> من Python أو C#، لن تكون كائنات الهندسة التي تنشئها مُدارة بواسطة الآلة الافتراضية، وستحتاج ذاكرة كثير من هذه الكائنات إلى تنظيف يدوي. ولتنظيف الكائنات الأصلية أو غير المُدارة، يمكنك استخدام طريقة <strong>Dispose</strong> أو كلمة <strong>using</strong> المفتاحية. راجع إدخال wiki هذا لنظرة عامة: <a href="https://github.com/DynamoDS/Dynamo/wiki/Zero-Touch-Plugin-Development#dispose--using-statement">https://github.com/DynamoDS/Dynamo/wiki/Zero-Touch-Plugin-Development#dispose--using-statement</a>.</p>
+<p>تحتاج فقط إلى التخلص من الموارد غير المُدارة التي لا تعيدها إلى الرسم البياني أو لا تخزّن مرجعًا لها. ولأغراض بقية هذا القسم، سنسمي هذه الكائنات <em>هندسة وسيطة intermediate geometry</em>. ويمكنك رؤية مثال على هذا النوع من الكائنات في مثال التعليمات البرمجية أدناه. تعيد وظيفة C# zero touch هذه <strong>singleCube</strong> مكعبًا، لكنها أثناء تنفيذها تنشئ 10000 مكعب إضافي. ويمكننا تصوّر أن هذه الهندسة الأخرى استُخدمت كهندسة بناء وسيطة ما.</p>
+<p><strong>من المرجح أن تتسبب وظيفة zero touch هذه في تعطل Dynamo.</strong> لأننا أنشأنا 10000 مجسّم، لكننا خزّنّا واحدًا منها فقط، وأعدنا ذلك الواحد فقط. وبدلًا من ذلك، ينبغي التخلص من جميع مكعباتنا الوسيطة، باستثناء الذي نعيده. ولا نريد التخلص من الذي نعيده، لأنه سيمر إلى الرسم البياني ويستخدمه عقد أخرى.</p>
+<pre><code>public Cuboid singleCube(){
+
+  var output = Cuboid.ByLengths(1,1,1);
+
+  for(int i = 0; i&lt;10000;i++){
+
+    output = Cuboid.ByLengths(1,1,1);
+
+  }
+
+  return output;
+
+}
+</code></pre>
+<p>ستبدو التعليمات البرمجية المصححة شيئًا كهذا:</p>
+<pre><code> public Cuboid singleCube(){
+
+   var output = Cuboid.ByLengths(1,1,1);
+
+   var toDispose = new List&lt;Geometry&gt;();
+
+   for(int i = 0; i&lt;10000;i++){
+
+     toDispose.Add(Cuboid.ByLengths(1,1,1));
+
+   }
+
+   foreach(IDisposable item in toDispose ){
+
+     item.Dispose();
+
+   }
+
+   return output;
+
+ }
+</code></pre>
+<p>عمومًا تحتاج فقط إلى التخلص من هندسة مثل <code>Surfaces</code> و<code>Curves</code> و<code>Solids</code>. غير أنه من باب الأمان، يمكنك التخلص من جميع أنواع الهندسة (<code>Vectors</code>، <code>Points</code>، <code>CoordinateSystems</code>).</p>
+<h2 id="124-managing-your-program">12.4 إدارة برنامجك (Managing Your Program)</h2>
+<blockquote>
+<p>المصدر: https://primer2.dynamobim.org/9_best_practices/4-managing-your-program.md</p>
+</blockquote>
+<p>يمكن أن يكون العمل داخل عملية البرمجة المرئية نشاطًا إبداعيًا قويًا، لكن بسرعة كبيرة يمكن أن يحجب تعقيد مساحة العمل و/أو تخطيطها تدفق البرنامج Program Flow ومدخلات المستخدم المهمة. لنراجع بعض الممارسات الفضلى لإدارة برنامجنا.</p>
+<h3 id="alignment">المحاذاة Alignment</h3>
+<p>عندما نضيف أكثر من بضع عقد Nodes إلى مساحة العمل Workspace، قد نرغب في إعادة تنظيم تخطيط العقد من أجل الوضوح. فبتحديد أكثر من عقدة واحدة والنقر بزر الفأرة الأيمن على مساحة العمل، تتضمن النافذة المنبثقة قائمة <strong>Align Selection</strong> مع خيارات محاذاة وتوزيع في X وY.</p>
+<p><img alt="المحاذاة" src="../images/ch12-38.jpg" /></p>
+<blockquote>
+<ol>
+<li>حدّد أكثر من عقدة واحدة</li>
+<li>انقر بزر الفأرة الأيمن على مساحة العمل</li>
+<li>استخدم خيارات <strong>Align Selection</strong></li>
+</ol>
+</blockquote>
+<h3 id="notes">الملاحظات Notes</h3>
+<p>ببعض الخبرة، نستطيع "قراءة" برنامج مرئي بمراجعة أسماء العقد واتباع تدفق البرنامج. وللمستخدمين من جميع مستويات الخبرة، من الممارسات الجيدة أيضًا إضافة تسميات وأوصاف بلغة بسيطة. ولدى Dynamo عقدة <strong>Notes</strong> ذات حقل نص قابل للتحرير للقيام بذلك. ويمكننا إضافة Notes في مساحة العمل بطريقتين:</p>
+<p><img alt="إضافة Notes" src="../images/ch12-39.jpg" /></p>
+<blockquote>
+<ol>
+<li>اذهب إلى قائمة Edit &gt; Create Note</li>
+<li>استخدم اختصار لوحة المفاتيح Ctrl+W</li>
+</ol>
+</blockquote>
+<p>عند إضافة Note إلى مساحة العمل، سيظهر حقل نص يتيح لنا تحرير النص في Note. وبعد إنشائها، يمكننا تحرير Note بالنقر المزدوج أو النقر بزر الفأرة الأيمن على عقدة Note.</p>
+<p><img alt="تحرير Note" src="../images/ch12-40.jpg" /></p>
+<h3 id="grouping">التجميع Grouping</h3>
+<p>عندما يكبر برنامجنا المرئي، من المفيد تحديد الخطوات الكبيرة التي ستُنفَّذ. ويمكننا إبراز مجموعات كبيرة من العقد بـ <strong>Group</strong> لتسميتها بمستطيل ملون في الخلفية وعنوان. وتوجد ثلاث طرق لإنشاء Group عند تحديد أكثر من عقدة واحدة:</p>
+<p><img alt="إنشاء Group" src="../images/ch12-41.jpg" /></p>
+<blockquote>
+<ol>
+<li>اذهب إلى قائمة Edit &gt; Create Group</li>
+<li>استخدم اختصار لوحة المفاتيح Ctrl+G</li>
+<li>انقر بزر الفأرة الأيمن على مساحة العمل واختر "Create Group"</li>
+</ol>
+</blockquote>
+<p>عند إنشاء Group، يمكننا تحرير إعداداتها، مثل العنوان واللون.</p>
+<p><img alt="إعدادات Group" src="../images/ch12-42.jpg" /></p>
+<blockquote>
+<p>💡 Tip: إن استخدام Notes وGroups معًا طريقة فعالة للتعليق على ملفك وزيادة سهولة القراءة.</p>
+</blockquote>
+<p>فيما يلي مثال على برنامج أُضيفت إليه Notes وGroups:</p>
+<p><img alt="برنامج ذو Notes وGroups" src="../images/ch12-43.jpg" /></p>
+<blockquote>
+<ol>
+<li>Note: "Grid Parameters"</li>
+<li>Note: "Grid Points"</li>
+<li>Group: "Create a Grid of Points"</li>
+<li>Group: "Create an Attractor Point"</li>
+<li>Note: "Calibrate Distance Values"</li>
+<li>Note: "Variable Grid of Circles"</li>
+</ol>
+</blockquote>
+<h2 id="125-dynamo-efficiently-working-with-large-data-sets-in-dynamo">12.5 العمل بكفاءة مع مجموعات بيانات كبيرة في Dynamo (Efficiently Working With Large Data Sets In Dynamo)</h2>
+<blockquote>
+<p>المصدر: https://primer2.dynamobim.org/9_best_practices/5-efficiently-working-with-large-datasets.md</p>
+</blockquote>
+<p>يقدّم لك هذا الصفحة بعض المبادئ للعمل بكفاءة مع مجموعات بيانات كبيرة في Dynamo. ونأمل أن تتمكن من استخدام هذه الاقتراحات لتحديد الاختناقات bottlenecks في رسومك البيانية، حتى يُنفَّذ رسمك البياني في دقائق بدلًا من ساعات.</p>
+<p>المحتويات:</p>
+<ul>
+<li>توليد الهندسة مقابل التغطية بالفسيفساء tessellation</li>
+<li>استخدام الذاكرة Memory use</li>
+<li>Revit API</li>
+</ul>
+<h3 id="tessellation">توليد الهندسة مقابل التغطية بالفسيفساء tessellation</h3>
+<p>في Dynamo، إن إنشاء قطعة هندسة ورسمها حدثان مختلفان تمامًا. وعمومًا، يكون إنشاء الهندسة أسرع بكثير ويستخدم ذاكرة أقل من رسم الكائن. ويمكنك اعتبار الهندسة قائمة قياسات لصنع بدلة، بينما التغطية بالفسيفساء هي البدلة نفسها. ويمكنك معرفة الكثير عن البدلة من القياسات: كم طول الأكمام، وكم تكلف، وما إلى ذلك، لكنك تحتاج تقريبًا دائمًا إلى رؤية البدلة الجاهزة وتجربتها لمعرفة ما إذا كانت صحيحة. وبالمثل، مع الهندسة غير المغطاة بالفسيفساء، يمكنك معرفة مربع إحاطتها ومساحتها وحجمها؛ وتقاطعها مع هندسة أخرى؛ وتصديرها إلى SAT أو Revit. غير أنك تحتاج تقريبًا دائمًا إلى تغطية الهندسة بالفسيفساء لتشعر ما إذا كانت صحيحة أم لا.</p>
+<p>إذا كان في رسم Dynamo البياني الخاص بك كائنات كثيرة، وكان يبطأ أثناء التنفيذ، فيمكنك إزالة خطوات التغطية بالفسيفساء من رسمك البياني لتسريع الأمور.</p>
+<p>تُغطى عقد Geometry في Dynamo دائمًا بالفسيفساء. وهذا يترك لك خيارين للعمل مع هندسة غير مغطاة بالفسيفساء: عقد Python وعقد ZeroTouch. فما لم تُعد كائن هندسة من عقدة Python أو ZeroTouch الخاصة بك، فلن تُغطى الهندسة بالفسيفساء. فعلى سبيل المثال، إذا كان في رسمك البياني عقد نقاط كثيرة، متصلة بعقد خطوط كثيرة، متصلة بعقد loft كثيرة، متصلة بعقد thicken كثيرة، فستُغطى الهندسة بالفسيفساء عند كل خطوة. وبدلًا من ذلك، يمكنك جمع هذا المنطق في عقدة Python أو ZeroTouch، وإعادة الكائن الأخير فقط من العقدة.</p>
+<p>يمكن العثور على مزيد من المعلومات حول استخدام عقد ZeroTouch في قسم <a href="part8-developer-ai-appendix-ch14-15.html">Developing for Dynamo</a> من هذا Primer.</p>
+<h3 id="memory-use">استخدام الذاكرة Memory Use</h3>
+<p>إذا لم تعد تغطي الهندسة بالفسيفساء، فقد تواجه اختناق ذاكرة من تراكم هندسة إضافية. وتستخدم كائنات Geometry في Dynamo كمية متواضعة، لكنها ليست غير مهمة، من الذاكرة عند إنشائها. وإذا كنت تعمل مع مئات الآلاف أو الملايين من الكائنات، فقد يتراكم هذا ويتسبب في تعطل Dynamo أو Revit. وفي Dynamo الإصدار 2.5 وما بعده يُعالج هذا ضمنيًا بالتخلص من الكائنات غير المستخدمة، لكن إذا كنت تستخدم إصدارًا أقدم من 2.5، فإحدى طرق تجنب إنشاء هندسة كثيرة هي التخلص من الكائنات عندما تنتهي منها. فعلى سبيل المثال، افترض أنك كنت تنشئ مئات الآلاف من NurbsCurves، يتطلب كل منها عشرات النقاط. وإحدى طرق إنشائها هي قائمة ثنائية الأبعاد في Dynamo، وتغذيتها إلى عقدة <strong>NurbsCurve.ByPoints</strong>. غير أن هذا يتطلب إنشاء ملايين النقاط. والطريقة الأخرى هي استخدام عقدة Python أو ZeroTouch. وفي هذه العقدة، يمكنك إنشاء عشرات النقاط، وتغذيتها إلى <strong>NurbsCurve.ByPoints</strong>، ثم التخلص من عشرات النقاط باستدعاء طريقة <em>.Dispose()</em>. ويمكن العثور على مزيد من المعلومات حول استخدام عقد ZeroTouch في قسم <a href="part8-developer-ai-appendix-ch14-15.html">Developing for Dynamo</a> من هذا Primer. ويمكن أن يقلّل التخلص من كائنات هندستك بعد إنشائها كثيرًا كمية الذاكرة التي تستخدمها في بعض الحالات، ورغم أننا نعالج هذا لمستخدمي Dynamo 2.5 وما بعده، ما نزال نوصي بأن يتخلص المستخدم من الهندسة صراحة، إذا تطلبت حالة الاستخدام تقليل الذاكرة عند نقطة معينة. ولمزيد من القراءة حول ميزات الاستقرار الجديدة المقدمة في Dynamo 2.5، راجع <a href="https://forum.dynamobim.com/t/dynamo-geometry-stability-improvements-request-for-feedback/39297">Dynamo Geometry Stability Improvements</a>.</p>
+<h3 id="revit-api">Revit API</h3>
+<p>إذا كنت تتخلص بقوة من الكائنات في عقدة ZeroTouch أو Python، وما تزال تواجه مشكلات ذاكرة أو أداء، فقد يكون من الضروري تجاوز Dynamo بالكامل وإنشاء كائنات Revit مباشرة عبر API. فعلى سبيل المثال، يمكنك تحليل ملف Excel لمعلومات النقاط، واستخدام تلك المعلومات لإنشاء XYZ، وعناصر Revit أخرى عبر API الخاصة بها. وعند هذه النقطة، سيصبح Revit الاختناق النهائي، الذي لا يمكن تجنبه.</p></body></html>

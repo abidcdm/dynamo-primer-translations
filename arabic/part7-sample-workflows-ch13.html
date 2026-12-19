@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Primer — الترجمة العربية — part7-sample-workflows-ch13</title><style>
+body{font-family:'Noto Naskh Arabic',serif;font-size:18px;line-height:2.0;max-width:900px;margin:auto;padding:20px;color:#1a1a1a;direction:rtl;text-align:right}
+h1{color:#0b4f6c;border-bottom:2px solid #0b4f6c;line-height:1.6} h2,h3,h4{color:#0b4f6c;line-height:1.7}
+img{max-width:100%;height:auto;display:block;margin:10px auto}
+a{color:#0b6fa4;direction:ltr;unicode-bidi:embed;word-break:break-all}
+blockquote{border-right:4px solid #0b4f6c;margin-right:0;padding-right:14px;background:#f2f7f9}
+code{direction:ltr;unicode-bidi:embed;font-size:14px}
+pre{direction:ltr;text-align:left;background:#f6f6f6;padding:10px;overflow-x:auto;line-height:1.45}
+table{border-collapse:collapse;margin:10px 0} td,th{border:1px solid #ccc;padding:4px 8px}
+@page{size:A4;margin:15mm}
+@media print{body{font-size:13.5pt;max-width:none} img{max-height:240mm;object-fit:contain} h1{page-break-before:always} h1:first-of-type{page-break-before:auto}}
+a{text-decoration:none}a:hover{text-decoration:underline}</style></head><body><h1 id="13-sample-workflows">الفصل 13: نماذج سير العمل (Sample Workflows)</h1>
+<p><em>المصدر الأصلي: https://primer2.dynamobim.org/10_sample_workflow.md</em></p>
+<p>في هذا القسم سنستعرض سلسلة من مسارات العمل التي سترشدك في استخدام Dynamo.</p>
+<p>مسارات العمل النموذجية التالية متاحة:</p>
+<p><strong>مسارات عمل البدء (Getting Started Workflows)</strong></p>
+<ul>
+<li><a href="part7-sample-workflows-ch13.html">Parametric Vase</a></li>
+<li><a href="part7-sample-workflows-ch13.html">Attractor Points</a></li>
+</ul>
+<p>يمكنك أيضًا البحث عن المفاهيم (concepts) المقدَّمة في مسارات العمل بمساعدة <a href="part7-sample-workflows-ch13.html">concept index</a>.</p>
+<h2 id="getting-started-workflows">مسارات عمل البدء (Getting Started Workflows)</h2>
+<p><em>المصدر الأصلي: https://primer2.dynamobim.org/10_sample_workflow/10-1_getting-started-workflows.md</em></p>
+<p>يحتوي هذا القسم على مسارات عمل بسيطة لبدء استخدام Dynamo.</p>
+<p><img alt="مسارات عمل نموذجية لبدء استخدام Dynamo" src="../images/ch13-01.webp" /></p>
+<h3 id="1-parametric-vase">1. Parametric Vase</h3>
+<p><em>المصدر الأصلي: https://primer2.dynamobim.org/10_sample_workflow/10-1_getting-started-workflows/1-parametric-vase.md</em></p>
+<p>تمرين مقترح (suggested exercise)</p>
+<p>يُعد إنشاء مزهرية بارامترية أفضل طريقة لبدء تعلّم Dynamo.</p>
+<p>سيعلّمك مسار العمل هذا:</p>
+<ul>
+<li>كيفية استخدام number sliders للتحكم في المتغيرات في تصميمك.</li>
+<li>كيفية إنشاء العناصر الهندسية وتعديلها باستخدام nodes.</li>
+<li>كيفية رؤية نتائج التصميم في الوقت الفعلي (visualize).</li>
+</ul>
+<p><img alt="مسار العمل الكامل للمزهرية البارامترية" src="../images/ch13-02.webp" /></p>
+<h4 id="defining-our-objectives">تحديد أهدافنا (Defining Our Objectives)</h4>
+<p>قبل الغوص في Dynamo، دعنا نصمّم مزهرتنا من الناحية المفاهيمية.</p>
+<p>لنفترض أننا سنصمّم مزهرية من الطين تراعي طرق التصنيع التي يستخدمها الخزّافون. يستخدم الخزّافون عادةً عجلة الفخار لصنع مزهريات أسطوانية. ثم بالضغط على ارتفاعات مختلفة من المزهرية يمكنهم تغيير شكلها وإنشاء تصاميم متنوعة.</p>
+<p>سنستخدم منهجية مشابهة لتعريف مزهرتنا. سننشئ 4 دوائر على ارتفاعات وأنصاف أقطار مختلفة، ثم نعمل loft لهذه الدوائر لإنشاء سطح.</p>
+<p><img alt="عمل loft لأربع دوائر على ارتفاعات وأنصاف أقطار مختلفة لإنشاء سطح المزهرية" src="../images/ch13-03.png" /></p>
+<h4 id="getting-started">البدء (Getting Started)</h4>
+<blockquote>
+<p>نزّل ملف المثال بالنقر على الرابط أدناه.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في Appendix.</p>
+</blockquote>
+
+<p>نحتاج إلى nodes تمثّل تسلسل الإجراءات التي سينفّذها Dynamo. وبما أننا نعرف أننا نحاول إنشاء دائرة، فلنبدأ بالبحث عن node يقوم بذلك. استخدم <strong>Search field</strong> للعثور على node <strong>Circle.ByCenterPointRadius</strong> أو تصفّح <strong>Library</strong>، وأضفه إلى Workspace.</p>
+<p><img alt="البحث عن node Circle.ByCenterPointRadius في Library" src="../images/ch13-04.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Search &gt; "Circle..."</p>
+</li>
+<li>
+<p>Select &gt; "ByCenterPointRadius"</p>
+</li>
+<li>
+<p>سيظهر Node في workspace</p>
+</li>
+</ol>
+</blockquote>
+<p>دعنا ننظر إلى هذا node عن قرب. على اليسار توجد مدخلات node (<em>centerPoint</em> و <em>radius</em>) وعلى اليمين مخرج node (Circle). لاحظ أن المخرجات عليها خط أزرق فاتح. هذا يعني أن للمدخل قيمة افتراضية. مرّر المؤشر فوق اسم المدخل للحصول على مزيد من المعلومات عنه. يتطلب مدخل <em>radius</em> إدخالًا من نوع double وقيمته الافتراضية 1.</p>
+<p><img alt="مدخلات ومخرج node Circle.ByCenterPointRadius" src="../images/ch13-05.png" /></p>
+<p>سنترك القيمة الافتراضية لـ <em>centerPoint</em> كما هي، لكننا سنضيف <strong>Number Slider</strong> للتحكم في نصف القطر. وكما فعلنا مع node <strong>Circle.ByCenterPointRadius</strong>، استخدم المكتبة للعثور على <strong>Number Slider</strong> وإضافته إلى الرسم البياني الخاص بنا.</p>
+<p>يختلف هذا node قليلًا عن node السابق لدينا لأن فيه slider. يمكنك استخدام الواجهة لتغيير قيمة مخرج slider.</p>
+<p><img alt="تغيير قيمة مخرج Number Slider" src="../images/ch13-06.webp" /></p>
+<p>يمكن تكوين Slider من خلال زر القائمة المنسدلة على يسار node. دعنا نحدّد slider بقيمة قصوى قدرها 15.</p>
+<p><img alt="تعيين القيمة القصوى لـ Number Slider إلى 15" src="../images/ch13-07.png" /></p>
+<p>دعنا نضعه على يسار node <strong>Circle.ByCenterPointRadius</strong> الخاص بنا ونوصّل كلا nodeين باختيار مخرج <strong>Number Slider</strong> وربطه بمدخل Radius.</p>
+<p><img alt="توصيل Number Slider بمدخل Radius في Circle.ByCenterPointRadius" src="../images/ch13-08.png" /></p>
+<p>دعنا نعيد تسمية <strong>Number Slider</strong> أيضًا إلى "Top Radius" بالنقر المزدوج على اسم node.</p>
+<p><img alt="إعادة تسمية Number Slider إلى Top Radius" src="../images/ch13-09.png" /></p>
+<h4 id="next-steps">الخطوات التالية (Next steps)</h4>
+<p>دعنا نواصل إضافة مزيد من nodes والتوصيلات إلى منطقنا لتعريف مزهرتنا.</p>
+<h5 id="creating-circles-of-different-radii">إنشاء دوائر بأنصاف أقطار مختلفة (Creating Circles of Different Radii)</h5>
+<p>دعنا ننسخ هذه nodes أربع مرات حتى تعرّف هذه الدوائر سطحنا، ونغيّر أسماء <strong>Number Slider</strong> كما هو موضّح أدناه.</p>
+<p><img alt="nodes وNumber Sliders لأربع دوائر" src="../images/ch13-10.png" /></p>
+<blockquote>
+<ol>
+<li>تُنشأ الدوائر من نقطة مركز ونصف قطر</li>
+</ol>
+</blockquote>
+<h5 id="moving-circles-through-the-vase-height">نقل الدوائر عبر ارتفاع المزهرية (Moving Circles Through the Vase Height)</h5>
+<p>يفتقد بارامتر مهم من مزهرتنا: ارتفاعها. للتحكم في ارتفاع المزهرية ننشئ number slider آخر. ونضيف أيضًا node <strong>Code Block</strong>. يمكن أن تساعدنا code blocks في إضافة مقتطفات كود مخصّصة إلى مسار عملنا. سنستخدم code block لضرب height slider في عوامل مختلفة حتى نتمكن من وضع دوائرنا على طول ارتفاع المزهرية.</p>
+<p><img alt="Number Slider وCode Block للارتفاع" src="../images/ch13-11.png" /></p>
+<p>ثم نستخدم node <strong>Geometry.Translate</strong> لوضع الدوائر على الارتفاع المطلوب. وبما أننا نريد توزيع دوائرنا في أنحاء المزهرية، نستخدم code blocks لضرب بارامتر الارتفاع في عامل.</p>
+<p><img alt="وضع الدوائر على الارتفاع المطلوب بواسطة Geometry.Translate" src="../images/ch13-12.png" /></p>
+<blockquote>
+<p>2. تُنقل الدوائر (translate) في محور z بواسطة متغير.</p>
+</blockquote>
+<h5 id="creating-the-surface">إنشاء السطح (Creating the Surface)</h5>
+<p>لإنشاء سطح باستخدام node <strong>Surface.ByLoft</strong>، نحتاج إلى تجميع كل دوائرنا المنقولة في قائمة. نستخدم <strong>List.Create</strong> لتجميع كل دوائرنا في قائمة واحدة، ثم في النهاية نخرج هذه القائمة إلى node <strong>Surface.ByLoft</strong> لرؤية النتائج.</p>
+<p>دعنا نوقف أيضًا المعاينة في nodes الأخرى حتى لا تظهر إلا شاشة عرض <strong>Surface.ByLoft</strong>.</p>
+<p><img alt="إنشاء سطح المزهرية بواسطة List.Create وSurface.ByLoft" src="../images/ch13-13.png" /></p>
+<blockquote>
+<p>3. تُعمل loft للدوائر المنقولة لإنشاء سطح.</p>
+</blockquote>
+<h4 id="results">النتائج (Results)</h4>
+<p>مسار عملنا جاهز! يمكننا الآن استخدام <strong>Number Sliders</strong> المعرّفة في السكربت الخاص بنا لإنشاء تصاميم مزهريات مختلفة.</p>
+<p><img alt="إنشاء تصاميم مزهريات مختلفة بواسطة Number Sliders" src="../images/ch13-02.webp" /></p>
+<p><img alt="النتائج النهائية للمزهرية البارامترية" src="../images/ch13-14.png" /></p>
+<h3 id="2-attractor-points">2. Attractor Points</h3>
+<p><em>المصدر الأصلي: https://primer2.dynamobim.org/10_sample_workflow/10-1_getting-started-workflows/2-attractor-points.md</em></p>
+<p>تُعد نقاط الجذب ممتازة للتجريب مع الأنماط الهندسية. ويمكن استخدامها لإحداث تغييرات تدريجية في الأشياء بناءً على مسافتها.</p>
+<p>سيعلّمك مسار العمل هذا:</p>
+<ul>
+<li>كيفية إنشاء القوائم وإدارتها وتحريرها.</li>
+<li>كيفية تحريك النقاط في المعاينة ثلاثية الأبعاد باستخدام المعالجة المباشرة.</li>
+<li>كيفية تغيير وضع التنفيذ.</li>
+</ul>
+<p><img alt="مسار العمل الكامل لـ Attractor Points" src="../images/ch13-15.webp" /></p>
+<h4 id="defining-our-objectives_1">تحديد أهدافنا (Defining our Objectives)</h4>
+<p>في هذا التمرين نريد إنشاء دائرة (<em>Objective</em>) حيث يُعرَّف مدخل نصف القطر بواسطة المسافة من نقطة قريبة (<em>Relationship</em>).</p>
+<p><img alt="رسم يدوي للدائرة" src="../images/ch13-16.png" /></p>
+<blockquote>
+<p>تُسمى النقطة التي تعرّف العلاقة القائمة على المسافة (distance-based relationship) عادةً "Attractor". هنا ستُستخدم المسافة من Attractor Point الخاصة بنا لإخبارنا بمدى كبر دائرتنا.</p>
+</blockquote>
+<h4 id="next-steps_1">الخطوات التالية (Next steps)</h4>
+<blockquote>
+<p>نزّل ملف المثال بالنقر على الرابط أدناه.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في Appendix.</p>
+</blockquote>
+
+<p>الآن بعد أن رسمنا أهدافنا وعلاقاتنا، يمكننا بدء إنشاء الرسم البياني الخاص بنا. نحتاج إلى Nodes تمثّل تسلسل الإجراءات التي سينفّذها Dynamo. دعنا نبدأ بإضافة nodes التالية: <strong>Number</strong>، <strong>Number Slider</strong>، <strong>Point.ByCoordinates</strong>، <strong>Geometry.DistanceTo, Circle.ByCenterPointRadius.</strong></p>
+<p><img alt="nodes الأولية لمسار عمل Attractor Points" src="../images/ch13-17.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Input &gt; Basic &gt; <strong>Number</strong></p>
+</li>
+<li>
+<p>Input &gt; Basic &gt; <strong>Number Slider</strong></p>
+</li>
+<li>
+<p>Geometry &gt; Points &gt; Point &gt; <strong>By Coordinates(x,y,z)</strong></p>
+</li>
+<li>
+<p>Geometry &gt; Modifiers &gt; Geometry &gt; <strong>DistanceTo</strong></p>
+</li>
+<li>
+<p>Geometry &gt; Curves &gt; Circle &gt; <strong>ByCenterPointRadius</strong></p>
+</li>
+</ol>
+</blockquote>
+<h5 id="nodes-connecting-nodes-with-wires">توصيل Nodes بالأسلاك (Connecting Nodes with Wires)</h5>
+<p>الآن بعد أن أصبح لدينا بضعة Nodes، نحتاج إلى توصيل Ports الخاصة بـ Nodes بالأسلاك. ستعرّف هذه التوصيلات تدفق البيانات (flow).</p>
+<p><img alt="توصيل Ports الخاصة بـ Nodes بالأسلاك" src="../images/ch13-18.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>من <strong>Number</strong> إلى <strong>Point.ByCoordinates</strong></p>
+</li>
+<li>
+<p>من <strong>Number Sliders</strong> إلى <strong>Point.ByCoordinates</strong></p>
+</li>
+<li>
+<p>من <strong>Point.ByCoordinates</strong> (2) إلى <strong>DistanceTo</strong></p>
+</li>
+<li>
+<p>من <strong>Point.ByCoordinates</strong> و <strong>DistanceTo</strong> إلى <strong>Circle.ByCenterPointRadius</strong></p>
+</li>
+</ol>
+</blockquote>
+<h5 id="executing-the-program">تنفيذ البرنامج (Executing the Program)</h5>
+<p>بعد تعريف تدفق برنامجنا، نحتاج فقط إلى أن نطلب من Dynamo تنفيذه. عندما يُنفَّذ برنامجنا (تلقائيًا أو عندما ننقر Run في Manual Mode)، ستمر البيانات عبر الأسلاك، وينبغي أن نرى النتائج في 3d Preview.</p>
+<p><img alt="تنفيذ البرنامج ورؤية النتائج في 3D Preview" src="../images/ch13-19.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>(Click Run) - إذا كان Execution Bar في Manual Mode، فسنحتاج إلى النقر على Run لتنفيذ الرسم البياني</p>
+</li>
+<li>
+<p>Node Preview - تمرير المؤشر فوق المربع في الزاوية اليمنى السفلية من Node يعطينا نافذة منبثقة بالنتائج</p>
+</li>
+<li>
+<p>3D Preview - إذا أنشأ أي من Nodes الخاصة بنا هندسة، فسنراها في 3D Preview.</p>
+</li>
+<li>
+<p>هندسة المخرج على creation node.</p>
+</li>
+</ol>
+</blockquote>
+<h5 id="code-block-adding-a-code-block">إضافة <strong>Code Block</strong> (Adding a Code Block)</h5>
+<p>إذا كان برنامجنا يعمل، فينبغي أن نرى دائرة في 3D Preview تمر عبر Attractor Point الخاصة بنا. هذا رائع، لكننا قد نرغب في إضافة مزيد من التفاصيل أو مزيد من عناصر التحكم. دعنا نضبط مدخل circle Node بحيث يمكننا معايرة التأثير على نصف القطر. أضف <strong>Number Slider</strong> آخر إلى Workspace، ثم انقر نقرًا مزدوجًا على الجزء الفارغ من Workspace لإضافة Node <strong>Code Block</strong>. حرّر حقل Code Block وحدّد <code>X/Y</code>.</p>
+<p><img alt="إضافة Code Block لمعايرة التأثير على نصف القطر" src="../images/ch13-20.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p><strong>Code Block</strong></p>
+</li>
+<li>
+<p>من <strong>DistanceTo</strong> و <strong>Number Slider</strong> إلى <strong>Code Block</strong></p>
+</li>
+<li>
+<p>من <strong>Code Block</strong> إلى <strong>Circle.ByCenterPointRadius</strong></p>
+</li>
+</ol>
+</blockquote>
+<h5 id="using-sequences">استخدام التسلسلات (Using Sequences)</h5>
+<p>يُعد البدء ببساطة وزيادة التعقيد طريقة فعّالة لتطوير برنامجنا تدريجيًا. عندما يعمل لدائرة واحدة، دعنا نطبّق قوة البرنامج على أكثر من دائرة. بدلًا من نقطة مركز واحدة، إذا استخدمنا شبكة من النقاط واستوعبنا التغيير في بنية البيانات الناتجة، فسينشئ برنامجنا الآن دوائر كثيرة — لكل منها قيمة نصف قطر فريدة، تُعرَّف بواسطة المسافة المعايرة من Attractor Point.</p>
+<p><img alt="إنشاء شبكة دوائر باستخدام التسلسلات" src="../images/ch13-21.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>أضف Node <strong>Number Sequence</strong> وغيّر مدخلات <strong>Point.ByCoordinates</strong> - انقر بزر الفأرة الأيمن على <strong>Point.ByCoordinates</strong> واختر Lacing &gt; Cross Reference</p>
+</li>
+<li>
+<p>أضف Node <strong>Flatten</strong> بعد <strong>Point.ByCoordinates</strong>. اترك مدخل <code>amt</code> على القيمة الافتراضية <code>-1</code> لتسطيح قائمة بالكامل</p>
+</li>
+<li>
+<p>ستُحدَّث 3D Preview بشبكة الدوائر</p>
+</li>
+</ol>
+</blockquote>
+<h5 id="adjusting-with-direct-manipulation">الضبط بالمعالجة المباشرة (Adjusting with Direct Manipulation)</h5>
+<p>أحيانًا لا تكون المعالجة العددية هي الطريقة الصحيحة. يمكنك الآن دفع هندسة Point وسحبها يدويًا أثناء التنقل في معاينة الخلفية ثلاثية الأبعاد. ويمكننا أيضًا التحكم في الهندسة الأخرى التي أُنشئت بواسطة نقطة. على سبيل المثال، يتمتع <strong>Sphere.ByCenterPointRadius</strong> أيضًا بقدرة Direct Manipulation. يمكننا التحكم في موقع نقطة من سلسلة قيم X وY وZ بواسطة <strong>Point.ByCoordinates</strong>. ومع ذلك، بطريقة Direct Manipulation يمكنك تحديث قيم sliders بتحريك النقطة يدويًا في وضع <strong>3D Preview Navigation</strong>. يوفّر هذا طريقة أكثر بداهة (intuitive) للتحكم في مجموعة القيم المنفصلة هذه التي تعرّف موقع نقطة.</p>
+<p><img alt="اختيار نقطة لـ Direct Manipulation" src="../images/ch13-22.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>لاستخدام <strong>Direct Manipulation</strong> اختر لوحة النقطة المراد تحريكها – ستظهر أسهم فوق النقطة المختارة.</p>
+</li>
+<li>
+<p>بدّل إلى وضع <strong>3D Preview Navigation</strong>.</p>
+</li>
+<li>
+<p>مرّر المؤشر فوق النقطة وستظهر محاور X وY وZ.</p>
+</li>
+<li>
+<p>انقر واسحب السهم الملوّن لتحريك المحور المقابل، وستُحدَّث قيم <strong>Number Slider</strong> مباشرةً مع النقطة المحرّكة يدويًا.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="تحديث قيم Number Slider بتحريك النقطة يدويًا" src="../images/ch13-23.png" /></p>
+<blockquote>
+<ol>
+<li>لاحظ أنه قبل <strong>Direct Manipulation</strong> كان هناك slider واحد فقط موصّلًا بمكوّن <strong>Point.ByCoordinates</strong>. عندما نحرّك النقطة يدويًا في اتجاه X، سينشئ Dynamo تلقائيًا <strong>Number Slider</strong> جديدًا لمدخل X.</li>
+</ol>
+</blockquote>
+<h2 id="concept-index">Concept Index</h2>
+<p><em>المصدر الأصلي: https://primer2.dynamobim.org/10_sample_workflow/10-2_concept-index.md</em></p>
+<p>يمكن استخدام القائمة التالية للبحث عن المفاهيم (concepts) المقدَّمة في مسارات العمل النموذجية.</p>
+<table>
+<thead>
+<tr>
+<th>قائمة التمارين (Exercise list)</th>
+<th>المفاهيم الرئيسية المقدَّمة في التمرين (Key concepts introduced in exercise)</th>
+<th>رابط لمزيد من القراءة في الفصول اللاحقة (Link to further reading in later chapters)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parametric Vase</td>
+<td>البحث عن nodes من خلال Library</td>
+<td><a href="part1-foundations-ch1-4.html">Library</a></td>
+</tr>
+<tr>
+<td></td>
+<td>استخدام Nodes والأسلاك</td>
+<td><a href="part1-foundations-ch1-4.html">Nodes and Wires</a></td>
+</tr>
+<tr>
+<td></td>
+<td>إنشاء Curves وsurfaces</td>
+<td><a href="part2-core-skills-ch5-6.html">Geometry for Computational Design</a></td>
+</tr>
+<tr>
+<td></td>
+<td>استخدام Code blocks</td>
+<td><a href="part6-coding-best-practices-ch11-12.html">Code Blocks and DesignScript</a></td>
+</tr>
+<tr>
+<td>Attractor Points</td>
+<td>إنشاء القوائم وإدارتها وتحريرها</td>
+<td><a href="part2-core-skills-ch5-6.html">Designing with Lists</a></td>
+</tr>
+<tr>
+<td></td>
+<td>تغيير أوضاع المعاينة</td>
+<td><a href="part1-foundations-ch1-4.html">Preview Mode</a></td>
+</tr>
+<tr>
+<td></td>
+<td>تغيير أوضاع التنفيذ</td>
+<td><a href="part1-foundations-ch1-4.html">Execution Bar</a></td>
+</tr>
+</tbody>
+</table></body></html>

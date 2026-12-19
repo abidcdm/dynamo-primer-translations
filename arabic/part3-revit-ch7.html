@@ -1,0 +1,879 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Primer — الترجمة العربية — part3-revit-ch7</title><style>
+body{font-family:'Noto Naskh Arabic',serif;font-size:18px;line-height:2.0;max-width:900px;margin:auto;padding:20px;color:#1a1a1a;direction:rtl;text-align:right}
+h1{color:#0b4f6c;border-bottom:2px solid #0b4f6c;line-height:1.6} h2,h3,h4{color:#0b4f6c;line-height:1.7}
+img{max-width:100%;height:auto;display:block;margin:10px auto}
+a{color:#0b6fa4;direction:ltr;unicode-bidi:embed;word-break:break-all}
+blockquote{border-right:4px solid #0b4f6c;margin-right:0;padding-right:14px;background:#f2f7f9}
+code{direction:ltr;unicode-bidi:embed;font-size:14px}
+pre{direction:ltr;text-align:left;background:#f6f6f6;padding:10px;overflow-x:auto;line-height:1.45}
+table{border-collapse:collapse;margin:10px 0} td,th{border:1px solid #ccc;padding:4px 8px}
+@page{size:A4;margin:15mm}
+@media print{body{font-size:13.5pt;max-width:none} img{max-height:240mm;object-fit:contain} h1{page-break-before:always} h1:first-of-type{page-break-before:auto}}
+a{text-decoration:none}a:hover{text-decoration:underline}</style></head><body><h1 id="7-dynamo-revit-dynamo-for-revit">الفصل 7: Dynamo لبرنامج Revit (Dynamo for Revit)</h1>
+<h2 id="dynamo-revit">Dynamo لبرنامج Revit</h2>
+<p>المصدر: https://primer2.dynamobim.org/7_dynamo_for_revit.md</p>
+<p>على الرغم من أن Dynamo بيئة مرنة، صُممت للاستخدام في برامج مختلفة، فإنه بُني في الأصل للاستخدام مع Revit. ويخلق البرنامج المرئي خيارات قوية لنموذج معلومات البناء Building Information Model (BIM). يوفر Dynamo مجموعة كاملة من العقد المصممة خصيصًا لبرنامج Revit، إلى جانب مكتبات من طرف ثالث من مجتمع نشط في مجال AEC. يركز هذا الفصل على أساسيات استخدام Dynamo في Revit.</p>
+<p><img alt="Dynamo لبرنامج Revit" src="../images/ch7-01.jpg" /></p>
+<h2 id="71-revit-the-revit-connection">7.1 العلاقة مع Revit (The Revit Connection)</h2>
+<p>المصدر: https://primer2.dynamobim.org/7_dynamo_for_revit/1-the-revit-connection.md</p>
+<p><img alt="العلاقة مع Revit" src="../images/ch7-02.jpg" /></p>
+<p>يوسع Dynamo for Revit نمذجة معلومات البناء من خلال بيئة البيانات والمنطق الخاصة بمحرر الخوارزميات الرسومية. وتمنح مرونته، مقترنة بقاعدة بيانات Revit القوية، منظورًا جديدًا لنمذجة معلومات البناء BIM.</p>
+<p>يركز هذا الفصل على سير عمل Dynamo من أجل BIM. وتقوم أقسامه أساسًا على التمارين، لأن أفضل طريقة للتعرف على محرر الخوارزميات الرسومية من أجل BIM هي البدء مباشرة في العمل داخل مشروع. لكن أولًا، لنتحدث عن بدايات البرنامج.</p>
+<h3 id="revit-revit-version-compatibility">توافق إصدارات Revit (Revit Version Compatibility)</h3>
+<p>مع تطور كل من Revit وDynamo، قد تجد أن إصدار Revit الذي تعمل به لا يتوافق مع إصدار Dynamo for Revit المثبت على جهازك. فيما يلي بيان بإصدارات Dynamo for Revit المتوافقة مع Revit.</p>
+<table>
+<thead>
+<tr>
+<th>Revit Version</th>
+<th>أول إصدار مستقر من Dynamo</th>
+<th>آخر إصدار مدعوم من Dynamo for Revit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.6.1.exe">0.6.1</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.6.3.exe">0.6.3</a></td>
+</tr>
+<tr>
+<td>2014</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.6.1.exe">0.6.1</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.8.2.exe">0.8.2</a></td>
+</tr>
+<tr>
+<td>2015</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.7.1.exe">0.7.1</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.2.1.exe">1.2.1</a></td>
+</tr>
+<tr>
+<td>2016</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.7.2.exe">0.7.2</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.3.2.exe">1.3.2</a></td>
+</tr>
+<tr>
+<td>2017</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall0.9.0.exe">0.9.0</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.3.4.exe">1.3.4</a> / <a href="https://downloads.dynamobuilds.com/DynamoInstall2.0.3.exe">2.0.3</a></td>
+</tr>
+<tr>
+<td>2018</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.3.0.exe">1.3.0</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.3.4.exe">1.3.4</a> / <a href="https://downloads.dynamobuilds.com/DynamoInstall2.0.3.exe">2.0.3</a></td>
+</tr>
+<tr>
+<td>2019</td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.3.3.exe">1.3.3</a></td>
+<td><a href="https://downloads.dynamobuilds.com/DynamoInstall1.3.4.exe">1.3.4</a> / <a href="https://downloads.dynamobuilds.com/DynamoInstall2.0.4.exe">2.0.4</a></td>
+</tr>
+<tr>
+<td>2020+</td>
+<td>2.1.0 - أصبح Dynamo الآن مضمنًا في Revit 2020+ ويتلقى التحديثات مع Revit.</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dynamo-history-of-dynamo">تاريخ Dynamo (History of Dynamo)</h3>
+<p><img alt="التاريخ" src="../images/ch7-03.jpg" /></p>
+<p>مع فريق مخصص من المطورين ومجتمع متحمس، قطع هذا المشروع شوطًا طويلًا من بداياته البسيطة.</p>
+<p>طُوّر Dynamo في الأصل لجعل سير عمل AEC في Revit أسهل وأكثر كفاءة. وعلى الرغم من أن Revit يبني قاعدة بيانات قوية لكل مشروع، فقد يكون من الصعب على المستخدم العادي الوصول إلى هذه المعلومات خارج حدود الواجهة. يحتوي Revit على واجهة برمجة تطبيقات شاملة API (Application Program Interface)، تتيح لمطوري الطرف الثالث بناء أدوات مخصصة. يستخدم المبرمجون هذه الواجهة API منذ سنوات، لكن البرمجة النصية ليست في متناول الجميع. يسعى Dynamo إلى جعل بيانات Revit في متناول الجميع من خلال محرر خوارزميات رسومية سهل.</p>
+<p>باستخدام عقد Dynamo الأساسية مع عقد Revit المخصصة، يمكن للمستخدم أن يوسع بشكل كبير سير العمل البارامتري من أجل التشغيل البيني والتوثيق والتحليل والتوليد. ومع Dynamo، يمكن أتمتة سير العمل المرهق، بينما يمكن أن تزدهر استكشافات التصميم.</p>
+<h3 id="dynamo-revit-running-dynamo-in-revit">تشغيل Dynamo في Revit (Running Dynamo in Revit)</h3>
+<p>في مشروع Revit أو محرر العائلات، انتقل إلى Add-ins وانقر على Dynamo.*</p>
+<blockquote>
+<p><strong>تحذير:</strong> *لن يعمل Dynamo إلا في الملف الذي فُتح فيه.</p>
+</blockquote>
+<p><img alt="بدء Dynamo من Revit" src="../images/ch7-04.jpg" /></p>
+<p>عند فتح Dynamo في Revit توجد فئة جديدة باسم "Revit". وهي إضافة شاملة إلى واجهة المستخدم توفر عقدًا لسير عمل Revit تحديدًا.*</p>
+<blockquote>
+<p><strong>تحذير:</strong> *باستخدام مجموعة عقد Revit الخاصة، لن يعمل مخطط Dynamo إلا عند فتحه في Dynamo for Revit. فعلى سبيل المثال، إذا فُتح مخطط Dynamo for Revit في Dynamo Sandbox فلن تكون عقد Revit موجودة.</p>
+</blockquote>
+<p><img alt="تشغيل Dynamo في Revit" src="../images/ch7-05.jpg" /></p>
+<h3 id="freezing-nodes">تجميد العقد (Freezing Nodes)</h3>
+<p>نظرًا لأن Revit منصة توفر إدارة قوية للمشاريع، فقد تكون العمليات البارامترية في Dynamo معقدة وتستغرق وقتًا لحسابها. إذا كان Dynamo يستغرق وقتًا طويلًا لحساب العقد، فقد ترغب في استخدام وظيفة "freeze" للعقدة لإيقاف تنفيذ عمليات Revit مؤقتًا أثناء تطوير المخطط.</p>
+<blockquote>
+<p><strong>معلومات:</strong> يمكنك قراءة المزيد عن تجميد العقد في قسم <a href="part1-foundations-ch1-4.html">Nodes and Wires</a>.</p>
+</blockquote>
+<h3 id="dynamo">المجتمع ومدونة Dynamo</h3>
+<p>نظرًا لأن Dynamo طُوّر في الأصل من أجل AEC، فإن مجتمعه الكبير والمتنامي مصدر ممتاز للتعلم من خبراء الصناعة والتواصل معهم. يتكون مجتمع Dynamo من معماريين ومهندسين ومبرمجين ومصممين، يجمعهم جميعًا شغف بالمشاركة والبناء.</p>
+<p>Dynamo مشروع مفتوح المصدر يتطور باستمرار، ويرتبط كثير من تطويره ببرنامج Revit. إذا كنت جديدًا في هذا المجال، فتوجه إلى منتدى المناقشة وابدأ <a href="http://dynamobim.org/forums/forum/dyn/">نشر الأسئلة</a>! وإذا كنت مبرمجًا وترغب في المشاركة في تطوير Dynamo، فاطلع على <a href="https://github.com/DynamoDS/Dynamo">مستودع GitHub</a>. وعلاوة على ذلك، فإن مصدرًا ممتازًا لمكتبات الطرف الثالث هو <a href="http://dynamopackages.com">Dynamo package manager</a>. بُني كثير من هذه الحزم مع وضع AEC في الاعتبار، وسنستعرض في هذا الفصل حزم طرف ثالث من أجل التقسيم إلى ألواح panelization.</p>
+<p>يدير Dynamo أيضًا مدونة نشطة. اقرأ المنشورات الأخيرة لمعرفة أحدث التطورات!</p>
+<p><img alt="المدونة" src="../images/ch7-06.png" /></p>
+<h2 id="72-selecting">7.2 الاختيار (Selecting)</h2>
+<p>المصدر: https://primer2.dynamobim.org/7_dynamo_for_revit/2-selecting.md</p>
+<h3 id="revit-select-revit-elements">اختيار عناصر Revit (Select Revit Elements)</h3>
+<p>Revit بيئة غنية بالبيانات. وهي توفر لنا قدرات اختيار تمتد إلى ما هو أبعد بكثير من "point-and-click". يمكننا الحصول على معلومات من قاعدة بيانات Revit وربط عناصر Revit ديناميكيًا بهندسة Dynamo أثناء تنفيذ العمليات البارامترية.</p>
+<p>توفر مكتبة Revit في واجهة المستخدم فئة "Selection" تتيح طرقًا متعددة لاختيار الهندسة.</p>
+<p><img alt="اختيار عناصر Revit" src="../images/ch7-07.jpg" /></p>
+<h3 id="revit-revit-hierarchy">تسلسل Revit الهرمي (Revit Hierarchy)</h3>
+<p>لاختيار عناصر Revit بشكل صحيح، من الضروري فهم التسلسل الهرمي لعناصر Revit فهمًا كاملًا. هل تريد اختيار جميع جدران مشروع؟ اختر حسب Category. هل تريد اختيار كل كرسي Eames في بهوك ذي الطراز الحديث لمنتصف القرن؟ اختر حسب Family.</p>
+<p>لنستعرض بإيجاز التسلسل الهرمي في Revit.</p>
+<p><img alt="التسلسل الهرمي في Revit" src="../images/ch7-08.png" /></p>
+<p>أتذكر تصنيف علم الأحياء؟ Kingdom، Phylum، Class، Order، Family، Genus، Species؟ تُصنف عناصر Revit بالطريقة نفسها. على المستوى الأساسي، يمكن تقسيم التسلسل الهرمي في Revit إلى Categories وFamilies وTypes* وInstances. الـ Instance عنصر نموذج فردي (له معرف فريد ID)، بينما تصف الـ category مجموعة عامة (مثل "walls" أو "floors"). ومع تنظيم قاعدة بيانات Revit بهذه الطريقة، يمكننا اختيار عنصر واختيار جميع العناصر المشابهة استنادًا إلى مستوى معين من التسلسل الهرمي.</p>
+<blockquote>
+<p><strong>تحذير:</strong> *تعريف Types في Revit مختلف عن types في البرمجة. في Revit، يشير type إلى فرع في التسلسل الهرمي، لا إلى "data type".</p>
+</blockquote>
+<h3 id="dynamo-database-navigation-with-dynamo-nodes">التنقل في قاعدة البيانات بعقد Dynamo (Database Navigation with Dynamo nodes)</h3>
+<p>توضح الصور الثلاث التالية الفئات الأساسية لاختيار عناصر Revit في Dynamo. وهي أدوات ممتازة للاستخدام معًا، وسنستعرض بعضها في التمارين القادمة.</p>
+<p><em>Point-and-click</em> هي أبسط طريقة لاختيار عنصر Revit مباشرة. يمكنك اختيار عنصر النموذج كاملًا، أو أجزاء من طوبولوجيته (مثل face أو edge). ويبقى مرتبطًا ديناميكيًا بكائن Revit هذا، لذا عندما يحدث ملف Revit موقعه أو معلماته، سيتحدث أيضًا عنصر Dynamo المشار إليه في المخطط.</p>
+<p><img alt="الاختيار بطريقة Point-and-click" src="../images/ch7-09.jpg" /></p>
+<p>تدرج <em>Dropdown menus</em> جميع العناصر التي يمكن الوصول إليها في مشروع Revit. يمكنك استخدامها للإشارة إلى عناصر Revit التي لا تكون بالضرورة مرئية في عرض ما. وهي أداة ممتازة للحصول على معلومات عن العناصر الموجودة أو لإنشاء عناصر جديدة في مشروع Revit أو محرر العائلات.</p>
+<p><img alt="الاختيار عبر Dropdown menus" src="../images/ch7-10.jpg" /></p>
+<p>يمكنك أيضًا اختيار عنصر Revit من خلال مستويات معينة من <em>التسلسل الهرمي في Revit</em>. وهذا خيار قوي لتكييف مصفوفات كبيرة من البيانات استعدادًا للتوثيق أو الإنشاء التوليدي والتخصيص.</p>
+<p><img alt="اختيار جميع العناصر عبر التسلسل الهرمي" src="../images/ch7-11.jpg" /></p>
+<p>ومع وضع الصور الثلاث أعلاه في الاعتبار، لنبدأ تمرينًا تُختار فيه عناصر من مشروع Revit أساسي، استعدادًا للتطبيقات البارامترية التي ستُبنى في الأقسام المتبقية من هذا الفصل.</p>
+<h2 id="exercise">تمرين (Exercise)</h2>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في Appendix.</p>
+</blockquote>
+
+<p>في ملف Revit المثال هذا، لدينا ثلاثة أنواع من العناصر لمبنى بسيط. وسنستخدمه مثالًا لاختيار عناصر Revit في سياق التسلسل الهرمي في Revit.</p>
+<p><img alt="تمرين: عناصر مبنى بسيط" src="../images/ch7-12.jpg" /></p>
+<blockquote>
+<ol>
+<li>Building Mass</li>
+<li>Beams (Structural Framing)</li>
+<li>Trusses (Adaptive Components)</li>
+</ol>
+</blockquote>
+<p>ما النتائج التي يمكننا استخلاصها من العناصر الموجودة حاليًا في عرض مشروع Revit؟ وإلى أي عمق نحتاج إلى النزول في التسلسل الهرمي لاختيار العناصر المناسبة؟ من الواضح أن هذه المهمة ستصبح أكثر تعقيدًا عند العمل على مشروع كبير. تتوفر خيارات كثيرة: يمكننا اختيار العناصر حسب categories أو levels أو families أو instances وغيرها.</p>
+<h3 id="selecting-mass-and-surfaces">اختيار الكتلة والأسطح (Selecting Mass and Surfaces)</h3>
+<p><img alt="اختيار الكتلة" src="../images/ch7-13.jpg" /></p>
+<blockquote>
+<ol>
+<li>نظرًا لأننا نعمل بإعداد أساسي، فلنختر كتلة المبنى باختيار <em>"Mass"</em> في عقدة Categories المنسدلة. ويمكن العثور على هذه في Revit &gt; Selection.</li>
+<li>مخرج فئة Mass هو الفئة نفسها فقط. نحتاج إلى اختيار العناصر. وللقيام بذلك، نستخدم عقدة <em>"All Elements of Category"</em>.</li>
+</ol>
+</blockquote>
+<p>في هذه المرحلة، لاحظ أننا لا نرى أي هندسة في Dynamo. لقد اخترنا عنصر Revit، لكننا لم نحوّل العنصر إلى هندسة Dynamo. وهذا فرق مهم. إذا اخترت عددًا كبيرًا من العناصر فلن ترغب في معاينتها كلها في Dynamo لأن ذلك سيبطئ كل شيء. Dynamo أداة تدير مشروع Revit دون تنفيذ عمليات هندسية بالضرورة، وسنستعرض ذلك في القسم التالي من هذا الفصل.</p>
+<p>في هذه الحالة، نعمل بهندسة بسيطة، لذا نريد جلب الهندسة إلى معاينة Dynamo. في عقدة watch أعلاه يوجد رقم أخضر بجانب "BldgMass". يمثل هذا معرف العنصر ID ويخبرنا أننا نعمل بعنصر Revit، لا بهندسة Dynamo. والخطوة التالية هي تحويل عنصر Revit هذا إلى هندسة في Dynamo.</p>
+<p><img alt="الحصول على الأسطح عبر Element.Faces" src="../images/ch7-14.jpg" /></p>
+<blockquote>
+<ol>
+<li>باستخدام عقدة <em>Element.Faces</em>، نحصل على قائمة أسطح تمثل كل face من كتلة Revit. والآن يمكننا رؤية الهندسة في منفذ عرض Dynamo والبدء في الإشارة إلى face من أجل العمليات البارامترية.</li>
+</ol>
+</blockquote>
+<p>إليك طريقة بديلة. في هذه الحالة، ننتقل من الاختيار عبر التسلسل الهرمي في Revit <em>("All Elements of Category")</em> إلى اختيار الهندسة صراحة في Revit.</p>
+<p><img alt="اختيار الكتلة عبر Select Model Element" src="../images/ch7-15.jpg" /></p>
+<blockquote>
+<ol>
+<li>باستخدام عقدة <em>"Select Model Element"</em>، انقر على زر <em>"select"</em> (أو <em>"change"</em>). وفي منفذ عرض Revit، اختر العنصر المطلوب. في هذه الحالة، نختار كتلة المبنى.</li>
+<li>بدلًا من <em>Element.Faces</em>، يمكننا استخدام <em>Element.Geometry</em> لاختيار الكتلة كاملة كهندسة مجسمة solid. وهذا يختار جميع الهندسة الموجودة داخل هذه الكتلة.</li>
+<li>باستخدام <em>Geometry.Explode</em>، يمكننا الحصول على قائمة الأسطح مرة أخرى. تعمل هاتان العقدتان مثل <em>Element.Faces</em> لكنهما توفران خيارات بديلة للتعمق في هندسة عنصر Revit.</li>
+</ol>
+</blockquote>
+<p>باستخدام بعض عمليات القوائم الأساسية، يمكننا الحصول على معلومات عن face يهمنا.</p>
+<p><img alt="اختيار face عبر عمليات القوائم" src="../images/ch7-16.jpg" /></p>
+<blockquote>
+<ol>
+<li>أولًا، أخرج العناصر المختارة سابقًا إلى عقدة Element.Faces.</li>
+<li>بعد ذلك، يكشف استخدام عقدة <em>List.Count</em> أننا نعمل مع 23 سطحًا في الكتلة.</li>
+<li>وبالإشارة إلى هذا الرقم، نغير القيمة القصوى Maximum لشريط تمرير <em>integer slider</em> إلى <em>"22"</em>.</li>
+<li>باستخدام <em>List.GetItemAtIndex</em>، ندخل القوائم وشريط تمرير <em>integer slider</em> من أجل <em>index</em>. وبتحريك شريط التمرير مع تحديده، نتوقف عند الوصول إلى <em>index 9</em> ونعزل الواجهة الرئيسية التي توجد عليها الجمالونات.</li>
+</ol>
+</blockquote>
+<p>كانت الخطوة السابقة صعبة بعض الشيء. يمكننا القيام بهذا العمل بسرعة أكبر بكثير باستخدام عقدة <em>"Select Face"</em>. فهي تتيح لنا عزل face ليس عنصرًا بحد ذاته في مشروع Revit. وتفاعلها مثل <em>"Select Model Element"</em>، والفرق الوحيد هو أننا نختار سطحًا بدلًا من عنصر كامل.</p>
+<p><img alt="عقدة Select Face" src="../images/ch7-17.jpg" /></p>
+<p>افترض أننا نريد عزل جدران الواجهة الرئيسية للمبنى. يمكننا استخدام عقدة <em>"Select Faces"</em> للقيام بذلك. انقر على زر "Select" ثم اختر الواجهات الرئيسية الأربع في Revit.</p>
+<p><img alt="اختيار أربع واجهات عبر Select Faces" src="../images/ch7-18.jpg" /></p>
+<p>بعد اختيار الجدران الأربعة، تأكد من النقر على زر "Finish" في Revit.</p>
+<p><img alt="زر Finish في Revit" src="../images/ch7-19.jpg" /></p>
+<p>الآن استُوردت الـ faces إلى Dynamo كأسطح.</p>
+<p><img alt="الـ faces المستوردة إلى Dynamo كأسطح" src="../images/ch7-20.jpg" /></p>
+<h3 id="selecting-beams">اختيار العوارض (Selecting Beams)</h3>
+<p>الآن، لنستعرض العوارض الموجودة فوق البهو atrium.</p>
+<p><img alt="اختيار العوارض فوق البهو" src="../images/ch7-21.jpg" /></p>
+<blockquote>
+<ol>
+<li>باستخدام عقدة <em>"Select Model Element"</em>، اختر إحدى العوارض.</li>
+<li>صل عنصر العارضة بعقدة <em>Element.Geometry</em> والآن توجد العارضة في منفذ عرض Dynamo.</li>
+<li>يمكننا التكبير على الهندسة بعقدة <em>Watch3D</em> (إذا لم تر العارضة في Watch 3D، فانقر بزر الفأرة الأيمن وانقر على "zoom to fit").</li>
+</ol>
+</blockquote>
+<p>قد يظهر سؤال كثيرًا في سير عمل Revit/Dynamo: كيف أختار عنصرًا واحدًا وأحصل على جميع العناصر المشابهة؟ نظرًا لأن عنصر Revit المختار يحتوي على جميع معلوماته الهرمية، يمكننا الحصول على معلومات عن نوع عائلته واختيار جميع العناصر من هذا النوع.</p>
+<p><img alt="معرفة نوع العائلة عبر Element.ElementType" src="../images/ch7-22.jpg" /></p>
+<blockquote>
+<ol>
+<li>صل عنصر العارضة بعقدة <em>Element.ElementType</em>.</li>
+<li>تظهر عقدة <em>Watch</em> أن المخرج الآن رمز عائلة family symbol بدلًا من عنصر Revit.</li>
+<li><em>Element.ElementType</em> استعلام بسيط، لذا يمكننا القيام بهذا العمل بالسهولة نفسها في code block باستخدام <code>x.ElementType;</code> والحصول على النتائج نفسها.</li>
+</ol>
+</blockquote>
+<p><img alt="اختيار بقية العوارض عبر All Elements of Family Type" src="../images/ch7-23.jpg" /></p>
+<blockquote>
+<ol>
+<li>لاختيار بقية العوارض، نستخدم عقدة <em>"All Elements of Family Type"</em>.</li>
+<li>تظهر عقدة Watch أننا اخترنا خمسة عناصر Revit.</li>
+</ol>
+</blockquote>
+<p><img alt="تحويل العوارض الخمس إلى هندسة Dynamo" src="../images/ch7-24.jpg" /></p>
+<blockquote>
+<ol>
+<li>يمكننا أيضًا تحويل هذه العناصر الخمسة إلى هندسة Dynamo.</li>
+</ol>
+</blockquote>
+<p>ماذا لو كان لدينا 500 عارضة؟ سيكون تحويل جميع هذه العناصر إلى هندسة Dynamo بطيئًا حقًا. إذا كان Dynamo يستغرق وقتًا طويلًا لحساب العقد، فقد ترغب في استخدام وظيفة "freeze" للعقدة لإيقاف تنفيذ عمليات Revit مؤقتًا أثناء تطوير المخطط. ولمزيد من المعلومات عن تجميد العقد، انظر قسم "<a href="part2-core-skills-ch5-6.html">Freezing</a>" في فصل المجسمات solids.</p>
+<p>على أي حال، إذا استوردنا 500 عارضة، فهل نحتاج إلى جميع الأسطح لتنفيذ العملية البارامترية المطلوبة؟ أم يمكننا الحصول على معلومات أساسية من العوارض وتنفيذ مهام توليدية بهندسة أساسية؟ هذا سؤال سنضعه في الاعتبار مع تقدمنا في هذا الفصل. فعلى سبيل المثال، لنستعرض بعد ذلك نظام الجمالونات.</p>
+<h3 id="selecting-trusses">اختيار الجمالونات (Selecting Trusses)</h3>
+<p>باستخدام مخطط العقد نفسه، اختر عنصر جمالون بدلًا من عنصر العارضة. وقبل القيام بذلك، احذف <strong>Element.Geometry</strong> من الخطوة السابقة.</p>
+<p><img alt="اختيار عنصر الجمالون" src="../images/ch7-25.jpg" /></p>
+<p>بعد ذلك نكون جاهزين للحصول على بعض المعلومات الأساسية من نوع عائلة الجمالونات.</p>
+<p><img alt="الحصول على معلومات أساسية من الجمالونات" src="../images/ch7-26.jpg" /></p>
+<blockquote>
+<ol>
+<li>في عقدة <em>Watch</em>، يمكننا أن نرى أن لدينا قائمة مكونات تكيفية adaptive components مختارة من Revit. نريد الحصول على معلومات أساسية، لذا نبدأ بالنقاط التكيفية adaptive points.</li>
+<li>صل عقدة <em>"All Elements of Family Type"</em> بعقدة <em>"AdaptiveComponent.Location"</em>. يمنحنا هذا قائمة من القوائم، تحتوي كل منها على ثلاث نقاط تمثل مواقع النقاط التكيفية.</li>
+<li>يؤدي توصيل عقدة <strong>Polygon.ByPoints</strong> إلى الحصول على منحنى متعدد polycurve. يمكننا رؤيته في منفذ عرض Dynamo. وبهذه الطريقة، عرضنا هندسة عنصر واحد بصورة مرئية وجردنا هندسة مصفوفة العناصر المتبقية (التي قد يكون عددها أكبر من هذا المثال).</li>
+</ol>
+<p><strong>معلومات:</strong> نصيحة: إذا نقرت على الرقم الأخضر لعنصر Revit في Dynamo، فسيقرب منفذ عرض Revit إلى ذلك العنصر.</p>
+</blockquote>
+<h2 id="editing">التحرير (Editing)</h2>
+<p>المصدر: https://primer2.dynamobim.org/7_dynamo_for_revit/3-editing.md</p>
+<p>من الميزات القوية في Dynamo أنك تستطيع تحرير المعلمات parameters على مستوى بارامتري parametric. فعلى سبيل المثال، يمكن استخدام نتائج خوارزمية توليدية generative algorithm أو محاكاة simulation لتشغيل معلمات مصفوفة array من العناصر. وبهذه الطريقة، يمكن أن تكون لمجموعة من نسخ instances عائلة واحدة خصائص مخصصة custom properties في مشروع Revit الخاص بك.</p>
+<h3 id="type-and-instance-parameters">معلمات النوع والنسخة (Type and Instance Parameters)</h3>
+<p><img alt="تمرين: ألواح على سطح السقف" src="../images/ch7-27.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>تعرّف معلمات Instance فتحة aperture الألواح على سطح السقف، التي تتراوح نسبة فتحتها Aperture Ratio من 0.1 إلى 0.4.</p>
+</li>
+<li>
+<p>تنطبق المعلمات القائمة على Type على كل عنصر في السطح لأنها من نوع العائلة family type نفسه. فعلى سبيل المثال، يمكن تشغيل مادة material كل لوح بمعلمة قائمة على type.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="المعلمات" src="../images/ch7-28.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>إذا سبق لك إعداد عائلة Revit، فتذكر أن عليك تعيين نوع المعلمة parameter type (string، number، dimension وغيرها). تأكد من استخدام نوع البيانات data type الصحيح عند تعيين المعلمات من Dynamo.</p>
+</li>
+<li>
+<p>يمكنك أيضًا استخدام Dynamo مقترنًا بالقيود البارامترية parametric constraints المعرفة في خصائص عائلة Revit.</p>
+</li>
+</ol>
+</blockquote>
+<p>كاستعراض موجز للمعلمات في Revit، نتذكر أن هناك معلمات type ومعلمات instance. يمكن تحرير كليهما من Dynamo، لكننا سنعمل في التمرين أدناه بمعلمات instance.</p>
+<blockquote>
+<p><strong>ملاحظة (info):</strong> مع استكشافك للتطبيق الواسع لتحرير المعلمات، سترغب في تحرير كمية كبيرة من العناصر في Revit باستخدام Dynamo. قد تكون هذه عملية <em>مكلفة حسابيًا (computationally expensive)</em>، ما يعني أنها قد تكون بطيئة. إذا كنت تحرر عددًا كبيرًا من العناصر، فقد ترغب في استخدام وظيفة عقدة "freeze" لإيقاف إتمام عمليات Revit أثناء تطوير المخطط graph. ولمزيد من المعلومات عن تجميد freeze العقد، انظر قسم "<a href="part2-core-skills-ch5-6.html">Freezing</a>" في فصل المجسمات solids.</p>
+</blockquote>
+<h3 id="units">الوحدات (Units)</h3>
+<p>منذ الإصدار 0.8، أصبح Dynamo أساسًا بلا وحدات unitless. وهذا يتيح بقاء Dynamo بيئة برمجة مرئية مجردة abstract visual programming environment. وستشير عقد Dynamo التي تتفاعل مع أبعاد Revit dimensions إلى وحدات مشروع Revit. فعلى سبيل المثال، إذا كنت تعين معلمة طول من Dynamo إلى Revit، فسيكون الرقم في Dynamo للقيمة وفقًا للوحدات الافتراضية default units لمشروع Revit. يعمل التمرين أدناه بالأمتار meters.</p>
+<p>لتحويل الوحدات بسرعة، استخدم عقدة <em>"Convert Between Units"</em>. وهي أداة مفيدة لتحويل وحدات Length وArea وVolume في الموضع نفسه.</p>
+<p><img alt="التحرير — الوحدات" src="../images/ch7-29.jpg" /></p>
+<h3 id="exercise_1">تمرين (Exercise)</h3>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال example file.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في Appendix.</p>
+</blockquote>
+
+<blockquote>
+<p><strong>تحذير (warning):</strong> يعمل التمرين أدناه بالأمتار.</p>
+</blockquote>
+<p>يركز هذا التمرين على تحرير عناصر Revit دون تنفيذ عملية هندسية geometric operation في Dynamo. فنحن لا نستورد هنا هندسة Dynamo، بل نحرر فقط المعلمات في مشروع Revit. هذا التمرين أساسي، وللمستخدمين الأكثر خبرة في Revit نلاحظ أن هذه معلمات instance لكتلة mass، لكن يمكن تطبيق المنطق نفسه على مصفوفة عناصر للتخصيص على نطاق واسع. ويتم كل هذا بعقدة "Element.SetParameterByName".</p>
+<h4 id="editing-building-mass-parameters">تحرير معلمات كتلة المبنى (Editing Building Mass Parameters)</h4>
+<p>ابدأ بملف Revit المثال لهذا القسم. لقد أزلنا العناصر الإنشائية structural elements والجمالونات التكيفية adaptive trusses من القسم السابق. في هذا التمرين، سنركز على تجهيز بارامتري parametric rig في Revit وتشغيله في Dynamo.</p>
+<p>عند اختيار المبنى في Mass في Revit، نرى مصفوفة من معلمات instance في لوحة الخصائص properties panel.</p>
+<p><img alt="التحرير — تمرين 01" src="../images/ch7-30.jpg" /></p>
+<p>في Dynamo، يمكننا الحصول على المعلمات باختيار العنصر المستهدف targeting element.</p>
+<p><img alt="التحرير — تمرين 02" src="../images/ch7-31.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>اختر كتلة المبنى بعقدة <em>"Select Model Element"</em>.</p>
+</li>
+<li>
+<p>يمكننا معرفة جميع معلمات هذه الكتلة بعقدة <em>"Element.Parameters"</em>. ويشمل ذلك معلمات type وinstance.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="التحرير — تمرين 03" src="../images/ch7-32.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>انظر إلى مرجع عقدة <em>Element.Parameters</em> للعثور على المعلمات المستهدفة. يمكننا أيضًا النظر إلى لوحة الخصائص في الخطوة السابقة لاختيار أسماء المعلمات التي نريد تحريرها. في هذه الحالة، نبحث عن المعلمات التي تؤثر في التغييرات الهندسية الكبيرة على كتلة المبنى.</p>
+</li>
+<li>
+<p>سنجري التغييرات في عنصر Revit باستخدام عقدة <em>Element.SetParameterByName</em>.</p>
+</li>
+<li>
+<p>استخدم Code Block لتعريف قائمة المعلمات، مع وضع علامات اقتباس quotes حول كل عنصر لإظهار أنه string. يمكننا أيضًا استخدام عقدة List.Create مع سلسلة من عقد <em>"string"</em> متصلة بمدخلات متعددة، لكن Code block أسرع وأسهل. تأكد من أن الـ string تطابق الاسم الدقيق في Revit، بما في ذلك حالة الأحرف الكبيرة والصغيرة case-specific: <code>{"BldgWidth","BldgLength","BldgHeight", "AtriumOffset", "InsideOffset","LiftUp"};</code></p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="التحرير — تمرين 04" src="../images/ch7-33.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>نريد أيضًا تعيين قيم لكل معلمة. أضف ستة أشرطة تمرير <em>"integer sliders"</em> على اللوحة canvas وأعد تسميتها وفقًا للمعلمة المقابلة في القائمة. وعلاوة على ذلك، عيّن قيم كل شريط تمرير وفقًا للصورة أعلاه. بترتيب من الأعلى إلى الأسفل: 62، 92، 25، 22، 8، 12</p>
+</li>
+<li>
+<p>عرّف <em>code block</em> آخر بطول قائمة مساوٍ لطول أسماء المعلمات. في هذه الحالة، نسمي متغيرات variables (دون علامات اقتباس) تنشئ مدخلات لـ <em>code block</em>. صل أشرطة التمرير sliders بمدخلها المقابل: <code>{bw,bl,bh,ao,io,lu};</code></p>
+</li>
+<li>
+<p>صل Code Block بمدخل value في "Element.SetParameterByName". ومع اختيار run automatically، سنرى النتائج تلقائيًا.</p>
+</li>
+</ol>
+<p><strong>تحذير (warning):</strong> *يعمل هذا العرض بمعلمات instance، لا بمعلمات type.</p>
+</blockquote>
+<p>كما يحدث في Revit، تعتمد كثير من هذه المعلمات على بعضها بعضًا. وبالتأكيد توجد حالات يمكن أن تنكسر فيها الهندسة. يمكننا حل هذه المشكلة بصيغ معرفة في خصائص المعلمات، أو إعداد منطق مماثل بعمليات رياضية math operations في Dynamo (وهذا تحدٍ إضافي إذا أردت توسيع التمرين).</p>
+<p><img alt="التحرير — تمرين 05" src="../images/ch7-34.jpg" /></p>
+<blockquote>
+<ol>
+<li>يمنح هذا المزيج كتلة المبنى تصميمًا جديدًا غريبًا نوعًا ما: 100، 92، 100، 25، 13، 51.</li>
+</ol>
+</blockquote>
+<h4 id="editing-facade-parameters">تحرير معلمات الواجهة (Editing Facade Parameters)</h4>
+<p>بعد ذلك، لنر كيف يمكننا تحرير الواجهة facade بعملية مماثلة.</p>
+<p><img alt="التحرير — تمرين 06" src="../images/ch7-35.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>انسخ المخطط copy وركز على تزجيج الواجهة facade glazing الذي سيحمل نظام الجمالونات truss system. في هذه الحالة نعزل أربع معلمات: <code>{"DblSkin_SouthOffset","DblSkin_MidOffset","DblSkin_NorthOffset","Facade Bend Location"};</code></p>
+</li>
+<li>
+<p>وعلاوة على ذلك، ننشئ أشرطة تمرير رقمية <em>number sliders</em> ونعيد تسميتها وفقًا للمعلمات المناسبة. ينبغي إعادة تعيين remap أشرطة التمرير الثلاثة الأولى من الأعلى إلى الأسفل إلى نطاق domain [0,10]، بينما ينبغي إعادة تعيين شريط التمرير الأخير، <em>"Facade Bend Location"</em>، إلى نطاق domain [0,1]. ينبغي أن تبدأ هذه القيم، من الأعلى إلى الأسفل، من هذه القيم (وإن كانت اختيارية): 2.68، 2.64، 2.29، 0.5</p>
+</li>
+<li>
+<p>عرّف Code block جديدًا وصل أشرطة التمرير: <code>{so,mo,no,fbl};</code></p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="التحرير — تمرين 07" src="../images/ch7-36.jpg" /></p>
+<blockquote>
+<ol>
+<li>بتغيير أشرطة التمرير <em>sliders</em> في هذا الجزء من المخطط، يمكننا جعل تزجيج الواجهة أكثر بروزًا بكثير: 9.98، 10.0، 9.71، 0.31</li>
+</ol>
+</blockquote>
+<h2 id="creating">الإنشاء (Creating)</h2>
+<p>المصدر: https://primer2.dynamobim.org/7_dynamo_for_revit/4-creating.md</p>
+<p>يمكنك إنشاء مصفوفة من عناصر Revit في Dynamo بتحكم بارامتري كامل. توفر عقد Revit في Dynamo القدرة على استيراد عناصر تتراوح من الهندسات العامة generic geometries إلى أنواع فئات محددة category types (مثل الجدران والأرضيات). في هذا القسم، سنركز على استيراد عناصر مرنة بارامتريًا باستخدام المكونات التكيفية adaptive components.</p>
+<p><img alt="الإنشاء — عقد Dynamo" src="../images/ch7-37.jpg" /></p>
+<h3 id="adaptive-components">المكونات التكيفية (Adaptive Components)</h3>
+<p>المكون التكيفي فئة عائلة مرنة مناسبة للتطبيقات التوليدية generative applications. عند الإنشاء instantiation، يمكنك إنشاء عنصر هندسي معقد يقوده الموقع الأساسي للنقاط التكيفية adaptive points.</p>
+<p>فيما يلي مثال على مكون تكيفي من ثلاث نقاط في محرر العائلات family editor. وهو يولد جمالونًا truss يعرف بموضع كل نقطة تكيفية. في التمرين أدناه، سنستخدم هذا المكون لتوليد سلسلة من الجمالونات عبر الواجهة.</p>
+<p><img alt="المكون التكيفي" src="../images/ch7-38.jpg" /></p>
+<h3 id="principles-of-interoperability">مبادئ التشغيل البيني (Principles of Interoperability)</h3>
+<p>المكون التكيفي مثال جيد على أفضل ممارسات التشغيل البيني interoperability. يمكننا إنشاء مصفوفة من المكونات التكيفية بتعريف النقاط التكيفية الأساسية. وعند نقل هذه البيانات إلى برامج أخرى، تكون لدينا القدرة على تقليل الهندسة إلى بيانات بسيطة. ويتبع الاستيراد والتصدير مع برنامج مثل Excel المنطق نفسه.</p>
+<p>افترض أن مستشار واجهات facade consultant يريد معرفة موقع عناصر الجمالونات دون الحاجة إلى فهم الهندسة الموصوفة بالكامل. استعدادًا للتصنيع fabrication، يمكن للمستشار إعادة توليد الهندسة في برنامج مثل Inventor بالإشارة إلى موقع النقاط التكيفية.</p>
+<p>يمنحنا سير العمل workflow الذي سنعده في التمرين أدناه الوصول إلى كل هذه البيانات أثناء بناء تعريف إنشاء عناصر Revit. وبهذه العملية، يمكننا دمج التصور conceptualization والتوثيق documentation والتصنيع في سير عمل سلس. وهذا يخلق عملية أذكى وأكثر كفاءة للتشغيل البيني.</p>
+<h3 id="multiple-elements-and-lists">عناصر متعددة وقوائم (Multiple Elements and Lists)</h3>
+<p>سيخبرك <a href="#تمرين-توليد-العناصر-والقوائم-exercise-generate-elements-and-lists">التمرين الأول</a> أدناه كيف يشير Dynamo إلى البيانات من أجل إنشاء عناصر Revit. لتوليد مكونات تكيفية متعددة، نعرّف قائمة من القوائم list of lists، حيث تحتوي كل قائمة على ثلاث نقاط تمثل كل نقطة في المكون التكيفي. وسنضع هذا في الاعتبار عند إدارة هياكل البيانات data structures في Dynamo.</p>
+<p><img alt="الإنشاء — عناصر متعددة وقوائم 01" src="../images/ch7-39.jpg" /></p>
+<h3 id="directshape-directshape-elements">عناصر DirectShape (DirectShape Elements)</h3>
+<p>طريقة أخرى لاستيراد هندسة Dynamo البارامترية إلى Revit هي باستخدام DirectShape. باختصار، يدعم عنصر DirectShape والفئات المرتبطة به القدرة على تخزين أشكال هندسية منشأة خارجيًا في مستند Revit. يمكن أن تشمل الهندسة مجسمات مغلقة closed solids أو شبكات meshes. DirectShape مخصص أساسًا لاستيراد أشكال من تنسيقات بيانات أخرى مثل IFC أو STEP حيث لا تتوفر معلومات كافية لإنشاء عنصر Revit "حقيقي". وعلى غرار سير عمل IFC وSTEP، تعمل وظيفة DirectShape جيدًا مع استيراد الهندسات المنشأة من Dynamo إلى مشاريع Revit كعناصر حقيقية.</p>
+<p>لننظر إلى <a href="#تمرين-عناصر-directshape-exercise-directshape-elements">التمرين الثاني</a> لاستيراد هندسة Dynamo كـ DirectShape إلى مشروع Revit الخاص بنا. باستخدام هذه الطريقة، يمكننا تعيين فئة الهندسة المستوردة ومادتها واسمها — كل ذلك مع الحفاظ على رابط بارامتري بمخطط Dynamo الخاص بنا.</p>
+<h3 id="exercise-generate-elements-and-lists">تمرين: توليد العناصر والقوائم (Exercise: Generate Elements and Lists)</h3>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في Appendix.</p>
+</blockquote>
+
+<p>بدءًا من ملف المثال لهذا القسم (أو متابعة من ملف Revit في الجلسة السابقة)، نرى كتلة Revit نفسها.</p>
+<p><img alt="الإنشاء — تمرين 01" src="../images/ch7-40.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>هكذا يكون هذا الملف عند فتحه.</p>
+</li>
+<li>
+<p>هذا هو نظام الجمالونات الذي أنشأناه من Dynamo، المرتبط بذكاء بكتلة Revit.</p>
+</li>
+</ol>
+</blockquote>
+<p>لقد استخدمنا عقدتي <em>"Select Model Element"</em> و<em>"Select Face"</em>، والآن ننزل خطوة أخرى في التسلسل الهرمي للهندسة geometry hierarchy ونستخدم <em>"Select Edge"</em>. ومع تعيين حلال Dynamo solver على التشغيل <em>"Automatic"</em>، سيتحدث المخطط باستمرار استجابة للتغييرات في ملف Revit. الحافة edge التي نختارها مرتبطة ديناميكيًا بطوبولوجيا topology عنصر Revit. وما دامت الطوبولوجيا* لا تتغير، يبقى الاتصال بين Revit وDynamo مرتبطًا.</p>
+<p><img alt="الإنشاء — تمرين 02" src="../images/ch7-41.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>اختر المنحنى curve الأعلى في واجهة التزجيج. وهو يمتد على طول المبنى بالكامل. إذا كنت تواجه صعوبة في اختيار الحافة، فتذكر أن الاختيار في Revit يتم بالتمرير hover فوق الحافة والضغط على <em>"Tab"</em> حتى تبرز الحافة المطلوبة.</p>
+</li>
+<li>
+<p>باستخدام عقدتي <em>"Select Edge"</em>، اختر كل حافة تمثل ميل cant منتصف الواجهة.</p>
+</li>
+<li>
+<p>افعل الشيء نفسه لحواف أسفل الواجهة في Revit.</p>
+</li>
+<li>
+<p>تظهر عقد <em>Watch</em> أن لدينا الآن خطوطًا lines في Dynamo. وتتحول هذه تلقائيًا إلى هندسة Dynamo لأن الحواف ليست عناصر Revit بحد ذاتها. هذه المنحنيات هي المراجع التي سنستخدمها لإنشاء جمالونات تكيفية عبر الواجهة.</p>
+</li>
+</ol>
+<p><strong>ملاحظة (info):</strong> *للحفاظ على طوبولوجيا ثابتة، نشير إلى نموذج لم تضاف إليه وجوه faces أو حواف إضافية. وبينما يمكن للمعلمات تغيير شكله، تبقى الطريقة التي بُني بها ثابتة.</p>
+</blockquote>
+<p>نحتاج أولًا إلى ربط المنحنيات ودمجها في قائمة. وبهذه الطريقة يمكننا <em>"group"</em> المنحنيات لتنفيذ عمليات هندسية.</p>
+<p><img alt="الإنشاء — تمرين 03" src="../images/ch7-42.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>أنشئ قائمة لمنحنيي منتصف الواجهة.</p>
+</li>
+<li>
+<p>اربط المنحنيين في Polycurve واحد بتوصيل مكون <em>List.Create</em> بعقدة <em>Polycurve.ByJoinedCurves</em>.</p>
+</li>
+<li>
+<p>أنشئ قائمة لمنحنيي أسفل الواجهة.</p>
+</li>
+<li>
+<p>اربط المنحنيين في Polycurve واحد بتوصيل مكون <em>List.Create</em> بعقدة <em>Polycurve.ByJoinedCurves</em>.</p>
+</li>
+<li>
+<p>أخيرًا، اربط المنحنيات الرئيسية الثلاثة (خط واحد ومنحنيان متعددان) في قائمة.</p>
+</li>
+</ol>
+</blockquote>
+<p>نريد الاستفادة من المنحنى العلوي، وهو خط ويمثل امتداد span الواجهة بالكامل. سننشئ مستويات planes على طول هذا الخط لتتقاطع intersect مع مجموعة المنحنيات التي جمعناها في قائمة.</p>
+<p><img alt="الإنشاء — تمرين 04" src="../images/ch7-43.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>باستخدام <em>code block</em>، عرّف نطاقًا range باستخدام هذا التركيب syntax: <code>0..1..#numberOfTrusses;</code></p>
+</li>
+<li>
+<p>صل شريط تمرير <em>integer slider</em> بمدخل code block. كما خمنت، سيمثل هذا عدد الجمالونات. لاحظ أن شريط التمرير يتحكم في عدد العناصر في النطاق المعرف من <em>0</em> إلى <em>1</em>.</p>
+</li>
+<li>
+<p>صل <em>code block</em> بمدخل <em>param</em> في عقدة <em>"Curve.PlaneAtParameter"</em>، وصل الحافة العلوية بمدخل <em>curve</em>. سيمنحنا هذا عشرة مستويات، موزعة بالتساوي على امتداد الواجهة.</p>
+</li>
+</ol>
+</blockquote>
+<p>المستوى قطعة هندسية مجردة، تمثل فضاءً ثنائي الأبعاد two dimensional space لا نهائيًا. المستويات ممتازة للتحديد contouring والتقاطع، كما نعد في هذه الخطوة.</p>
+<p><img alt="الإنشاء — تمرين 05" src="../images/ch7-44.jpg" /></p>
+<blockquote>
+<ol>
+<li>باستخدام عقدة <em>Geometry.Intersect</em> (عيّن خيار الربط lacing option على cross product)، صل <em>Curve.PlaneAtParameter</em> بمدخل <em>entity</em> في عقدة <em>Geometry.Intersect</em>. وصل عقدة <em>List.Create</em> الرئيسية بمدخل <em>geometry</em>. الآن نرى نقاطًا في منفذ عرض Dynamo viewport تمثل تقاطع كل منحنى مع المستويات المعرفة.</li>
+</ol>
+</blockquote>
+<p>لاحظ أن المخرج قائمة من قوائم القوائم. هناك قوائم كثيرة جدًا لأغراضنا. نريد هنا تسطيحًا جزئيًا partial flatten. نحتاج إلى النزول خطوة في القائمة وتسطيح النتيجة. وللقيام بذلك، نستخدم عملية <em>List.Map</em>، كما نوقش في فصل القوائم في الدليل التمهيدي.</p>
+<p><img alt="الإنشاء — تمرين 06" src="../images/ch7-45.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>صل عقدة <em>Geometry.Intersect</em> بمدخل list في <em>List.Map</em>.</p>
+</li>
+<li>
+<p>صل عقدة <em>Flatten</em> بمدخل f(x) في <em>List.Map</em>. تعطي النتيجة 3 قوائم، عدد كل منها مساوٍ لعدد الجمالونات.</p>
+</li>
+<li>
+<p>نحتاج إلى تحويل هذه البيانات. إذا أردنا إنشاء الجمالون، فعلينا استخدام عدد النقاط التكيفية نفسه المعرف في العائلة. هذا مكون تكيفي من ثلاث نقاط، لذا بدلًا من ثلاث قوائم في كل منها 10 عناصر (numberOfTrusses)، نريد 10 قوائم في كل منها ثلاثة عناصر. وبهذه الطريقة يمكننا إنشاء 10 مكونات تكيفية.</p>
+</li>
+<li>
+<p>صل <em>List.Map</em> بعقدة <em>List.Transpose</em>. الآن لدينا مخرج البيانات المطلوب.</p>
+</li>
+<li>
+<p>للتحقق من صحة البيانات، أضف عقدة <em>Polygon.ByPoints</em> على اللوحة وتحقق مرة أخرى من معاينة Dynamo preview.</p>
+</li>
+</ol>
+</blockquote>
+<p>بالطريقة نفسها التي أنشأنا بها المضلعات polygons، نبني مصفوفة المكونات التكيفية.</p>
+<p><img alt="الإنشاء — تمرين 07" src="../images/ch7-46.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>أضف عقدة <em>AdaptiveComponent.ByPoints</em> على اللوحة، وصل عقدة <em>List.Transpose</em> بمدخل <em>points</em>.</p>
+</li>
+<li>
+<p>باستخدام عقدة <em>Family Types</em>، اختر عائلة <em>"AdaptiveTruss"</em>، وصلها بمدخل <em>FamilyType</em> في عقدة <em>AdaptiveComponent.ByPoints</em>.</p>
+</li>
+</ol>
+</blockquote>
+<p>في Revit، لدينا الآن عشرة جمالونات على مسافات متساوية عبر الواجهة!</p>
+<p>"Flex" المخطط، نغير شريط التمرير ونزيد numberOfTrusses إلى 30. جمالونات كثيرة، ليست واقعية جدًا، لكن الرابط البارامتري يعمل. وعند التأكد، عيّن numberOfTrusses على 15.</p>
+<p><img alt="الإنشاء — تمرين 08 (GIF)" src="../images/ch7-47.webp" /></p>
+<p>وللاختبار الأخير، باختيار الكتلة في Revit وتحرير معلمات instance، يمكننا تغيير شكل المبنى ورؤية الجمالون يتغير وفقًا لذلك. تذكر، لرؤية هذا التحديث يجب أن يكون مخطط Dynamo هذا مفتوحًا، وبمجرد إغلاقه سينكسر الرابط.</p>
+<p><img alt="الإنشاء — تمرين 09" src="../images/ch7-48.jpg" /></p>
+<h3 id="directshape-exercise-directshape-elements">تمرين: عناصر DirectShape (Exercise: DirectShape Elements)</h3>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في Appendix.</p>
+</blockquote>
+
+<p>ابدأ بفتح ملف العينة لهذا الدرس — ARCH-DirectShape-BaseFile.rvt.</p>
+<p><img alt="الإنشاء — تمرين II — 01" src="../images/ch7-49.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>في العرض ثلاثي الأبعاد 3D view، نرى كتلة مبنانا من الدرس السابق.</p>
+</li>
+<li>
+<p>توجد منحنى مرجعية reference curve على طول حافة البهو atrium، وسنستخدمها كمنحنى للإشارة إليها في Dynamo.</p>
+</li>
+<li>
+<p>توجد منحنى مرجعية أخرى على طول الحافة المقابلة للبهو سنشير إليها أيضًا في Dynamo.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="الإنشاء — تمرين II — 02" src="../images/ch7-50.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>للإشارة إلى هندستنا في Dynamo، سنستخدم <em>Select Model Element</em> لكل عضو في Revit. اختر الكتلة في Revit واستخدم <em>Element.Faces</em> لاستيراد الهندسة إلى Dynamo — ينبغي أن تظهر الكتلة الآن في معاينة Dynamo الخاصة بك.</p>
+</li>
+<li>
+<p>استورد منحنى مرجعية إلى Dynamo باستخدام <em>Select Model Element</em> و<em>CurveElement.Curve</em>.</p>
+</li>
+<li>
+<p>استورد المنحنى المرجعية الثانية إلى Dynamo باستخدام <em>Select Model Element</em> و<em>CurveElement.Curve</em>.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="الإنشاء — تمرين II — 03" src="../images/ch7-51.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>بالتصغير zooming out في مخطط العينة والتحريك panning إلى اليمين، نرى مجموعة كبيرة من العقد — هذه عمليات هندسية تولد هيكل سقف التعريشة trellis roof structure الظاهر في معاينة Dynamo. تُولد هذه العقد باستخدام وظيفة <em>Node to Code</em> كما نوقش في <a href="part6-coding-best-practices-ch11-12.html">قسم code block</a> في الدليل التمهيدي.</p>
+</li>
+<li>
+<p>يقود الهيكل ثلاث معلمات رئيسية — Diagonal Shift، Camber، وRadius.</p>
+</li>
+</ol>
+</blockquote>
+<p>قرب بالتكبير مع النظر عن قرب إلى معلمات هذا المخطط. يمكننا ثنيها flex للحصول على مخرجات هندسية مختلفة.</p>
+<p><img alt="الإنشاء — تمرين II — 04" src="../images/ch7-52.jpg" /></p>
+<p><img alt="الإنشاء — تمرين II — 05" src="../images/ch7-53.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>عند إسقاط عقدة <em>DirectShape.ByGeometry</em> على اللوحة، نرى أن لها أربعة مدخلات: <em>geometry</em>، <em>category</em>، <em>material</em>، و<em>name</em>.</p>
+</li>
+<li>
+<p>ستكون Geometry المجسم solid الذي أُنشئ من جزء إنشاء الهندسة في المخطط.</p>
+</li>
+<li>
+<p>يُختار مدخل category باستخدام عقدة <em>Categories</em> المنسدلة. في هذه الحالة سنستخدم "Structural Framing".</p>
+</li>
+<li>
+<p>يُختار مدخل material عبر مصفوفة العقد أعلاه — وإن كان يمكن تعريفه في هذه الحالة بسهولة أكبر كـ "Default".</p>
+</li>
+</ol>
+</blockquote>
+<p>بعد تشغيل Dynamo، وبالعودة إلى Revit، لدينا هندسة مستوردة على السقف في مشروعنا. هذا عنصر تأطير إنشائي structural framing element، لا نموذج عام generic model. ويبقى الرابط البارامتري من Dynamo.</p>
+<p><img alt="الإنشاء — تمرين II — 06" src="../images/ch7-54.jpg" /></p>
+<h2 id="customizing">التخصيص (Customizing)</h2>
+<p>المصدر: https://primer2.dynamobim.org/7_dynamo_for_revit/5-customizing.md</p>
+<p>رأينا سابقًا تحرير كتلة مبنى أساسية، والآن نريد التعمق أكثر في علاقة Dynamo/Revit وتحرير عدد كبير من العناصر دفعة واحدة. يصبح التخصيص customizing على نطاق واسع أكثر تعقيدًا لأن هياكل البيانات تتطلب عمليات قوائم أكثر تقدمًا. ومع ذلك، تبقى المبادئ الأساسية وراء عملها هي نفسها أساسًا. لنستعرض بعض فرص التحليل analysis من مجموعة مكونات تكيفية.</p>
+<h3 id="point-location">موقع النقطة (Point Location)</h3>
+<p>افترض أننا بنينا نطاقًا من المكونات التكيفية ونريد تحرير المعلمات استنادًا إلى مواقع نقاطها. فعلى سبيل المثال، يمكن أن تقود هذه النقاط معلمة سماكة thickness تتعلق بمساحة العنصر. أو يمكن أن تقود معلمة عتامة opacity تتعلق بالتعرض لضوء الشمس solar exposure على مدار العام. يتيح Dynamo ربط التحليل بالمعلمات في بضع خطوات بسيطة، وسنستعرض صورة أساسية لذلك في التمرين أدناه.</p>
+<p><img alt="موقع النقطة" src="../images/ch7-55.jpg" /></p>
+<blockquote>
+<p>اعرف النقاط التكيفية للمكون التكيفي المختار باستخدام عقدة <strong>AdaptiveComponent.Locations</strong>. وهذا يمنحنا فرصة العمل بصورة مجردة abstracted لعنصر Revit من أجل التحليل.</p>
+</blockquote>
+<p>باستخراج موقع نقطة المكونات التكيفية، يمكننا تشغيل أنواع مختلفة من التحليل لهذا العنصر. فعلى سبيل المثال، سيسمح لك مكون تكيفي من أربع نقاط بدراسة الانحراف عن المستوى deviation from plane للوح معين.</p>
+<h3 id="solar-orientation-analysis">تحليل الاتجاه الشمسي (Solar Orientation Analysis)</h3>
+<p><img alt="تحليل الاتجاه الشمسي" src="../images/ch7-56.jpg" /></p>
+<blockquote>
+<p>استخدم إعادة التعيين remapping لتعيين مجموعة بيانات إلى نطاق معلمة. هذه أداة أساسية مستخدمة في النموذج البارامتري، وسنعرضها في التمرين أدناه.</p>
+</blockquote>
+<p>باستخدام Dynamo، يمكن استخدام مواقع نقاط المكونات التكيفية لبناء مستوى أفضل ملاءمة best-fit plane لكل عنصر. يمكننا أيضًا معرفة موضع الشمس في ملف Revit ودراسة اتجاه orientation المستوى بالنسبة إلى الشمس مقارنة بالمكونات التكيفية الأخرى. لنعد ذلك ببناء سطح سقف خوارزمي algorithmic roofscape في التمرين أدناه.</p>
+<h3 id="exercise_2">تمرين (Exercise)</h3>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في Appendix.</p>
+</blockquote>
+
+<p>سيأخذ هذا التمرين التقنيات المعروضة في القسم السابق إلى أبعد من ذلك. في هذه الحالة، نعرّف سطحًا بارامتريًا من عناصر Revit، وننشئ مكونات تكيفية من أربع نقاط ثم نحررها استنادًا إلى اتجاه الشمس.</p>
+<p><img alt="تمرين — خطوة 1" src="../images/ch7-57.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>ابدأ باختيار حافتين بعقدة <em>"Select Edge"</em>. هاتان الحافتان هما الامتدادان الطويلان للبهو.</p>
+</li>
+<li>
+<p>ادمج الحافتين في قائمة بعقدة <em>List.Create</em>.</p>
+</li>
+<li>
+<p>أنشئ سطحًا بين الحافتين بـ <em>Surface.ByLoft</em>.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="تمرين — خطوة 2" src="../images/ch7-58.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>باستخدام <em>code block</em>، عرّف نطاقًا من 0 إلى 1 بـ 10 قيم متساوية المسافات: <code>0..1..#10;</code></p>
+</li>
+<li>
+<p>صل <em>code block</em> بمدخلي <em>u</em> و<em>v</em> في عقدة <em>Surface.PointAtParameter</em>، وصل عقدة <em>Surface.ByLoft</em> بمدخل <em>surface</em>. انقر بزر الفأرة الأيمن على العقدة وغير <em>lacing</em> إلى <em>Cross Product</em>. سيمنحك هذا شبكة grid من النقاط على السطح.</p>
+</li>
+</ol>
+</blockquote>
+<p>تعمل شبكة النقاط هذه كنقاط تحكم للسطح المعرف بارامتريًا. نريد استخراج موضعي u وv لكل من هذه النقاط حتى نتمكن من إدخالها في صيغة بارامترية والحفاظ على هيكل البيانات نفسه. يمكننا القيام بذلك بمعرفة مواقع معلمات النقاط التي أنشأناها للتو.</p>
+<p><img alt="تمرين — خطوة 3" src="../images/ch7-59.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>أضف عقدة <em>Surface.ParameterAtPoint</em> على اللوحة، وصل المدخلات كما هو موضح أعلاه.</p>
+</li>
+<li>
+<p>اعرف قيم <em>u</em> لهذه المعلمات من عقدة UV.U.</p>
+</li>
+<li>
+<p>اعرف قيم <em>v</em> لهذه المعلمات من عقدة UV.V.</p>
+</li>
+<li>
+<p>تظهر المخرجات قيم <em>u</em> و<em>v</em> المقابلة لكل نقطة على السطح. الآن لدينا نطاق من <em>0</em> إلى <em>1</em> لكل قيمة في هيكل البيانات الصحيح، لذا نحن جاهزون لتطبيق خوارزمية بارامترية.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="تمرين — خطوة 4" src="../images/ch7-60.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>أضف <em>code block</em> على اللوحة وأدخل هذا الكود: <code>Math.Sin(u*180)*Math.Sin(v*180)*w;</code> هذه دالة بارامترية تنشئ تلًا جيبيًا sine mound من سطح مستوٍ.</p>
+</li>
+<li>
+<p>صل <em>UV.U</em> بمدخل <em>u</em> وUV.V بمدخل <em>v</em>.</p>
+</li>
+<li>
+<p>يمثل مدخل <em>w</em> سعة <em>amplitude</em> الشكل، لذا نصل به شريط تمرير رقميًا <em>number slider</em>.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="تمرين — خطوة 5" src="../images/ch7-61.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>الآن، لدينا قائمة قيم معرفة وفقًا للخوارزمية. لنستخدم قائمة القيم هذه لنقل النقاط إلى الأعلى في اتجاه <em>+Z</em>. باستخدام <em>Geometry.Translate</em>، صل <em>code block</em> بـ <em>zTranslation</em> وصل <em>Surface.PointAtParameter</em> بمدخل <em>geometry</em>. ينبغي أن ترى النقاط الجديدة في معاينة Dynamo.</p>
+</li>
+<li>
+<p>أخيرًا، ننشئ سطحًا بعقدة <em>NurbsSurface.ByPoints</em>، مع توصيل عقدة الخطوة السابقة بمدخل points. لدينا سطح بارامتري جاهز. لا تتردد في سحب شريط التمرير ورؤية التل ينكمش وينمو.</p>
+</li>
+</ol>
+</blockquote>
+<p>مع السطح البارامتري، نريد تعريف طريقة لتقسيمه إلى ألواح panelize حتى يمكن مصفوفة المكونات التكيفية من أربع نقاط. أصبح لدى Dynamo الآن وظيفة جاهزة out-of-the-box لتقسيم الأسطح إلى ألواح surface panelization.</p>
+<p>سيتعين عليك تمكين عقد <strong>PanelSurface</strong> باختيارها في علامة التبويب التجريبية experimental تحت preferences.</p>
+<p><img alt="التفضيلات التجريبية" src="../images/ch7-62.jpg" /></p>
+<blockquote>
+<ol>
+<li>ابحث عن <em>"PanelSurface"</em> واختر <em>"ByQuads"</em>. صل السطح البارامتري بمدخل <em>surface</em> وعيّن تقسيمات <em>numU</em> و<em>numV</em> على <em>15</em>.</li>
+</ol>
+</blockquote>
+<p><img alt="تقسيم السطح عبر UV" src="../images/ch7-63.jpg" /></p>
+<blockquote>
+<p>بالعودة إلى Revit، لنلق نظرة على المكون التكيفي الذي نستخدمه هنا. لا حاجة للمتابعة جنبًا إلى جنب، لكن هذا هو لوح السقف الذي سننشئه. وهو مكون تكيفي من أربع نقاط يمثل تمثيلًا خامًا crude لنظام ETFE. فتحة الفراغ void الأوسط على معلمة تسمى <em>"ApertureRatio"</em>.</p>
+<ol>
+<li>
+<p>سننشئ كثيرًا من الهندسة في Revit، لذا تأكد من وضع حلال Dynamo على <em>"Manual"</em>.</p>
+</li>
+<li>
+<p>أضف عقدة <em>Family Types</em> على اللوحة واختر <em>"ROOF-PANEL-4PT"</em>.</p>
+</li>
+<li>
+<p>أضف <strong>PanelSurface.GetPoints</strong> على اللوحة وصل <em>panelSurface</em> من <strong>PanelSurface.ByQuads</strong> بالمدخل المقابل.</p>
+</li>
+<li>
+<p>أضف عقدة <strong>AdaptiveComponent.ByPoint</strong> على اللوحة، وصل <em>Panel Pts</em> من مخرج <strong>PanelSurface.GetPanelPoints</strong> بمدخل <em>points</em>. صل عقدة <em>Family Types</em> بمدخل <em>familyType</em>.</p>
+</li>
+<li>
+<p>اضغط <em>Run</em>. سيحتاج Revit إلى <em>التفكير</em> قليلًا أثناء إنشاء الهندسة. إذا استغرق ذلك وقتًا طويلًا جدًا، فغير <em>'15'</em> في <em>code block</em> إلى رقم أقل. سيقلل هذا عدد الألواح على السقف.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="مخطط التقسيم إلى ألواح" src="../images/ch7-64.jpg" /></p>
+<p><em>ملاحظة: إذا كان Dynamo يستغرق وقتًا طويلًا لحساب العقد، فقد ترغب في استخدام وظيفة عقدة "freeze" لإيقاف تنفيذ عمليات Revit أثناء تطوير المخطط. ولمزيد من المعلومات عن تجميد العقد، انظر قسم "Freezing" في فصل المجسمات solids.</em></p>
+<blockquote>
+<p>بالعودة إلى Revit، لدينا مصفوفة ألواح على السقف.</p>
+<p>بالتكبير، يمكننا رؤية خصائص سطحها عن قرب.</p>
+</blockquote>
+<p><img alt="الألواح التكيفية" src="../images/ch7-65.jpg" /></p>
+<h3 id="analysis">التحليل (Analysis)</h3>
+<blockquote>
+<ol>
+<li>
+<p>متابعة من الخطوة السابقة، لنذهب أبعد من ذلك ونشغل فتحة كل لوح استنادًا إلى تعرضه للشمس. قرب في Revit واختر لوحًا، نرى في شريط الخصائص properties bar أن هناك معلمة تسمى <em>"Aperture Ratio"</em>. أعدت العائلة بحيث تبقى الفتحة تقريبًا من <em>0.05</em> إلى <em>0.45</em>.</p>
+</li>
+<li>
+<p>إذا شغلنا مسار الشمس solar path، يمكننا رؤية الموقع الحالي للشمس في Revit.</p>
+</li>
+<li>
+<p>يمكننا الإشارة إلى موقع الشمس هذا باستخدام عقدة <em>SunSettings.Current</em>.</p>
+</li>
+</ol>
+</blockquote>
+<ol>
+<li>صل إعدادات Sun بـ <em>Sunsetting.SunDirection</em> للحصول على المتجه الشمسي solar vector.</li>
+<li>من <em>Panel Pts</em> المستخدمة لإنشاء المكونات التكيفية، استخدم <em>Plane.ByBestFitThroughPoints</em> لتقدير مستوى المكون.</li>
+<li>اعرف <em>normal</em> هذا المستوى.</li>
+<li>استخدم <em>dot product</em> لحساب الاتجاه الشمسي. الـ Dot product صيغة تحدد مدى توازي parallel متجهين أو تعاكسهما anti-parallel. لذا نأخذ normal مستوى كل مكون تكيفي ونقارنه بالمتجه الشمسي لمحاكاة الاتجاه الشمسي تقريبًا.</li>
+<li>خذ <em>absolute value</em> للنتيجة. يضمن هذا بقاء dot product صحيحًا إذا كان normal المستوى في الاتجاه المعاكس.</li>
+<li>اضغط <em>Run</em>.</li>
+</ol>
+<blockquote>
+<p>1) بالنظر إلى <em>Dot product</em>، لدينا نطاق واسع من الأرقام. نريد استخدام توزيعها النسبي، لكن علينا ضغط الأرقام في نطاق مناسب لمعلمة <em>"Aperture Ratio"</em> التي ننوي تحريرها.</p>
+</blockquote>
+<ol>
+<li><em>Math.RemapRange</em> أداة ممتازة لهذا. فهي تأخذ قائمة مدخلة وتعيد تعيين حدودها إلى قيمتين مستهدفتين.</li>
+<li>عرّف القيم المستهدفة في <em>code block</em> كـ <em>0.15</em> و<em>0.45</em>.</li>
+<li>اضغط <em>Run</em>.</li>
+</ol>
+<blockquote>
+<p>1) صل القيم المعاد تعيينها بعقدة <em>Element.SetParameterByName</em>.</p>
+</blockquote>
+<ol>
+<li>صل الـ string <em>"Aperture Ratio"</em> بمدخل <em>parameterName</em>.</li>
+<li>صل <em>Adaptive components</em> بمدخل <em>element</em>.</li>
+<li>اضغط <em>Run</em>.</li>
+</ol>
+<blockquote>
+<p>بالعودة إلى Revit، يمكننا من بعيد رؤية تأثير الاتجاه الشمسي على فتحة ألواح ETFE.</p>
+<p>عند التكبير، نرى أن ألواح ETFE تنغلق أكثر عند مواجهة الشمس. هدفنا هنا تقليل فرط التسخين overheating الناتج عن التعرض للشمس. لو أردنا السماح بدخول مزيد من الضوء استنادًا إلى التعرض الشمسي، لما احتجنا إلا إلى تغيير النطاق domain على <em>Math.RemapRange</em>.</p>
+</blockquote>
+<h2 id="documenting">التوثيق (Documenting)</h2>
+<p>المصدر: https://primer2.dynamobim.org/7_dynamo_for_revit/6-documenting.md</p>
+<p>يتبع تحرير المعلمات من أجل التوثيق documentation الدروس المستفادة في الأقسام السابقة. في هذا القسم، سننظر إلى تحرير المعلمات التي لا تؤثر في الخصائص الهندسية للعنصر، بل تعد ملف Revit بدلًا من ذلك للتوثيق.</p>
+<h3 id="deviation">الانحراف (Deviation)</h3>
+<p>في التمرين أدناه، سنستخدم عقدة أساسية للانحراف عن المستوى deviation from plane لإنشاء ورقة Revit sheet للتوثيق. لكل لوح في هيكل سقفنا المعرف بارامتريًا قيمة انحراف مختلفة، ونريد إظهار نطاق القيم باللون وبجدولة النقاط التكيفية schedule حتى يمكن تسليمها إلى مستشار واجهات أو مهندس أو مقاول.</p>
+<p><img alt="الانحراف" src="../images/ch7-66.jpg" /></p>
+<blockquote>
+<p>ستحسب عقدة Deviation from plane المسافة التي تختلف بها مجموعة من أربع نقاط عن مستوى أفضل ملاءمة best-fit plane بينها. وهذه طريقة سريعة وسهلة لدراسة قابلية البناء constructability.</p>
+</blockquote>
+<h3 id="exercise_3">تمرين (Exercise)</h3>
+<h4 id="i-aperture-ratio-deviation-from-plane-part-i-setting-panels-aperture-ratio-based-on-deviation-from-plane-node">الجزء I: تعيين Aperture Ratio للألواح استنادًا إلى عقدة Deviation From Plane (Part I: Setting Panels Aperture Ratio Based on Deviation From Plane Node)</h4>
+<blockquote>
+<p>انقر على الرابط أدناه لتنزيل ملف المثال.</p>
+<p>يمكن العثور على القائمة الكاملة لملفات الأمثلة في Appendix.</p>
+</blockquote>
+
+<p>ابدأ بملف Revit لهذا القسم (أو تابع من القسم السابق). يحتوي هذا الملف على مصفوفة ألواح ETFE على السقف. سنشير إلى هذه الألواح من أجل هذا التمرين.</p>
+<p><img alt="تمرين I — خطوة 1" src="../images/ch7-67.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>أضف عقدة <em>Family Types</em> على اللوحة واختر <em>"ROOF-PANEL-4PT"</em>.</p>
+</li>
+<li>
+<p>صل هذه العقدة بعقدة <em>All Elements of Family Type</em> للحصول على جميع العناصر من Revit إلى Dynamo.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="تمرين I — خطوة 2" src="../images/ch7-68.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>اعرف موقع النقاط التكيفية لكل عنصر بعقدة <em>AdaptiveComponent.Locations</em>.</p>
+</li>
+<li>
+<p>أنشئ مضلعًا polygon من هذه النقاط الأربع بعقدة <em>Polygon.ByPoints</em>. لاحظ أن لدينا الآن صورة مجردة للنظام المقسم إلى ألواح paneled system في Dynamo، دون استيراد هندسة عنصر Revit كاملة.</p>
+</li>
+<li>
+<p>احسب الانحراف المستوي planar deviation بعقدة <em>Polygon.PlaneDeviation</em>.</p>
+</li>
+</ol>
+</blockquote>
+<p>لمجرد الاهتمام، وكما في التمرين السابق، لنعيّن Aperture Ratio لكل لوح استنادًا إلى انحرافه المستوي.</p>
+<p><img alt="تمرين I — خطوة 3" src="../images/ch7-69.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>أضف عقدة <em>Element.SetParameterByName</em> على اللوحة وصل المكونات التكيفية بمدخل <em>element</em>. صل <em>Code Block</em> مكتوبًا فيه <em>"Aperture Ratio"</em> بمدخل <em>parameterName</em>.</p>
+</li>
+<li>
+<p>لا يمكننا توصيل نتائج الانحراف مباشرة بمدخل value لأننا نحتاج إلى إعادة تعيين القيم إلى نطاق المعلمة.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="تمرين I — خطوة 4" src="../images/ch7-70.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>باستخدام <em>Math.RemapRange</em>، أعد تعيين قيم الانحراف إلى نطاق بين 0.15 و0.45، بإدخال <code>0.15; 0.45;</code> في <em>Code Block</em>.</p>
+</li>
+<li>
+<p>صل هذه النتائج بمدخل value في <em>Element.SetParameterByName</em>.</p>
+</li>
+</ol>
+</blockquote>
+<p>بالعودة إلى Revit يمكننا فهم تغير الفتحة على السطح <em>إلى حد ما</em>.</p>
+<p><img alt="تمرين — تغير الفتحة" src="../images/ch7-71.jpg" /></p>
+<p>عند التكبير، يصبح أوضح أن الألواح المنغلقة أكثر نحو زوايا السطح. الزوايا المفتوحة نحو الأعلى. تمثل الزوايا مناطق انحراف أكبر بينما يوجد في الانتفاخ bulge أقل انحناء curvature، لذا فهذا منطقي.</p>
+<p><img alt="تمرين — منظر قريب" src="../images/ch7-72.jpg" /></p>
+<h4 id="ii-part-ii-color-and-documentation">الجزء II: اللون والتوثيق (Part II: Color and Documentation)</h4>
+<p>تعيين Aperture Ratio لا يظهر بوضوح انحراف الألواح على السقف، ونحن نغير أيضًا هندسة العنصر الأصلية. افترض أننا نريد فقط دراسة الانحراف من منظور جدوى التصنيع feasibility. سيكون من المفيد لتوثيقنا تلوين الألواح استنادًا إلى نطاق الانحراف. يمكننا القيام بذلك بسلسلة الخطوات أدناه، وبعملية مشابهة جدًا للخطوات أعلاه.</p>
+<p><img alt="تمرين II — خطوة 1" src="../images/ch7-73.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>أزل <em>Element.SetParameterByName</em> وعقد مدخلاتها وأضف <em>Element.OverrideColorInView</em>.</p>
+</li>
+<li>
+<p>أضف عقدة <em>Color Range</em> على اللوحة وصلها بمدخل color في <em>Element.OverrideColorInView</em>. لإنشاء تدرج gradient ما زلنا بحاجة إلى ربط قيم الانحراف بنطاق اللون.</p>
+</li>
+<li>
+<p>بالتمرير hover فوق مدخل <em>Value</em>، يمكننا أن نرى أن قيم المدخل ينبغي أن تكون بين <em>0</em> و<em>1</em> حتى يمكن تعيين لون لكل قيمة. نحتاج إلى إعادة تعيين قيم الانحراف إلى هذا النطاق.</p>
+</li>
+</ol>
+</blockquote>
+<p><img alt="تمرين II — خطوة 2" src="../images/ch7-74.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>باستخدام <em>Math.RemapRange</em>، أعد تعيين قيم الانحراف المستوي إلى نطاق بين <em>0</em> و<em>1</em> (ملاحظة: يمكنك أيضًا استخدام عقدة <em>"MapTo"</em> لتعريف نطاق المصدر source domain).</p>
+</li>
+<li>
+<p>صل النتائج بعقدة <em>Color Range</em>.</p>
+</li>
+<li>
+<p>لاحظ أن مخرجنا نطاق ألوان بدلًا من نطاق أرقام.</p>
+</li>
+<li>
+<p>إذا كنت معينًا على Manual، فاضغط <em>Run</em>. من هذه النقطة فصاعدًا ينبغي أن يعمل معك البقاء معينًا على Automatic.</p>
+</li>
+</ol>
+</blockquote>
+<p>بالعودة إلى Revit، نرى تدرجًا أوضح بكثير يظهر الانحراف المستوي استنادًا إلى نطاق ألواننا. لكن ماذا لو أردنا تخصيص الألوان؟ لاحظ أن قيم الانحراف الأدنى تظهر باللون الأحمر، وهو ما يبدو عكس توقعنا. نريد أن يكون الانحراف الأقصى أحمر، وأن يظهر الانحراف الأدنى بلون هادئ. لنعد إلى Dynamo ونصلح ذلك.</p>
+<p><img alt="تدرج الألوان — في Revit" src="../images/ch7-75.jpg" /></p>
+<p><img alt="تمرين II — خطوة 4" src="../images/ch7-76.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>باستخدام <em>code block</em>، أضف رقمين على سطرين مختلفين: <code>0;</code> و<code>255;</code>.</p>
+</li>
+<li>
+<p>أنشئ لونًا أحمر وآخر أزرق بتوصيل القيم المناسبة بعقدتي <em>Color.ByARGB</em>.</p>
+</li>
+<li>
+<p>أنشئ قائمة من هذين اللونين.</p>
+</li>
+<li>
+<p>صل هذه القائمة بمدخل <em>colors</em> في <em>Color Range</em>، وشاهد نطاق اللون المخصص يتحدث.</p>
+</li>
+</ol>
+</blockquote>
+<p>بالعودة إلى Revit، يمكننا الآن فهم مناطق الانحراف الأقصى في الزوايا بشكل أفضل. تذكر، هذه العقدة مخصصة لتجاوز override اللون في عرض view، لذا يمكن أن تكون مفيدة جدًا إذا كانت لدينا ورقة sheet معينة في مجموعة رسومات تركز على نوع معين من التحليل.</p>
+<p><img alt="تمرين — لون مخصص" src="../images/ch7-77.jpg" /></p>
+<h4 id="iii-part-iii-scheduling">الجزء III: إنشاء الجدول (Part III: Scheduling)</h4>
+<p>باختيار لوح ETFE في Revit، نرى أن هناك أربع معلمات instance، XYZ1، XYZ2، XYZ3، وXYZ4. كلها فارغة بعد الإنشاء. هذه معلمات قائمة على النص text-based وتحتاج إلى قيم. سنستخدم Dynamo لكتابة مواقع النقاط التكيفية في كل معلمة. وهذا يساعد في التشغيل البيني إذا احتاجت الهندسة إلى الإرسال إلى مهندس أو مستشار واجهات.</p>
+<p><img alt="تمرين III — خطوة 1" src="../images/ch7-78.jpg" /></p>
+<p>في ورقة عينة، لدينا جدول schedule كبير وفارغ. معلمات XYZ معلمات مشتركة shared parameters في ملف Revit، ما يتيح لنا تضمينها في الجدول.</p>
+<p><img alt="تمرين — جدول عينة" src="../images/ch7-79.jpg" /></p>
+<p>عند التكبير، ما زالت معلمات XYZ بانتظار الملء. يعتني Revit بالمعلمتين الأوليين.</p>
+<p><img alt="تمرين — معلمات XYZ فارغة" src="../images/ch7-80.jpg" /></p>
+<p>لكتابة هذه القيم، سننفذ عملية قائمة معقدة. المخطط بحد ذاته بسيط، لكن المفاهيم تعتمد كثيرًا على تعيين القوائم list mapping كما نوقش في فصل القوائم.</p>
+<p><img alt="تمرين III — خطوة 4" src="../images/ch7-81.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>اختر جميع المكونات التكيفية بعقدتين.</p>
+</li>
+<li>
+<p>استخرج موقع كل نقطة بـ <em>AdaptiveComponent.Locations</em>.</p>
+</li>
+<li>
+<p>حوّل هذه النقاط إلى strings. تذكر، المعلمة قائمة على النص لذا علينا إدخال نوع البيانات الصحيح.</p>
+</li>
+<li>
+<p>أنشئ قائمة من هذه الـ strings الأربعة التي تعرف المعلمات المتغيرة: <em>XYZ1، XYZ2، XYZ3،</em> و<em>XYZ4</em>.</p>
+</li>
+<li>
+<p>صل هذه القائمة بمدخل <em>parameterName</em> في <em>Element.SetParameterByName</em>.</p>
+</li>
+<li>
+<p>صل <em>Element.SetParameterByName</em> بمدخل <em>combinator</em> في <em>List.Combine</em>. صل <em>Adaptive components</em> بـ <em>list1</em>. صل <em>String from Object</em> بـ <em>list2</em>.</p>
+</li>
+</ol>
+</blockquote>
+<p>ننفذ هنا تعيين قوائم list mapping، لأننا نكتب أربع قيم لكل عنصر، ما يخلق هيكل بيانات معقدًا. تعرف عقدة <em>List.Combine</em> عملية على مستوى أدنى بدرجة في التسلسل الهرمي للبيانات. ولهذا السبب تُرك مدخلا element وvalue في <em>Element.SetParameterByName</em> فارغين. تصل <em>List.Combine</em> القوائم الفرعية sublists لمدخلاتها بالمدخلات الفارغة في <em>Element.SetParameterByName</em>، استنادًا إلى الترتيب الذي وُصلت به.</p>
+<p>باختيار لوح في Revit، نرى الآن أن لدينا قيم string لكل معلمة. واقعيًا، سننشئ تنسيقًا بسيطًا لكتابة نقطة (X,Y,Z). يمكن القيام بذلك بعمليات string في Dynamo، لكننا نتجاوزه هنا للبقاء ضمن نطاق هذا الفصل.</p>
+<p><img alt="لوح بمعلمات ممتلئة" src="../images/ch7-82.jpg" /></p>
+<p>منظر لجدول العينة بمعلمات ممتلئة.</p>
+<p><img alt="الجدول الممتلئ" src="../images/ch7-83.jpg" /></p>
+<p>الآن كُتبت إحداثيات XYZ لكل نقطة تكيفية لكل لوح ETFE، ما يظهر زوايا كل لوح من أجل التصنيع.</p></body></html>

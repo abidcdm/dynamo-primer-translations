@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Primer — الترجمة العربية — part5-forma-cloud-ch9-10</title><style>
+body{font-family:'Noto Naskh Arabic',serif;font-size:18px;line-height:2.0;max-width:900px;margin:auto;padding:20px;color:#1a1a1a;direction:rtl;text-align:right}
+h1{color:#0b4f6c;border-bottom:2px solid #0b4f6c;line-height:1.6} h2,h3,h4{color:#0b4f6c;line-height:1.7}
+img{max-width:100%;height:auto;display:block;margin:10px auto}
+a{color:#0b6fa4;direction:ltr;unicode-bidi:embed;word-break:break-all}
+blockquote{border-right:4px solid #0b4f6c;margin-right:0;padding-right:14px;background:#f2f7f9}
+code{direction:ltr;unicode-bidi:embed;font-size:14px}
+pre{direction:ltr;text-align:left;background:#f6f6f6;padding:10px;overflow-x:auto;line-height:1.45}
+table{border-collapse:collapse;margin:10px 0} td,th{border:1px solid #ccc;padding:4px 8px}
+@page{size:A4;margin:15mm}
+@media print{body{font-size:13.5pt;max-width:none} img{max-height:240mm;object-fit:contain} h1{page-break-before:always} h1:first-of-type{page-break-before:auto}}
+a{text-decoration:none}a:hover{text-decoration:underline}</style></head><body><h1 id="9-dynamo-forma-dynamo-in-forma">الفصل 9: Dynamo في Forma (Dynamo in Forma)</h1>
+<blockquote>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-in-forma-beta.md</p>
+</blockquote>
+<p>يتوفر Dynamo كامتداد في Forma. ويأتي حاليًا في صورتين: صورة مرتبطة بسطح المكتب، وتكامل قائم على السحابة في مرحلة الإصدار التجريبي المغلق (closed beta). اقرأ المزيد عن صورة سطح المكتب في <a href="https://dynamobim.org/dynamo-in-forma/">منشور المدونة</a> هذا، وعن التكامل السحابي التجريبي في <a href="https://dynamobim.org/dynamo-as-a-service-powers-up-dynamo-player-in-forma/">منشور المدونة</a> هذا. لاحظ أن المدونة نُشرت خلال مرحلة الإصدار التجريبي المغلق؛ أما التكامل السحابي فهو حاليًا في مرحلة الإصدار التجريبي المفتوح (open beta) ومتاح لجميع مستخدمي Forma.</p>
+<h3 id="autodesk-forma">ما هو Autodesk Forma؟</h3>
+<p>Autodesk Forma هو برنامج سحابي يقدم أدوات قوية وسهلة الاستخدام مدعومة بالذكاء الاصطناعي (AI-powered) للتصميم الأولي (pre-design) والتصميم التخطيطي (schematic design). يستخدم المهندسون المعماريون والمصممون Forma لإنشاء تصميمات ثلاثية الأبعاد معقدة في دقائق، وتحسين جودة المعيشة (living quality) والاستدامة من خلال التحليل البيئي في الوقت الفعلي، والاتصال بسلاسة بـ Revit وRhino وDynamo للمضي قدمًا في عملية التصميم. يمكنك معرفة المزيد هنا وبدء تجربتك المجانية أو الشراء: <a href="https://www.autodesk.com/products/forma/overview?term=1-YEAR&amp;tab=subscription">Autodesk Forma</a>. ويُضمَّن Forma كجزء من AEC Collection.</p>
+<h3 id="dynamo-player-forma">ما هو Dynamo Player في Forma؟</h3>
+<p>Dynamo Player هو امتداد يجلب قدرات متنوعة لأتمتة التصميم إلى مستخدمي Forma. وفيما يلي بعض الفوائد الرئيسية لاستخدام Dynamo Player مع Forma:</p>
+<ul>
+<li>
+<p><strong>الأتمتة المبسطة (Streamlined Automation):</strong> يبسّط Dynamo Player عملية أتمتة المهام وسير العمل المتكررة في Forma. ويمكن تشغيل الرسوم البيانية المخصصة (custom graphs) المنشأة باستخدام بيئة البرمجة المرئية في Dynamo مباشرة داخل Forma ببضع نقرات فقط. وتُعرض الرسوم البيانية في صورة قائمة داخل Dynamo Player، مما يجعل اختيارها وتشغيلها عند الحاجة أمرًا سهلًا. وتتيح لك هذه العملية المبسطة تنفيذ المهام المتكررة بسرعة، وتقليل الأخطاء، وزيادة الكفاءة.</p>
+</li>
+<li>
+<p><strong>واجهة سهلة الاستخدام (Easy-to-Use Interface):</strong> يوفر Dynamo Player واجهة سهلة الاستخدام تجعله في متناول مستخدمي Forma، ولا يتطلب خبرة في Dynamo. وفي المستقبل، نخطط لإصدار المزيد من الرسوم البيانية النموذجية (sample graphs) التي ستمنحك إمكانية الوصول إلى عمليات أتمتة مدعومة بـ Dynamo دون الاعتماد على المطورين أو مهارات البرمجة المتقدمة.</p>
+</li>
+<li>
+<p><strong>معلمات قابلة للتخصيص (Customizable Parameters):</strong> يتيح لك Dynamo Player تعيين معلمات إدخال (input parameters) لرسوم الأتمتة البيانية الخاصة بك، مما يمكّنك من تكييف سلوك الرسم البياني مع متطلبات مشروعك المحددة. ويمكنك إعداد الخيارات والقيم التي يمكن تغييرها بسهولة في كل مرة يُشغَّل فيها الرسم البياني، مما يوفر المرونة وقابلية التكيف مع المواقف المختلفة.</p>
+</li>
+<li>
+<p><strong>إعادة الاستخدام والمشاركة (Reusability and Sharing):</strong> يعزز Dynamo Player التعاون وتبادل المعرفة بين مستخدمي Forma. ويمكن حفظ رسوم الأتمتة البيانية وإعادة استخدامها في مواقع متعددة، مما يضمن الاتساق والكفاءة. وعلاوة على ذلك، يمكنك مشاركة نصوصك البرمجية (scripts) مع الآخرين في مجتمع Forma، مما يمكّنهم من الاستفادة من حلول الأتمتة الخاصة بك، وكذلك تستفيد أنت من حلولهم.</p>
+</li>
+</ul>
+<h2 id="dynamo-player-forma-set-up-dynamo-player-in-forma">إعداد Dynamo Player في Forma (Set Up Dynamo Player in Forma)</h2>
+<blockquote>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-in-forma-beta/set-up-dynamo-player-in-forma.md</p>
+</blockquote>
+<p>لاستخدام Dynamo مع Forma، لديك خياران: Dynamo as a Service (DaaS) القائم على السحابة، أو Dynamo لسطح المكتب. ولكل منهما فوائده بحسب ما تريد القيام به، لذا فكّر قبل البدء في الخيار الذي يلبي احتياجاتك على أفضل وجه. ومع ذلك، ضع في اعتبارك أنه يمكنك التبديل بين هذين الخيارين في أي وقت.</p>
+<p><strong>مقارنة بين Dynamo as a Service وDynamo Desktop</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dynamo as a Service</th>
+<th>Desktop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>إعداد سهل</td>
+<td>عملية تثبيت متعددة الخطوات</td>
+</tr>
+<tr>
+<td>لا حاجة إلى تثبيت Dynamo أو إبقائه مفتوحًا</td>
+<td>يجب إبقاء Dynamo مفتوحًا</td>
+</tr>
+<tr>
+<td>لا يتعرف على الرسم البياني المفتوح بالفعل في Dynamo</td>
+<td>افتح في Player الرسم البياني المفتوح في Dynamo بنقرة زر واحدة</td>
+</tr>
+<tr>
+<td>لا يمكنك استخدام Python</td>
+<td>يمكنك استخدام Python</td>
+</tr>
+<tr>
+<td>يمكنك استخدام الحزم المعتمدة (sanctioned) فقط</td>
+<td>يمكنك استخدام أي حزمة</td>
+</tr>
+</tbody>
+</table>
+<p>في هذه الصفحة، سنشرح كيفية إعداد كلا الخيارين.</p>
+<h3 id="dynamo-as-a-service">إعداد Dynamo as a Service</h3>
+<p>يتوفر Dynamo في Forma حاليًا كإصدار تجريبي مفتوح للوصول المبكر (early access open beta)، مما يعني أن الميزات وواجهة المستخدم قد تتغير كثيرًا.</p>
+<p>أولًا، لنثبّت Dynamo Player في Forma.</p>
+<ol>
+<li>
+<p>في موقع Forma الخاص بك، انتقل إلى <strong>Extensions</strong> في الشريط الجانبي الأيسر وانقر على <strong>Add extension</strong>. وسيؤدي ذلك إلى فتح Autodesk App Store.</p>
+</li>
+<li>
+<p>ابحث عن Dynamo، وأضف Dynamo Player Beta. اقرأ إخلاء المسؤولية وانقر على <strong>Agree</strong>.</p>
+</li>
+</ol>
+<p><img alt="تثبيت Dynamo Player Beta في Forma" src="../images/ch9-01.png" /></p>
+<ol>
+<li>
+<p>أصبح Dynamo Player متاحًا الآن في Extensions الخاصة بك. انقر عليه لفتحه.</p>
+</li>
+<li>
+<p>أنت الآن جاهز لاستخدام Dynamo Player!</p>
+</li>
+</ol>
+<h3 id="dynamo-desktop">إعداد Dynamo Desktop</h3>
+<p>لاستخدام Dynamo Desktop، ستحتاج إلى Dynamo، سواء كـ Sandbox مستقل أو مرتبطًا بـ Revit أو Civil 3D. وستحتاج أيضًا إلى حزمة DynamoForma.</p>
+<h4 id="revit">Revit</h4>
+<p>اتبع هذه التعليمات لإعداد Dynamo وحزمة DynamoForma في Revit.</p>
+<ol>
+<li>
+<p>تأكد من تثبيت Revit 2024.1 أو إصدار أحدث لديك.</p>
+</li>
+<li>
+<p>افتح Dynamo من Revit بالانتقال إلى Manage &gt; Dynamo.</p>
+</li>
+<li>
+<p>في Dynamo، ثبّت حزمة DynamoForma. انتقل إلى Packages &gt; Package Manager، ثم ابحث عن DynamoForma.</p>
+</li>
+<li>
+<p>إذا كان لديك Revit 2024، فثبّت حزمة DynamoForma for 2.x.</p>
+</li>
+<li>
+<p>إذا كان لديك Revit 2025، فثبّت حزمة DynamoForma.</p>
+</li>
+</ol>
+<h4 id="civil-3d">Civil 3D</h4>
+<p>اتبع هذه التعليمات لإعداد Dynamo وحزمة DynamoForma في Civil 3D.</p>
+<ol>
+<li>
+<p>تأكد من تثبيت Civil 3D 2024.1 أو إصدار أحدث لديك.</p>
+</li>
+<li>
+<p>افتح Dynamo من Civil 3D بالانتقال إلى Manage &gt; Dynamo.</p>
+</li>
+<li>
+<p>في Dynamo، ثبّت حزمة DynamoForma. انتقل إلى Packages &gt; Package Manager، ثم ابحث عن DynamoForma.</p>
+</li>
+<li>
+<p>إذا كان لديك Civil 3D 2024، فثبّت حزمة DynamoForma for 2.x.</p>
+</li>
+<li>
+<p>إذا كان لديك Civil 3D 2025، فثبّت حزمة DynamoForma.</p>
+</li>
+</ol>
+<h4 id="dynamo-sandbox">Dynamo Sandbox</h4>
+<p>اتبع هذه التعليمات لتثبيت Dynamo Sandbox وحزمة DynamoForma.</p>
+<ol>
+<li>
+<p>نزّل Dynamo 2.18.0 أو إصدارًا أحدث من <a href="https://dynamobuilds.com/">Dynamo builds</a>. وللحصول على أفضل تجربة، اختر أحدث الإصدارات الأكثر استقرارًا، وهي المدرجة في الأعلى.</p>
+</li>
+<li>
+<p>إصدارات Daily هي إصدارات تطويرية وقد تتضمن ميزات غير مكتملة أو قيد العمل.</p>
+</li>
+<li>
+<p>استخرج Dynamo إلى مجلد من اختيارك باستخدام <a href="https://7-zip.org/">7zip</a>.</p>
+</li>
+<li>
+<p>شغّل DynamoSandbox.exe من مجلد تثبيت Dynamo.</p>
+</li>
+<li>
+<p>في Dynamo، ثبّت حزمة DynamoForma. انتقل إلى Packages &gt; Package Manager، ثم ابحث عن DynamoForma.</p>
+</li>
+<li>
+<p>إذا كان لديك Dynamo 2.x، فثبّت حزمة DynamoForma for 2.x.</p>
+</li>
+<li>
+<p>إذا كان لديك Dynamo 3.x، فثبّت حزمة DynamoForma.</p>
+</li>
+</ol>
+<p>بعد تثبيت Dynamo، تصبح جاهزًا لاستخدامه مع Forma. وعند تشغيل خيار سطح المكتب لـ Dynamo في Forma، ستحتاج إلى إبقاء Dynamo مفتوحًا لتتمكن من استخدام امتداد Dynamo Player.</p>
+<h4 id="dynamo-desktop-forma">الوصول إلى Dynamo Desktop في Forma</h4>
+<p>أولًا، لنثبّت Dynamo Player في Forma.</p>
+<ol>
+<li>
+<p>في موقع Forma الخاص بك، انتقل إلى <strong>Extensions</strong> في الشريط الجانبي الأيسر وانقر على <strong>Add extension</strong>. وسيؤدي ذلك إلى فتح Autodesk App Store.</p>
+</li>
+<li>
+<p>ابحث عن Dynamo، وأضف Dynamo Player Beta. اقرأ إخلاء المسؤولية وانقر على <strong>Agree</strong>.</p>
+</li>
+</ol>
+<p><img alt="تثبيت Dynamo Player Beta في Forma" src="../images/ch9-01.png" /></p>
+<ol>
+<li>
+<p>أصبح Dynamo Player متاحًا الآن في Extensions الخاصة بك. انقر عليه لفتحه.</p>
+</li>
+<li>
+<p>في الأعلى، انقر على Desktop للوصول إلى Dynamo Desktop.</p>
+</li>
+</ol>
+<p><img alt="خيار Desktop في Dynamo Player" src="../images/ch9-02.png" /></p>
+<ol>
+<li>أنت الآن جاهز لاستخدام Dynamo Player! وإذا كان لديك رسم بياني مفتوح بالفعل في Dynamo، فما عليك سوى النقر على Open أسفل <strong>Connected graph</strong> لرؤيته في Player.</li>
+</ol>
+<h2 id="dynamo-player-add-and-share-graphs-in-dynamo-player">إضافة الرسوم البيانية ومشاركتها في Dynamo Player (Add and Share Graphs in Dynamo Player)</h2>
+<blockquote>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-in-forma-beta/add-and-share-graphs-in-dynamo-player.md</p>
+</blockquote>
+<p>بعد إعداد Dynamo Player، يمكنك فتح الملفات في Player. وإذا كنت تستخدم صورة سطح المكتب، فستحتاج أيضًا إلى إبقاء Dynamo مفتوحًا.</p>
+<p><img alt="فتح الرسم البياني المرتبط في Dynamo Desktop" src="../images/ch9-03.png" /></p>
+<p><em>فتح الرسم البياني المرتبط في Dynamo Desktop (Open a connected graph in Dynamo Desktop)</em></p>
+<p>إذا كنت تستخدم Dynamo Desktop، فسيتعرف Player على الرسم البياني المفتوح حاليًا في Dynamo وسيمنحك خيار فتحه في Player.</p>
+<p><img alt="الوصول إلى الرسوم البيانية في Dynamo Player" src="../images/ch9-04.png" /></p>
+<p>في كل من علامتي التبويب Service وDesktop، ستجد منطقة تسمى <strong>Upload graph</strong> [ 1 ] حيث يمكنك سحب ملفات .dyn وإفلاتها لإضافتها إلى Player. وبدلًا من ذلك، انقر على هذه المنطقة لفتح مربع حوار للبحث عن الملفات وإضافتها.</p>
+<p>تظهر الرسوم البيانية التي ترفعها أسفل <strong>Uploaded graphs</strong> [ 2 ]. ويمكنك فتح الرسم البياني أو النقر على قائمة الخيارات (النقاط الثلاث) لإزالة الرسم البياني أو تنزيله أو مشاركته.</p>
+<p>يمكن مشاركة الرسوم البيانية مع موقع أو مركز (hub) [ 3 ]. ويتضمن المركز مواقع متعددة. ولمشاركة رسم بياني، انقر على <strong>Share graph</strong> وأدخل تفاصيل الرسم البياني. ويمكنك اختيار ما إذا كنت تريد مشاركة الرسم البياني مع الموقع أو مع المركز. وبمجرد النقر على <strong>Share</strong>، يصبح الرسم البياني متاحًا للمستخدمين الآخرين الذين لديهم حق الوصول إلى ذلك الموقع أو المركز.</p>
+<p><img alt="مشاركة رسم بياني" src="../images/ch9-05.png" /></p>
+<p><em>مشاركة رسم بياني (Sharing a graph)</em></p>
+<p>يأتي Dynamo Player مع عدة رسوم بيانية جاهزة في قسم <strong>Graphs provided by Autodesk</strong> [ 4 ]. وهي نقطة انطلاق ممتازة للاستكشاف والتجربة!</p>
+<h2 id="dynamo-player-run-graphs-in-dynamo-player">تشغيل الرسوم البيانية في Dynamo Player (Run Graphs in Dynamo Player)</h2>
+<blockquote>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-in-forma-beta/run-graphs-in-dynamo-player.md</p>
+</blockquote>
+<p>عندما تفتح رسمًا بيانيًا، تظهر العقد المميزة بعلامة Is Input في Player، ويمكنك التفاعل معها.</p>
+<p><img alt="مدخلات الرسم البياني وزر Run في Dynamo Player" src="../images/ch9-06.png" /></p>
+<p>وبالنسبة لبعض المدخلات، ستُنقل إلى وضع التحديد حيث يمكنك تحديد العناصر في المشهد. انقر على <strong>Confirm selection</strong> لقبول التحديد والعودة إلى عرض مدخلات الرسم البياني.</p>
+<p><img alt="تحديد العناصر في المشهد" src="../images/ch9-07.png" /></p>
+<p>لتشغيل الرسم البياني الخاص بك، انقر على <strong>Run</strong> في Player. وبعد اكتماله، ستُعرض عقد Watch وWatch 3D المميزة بعلامة Is Output على النحو التالي:</p>
+<p><img alt="مخرجات عقدة Watch" src="../images/ch9-08.png" /></p>
+<p>تمنحك الرسوم البيانية التي تنشئ هندسة (geometry) خيار معاينة الهندسة وإضافتها إلى موقعك. انقر على أيقونة العين (eye) لتشغيل المعاينة وإيقافها، ثم انقر على <strong>Add</strong> لإضافة الهندسة إلى موقعك.</p>
+<p><img alt="معاينة الهندسة وإضافتها إلى الموقع" src="../images/ch9-09.png" /></p>
+<h2 id="dynamo-compute-dynamo-dynamo-compute-service-differences-with-desktop-dynamo">اختلافات خدمة Dynamo Compute عن Dynamo لسطح المكتب (Dynamo compute service differences with Desktop Dynamo)</h2>
+<blockquote>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-in-forma-beta/dynamo-compute-service-differences-with-desktop-dynamo.md</p>
+</blockquote>
+<p>تسلط هذه الصفحة الضوء على الاختلافات التي ينبغي أن تكون على دراية بها عند كتابة برامج Dynamo لتعمل في سياق السحابة الخاص بخدمة Dynamo compute.</p>
+<h2 id="daas">ما هو DaaS؟</h2>
+<p>ربما رأيت وثائق تشير إلى DaaS أو Dynamo as a Service أو Dynamo Cloud Compute. وكلها تشير إلى الشيء نفسه: وقت تشغيل Dynamo الأساسي (core runtime) الذي يعمل في سياق سحابي. وهذا يعني أن الرسم البياني الخاص بك لا يعمل على جهازك. ولا يمكن الوصول إلى DaaS حاليًا إلا من خلال امتداد Dynamo Player الخاص بـ Forma، حيث يمكن للمستخدمين رفع ملفات <code>.dyn</code> المنشأة في بيئة سطح المكتب وإدارتها، أو تشغيل ملفات <code>.dyn</code> التي شاركها زملاؤهم عبر الامتداد، أو استخدام إجراءات <code>.dyn</code> المحملة مسبقًا والمقدمة من Autodesk كعينات.</p>
+<p>ولأن الرسوم البيانية الخاصة بك تعمل في هذا السياق السحابي، وليس على جهازك، لا يستطيع DaaS حاليًا استخدام سياقات مضيف Dynamo التقليدية (Revit وCivil 3D وغيرها) مباشرة. وإذا كنت تريد استخدام أنواع هذه البرامج في الرسم البياني الخاص بك، فستحتاج إلى تسلسلها (serialize) (حفظها) في الرسم البياني باستخدام عقدة <code>Data.Remember</code> أو تقنيات تسلسل أخرى داخل الرسم البياني. وهي تشبه سير العمل الذي يتعين عليك استخدامه عند كتابة الرسوم البيانية لـ Generative Design في Revit.</p>
+<p>لمزيد من المعلومات حول خدمة Dynamo compute، راجع <a href="part5-forma-cloud-ch9-10.html">وثائق خدمة Dynamo compute</a>.</p>
+<h2 id="dynamo">ما إصدار Dynamo الذي يشغّل الكود الخاص بي؟</h2>
+<p>يعتمد هذا الإصدار على 3.x ويُحدَّث كثيرًا استنادًا إلى فرع master مفتوح المصدر الخاص بـ Dynamo.</p>
+<h2 id="dynamo_1">ما الحزم/العقد المتوفرة في هذا الإصدار من Dynamo؟</h2>
+<ul>
+<li>
+<p>معظم العقد الأساسية، راجع القسم التالي لبعض القيود المحددة.</p>
+</li>
+<li>
+<p>حزمة <code>DynamoFormaBeta</code> للتفاعل مع Forma API.</p>
+</li>
+<li>
+<p><code>VASA</code> لتحويل العناصر إلى وحدات حجمية (Voxelization) / التحليل الفعال.</p>
+</li>
+<li>
+<p><code>MeshToolKit</code> لمعالجة الشبكات (Mesh manipulation). وتتوفر مجموعة أدوات الشبكات أيضًا جاهزة للاستخدام (out-of-the-box) بدءًا من Dynamo 3.4.</p>
+</li>
+<li>
+<p><code>RefineryToolkit</code> لخوارزميات مفيدة تتيح اختبار التعارض (clash test)، ومسافة العرض (view distance)، وأقصر مسار (shortest path)، ومجال الرؤية (isovist) وغيرها.</p>
+</li>
+</ul>
+<h2 id="daas_1">ما الذي ينبغي أن أكون على دراية به عند كتابة الرسوم البيانية لـ DaaS؟</h2>
+<ul>
+<li>
+<p>لن تعمل عقد Python. وستفشل ببساطة في العمل <em>حاليًا</em>.</p>
+</li>
+<li>
+<p>لا يمكن استخدام الحزم المخصصة (Custom packages).</p>
+</li>
+<li>
+<p>لن تعمل طبقة واجهة المستخدم/العرض (UI/view layer) الخاصة بعقد واجهة المستخدم. ولا نتوقع أن يمثل ذلك مشكلة للوظائف الأساسية، ولكن من الجيد وضعه في الاعتبار إذا لاحظت خطأً يتعلق بعقدة ذات واجهة مستخدم مخصصة.</p>
+</li>
+<li>
+<p>لن تعمل الوظائف التي تعمل على Windows فقط. فعلى سبيل المثال، إذا حاولت استخدام سجل Windows (Windows registry) أو WPF، فسيفشل ذلك.</p>
+</li>
+<li>
+<p>لن تُحمَّل امتدادات العرض (View extensions).</p>
+</li>
+<li>
+<p>لن تكون عقد نظام الملفات (Filesystem nodes) مفيدة كثيرًا. فلن تكون الملفات الموجودة على جهازك المحلي التي تشير إليها موجودة عند التشغيل في DaaS.</p>
+</li>
+<li>
+<p>لن تعمل عقد التشغيل البيني Excel/DSOffice. وينبغي أن تعمل عقد Open XML.</p>
+</li>
+<li>
+<p>عمومًا، لن تعمل طلبات الشبكة، على الرغم من أنه يمكنك إجراء استدعاءات إلى Forma API.</p>
+</li>
+</ul>
+<h2 id="_1">كيف يُفترض أن أتذكر كل هذا؟ وماذا لو تغير؟</h2>
+<ul>
+<li>في المستقبل، نعتزم توفير أدوات داخل Dynamo لسطح المكتب تجعل من السهل ضمان عمل الرسم البياني الخاص بك بالطريقة نفسها في كلا السياقين.</li>
+</ul>
+<h2 id="_2">كم تبلغ تكلفته؟</h2>
+<ul>
+<li>خلال هذا الإصدار التجريبي (Beta)، لا تُفرض حاليًا أي رسوم على وقت الحوسبة (compute time).</li>
+</ul>
+<h2 id="_3">كيف أبدأ؟</h2>
+<p>للبدء، راجع <a href="https://dynamobim.org/dynamo-as-a-service-powers-up-dynamo-player-in-forma/">منشور المدونة</a> أو <a href="https://www.youtube.com/playlist?list=PLY-ggSrSwbZqlbQG1i45bpT8clCJp08wD">سلسلة YouTube</a> أو العينات (Samples) في امتداد Forma. وستوجهك هذه المصادر إلى ما يلي:</p>
+<ul>
+<li>
+<p>الحصول على حق الوصول إلى Autodesk Forma.</p>
+</li>
+<li>
+<p>تثبيت DynamoFormaBeta لـ Dynamo على سطح المكتب وامتداد Dynamo في Forma.</p>
+</li>
+<li>
+<p>كتابة أول رسم بياني لك.</p>
+</li>
+</ul>
+<h2 id="security">الأمان (Security)</h2>
+<ul>
+<li>
+<p>كن على دراية بأن الرسوم البيانية التي تشاركها تُحفظ في Forma.</p>
+</li>
+<li>
+<p>الحد الأقصى لوقت تشغيل الرسم البياني حاليًا أقل من 30 دقيقة. وقد تتغير هذه القيمة.</p>
+</li>
+<li>
+<p>طلبات التنفيذ محدودة المعدل (rate limited)، لذا إذا أجريت العديد من طلبات الحوسبة في وقت قصير جدًا، فقد ترى أخطاءً.</p>
+</li>
+</ul>
+<h1 id="10-dynamo-cloud-compute">الفصل 10: Dynamo Cloud Compute</h1>
+<h2 id="dynamo-cloud-compute">Dynamo Cloud Compute</h2>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-compute-service.md</p>
+<p>يجلب Dynamo Cloud Compute قوة وقت تشغيل البرمجة المرئية في Dynamo إلى السحابة. وبدلًا من تشغيل الرسوم البيانية الخاصة بك على جهازك المحلي، تنفذها خدمة الحوسبة في بيئة سحابية آمنة (secure) وترسل النتائج إليك.</p>
+<h3 id="dynamo-what-is-dynamo">ما هو Dynamo؟ (What is Dynamo?)</h3>
+<p>Dynamo هو لغة برمجة مرئية وبيئة تأليف تتيح لك إنشاء البرامج عن طريق توصيل العقد ببعضها في رسم بياني. وينفذ وقت تشغيل Dynamo هذه الرسوم البيانية، مما يمكّنك من أتمتة المهام المعقدة، وإنشاء الهندسة (generate geometry)، والتكامل مع برامج أخرى.</p>
+<h3 id="how-the-compute-service-works">كيف تعمل خدمة الحوسبة (How the Compute Service Works)</h3>
+<p>عندما تستخدم Dynamo من خلال عميل قائم على السحابة (مثل Dynamo Player في Forma)، تُرسَل ملفات الرسم البياني <code>.dyn</code> الخاصة بك إلى خدمة الحوسبة لتنفيذها. وتقوم هذه الخدمة بما يلي:</p>
+<ol>
+<li>
+<p>استلام الرسم البياني الخاص بك وأي معلمات إدخال</p>
+</li>
+<li>
+<p>تنفيذ الرسم البياني الخاص بك في بيئة سحابية معزولة (isolated)</p>
+</li>
+<li>
+<p>إرسال النتائج إلى تطبيق العميل</p>
+</li>
+</ol>
+<p>يعني هذا النهج القائم على السحابة أنه يمكنك تشغيل رسوم Dynamo البيانية دون تثبيت Dynamo محليًا، والاستفادة من قوة الحوسبة السحابية للعمليات المعقدة.</p>
+<h3 id="dynamo-cloud-compute-why-use-the-dynamo-cloud-compute">لماذا تستخدم Dynamo Cloud Compute؟ (Why Use the Dynamo Cloud Compute?)</h3>
+<p>يمكّن Dynamo Cloud Compute من تحقيق سيناريوهات تريد فيها ما يلي:</p>
+<p><strong>تشغيل الرسوم البيانية دون تثبيت على سطح المكتب (Run Graphs Without Desktop Installation)</strong>: تنفيذ رسوم Dynamo البيانية مباشرة من تطبيقات الويب، دون أن يضطر المستخدمون إلى تثبيت Dynamo Desktop على أجهزتهم.</p>
+<p><strong>التعاون والمشاركة (Collaborate and Share)</strong>: مشاركة الرسوم البيانية مع أعضاء الفريق الذين يمكنهم تشغيلها من خلال واجهات ويب مثل Forma، مما يجعل توزيع سير العمل المؤتمت في مؤسستك بأكملها أمرًا سهلًا.</p>
+<p><strong>الاستفادة من الحوسبة السحابية (Leverage Cloud Computing)</strong>: الاستفادة من البنية التحتية السحابية للعمليات كثيفة الحوسبة (computationally intensive) التي قد تستغرق وقتًا أطول على الأجهزة المحلية.</p>
+<p><strong>توحيد بيئة التنفيذ (Standardize Execution Environment)</strong>: ضمان سلوك متسق (consistent behavior) عبر المستخدمين والأجهزة المختلفة عن طريق تشغيل الرسوم البيانية في بيئة سحابية خاضعة للتحكم.</p>
+<p><strong>الاتصال بـ Forma (Connect to Forma)</strong>: التفاعل مع Forma API باستخدام Dynamo. <a href="https://dynamobim.org/design-to-configuration-your-rules-in-forma-and-revit-via-dynamo-part-1/">راجع منشور المدونة هذا لمزيد من التفاصيل.</a></p>
+<h3 id="key-characteristics">الخصائص الرئيسية (Key Characteristics)</h3>
+<p><strong>التنفيذ السحابي (Cloud Execution)</strong>: تعمل الرسوم البيانية الخاصة بك في السحابة، وليس على جهازك المحلي. وهذا يعني:</p>
+<ul>
+<li>
+<p>لا حاجة إلى تثبيت Dynamo Desktop لتشغيل الرسوم البيانية</p>
+</li>
+<li>
+<p>الوصول إلى موارد الحوسبة السحابية</p>
+</li>
+<li>
+<p>بيئة تنفيذ متسقة لمختلف المستخدمين</p>
+</li>
+</ul>
+<p><strong>الأمان (Security)</strong>: تنفذ هذه الخدمة رسوم كل مستخدم البيانية في بيئات معزولة لضمان أمان البيانات وخصوصيتها. وتُحفظ الرسوم البيانية والبيانات الخاصة بك منفصلة عن المستخدمين الآخرين.</p>
+<p><strong>المعالجة غير المتزامنة (Asynchronous Processing)</strong>: يحدث تنفيذ الرسم البياني بشكل غير متزامن — إذ يقدّم العملاء مهمة (submit) ويمكنهم التحقق من حالتها حتى اكتمالها. ويتيح ذلك إجراء عمليات حسابية طويلة الأمد دون حظر سير العمل الخاص بك.</p>
+<h3 id="current-availability">التوفر الحالي (Current Availability)</h3>
+<p>يتوفر Dynamo Cloud Compute حاليًا من خلال ما يلي:</p>
+<ul>
+<li><strong>Dynamo Player في Forma Open Beta</strong>: رفع رسوم Dynamo البيانية ومشاركتها وتنفيذها مباشرة في واجهة ويب Autodesk Forma</li>
+</ul>
+<h3 id="learn-more">معرفة المزيد (Learn More)</h3>
+<ul>
+<li>
+<p><a href="part5-forma-cloud-ch9-10.html">Dynamo cloud compute differences with Desktop Dynamo</a> — اختلافات مهمة ينبغي أن تكون على دراية بها عند كتابة الرسوم البيانية للتنفيذ السحابي</p>
+</li>
+<li>
+<p><a href="part5-forma-cloud-ch9-10.html">Engine Lifecycle</a> — معلومات حول إصدارات المحرك المدعومة ودورة حياتها</p>
+</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>ملاحظة: خدمة تجريبية (Beta Service)</strong>\</p>
+<p>Dynamo Cloud Compute حاليًا في مرحلة تجريبية (beta). وتعكس الجداول الزمنية للدعم وسياسات التحديث الموضحة في هذه الوثيقة نوايانا الحالية (intentions)، بينما نجرب هذه الخدمة ونحسّنها. وهي ليست ضمانات (guarantees) وقد تتغير استنادًا إلى ملاحظات المستخدمين والخبرة التشغيلية.</p>
+</blockquote>
+<h2 id="engine-lifecycle">دورة حياة المحرك (Engine Lifecycle)</h2>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-compute-service/engine-lifecycle.md</p>
+<p>توضح هذه الوثيقة وتيرة التحديث وسياسة الدعم الخاصة بـ Dynamo Cloud Compute. وقد يُشار إليه أيضًا في هذه الوثيقة بالتبادل باسم "the service".</p>
+<p>وتشرح كيفية إدارة إصدارات المحرك، ومتى تحدث التحديثات، وما يمكن أن يتوقعه المستخدمون عند تشغيل رسوم Dynamo البيانية في السحابة.</p>
+<hr />
+<h3 id="update-cadence">وتيرة التحديث (Update Cadence)</h3>
+<p>لتلبية احتياجات مختلف المستخدمين، يحافظ Dynamo Cloud Compute على <strong>مسارين منفصلين للمحرك</strong>. ويخدم كل مسار غرضًا محددًا ويعمل وفق جدول التحديث الخاص به:</p>
+<h4 id="stable-engine-production">المحرك المستقر (Stable Engine / Production)</h4>
+<p>صُمم المحرك المستقر لضمان الموثوقية والاتساق في بيئات الإنتاج. وهو يعتمد على أحدث إصدار مستقر من DynamoCore Runtime ويُحدَّث عندما تصبح إصدارات Dynamo الرسمية متاحة لمستخدمي Dynamo لسطح المكتب. وفي البداية، سنتبع وتيرة تحديث DynamoRevit.</p>
+<p>هذا المسار مخصص لأعباء عمل الإنتاج التي تكون فيها الموثوقية وقابلية التنبؤ في غاية الأهمية. وعندما تستخدم المحرك المستقر، يمكنك توقع أن تحدث التحديثات وفق جدول إصدار Dynamo العام، مما يمنحك وقتًا للاستعداد للتغييرات واختبار الرسوم البيانية الخاصة بك قبل تأثر سير العمل الخاص بك.</p>
+<h4 id="preview-engine-preview-daily-sandbox">محرك المعاينة (Preview Engine / Preview / Daily Sandbox)</h4>
+<p>يوفر محرك المعاينة وصولًا مبكرًا (early access) إلى أحدث التطورات في Dynamo. وهو يعتمد على أحدث إصدار تطويري من DynamoCore Runtime ويُحدَّث كثيرًا (frequently) مع دمج الميزات الجديدة وإصلاحات الأخطاء.</p>
+<p>هذا المسار مثالي للمستخدمين الذين يريدون اختبار التغييرات القادمة، وتجربة الميزات الجديدة قبل إصدارها رسميًا، أو التحقق من أن الرسوم البيانية الخاصة بهم ستستمر في العمل مع إصدارات Dynamo المستقبلية. ويمكّنك محرك المعاينة من البقاء في طليعة التغييرات وتقديم الملاحظات إلى فريق Dynamo.</p>
+<hr />
+<h3 id="support-timeline">الجدول الزمني للدعم (Support Timeline)</h3>
+<p>يساعدك فهم المدة التي يظل فيها كل إصدار من إصدارات المحرك مدعومًا على التخطيط لفترات الصيانة وتحديثات الرسوم البيانية.</p>
+<h4 id="stable-engine">المحرك المستقر (Stable Engine)</h4>
+<p>يتلقى المحرك المستقر التحديثات عندما تنشر Dynamo إصدارًا مستقرًا جديدًا من Dynamo Core في Revit. ويظل كل إصدار مستقر متاحًا ومدعومًا حتى يُنشَر الإصدار المستقر التالي على الخدمة.</p>
+<p>على سبيل المثال، إذا كانت الخدمة تشغّل حاليًا Dynamo 3.6 (stable)، فستستمر في تشغيل ذلك الإصدار حتى يصبح Dynamo 4.0 متاحًا عمومًا للمستخدمين (عادة عندما يأتي مضمّنًا في Revit). وعند تلك النقطة، ستُحدَّث الخدمة إلى Dynamo 4.0 (stable).</p>
+<p>يضمن هذا النهج بقاء الخدمة السحابية متزامنة (in sync) مع ما يختبره معظم المستخدمين في بيئات سطح المكتب.</p>
+<h4 id="preview-engine">محرك المعاينة (Preview Engine)</h4>
+<p>يُحدَّث محرك المعاينة باستمرار من أحدث فرع تطويري في Dynamo. ومع تقدم التطوير في كل إصدار، يتتبع محرك المعاينة تلك التغييرات.</p>
+<p>على سبيل المثال، عندما يكون Dynamo 4.1 قيد التطوير النشط، قد يحمل محرك المعاينة علامة "Dynamo Cloud Compute Service 4.1". وعندما ينتقل التطوير نحو الإصدار 4.2، سيبدأ محرك المعاينة في تتبع تلك التغييرات وقد يحمل علامة "Dynamo Cloud Compute Service 4.2".</p>
+<p>ولأن محرك المعاينة يُحدَّث كثيرًا، ينبغي أن تتوقع أحيانًا تغييرات كاسرة (breaking changes) أو ميزات تجريبية. وهو الأنسب للاختبار والتحقق بدلًا من سير عمل الإنتاج.</p>
+<hr />
+<h3 id="choosing-the-right-engine">اختيار المحرك المناسب (Choosing the Right Engine)</h3>
+<p>عند اتخاذ قرار بشأن مسار المحرك الذي ستستخدمه:</p>
+<ul>
+<li>
+<p><strong>اختر Stable</strong> إذا كنت بحاجة إلى سلوك قابل للتنبؤ (predictable) ومختبَر لسير عمل الإنتاج، أو إذا كنت تنشر الرسوم البيانية لمستخدمين نهائيين يتوقعون نتائج متسقة.</p>
+</li>
+<li>
+<p><strong>اختر Preview</strong> إذا كنت تريد اختبار الميزات الجديدة مبكرًا، أو التحقق من أن الرسوم البيانية الخاصة بك ستعمل مع الإصدارات القادمة، أو تقديم ملاحظات حول تطوير Dynamo.</p>
+</li>
+</ul>
+<p>يشغّل كلا المحركين وقت تشغيل Dynamo الأساسي نفسه، ويكمن الفرق فقط في توقيت تلقيهما التحديثات وعدد مرات تلقيها.</p>
+<hr />
+<blockquote>
+<p><strong>ملاحظة: خدمة تجريبية (Beta Service)</strong>\</p>
+<p>Dynamo Cloud Compute حاليًا في مرحلة تجريبية (beta). وتعكس الجداول الزمنية للدعم وسياسات التحديث الموضحة في هذه الوثيقة نوايانا الحالية (intentions)، بينما نجرب هذه الخدمة ونحسّنها. وهي ليست ضمانات (guarantees) وقد تتغير استنادًا إلى ملاحظات المستخدمين والخبرة التشغيلية.</p>
+</blockquote></body></html>

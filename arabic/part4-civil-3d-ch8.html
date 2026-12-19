@@ -1,0 +1,1174 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Primer — الترجمة العربية — part4-civil-3d-ch8</title><style>
+body{font-family:'Noto Naskh Arabic',serif;font-size:18px;line-height:2.0;max-width:900px;margin:auto;padding:20px;color:#1a1a1a;direction:rtl;text-align:right}
+h1{color:#0b4f6c;border-bottom:2px solid #0b4f6c;line-height:1.6} h2,h3,h4{color:#0b4f6c;line-height:1.7}
+img{max-width:100%;height:auto;display:block;margin:10px auto}
+a{color:#0b6fa4;direction:ltr;unicode-bidi:embed;word-break:break-all}
+blockquote{border-right:4px solid #0b4f6c;margin-right:0;padding-right:14px;background:#f2f7f9}
+code{direction:ltr;unicode-bidi:embed;font-size:14px}
+pre{direction:ltr;text-align:left;background:#f6f6f6;padding:10px;overflow-x:auto;line-height:1.45}
+table{border-collapse:collapse;margin:10px 0} td,th{border:1px solid #ccc;padding:4px 8px}
+@page{size:A4;margin:15mm}
+@media print{body{font-size:13.5pt;max-width:none} img{max-height:240mm;object-fit:contain} h1{page-break-before:always} h1:first-of-type{page-break-before:auto}}
+a{text-decoration:none}a:hover{text-decoration:underline}</style></head><body><h1 id="8-dynamo-civil-3d-dynamo-for-civil-3d">الفصل 8: Dynamo لبرنامج Civil 3D (Dynamo for Civil 3D)</h1>
+<h2 id="dynamo-civil-3d-dynamo-for-civil-3d">Dynamo لبرنامج Civil 3D (Dynamo for Civil 3D)</h2>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d.md</p>
+<p>رغم أن Dynamo صُمّم في الأصل واضعًا Revit في الحسبان، فإن تنوّعه (versatility) بوصفه أداة برمجة بصرية يمتدّ إلى ما هو أبعد من Revit. <strong>Dynamo مدمج أيضًا في Civil 3D</strong>، مما يمنح المستخدمين القدرة على إنشاء روتينات أتمتة قوية لمشاريع البنية التحتية المدنية. وهو أداة مفيدة للغاية لمعالجة كل شيء، من المهام الشائعة إلى أكثر سير عمل التصميم تعقيدًا، ويساعدك في نهاية المطاف على توفير الوقت، وتحسين تصاميمك، واتخاذ قرارات تصميمية أفضل. ويوفّر Dynamo مجموعة كاملة من العقد المصمّمة خصيصًا لبرنامج Civil 3D، إلى جانب مكتبات من أطراف ثالثة يقدّمها مجتمع مزدهر.</p>
+<p>سيركّز هذا الفصل من الـ Primer على Dynamo for Civil 3D، بدءًا من الأساسيات ووصولًا إلى المواضيع الأكثر تقدّمًا.</p>
+<h2 id="civil-3d-the-civil-3d-connection">الارتباط ببرنامج Civil 3D (The Civil 3D Connection)</h2>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/the-civil-3d-connection.md</p>
+<p><img alt="Dynamo — أداة رقمية متعددة الاستخدامات لمستخدمي Civil 3D" src="../images/ch8-01.jpg" /></p>
+<p>يقدّم Dynamo for Civil 3D نموذج <em>البرمجة البصرية</em> للمهندسين والمصمّمين العاملين في مشاريع البنية التحتية المدنية. يمكنك أن تنظر إلى Dynamo بوصفه نوعًا من الأدوات الرقمية متعددة الاستخدامات لمستخدمي Civil 3D — فمهما كانت المهمة، لديه الأداة المناسبة تمامًا لها. وتتيح لك واجهته البديهية إنشاء روتينات قوية وقابلة للتخصيص دون كتابة سطر واحد من الكود. لا تحتاج إلى أن <em>تكون</em> مبرمجًا لاستخدام Dynamo، لكنك تحتاج إلى أن <em>تفكّر</em> بمنطق المبرمج. وبالتكامل مع فصول الـ Primer الأخرى، سيساعدك هذا الفصل على تقوية مهاراتك المنطقية بحيث تستطيع مواجهة أي مهمة بعقلية التصميم الحاسوبي.</p>
+<h3 id="history">التاريخ (History)</h3>
+<p>قُدّم Dynamo لأول مرة في Civil 3D 2020، وما زال يتطوّر باستمرار منذ ذلك الحين. وفي البداية كان يُثبّت بشكل منفصل عبر تحديث للبرنامج، أما الآن فيأتي مدمجًا مع جميع إصدارات Civil 3D. وبحسب إصدار Civil 3D الذي تستخدمه، قد تلاحظ أن واجهة Dynamo تبدو مختلفة قليلًا عن الأمثلة المعروضة في هذا الفصل. وسبب ذلك أن الواجهة خضعت لإعادة تصميم كبيرة (overhaul) في Civil 3D 2023.</p>
+<p><img alt="واجهة Dynamo، Civil 3D 2020 - 2022" src="../images/ch8-02.png" /></p>
+<p><img alt="واجهة Dynamo، Civil 3D 2023 - الحاضر" src="../images/ch8-03.png" /></p>
+<p>للحصول على أحدث المعلومات حول تطوير Dynamo، يُنصح بزيارة <a href="https://dynamobim.org/blog/">Dynamo Blog</a>. ويلخّص الجدول التالي المحطات الرئيسية في حياة Dynamo for Civil 3D.</p>
+<table>
+<thead>
+<tr>
+<th>Civil 3D Version</th>
+<th>Dynamo Version</th>
+<th>ملاحظات (Notes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024.1</td>
+<td>2.18</td>
+<td></td>
+</tr>
+<tr>
+<td>2024</td>
+<td>2.17</td>
+<td>Dynamo Player user interface update</td>
+</tr>
+<tr>
+<td>2023.2</td>
+<td>2.15</td>
+<td></td>
+</tr>
+<tr>
+<td>2023</td>
+<td>2.13</td>
+<td>Dynamo user interface update</td>
+</tr>
+<tr>
+<td>2022.1</td>
+<td>2.12</td>
+<td>- Added object binding data storage settings<br>- New nodes for controlling object binding</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>2.10</td>
+<td>- Included in main Civil 3D installation<br>- Transition from IronPython to Python.NET</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>2.5</td>
+<td></td>
+</tr>
+<tr>
+<td>2020.2</td>
+<td>2.4</td>
+<td></td>
+</tr>
+<tr>
+<td>2020 Update 2</td>
+<td>2.4</td>
+<td>New nodes added</td>
+</tr>
+<tr>
+<td>2020.1</td>
+<td>2.2</td>
+<td></td>
+</tr>
+<tr>
+<td>2020</td>
+<td>2.1</td>
+<td>Initial release</td>
+</tr>
+</tbody>
+</table>
+<h2 id="getting-started">البدء (Getting Started)</h2>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/getting-started.md</p>
+<p>الآن وقد تعرّفت قليلًا على الصورة الكبيرة، فلنغُص مباشرة ونُنشئ أول رسم بياني (graph) لنا في Dynamo داخل Civil 3D!</p>
+<blockquote>
+<p>ℹ️ هذا مثال بسيط يهدف إلى إظهار الوظائف الأساسية في Dynamo. ويُنصح بالعمل على هذه الخطوات في مستند Civil 3D جديد وفارغ.</p>
+</blockquote>
+<h3 id="dynamo-open-dynamo">فتح Dynamo (Open Dynamo)</h3>
+<p>أول ما عليك فعله هو فتح مستند فارغ في Civil 3D. وبعد الوصول إلى هناك، انتقل إلى علامة التبويب <strong>Manage</strong> في شريط Civil 3D وابحث عن لوحة <strong>Visual Programming</strong>.</p>
+<p><img alt="لوحة Visual Programming في علامة التبويب Manage في شريط Civil 3D" src="../images/ch8-04.png" /></p>
+<p>انقر على زر <strong>Dynamo</strong>، الذي سيشغّل Dynamo في نافذة منفصلة.</p>
+<blockquote>
+<p>ℹ️ <strong>ما الفرق بين Dynamo و Dynamo Player؟</strong></p>
+<p>Dynamo هو ما تستخدمه لإنشاء الرسوم البيانية وتشغيلها. أما Dynamo Player فهو طريقة سهلة لتشغيل الرسوم البيانية دون فتحها في Dynamo.</p>
+<p>عندما تكون مستعدًا لتجربته، انتقل إلى قسم <a href="part4-civil-3d-ch8.html">Dynamo Player</a>.</p>
+</blockquote>
+<h3 id="start-a-new-graph">بدء رسم بياني جديد (Start a New Graph)</h3>
+<p>بعد فتح Dynamo، سترى شاشة البدء. انقر على <strong>New</strong> لفتح مساحة عمل فارغة.</p>
+<p><img alt="شاشة بدء Dynamo" src="../images/ch8-05.png" /></p>
+<blockquote>
+<p>ℹ️ <strong>وماذا عن Samples؟</strong></p>
+<p>يأتي Dynamo for Civil 3D مع بعض الرسوم البيانية الجاهزة التي يمكن أن تساعد في إثارة مزيد من الأفكار حول كيفية استخدامك Dynamo. وننصح بإلقاء نظرة عليها في وقت ما، وكذلك على <a href="part4-civil-3d-ch8.html">Sample Workflows</a> الموجودة في الـ Primer.</p>
+</blockquote>
+<h3 id="add-nodes">إضافة العقد (Add Nodes)</h3>
+<p>الآن لا بد أنك ترى مساحة عمل فارغة. فلنشاهد Dynamo أثناء العمل! هدفنا هو:</p>
+<blockquote>
+<p>🎯 <strong>إنشاء رسم بياني في Dynamo يُدرج Text في Model Space.</strong></p>
+</blockquote>
+<p>بسيط جدًا، أليس كذلك؟ لكن قبل أن نبدأ، علينا تناول بعض الأساسيات.</p>
+<p>تُسمّى اللبنات الأساسية لرسم Dynamo البياني <strong>nodes</strong>. والعقدة أشبه بآلة صغيرة — تضع فيها بيانات، فتقوم بعمل ما على تلك البيانات، وتُخرج نتيجة. ويملك Dynamo for Civil 3D <strong>مكتبة</strong> من العقد يمكنك توصيلها بـ <strong>wires</strong> لإنشاء <strong>graph</strong> يقوم بأعمال أكبر وأفضل مما تستطيع أي عقدة واحدة وحدها القيام به.</p>
+<blockquote>
+<p>ℹ️ <strong>انتظر، ماذا لو لم أستخدم Dynamo من قبل قط؟</strong></p>
+<p>قد يكون كل هذا جديدًا جدًا عليك، ولا بأس في ذلك! ستساعدك هذه الأقسام.</p>
+<p><a href="part1-foundations-ch1-4.html">User Interface</a>\
+<a href="part1-foundations-ch1-4.html">Nodes and Wires</a>\
+<a href="part2-core-skills-ch5-6.html">Essential Nodes &amp; Concepts</a></p>
+</blockquote>
+<p>حسنًا، فلنُنشئ رسمنا البياني. إليك قائمة بجميع العقد التي سنحتاج إليها.</p>
+<p><img alt="قائمة العقد المطلوبة" src="../images/ch8-06.png" /></p>
+<p>يمكنك العثور على هذه العقد في المكتبة بكتابة أسمائها في شريط البحث، أو بالنقر بزر الفأرة الأيمن في أي مكان على لوحة الرسم والبحث هناك.</p>
+<p><img alt="يمكن وضع العقد من المكتبة، أو بالنقر بزر الفأرة الأيمن على لوحة الرسم" src="../images/ch8-07.webp" /></p>
+<blockquote>
+<p>ℹ️ <strong>كيف أعرف العقد التي يجب استخدامها وأين أجدها؟</strong></p>
+<p>تُجمّع العقد في المكتبة في فئات منطقية بناءً على ما تفعله. ولجولة أكثر تعمّقًا، انظر قسم <a href="part4-civil-3d-ch8.html">Node Library</a>.</p>
+</blockquote>
+<p>وإليك ما ينبغي أن يبدو عليه رسمك البياني النهائي.</p>
+<p><img alt="الرسم البياني المكتمل" src="../images/ch8-08.png" /></p>
+<p>فلنلخّص ما فعلناه هنا:</p>
+<blockquote>
+<ol>
+<li>اخترنا المستند (Document) الذي سنعمل فيه. وفي هذه الحالة (وفي حالات كثيرة)، نريد العمل في المستند النشط في Civil 3D.</li>
+<li>حدّدنا Block الوجهة الذي ينبغي إنشاء كائن Text فيه (Model Space في هذه الحالة).</li>
+<li>استخدمنا عقدة <em>String</em> لبيان الطبقة التي ينبغي وضع Text عليها.</li>
+<li>أنشأنا نقطة باستخدام عقدة <em>Point.ByCoordinates</em> لتحديد الموضع الذي ينبغي وضع Text فيه.</li>
+<li>حدّدنا إحداثيَّي X و Y لنقطة إدراج Text باستخدام عقدتَي <em>Number Slider</em>.</li>
+<li>استخدمنا عقدة <em>String</em> أخرى لتحديد محتوى كائن Text.</li>
+<li>وأخيرًا، أنشأنا كائن Text.</li>
+</ol>
+</blockquote>
+<p>فلننظر إلى نتائج رسمنا البياني الجديد اللامع!</p>
+<h3 id="see-the-result">رؤية النتيجة (See the Result)</h3>
+<p>بالعودة إلى Civil 3D، تأكّد من اختيار علامة التبويب <strong>Model</strong>. وينبغي أن ترى كائن Text الجديد الذي أنشأه Dynamo.</p>
+<blockquote>
+<p>ℹ️ إذا لم تستطع رؤية Text، فقد تحتاج إلى تشغيل أمر ZOOM -&gt; EXTENTS للتكبير إلى الموضع الصحيح.</p>
+</blockquote>
+<p><img alt="كائن Text الذي أُنشئ في Civil 3D" src="../images/ch8-09.png" /></p>
+<p>رائع! الآن فلنجرِ بعض التحديثات على Text.</p>
+<p>بالعودة إلى رسم Dynamo البياني، غيّر بعض قيم الإدخال، مثل سلسلة النص، وإحداثيات نقطة الإدراج، وما إلى ذلك. وينبغي أن ترى Text يتحدّث تلقائيًا في Civil 3D. ولاحظ أيضًا أنه إذا فصلت أحد منافذ الإدخال، يُزال Text. وإذا أعدت توصيل كل شيء، يُعاد إنشاء Text.</p>
+<p><img alt="الرسم البياني المكتمل أثناء العمل" src="../images/ch8-10.webp" /></p>
+<blockquote>
+<p>ℹ️ <strong>لماذا لا يُدرج Dynamo كائن Text جديدًا في كل مرة يُشغَّل فيها الرسم البياني؟</strong></p>
+<p>افتراضيًا، "سيتذكّر" Dynamo الكائنات التي ينشئها. فإذا غيّرت قيم إدخال العقد، تتحدّث الكائنات في Civil 3D بدلًا من إنشاء كائنات جديدة تمامًا. ويمكنك قراءة المزيد عن هذا السلوك في قسم <a href="part4-civil-3d-ch8.html">Object Binding</a>.</p>
+<p>🎉 اكتملت المهمة!</p>
+</blockquote>
+<h3 id="next-steps">الخطوات التالية (Next Steps)</h3>
+<p>هذا المثال لا يلمس سوى سطح ما يمكنك فعله باستخدام Dynamo for Civil 3D. تابع القراءة لمعرفة المزيد!</p>
+<h2 id="node-library">مكتبة العقد (Node Library)</h2>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/node-library.md</p>
+<p>ذكرنا سابقًا أن <strong>العقد (nodes)</strong> هي اللبنات الأساسية لرسم Dynamo البياني، وأنها منظّمة في مجموعات منطقية في <strong>المكتبة (library)</strong>. وفي Dynamo for Civil 3D، تحتوي المكتبة على فئتين (أو <strong>رفّين shelves</strong>) فيهما عقد مخصّصة للعمل مع كائنات AutoCAD و Civil 3D، مثل Alignments و Profiles و Corridors و Block References وغيرها. أما بقية المكتبة فتتكوّن من عقد ذات طبيعة أكثر عمومية ومتماثلة عبر جميع "نكهات" Dynamo (على سبيل المثال، Dynamo for Revit و Dynamo Sandbox وغيرها).</p>
+<blockquote>
+<p>ℹ️ لمزيد من المعلومات حول كيفية تنظيم العقد في مكتبة Dynamo الأساسية، انظر قسم <a href="part1-foundations-ch1-4.html">Library</a>.</p>
+</blockquote>
+<p><img alt="مكتبة العقد في Dynamo for Civil 3D" src="../images/ch8-11.png" /></p>
+<blockquote>
+<ol>
+<li>عقد مخصّصة للعمل مع كائنات AutoCAD و Civil 3D</li>
+<li>عقد عامة الأغراض</li>
+<li>عقد <strong>حزم (packages)</strong> من أطراف ثالثة يمكنك تثبيتها بشكل منفصل</li>
+</ol>
+<p>⚠️ باستخدام العقد الموجودة تحت رفَّي AutoCAD و Civil 3D، لن يعمل رسم Dynamo البياني الخاص بك إلا في Dynamo for Civil 3D. فإذا فُتح رسم Dynamo for Civil 3D البياني في مكان آخر (على سبيل المثال في Dynamo for Revit)، فستُعلَّم تلك العقد بتحذير ولن تعمل.</p>
+<p>ℹ️ <strong>لماذا يوجد رفّان منفصلان لبرنامجَي AutoCAD و Civil 3D؟</strong></p>
+<p>يميّز هذا التنظيم عقد كائنات AutoCAD الأصلية (Lines و Polylines و Block References وغيرها) عن عقد كائنات Civil 3D (Alignments و Corridors و Surfaces وغيرها). ومن وجهة نظر تقنية، AutoCAD و Civil 3D شيئان منفصلان — فبرنامج AutoCAD هو التطبيق الأساسي، و Civil 3D مبنيّ فوقه.</p>
+</blockquote>
+<h3 id="node-hierarchy">التسلسل الهرمي للعقد (Node Hierarchy)</h3>
+<p>للعمل مع عقد AutoCAD و Civil 3D، من المهم امتلاك فهم قوي للتسلسل الهرمي للكائنات داخل كل رفّ. هل تتذكّر تصنيف علم الأحياء؟ النطاق، المملكة، الشعبة، الطائفة، الرتبة، الفصيلة، الجنس، النوع؟ تُصنّف كائنات AutoCAD و Civil 3D بطريقة مماثلة. فلنمرّ ببعض الأمثلة للتوضيح.</p>
+<h4 id="civil-objects">الكائنات المدنية (Civil Objects)</h4>
+<p>فلنستخدم Alignment مثالًا.</p>
+<p><img alt="عقد Alignment" src="../images/ch8-12.png" /></p>
+<p>لنفترض أن هدفك هو إعادة تسمية Alignment. ومن هنا، العقدة التالية التي ستضيفها هي عقدة <strong>CivilObject.SetName</strong>.</p>
+<p><img alt="إضافة عقدة CivilObject.SetName" src="../images/ch8-13.png" /></p>
+<p>قد لا يبدو هذا بديهيًا جدًا في البداية. ما هو <strong>CivilObject</strong>، ولماذا لا توجد عقدة <strong>Alignment.SetName</strong> في المكتبة؟ تتعلّق الإجابة بـ<em>قابلية إعادة الاستخدام</em> و<em>البساطة</em>. فإذا فكّرت في الأمر، فإن عملية إعادة تسمية كائن في Civil 3D هي نفسها سواء أكان الكائن Alignment أم Corridor أم Profile أم شيئًا آخر. لذا فبدلًا من وجود عقد مكرّرة تقوم جميعها أساسًا بالشيء نفسه (مثل <strong>Alignment.SetName, Corridor.SetName, Profile.SetName</strong> وغيرها)، سيكون من المنطقي تغليف هذه الوظيفة في عقدة واحدة. وهذا بالضبط ما تفعله <strong>CivilObject.SetName</strong>!</p>
+<p>وطريقة أخرى للتفكير في الأمر هي من حيث <em>العلاقات</em>. فكلٌّ من Alignment و Corridor نوعان من <strong>Civil Objects</strong>، تمامًا كما أن التفاحة والكمثرى نوعان من الفاكهة. وتنطبق عقد Civil Object على أي نوع من Civil Object، تمامًا كما تريد استخدام المقشرة نفسها لتقشير التفاح والكمثرى معًا. ولو كان لديك مقشرة منفصلة لكل نوع من الفاكهة لأصبح مطبخك مزدحمًا جدًا! ومن هذه الناحية، مكتبة عقد Dynamo تشبه مطبخك تمامًا.</p>
+<h4 id="objects">الكائنات (Objects)</h4>
+<p>الآن، فلنأخذ الأمر خطوة أبعد. لنفترض أنك تريد تغيير طبقة Alignment. العقدة التي ستستخدمها هي عقدة <strong>Object.SetLayer</strong>.</p>
+<p><img alt="إضافة عقدة Object.SetLayer" src="../images/ch8-14.png" /></p>
+<p>لماذا لا توجد عقدة باسم <strong>CivilObject.SetLayer</strong>؟ تنطبق هنا أيضًا مبادئ قابلية إعادة الاستخدام والبساطة نفسها التي تحدّثنا عنها سابقًا. فخاصية <em>layer</em> شيء مشترك بين أي كائن في AutoCAD يمكن رسمه أو إدراجه، مثل Line و Polyline و Text و Block Reference وغيرها. وتقع كائنات Civil 3D مثل Alignments و Corridors في الفئة نفسها، ولذلك يمكن أيضًا استخدام أي عقدة تنطبق على <strong>Object</strong> مع أي <strong>Civil Object</strong>.</p>
+<h2 id="sample-workflows">سير العمل النموذجية (Sample Workflows)</h2>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows.md</p>
+<p>الطرق، السكك الحديدية، الأرض، المرافق، المساحة، نظم المعلومات الجغرافية...</p>
+<p>البنية التحتية المدنية هي كل ذلك، وأكثر! يحتوي هذا القسم على عدّة رسوم بيانية مثال عملية وذات صلة تساعدك على التقدّم نحو إتقان Dynamo وفتح الإمكانات الكاملة لبرنامج Dynamo for Civil 3D. ويأتي كل رسم بياني مكتملًا بشرح مفصّل للمنطق المستخدم في بنائه بحيث لا تستطيع <em>استخدامه</em> فحسب، بل <em>فهمه</em> أيضًا.</p>
+<p>وعلاوة على ذلك، تجسّد هذه الأمثلة أفضل الممارسات المجرّبة عبر الزمن لبناء رسوم بيانية قوية. وبينما تمرّ بالأمثلة، نشجّعك أيضًا على التعرّف على قسم <a href="part6-coding-best-practices-ch11-12.html">Best Practices</a> لمزيد من الأفكار حول بناء رسوم بيانية قوية ومرنة وقابلة للصيانة (maintainable).</p>
+<p><img alt="تصميم البنية التحتية المدنية" src="../images/ch8-15.jpg" /></p>
+<h2 id="sample-workflows_1">سير العمل النموذجية (Sample Workflows) — التفاصيل</h2>
+<h2 id="roads">الطرق (Roads)</h2>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/roads.md</p>
+<ul>
+<li><a href="part4-civil-3d-ch8.html">Light Pole Placement</a></li>
+</ul>
+<h3 id="light-pole-placement">وضع أعمدة الإنارة (Light Pole Placement)</h3>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/roads/light-pole-placement.md</p>
+<p><img alt="تشغيل الرسم البياني من Dynamo Player ورؤية النتائج في Civil 3D" src="../images/ch8-16.webp" /></p>
+<p>من الاستخدامات الرائعة الكثيرة لبرنامج Dynamo وضع عناصر منفصلة (discrete) بشكل ديناميكي (dynamically) على طول نموذج Corridor. فكثيرًا ما يحدث أن العناصر تحتاج إلى أن توضع في مواضع مستقلة عن Assemblies المثبّتة مع Corridor، وهو عمل مرهق جدًا إذا تم يدويًا. وعندما تتغيّر هندسة Corridor الأفقية (horizontal) أو الرأسية (vertical)، يصبح قدر كبير من إعادة العمل ضروريًا.</p>
+<h4 id="goal">الهدف (Goal)</h4>
+<blockquote>
+<p>🎯 وضع Block References لأعمدة الإنارة على طول Corridor عند قيم station المحدّدة في ملف Excel.</p>
+</blockquote>
+<h4 id="key-concepts">المفاهيم الأساسية (Key Concepts)</h4>
+<blockquote>
+<ul>
+<li>
+<p>قراءة البيانات من ملف خارجي (Excel في هذه الحالة)</p>
+</li>
+<li>
+<p>تنظيم البيانات في Dictionaries</p>
+</li>
+<li>
+<p>استخدام Coordinate Systems للتحكّم في الموضع/المقياس/الدوران (position/scale/rotation)</p>
+</li>
+<li>
+<p>وضع Block References</p>
+</li>
+<li>
+<p>عرض الهندسة بصريًا (Visualizing) في Dynamo</p>
+</li>
+</ul>
+</blockquote>
+<h4 id="version-compatibility">توافق الإصدارات (Version Compatibility)</h4>
+<blockquote>
+<p><strong>نجاح:</strong> سيعمل هذا الرسم البياني على <strong>Civil 3D 2020</strong> والإصدارات الأحدث.</p>
+</blockquote>
+<h4 id="dataset">مجموعة البيانات (Dataset)</h4>
+<p>ابدأ بتنزيل الملفات النموذجية التالية ثم افتح ملف DWG ورسم Dynamo البياني.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> من الأفضل أن يُحفظ ملف Excel في الدليل نفسه الذي يوجد فيه رسم Dynamo البياني.</p>
+</blockquote>
+
+
+
+<h4 id="solution">الحل (Solution)</h4>
+<p>إليك نظرة عامة على المنطق (logic) الموجود في هذا الرسم البياني.</p>
+<blockquote>
+<ol>
+<li>
+<p>قراءة ملف Excel واستيراد (import) البيانات إلى Dynamo</p>
+</li>
+<li>
+<p>الحصول على Feature Lines من Corridor Baseline المحدّد</p>
+</li>
+<li>
+<p>إنشاء Coordinate Systems على طول Corridor Feature Line عند stations المطلوبة</p>
+</li>
+<li>
+<p>استخدام Coordinate Systems لوضع Block References في Model Space</p>
+</li>
+</ol>
+</blockquote>
+<p>فلنبدأ!</p>
+<h4 id="excel-get-excel-data">الحصول على بيانات Excel (Get Excel Data)</h4>
+<p>في هذا الرسم البياني المثال، سنستخدم ملف Excel لتخزين البيانات التي سيستخدمها Dynamo لوضع Block References لأعمدة الإنارة. ويبدو الجدول على النحو التالي.</p>
+<p><img alt="بنية جدول ملف Excel" src="../images/ch8-17.png" /></p>
+<blockquote>
+<p><strong>ملاحظة:</strong> استخدام Dynamo لقراءة البيانات من ملف خارجي (مثل ملف Excel) استراتيجية رائعة، خاصة عندما تحتاج البيانات إلى أن تُشارك مع أعضاء آخرين في الفريق.</p>
+</blockquote>
+<p>وتُستورد بيانات Excel إلى Dynamo على النحو التالي.</p>
+<p><img alt="استيراد بيانات Excel إلى Dynamo" src="../images/ch8-18.png" /></p>
+<p>الآن وقد أصبحت لدينا البيانات، نحتاج إلى تقسيمها بحسب العمود (<em>Corridor</em>، <em>Baseline</em>، <em>PointCode</em> وغيرها) بحيث يمكن استخدامها في بقية الرسم البياني. وإحدى الطرق الشائعة لذلك هي استخدام عقدة <strong>List.GetItemAtIndex</strong> وتحديد رقم index لكل عمود مطلوب. فعلى سبيل المثال، عمود <em>Corridor</em> عند index 0، وعمود <em>Baseline</em> عند index 1، وهكذا.</p>
+<p>يبدو ذلك منطقيًا، أليس كذلك؟ لكن توجد مشكلة محتملة في هذه الطريقة. ماذا لو تغيّر ترتيب الأعمدة في ملف Excel في المستقبل؟ أو أُضيف عمود جديد بين عمودين؟ عندئذ لن يعمل الرسم البياني بشكل صحيح وسيحتاج إلى تحديث. ويمكننا جعل الرسم البياني آمنًا للمستقبل (future-proof) بوضع البيانات في <strong>Dictionary</strong>، حيث تكون عناوين أعمدة Excel هي <em>keys</em> وبقية البيانات هي <em>values</em>.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إذا كانت Dictionaries جديدة عليك، فانظر قسم <a href="part2-core-skills-ch5-6.html">Dictionaries in Dynamo</a>.</p>
+</blockquote>
+<p><img alt="وضع بيانات Excel في Dictionary" src="../images/ch8-19.png" /></p>
+<p>وهذا يجعل الرسم البياني أكثر متانة (resilient) لأنه يتيح مرونة تغيير ترتيب الأعمدة في Excel. فطالما بقيت عناوين الأعمدة كما هي، يمكن الحصول على البيانات بسهولة من Dictionary بواسطة <em>key</em> الخاص بها (أي عنوان العمود)، وهذا ما نفعله لاحقًا.</p>
+<p><img alt="الحصول على البيانات من Dictionary" src="../images/ch8-20.png" /></p>
+<h4 id="corridor-feature-lines-get-corridor-feature-lines">الحصول على Corridor Feature Lines (Get Corridor Feature Lines)</h4>
+<p>الآن وقد استُوردت بيانات Excel وأصبحت جاهزة، فلنستخدمها للحصول على بعض المعلومات حول نماذج Corridor من Civil 3D.</p>
+<p><img alt="الحصول على Corridor Feature Lines" src="../images/ch8-21.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>اختيار نموذج Corridor باسمه.</p>
+</li>
+<li>
+<p>الحصول على Baseline معيّن داخل Corridor.</p>
+</li>
+<li>
+<p>الحصول على Feature Line داخل Baseline بواسطة point code الخاص به.</p>
+</li>
+</ol>
+</blockquote>
+<h4 id="coordinate-systems-generate-coordinate-systems">إنشاء Coordinate Systems (Generate Coordinate Systems)</h4>
+<p>ما سنفعله الآن هو إنشاء <strong>Coordinate Systems</strong> على طول Corridor Feature Lines عند قيم station المحدّدة في ملف Excel. وستُستخدم Coordinate Systems هذه لتعريف موضع Block References لأعمدة الإنارة ودورانها ومقياسها.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إذا كانت Coordinate Systems جديدة عليك، فانظر قسم <a href="part2-core-skills-ch5-6.html">Vector, Plane &amp; Coordinate System</a>.</p>
+</blockquote>
+<p><img alt="الحصول على Coordinate Systems على طول Corridor Feature Lines" src="../images/ch8-22.png" /></p>
+<p>لاحظ هنا استخدام Code Block، الذي يُدير Coordinate Systems وفقًا للجهة التي تقع عليها من baseline. وكان يمكن تحقيق ذلك أيضًا بسلسلة من عدّة عقد، لكن هذه حالة جيدة يكون فيها من الأسهل ببساطة كتابته.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إذا كانت Code Blocks جديدة عليك، فانظر قسم <a href="part6-coding-best-practices-ch11-12.html">Code Blocks and DesignScript</a>.</p>
+</blockquote>
+<h4 id="block-references-create-block-references">إنشاء Block References (Create Block References)</h4>
+<p>لقد اقتربنا! لدينا كل المعلومات التي نحتاجها لوضع Block References فعليًا. وأول ما نفعله هو الحصول على Block definitions التي نريدها باستخدام عمود <em>BlockName</em> في ملف Excel.</p>
+<p><img alt="الحصول على Block definitions المطلوبة من Document" src="../images/ch8-23.png" /></p>
+<p>ومن هنا، الخطوة الأخيرة هي إنشاء Block References.</p>
+<p><img alt="إنشاء Block References في Model Space" src="../images/ch8-24.png" /></p>
+<h4 id="result">النتيجة (Result)</h4>
+<p>عندما تشغّل الرسم البياني، ينبغي أن ترى Block References جديدة على طول Corridor في Model Space. والجزء المثير هو — إذا كان وضع تنفيذ الرسم البياني مضبوطًا على Automatic وقمت بتحرير ملف Excel، فإن Block References تتحدّث تلقائيًا!</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> يمكنك قراءة المزيد عن أوضاع تنفيذ الرسم البياني في قسم <a href="part1-foundations-ch1-4.html">User Interface</a>.</p>
+</blockquote>
+<p><img alt="إجراء تحديثات في ملف Excel ورؤية النتائج بسرعة في Civil 3D" src="../images/ch8-25.webp" /></p>
+<p>وإليك مثالًا على تشغيل الرسم البياني باستخدام <strong>Dynamo Player</strong>.</p>
+<p><img alt="تشغيل الرسم البياني من Dynamo Player ورؤية النتائج في Civil 3D" src="../images/ch8-26.webp" /></p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إذا كان Dynamo Player جديدًا عليك، فانظر قسم <a href="part4-civil-3d-ch8.html">Dynamo Player</a>.</p>
+<p>🎉 اكتملت المهمة!</p>
+</blockquote>
+<h4 id="dynamo-bonus-visualizing-in-dynamo">مكافأة: العرض البصري في Dynamo (Bonus: Visualizing in Dynamo)</h4>
+<p>قد يكون من المفيد عرض هندسة Corridor بصريًا في Dynamo لتوفير السياق. وفي هذا النموذج المعيّن، سبق استخراج Corridor solids في Model Space، فلنجلبها إلى Dynamo.</p>
+<p>لكن هناك أمرًا آخر نحتاج إلى أخذه في الحسبان. فالمواد الصلبة (Solids) نوع هندسي "ثقيل" (heavy) نسبيًا، مما يعني أن هذه العملية ستُبطئ الرسم البياني. وسيكون من الجيد لو وُجدت طريقة سهلة <em>لاختيار</em> ما إذا كنا نريد رؤية solids أم لا. والإجابة الظاهرة هي ببساطة فصل (unplug) عقدة <strong>Corridor.GetSolids</strong>، لكن ذلك سيولّد تحذيرات لجميع العقد التابعة downstream، مما يخلق بعض الفوضى. وهذه حالة تتألّق فيها عقدة <strong>ScopeIf</strong> حقًا.</p>
+<p><img alt="عرض Corridor بصريًا في Dynamo" src="../images/ch8-27.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>لاحظ وجود شريط رمادي (gray bar) أسفل عقدة <strong>Object.Geometry</strong>. وهذا يعني أن معاينة العقدة متوقفة (وهو ما يمكن تحقيقه بالنقر بزر الفأرة الأيمن على العقدة)، مما يمنع <strong>GeometryColor.ByGeometryColor</strong> من "التنافس" مع هندسة أخرى على أولوية العرض في المعاينة الخلفية.</p>
+</li>
+<li>
+<p>تتيح لك عقدة <strong>ScopeIf</strong> أساسًا تشغيل فرع (branch) كامل من العقد بشكل انتقائي. فإذا كان إدخال <em>test</em> false، فلن تعمل أي عقدة متصلة بعقدة <strong>ScopeIf</strong>.</p>
+</li>
+</ol>
+</blockquote>
+<p>وإليك النتيجة في المعاينة الخلفية لبرنامج Dynamo.</p>
+<p><img alt="عرض هندسة Corridor بصريًا في Dynamo" src="../images/ch8-28.png" /></p>
+<h4 id="ideas">أفكار (Ideas)</h4>
+<p>إليك بعض الأفكار لتوسيع قدرات هذا الرسم البياني.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إضافة عمود <strong>rotation</strong> إلى ملف Excel واستخدامه لقيادة دوران coordinate systems.</p>
+<p><strong>ملاحظة:</strong> إضافة <strong>horizontal أو vertical offsets</strong> إلى ملف Excel بحيث يمكن لأعمدة الإنارة أن تبتعد عن Corridor Feature Line عند الحاجة.</p>
+<p><strong>ملاحظة:</strong> بدلًا من استخدام ملف Excel يحتوي على قيم station، إنشاء قيم station <strong>مباشرة في Dynamo</strong> باستخدام start station وتباعد عام (spacing).</p>
+</blockquote>
+<h2 id="land">الأرض (Land)</h2>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/land.md</p>
+<ul>
+<li><a href="part4-civil-3d-ch8.html">Service Placement</a></li>
+</ul>
+<h3 id="service-placement">وضع الخدمات (Service Placement)</h3>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/land/service-placement.md</p>
+<p><img alt="ضبط معلمات الإدخال في Dynamo ورؤية نتائج فورية في Civil 3D" src="../images/ch8-29.webp" /></p>
+<p>يشمل التصميم الهندسي لتطوير سكني (housing development) نموذجي العمل مع عدّة مرافق تحت الأرض، مثل sanitary sewer و storm drainage ومياه الشرب (potable water) أو غيرها. وسيُظهر هذا المثال كيفية استخدام Dynamo لرسم وصلات الخدمة (service connections) من distribution main إلى lot معيّن (أي parcel). وعادةً ما يتطلّب كل lot وصلة خدمة واحدة، مما يخلق مهمة مرهقة جدًا لوضع جميع الخدمات. ويمكن لبرنامج Dynamo تسريع هذه العملية برسم الهندسة اللازمة بدقة تلقائيًا، وكذلك بتوفير مدخلات مرنة يمكن ضبطها وفقًا لمعايير الجهة المحلية.</p>
+<h4 id="goal_1">الهدف (Goal)</h4>
+<blockquote>
+<p>🎯 وضع Block References لعدّادات خدمة المياه عند offsets محدّدة من lot line، ورسم Line عمودي (perpendicular) على distribution main لكل وصلة خدمة.</p>
+</blockquote>
+<h4 id="key-concepts_1">المفاهيم الأساسية (Key Concepts)</h4>
+<blockquote>
+<ul>
+<li>
+<p>استخدام عقدة <strong>Select Object</strong> لإدخال المستخدم</p>
+</li>
+<li>
+<p>العمل مع Coordinate Systems</p>
+</li>
+<li>
+<p>استخدام العمليات الهندسية (geometric operations) مثل <strong>Geometry.DistanceTo</strong> و <strong>Geometry.ClosestPointTo</strong></p>
+</li>
+<li>
+<p>إنشاء Block References</p>
+</li>
+<li>
+<p>التحكّم في إعدادات object binding</p>
+</li>
+</ul>
+</blockquote>
+<h4 id="version-compatibility_1">توافق الإصدارات (Version Compatibility)</h4>
+<blockquote>
+<p><strong>نجاح:</strong> سيعمل هذا الرسم البياني على <strong>Civil 3D 2020</strong> والإصدارات الأحدث.</p>
+</blockquote>
+<h4 id="dataset_1">مجموعة البيانات (Dataset)</h4>
+<p>ابدأ بتنزيل الملفات النموذجية التالية ثم افتح ملف DWG ورسم Dynamo البياني.</p>
+
+
+<h4 id="solution_1">الحل (Solution)</h4>
+<p>إليك نظرة عامة على المنطق الموجود في هذا الرسم البياني.</p>
+<blockquote>
+<ol>
+<li>
+<p>الحصول على هندسة curve لخط distribution main</p>
+</li>
+<li>
+<p>الحصول على هندسة curve لخط lot line الذي اختاره المستخدم، وعكسه (reverse) عند الحاجة</p>
+</li>
+<li>
+<p>إنشاء نقاط الإدراج لعدّادات الخدمة</p>
+</li>
+<li>
+<p>الحصول على النقاط على distribution main الأقرب إلى مواضع عدّادات الخدمة</p>
+</li>
+<li>
+<p>إنشاء Block References و Lines في Model Space</p>
+</li>
+</ol>
+</blockquote>
+<p>فلنبدأ!</p>
+<h4 id="distribution-main-get-distribution-main-geometry">الحصول على هندسة Distribution Main (Get Distribution Main Geometry)</h4>
+<p>خطوتنا الأولى هي جلب هندسة distribution main إلى Dynamo. وبدلًا من اختيار Lines أو Polylines منفردة، سنحصل على جميع العناصر الموجودة على طبقة معيّنة ونصلها معًا لتكوين Dynamo PolyCurve واحد.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إذا كانت هندسة curve في Dynamo جديدة عليك، فانظر قسم <a href="part2-core-skills-ch5-6.html">Curves</a>.</p>
+</blockquote>
+<p><img alt="الحصول على العناصر من Civil 3D ووصلها جميعًا لتكوين PolyCurve واحد" src="../images/ch8-30.png" /></p>
+<h4 id="lot-line-get-lot-line-geometry">الحصول على هندسة Lot Line (Get Lot Line Geometry)</h4>
+<p>بعد ذلك نحتاج إلى جلب هندسة lot line المختار إلى Dynamo بحيث نستطيع العمل معها. والأداة الصحيحة لهذه المهمة هي عقدة <strong>Select Object</strong>، التي تتيح لمستخدم الرسم البياني اختيار عنصر معيّن في Civil 3D.</p>
+<p>ونحتاج أيضًا إلى التعامل مع مشكلة محتملة قد تنشأ. فلخط lot line نقطة بداية ونقطة نهاية، مما يعني أن له اتجاهًا (direction). ولكي ينتج الرسم البياني نتائج متّسقة، نحتاج إلى إبقاء اتجاه جميع lot lines متّسقًا. ويمكننا احتساب هذه الحالة مباشرة في منطق الرسم البياني، مما يجعل الرسم البياني أكثر متانة.</p>
+<p><img alt="اختيار lot line والتأكّد من أن اتجاهه صحيح" src="../images/ch8-31.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>الحصول على نقطتَي بداية lot line ونهايته.</p>
+</li>
+<li>
+<p>قياس المسافة من كل نقطة إلى distribution main، ثم معرفة أيّ المسافتين أكبر.</p>
+</li>
+<li>
+<p>النتيجة المرغوبة هي أن تكون نقطة بداية الخط هي الأقرب إلى distribution main. فإذا لم يكن الأمر كذلك، فإننا نعكس اتجاه lot line. وإلا فإننا نُعيد lot line الأصلي.</p>
+</li>
+</ol>
+</blockquote>
+<h4 id="generate-insertion-points">إنشاء نقاط الإدراج (Generate Insertion Points)</h4>
+<p>حان الوقت الآن لمعرفة أين ستُوضع عدّادات الخدمة. وعادةً ما يتحدّد الوضع بمتطلبات الجهة المحلية، لذا سنوفّر ببساطة قيم إدخال يمكن تغييرها وفقًا لظروف مختلفة. وسنستخدم <strong>Coordinate System</strong> على طول lot line مرجعًا لإنشاء النقاط. وهذا يجعل تعريف offsets بالنسبة إلى lot line سهلًا جدًا، مهما كان اتجاهه (orientation).</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إذا كانت Coordinate Systems جديدة عليك، فانظر قسم <a href="part2-core-skills-ch5-6.html">Vector, Plane &amp; Coordinate System</a>.</p>
+</blockquote>
+<p><img alt="إنشاء نقاط الإدراج لعدّادات الخدمة" src="../images/ch8-32.png" /></p>
+<h4 id="get-connection-points">الحصول على نقاط الوصل (Get Connection Points)</h4>
+<p>الآن نحتاج إلى الحصول على النقاط على distribution main الأقرب إلى مواضع عدّادات الخدمة. وهذا سيسمح لنا برسم وصلات الخدمة في Model Space بحيث تكون دائمًا عمودية على distribution main. وعقدة <strong>Geometry.ClosestPointTo</strong> هي الحل المثالي لذلك.</p>
+<p><img alt="الحصول على النقاط العمودية على distribution main" src="../images/ch8-33.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>هذا هو distribution main PolyCurve</p>
+</li>
+<li>
+<p>هذه هي نقاط إدراج عدّادات الخدمة</p>
+</li>
+</ol>
+</blockquote>
+<h4 id="create-objects">إنشاء العناصر (Create Objects)</h4>
+<p>الخطوة الأخيرة هي إنشاء العناصر فعليًا في Model Space. وسنستخدم نقاط الإدراج التي أنشأناها سابقًا لإنشاء Block References، ثم نستخدم النقاط على distribution main لرسم Lines إلى وصلات الخدمة.</p>
+<p><img alt="إنشاء العناصر" src="../images/ch8-34.png" /></p>
+<h4 id="result_1">النتيجة (Result)</h4>
+<p>عندما تشغّل الرسم البياني، ينبغي أن ترى Block References جديدة وخطوط وصلة خدمة في Model Space. جرّب تغيير بعض المدخلات وشاهد كل شيء يتحدّث تلقائيًا!</p>
+<p><img alt="ضبط معلمات الإدخال في Dynamo ورؤية نتائج فورية في Civil 3D" src="../images/ch8-35.webp" /></p>
+<h4 id="bonus-enable-sequential-placement">مكافأة: تمكين الوضع المتتابع (Bonus: Enable Sequential Placement)</h4>
+<p>قد تلاحظ أنه بعد وضع عناصر لخط lot line واحد، فإن اختيار lot line مختلف يجعل العناصر "تنتقل" (moved).</p>
+<p><img alt="السلوك عند تشغيل object binding" src="../images/ch8-36.webp" /></p>
+<p>هذا هو السلوك الافتراضي (default) لبرنامج Dynamo، وهو مفيد جدًا في حالات كثيرة. ومع ذلك، قد ترغب في وضع عدّة وصلات خدمة على التوالي، وأن تريد أن ينشئ Dynamo عناصر جديدة مع كل تشغيل بدلًا من تعديل العناصر الأصلية. ويمكنك التحكّم في هذا السلوك بتغيير إعدادات object binding.</p>
+<p><img alt="إعدادات object binding في Dynamo" src="../images/ch8-37.png" /></p>
+<blockquote>
+<p><strong>ملاحظة:</strong> لمزيد من المعلومات، انظر قسم <a href="part4-civil-3d-ch8.html">Object Binding</a>.</p>
+</blockquote>
+<p>وسيجبر تغيير هذا الإعداد Dynamo على "نسيان" العناصر التي أنشأها مع كل تشغيل. وإليك مثالًا على تشغيل الرسم البياني باستخدام <strong>Dynamo Player</strong> مع إيقاف object binding.</p>
+<p><img alt="تشغيل الرسم البياني من Dynamo Player ورؤية النتائج في Civil 3D" src="../images/ch8-38.webp" /></p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إذا كان Dynamo Player جديدًا عليك، فانظر قسم <a href="part4-civil-3d-ch8.html">Dynamo Player</a>.</p>
+<p>🎉 اكتملت المهمة!</p>
+</blockquote>
+<h4 id="ideas_1">أفكار (Ideas)</h4>
+<p>إليك بعض الأفكار لتوسيع قدرات هذا الرسم البياني.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> وضع <strong>عدّة وصلات خدمة</strong> في وقت واحد بدلًا من اختيار كل lot line على حدة.</p>
+<p><strong>ملاحظة:</strong> ضبط المدخلات لوضع <strong>sewer cleanouts</strong> بدلًا من عدّادات خدمة المياه.</p>
+<p><strong>ملاحظة:</strong> <strong>إضافة toggle</strong> بحيث يمكن وضع وصلة خدمة واحدة على جهة معيّنة بدلًا من كلتا جهتَي lot line.</p>
+</blockquote>
+<h2 id="utilities">المرافق (Utilities)</h2>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/utilities.md</p>
+<ul>
+<li><a href="part4-civil-3d-ch8.html">Rename Structures</a></li>
+</ul>
+<h3 id="structures-rename-structures">إعادة تسمية Structures (Rename Structures)</h3>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/utilities/rename-structures.md</p>
+<p><img alt="تشغيل الرسم البياني من Dynamo Player ورؤية النتائج في Civil 3D" src="../images/ch8-39.webp" /></p>
+<p>عند إضافة Pipes و Structures إلى Pipe Network، يستخدم Civil 3D قالبًا (template) لتعيين الأسماء تلقائيًا. وأثناء الوضع الأولي يكون هذا كافيًا عادةً، لكن لا مفرّ من أن الأسماء ستحتاج إلى التغيير في المستقبل مع تقدّم التصميم. وعلاوة على ذلك، قد تلزم أنماط (patterns) تسمية مختلفة كثيرة، على سبيل المثال تسمية Structures بالتسلسل بدءًا من Structure الأكثر انحدارًا في اتجاه مجرى المياه (downstream) داخل pipe run، أو اتّباع نمط تسمية يتوافق مع مخطط بيانات (schema) جهة محلية. وسيُظهر هذا المثال كيفية استخدام Dynamo لتعريف أي نوع من استراتيجيات التسمية وتطبيقه باستمرار.</p>
+<h4 id="goal_2">الهدف (Goal)</h4>
+<blockquote>
+<p>🎯 إعادة تسمية Pipe Network Structures بالترتيب بناءً على stationing الخاصة بـ Alignment.</p>
+</blockquote>
+<h4 id="key-concepts_2">المفاهيم الأساسية (Key Concepts)</h4>
+<blockquote>
+<ul>
+<li>
+<p>العمل مع Bounding Boxes</p>
+</li>
+<li>
+<p>تصفية البيانات باستخدام عقدة <strong>List.FilterByBoolMask</strong></p>
+</li>
+<li>
+<p>فرز البيانات باستخدام عقدة <strong>List.SortByKey</strong></p>
+</li>
+<li>
+<p>إنشاء سلاسل النصوص وتعديلها</p>
+</li>
+</ul>
+</blockquote>
+<h4 id="version-compatibility_2">توافق الإصدارات (Version Compatibility)</h4>
+<blockquote>
+<p><strong>نجاح:</strong> سيعمل هذا الرسم البياني على <strong>Civil 3D 2020</strong> والإصدارات الأحدث.</p>
+</blockquote>
+<h4 id="dataset_2">مجموعة البيانات (Dataset)</h4>
+<p>ابدأ بتنزيل الملفات النموذجية التالية ثم افتح ملف DWG ورسم Dynamo البياني.</p>
+
+
+<h4 id="solution_2">الحل (Solution)</h4>
+<p>إليك نظرة عامة على المنطق الموجود في هذا الرسم البياني.</p>
+<blockquote>
+<ol>
+<li>
+<p>اختيار Structures بحسب الطبقة</p>
+</li>
+<li>
+<p>الحصول على مواضع Structure</p>
+</li>
+<li>
+<p>تصفية Structures بحسب offset، ثم فرزها بحسب station</p>
+</li>
+<li>
+<p>إنشاء أسماء جديدة</p>
+</li>
+<li>
+<p>إعادة تسمية Structures</p>
+</li>
+</ol>
+</blockquote>
+<p>فلنبدأ!</p>
+<h4 id="structures-select-structures">اختيار Structures (Select Structures)</h4>
+<p>أول ما نحتاج إلى فعله هو اختيار جميع Structures التي ننوي العمل معها. وسنفعل ذلك باختيار جميع العناصر الموجودة على طبقة معيّنة، مما يعني أننا نستطيع اختيار Structures من Pipe Networks مختلفة (بافتراض أن طبقتها واحدة).</p>
+<p><img alt="اختيار Structures على طبقة معيّنة" src="../images/ch8-40.png" /></p>
+<blockquote>
+<ol>
+<li>تضمن هذه العقدة ألّا نحصل عن طريق الخطأ على أي نوع عنصر غير مرغوب فيه يشارك الطبقة نفسها مع Structures.</li>
+</ol>
+</blockquote>
+<h4 id="structure-get-structure-locations">الحصول على مواضع Structure (Get Structure Locations)</h4>
+<p>الآن وقد أصبح لدينا Structures، نحتاج إلى معرفة موضعها في الفراغ (space) بحيث نستطيع فرزها وفقًا لموضعها. وللقيام بذلك، سنستفيد من <strong>Bounding Box</strong> لكل عنصر. و <strong>Bounding Box</strong> لعنصر هو أصغر صندوق يحتوي تمامًا على الحدود الهندسية (geometric extents) للعنصر. وبحساب مركز <strong>Bounding Box</strong> نحصل على تقدير جيد جدًا لنقطة إدراج Structure.</p>
+<p><img alt="استخدام Bounding Boxes للحصول على نقطة الإدراج التقريبية لكل Structure" src="../images/ch8-41.png" /></p>
+<p>وسنستخدم هذه النقاط للحصول على station و offset الخاصين بـ Structures بالنسبة إلى Alignment المختار.</p>
+<p><img alt="اختيار Alignment" src="../images/ch8-42.png" /></p>
+<p><img alt="الحصول على Station و offset" src="../images/ch8-43.png" /></p>
+<h4 id="filter-and-sort">التصفية والفرز (Filter and Sort)</h4>
+<p>من هنا تبدأ الأمور في التعقّد قليلًا. ففي هذه المرحلة لدينا قائمة كبيرة بجميع Structures الموجودة على الطبقة المحدّدة، وقد اخترنا Alignment أردنا فرزها على طوله. والمشكلة هي أن القائمة قد تحتوي على Structures لا نريد إعادة تسميتها. فعلى سبيل المثال، قد لا تكون جزءًا من run المعيّن الذي يهمّنا.</p>
+<p><img alt="شرح Structures" src="../images/ch8-44.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Alignment المختار</p>
+</li>
+<li>
+<p>Structures التي نريد إعادة تسميتها</p>
+</li>
+<li>
+<p>Structures التي ينبغي تجاهلها</p>
+</li>
+</ol>
+</blockquote>
+<p>لذلك نحتاج إلى تصفية قائمة Structures بحيث لا نأخذ في الحسبان تلك التي تبعد عن Alignment بأكثر من offset معيّن. ويتم ذلك على أفضل وجه باستخدام عقدة <strong>List.FilterByBoolMask</strong>. وبعد تصفية قائمة Structures، نفرزها بحسب قيم station الخاصة بها باستخدام عقدة <strong>List.SortByKey</strong>.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إذا كان العمل مع Lists جديدًا عليك، فانظر قسم <a href="part2-core-skills-ch5-6.html">Working with Lists</a>.</p>
+</blockquote>
+<p><img alt="تصفية Structures وفرزها" src="../images/ch8-45.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>التحقّق مما إذا كان offset الخاص بـ Structure أقل من قيمة threshold</p>
+</li>
+<li>
+<p>استبدال أي قيمة null بـ <em>false</em></p>
+</li>
+<li>
+<p>تصفية قائمة Structures و stations</p>
+</li>
+<li>
+<p>فرز Structures بحسب stations</p>
+</li>
+</ol>
+</blockquote>
+<h4 id="generate-new-names">إنشاء أسماء جديدة (Generate New Names)</h4>
+<p>آخر ما نحتاج إلى فعله هو إنشاء أسماء جديدة لـ Structures. والصيغة (format) التي سنستخدمها هي <code>&lt;alignment name&gt;-STRC-&lt;number&gt;</code>. وهناك بعض العقد الإضافية لحشو الأرقام بأصفار (zeros) إضافية إذا رغبت في ذلك (مثل "01" بدلًا من "1").</p>
+<p><img alt="إنشاء أسماء Structure جديدة" src="../images/ch8-46.png" /></p>
+<h4 id="structures-rename-structures_1">إعادة تسمية Structures (Rename Structures)</h4>
+<p>وأخيرًا، وليس آخرًا من حيث الأهمية، نعيد تسمية Structures.</p>
+<p><img alt="تعيين أسماء Structures" src="../images/ch8-47.png" /></p>
+<h4 id="result_2">النتيجة (Result)</h4>
+<p>إليك مثالًا على تشغيل الرسم البياني باستخدام <strong>Dynamo Player</strong>.</p>
+<p><img alt="تشغيل الرسم البياني من Dynamo Player ورؤية النتائج في Civil 3D" src="../images/ch8-48.webp" /></p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إذا كان Dynamo Player جديدًا عليك، فانظر قسم <a href="part4-civil-3d-ch8.html">Dynamo Player</a>.</p>
+<p>🎉 اكتملت المهمة!</p>
+</blockquote>
+<h4 id="dynamo-bonus-visualizing-in-dynamo_1">مكافأة: العرض البصري في Dynamo (Bonus: Visualizing in Dynamo)</h4>
+<p>قد يكون من المفيد الاستفادة من المعاينة الخلفية ثلاثية الأبعاد في Dynamo لعرض المخرجات الوسيطة للرسم البياني بصريًا بدلًا من النتيجة النهائية فقط. وأحد الأشياء البسيطة التي يمكننا فعلها هو إظهار Bounding Boxes الخاصة بـ Structures. وعلاوة على ذلك، في مجموعة البيانات المعيّنة هذه يوجد Corridor في المستند، لذا يمكننا جلب هندسة Corridor Feature Line إلى Dynamo لتوفير سياق حول مكان وجود Structures في الفراغ. وإذا استُخدم الرسم البياني على مجموعة بيانات لا تحتوي على أي Corridors، فلن تفعل هذه العقد شيئًا ببساطة.</p>
+<p><img alt="عرض هندسة Structures و Corridor Feature Lines بصريًا" src="../images/ch8-49.png" /></p>
+<p>الآن يمكننا أن نفهم بشكل أفضل كيفية عمل عملية تصفية Structures بحسب offset.</p>
+<p><img alt="ضبط قيمة threshold الخاصة بـ Alignment offset وعرض Structures المتأثرة بصريًا في Dynamo" src="../images/ch8-50.webp" /></p>
+<h4 id="ideas_2">أفكار (Ideas)</h4>
+<p>إليك بعض الأفكار لتوسيع قدرات هذا الرسم البياني.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إعادة تسمية structures بناءً على <strong>أقرب Alignment إليها</strong> بدلًا من اختيار Alignment معيّن.</p>
+<p><strong>ملاحظة:</strong> <strong>إعادة تسمية Pipes أيضًا</strong> إلى جانب Structures.</p>
+<p><strong>ملاحظة:</strong> <strong>تعيين</strong> طبقات Structures بناءً على run الخاص بها.</p>
+</blockquote>
+<h2 id="rail">السكك الحديدية (Rail)</h2>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/rail.md</p>
+<ul>
+<li><a href="part4-civil-3d-ch8.html">Clearance Envelope</a></li>
+</ul>
+<h3 id="clearance-envelope">غلاف الخلوص (Clearance Envelope)</h3>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/rail/clearance-envelope.md</p>
+<p><img alt="تشغيل الرسم البياني من Dynamo Player ورؤية النتائج في Civil 3D" src="../images/ch8-51.webp" /></p>
+<p>يُعدّ إنشاء الأغلفة الحركية (kinematic envelopes) للتحقّق من الخلوص (clearance validation) جزءًا مهمًا من تصميم السكك الحديدية. وبدلًا من بناء Corridor subassemblies معقّدة وإدارتها للقيام بهذا العمل، يمكن استخدام Dynamo لإنشاء solids للغلاف.</p>
+<h4 id="goal_3">الهدف (Goal)</h4>
+<blockquote>
+<p>🎯 استخدام Block خاص بملف المركبة (profile) لإنشاء solids ثلاثية الأبعاد لغلاف الخلوص على طول Corridor.</p>
+</blockquote>
+<h4 id="key-concepts_3">المفاهيم الأساسية (Key Concepts)</h4>
+<blockquote>
+<ul>
+<li>
+<p>العمل مع Corridor Feature Lines</p>
+</li>
+<li>
+<p>تحويل الهندسة (transform) بين Coordinate Systems</p>
+</li>
+<li>
+<p>إنشاء solids عن طريق lofting</p>
+</li>
+<li>
+<p>التحكّم في سلوك العقدة عن طريق إعدادات lacing</p>
+</li>
+</ul>
+</blockquote>
+<h4 id="version-compatibility_3">توافق الإصدارات (Version Compatibility)</h4>
+<blockquote>
+<p><strong>نجاح:</strong> سيعمل هذا الرسم البياني على <strong>Civil 3D 2020</strong> والإصدارات الأحدث.</p>
+</blockquote>
+<h4 id="dataset_3">مجموعة البيانات (Dataset)</h4>
+<p>ابدأ بتنزيل الملفات النموذجية التالية ثم افتح ملف DWG ورسم Dynamo البياني.</p>
+
+
+<h4 id="solution_3">الحل (Solution)</h4>
+<p>إليك نظرة عامة على المنطق الموجود في هذا الرسم البياني.</p>
+<blockquote>
+<ol>
+<li>
+<p>الحصول على Feature Lines من Corridor Baseline المحدّد</p>
+</li>
+<li>
+<p>إنشاء Coordinate Systems على طول Corridor Feature Line عند spacing المطلوب</p>
+</li>
+<li>
+<p>تحويل هندسة profile Block إلى Coordinate Systems</p>
+</li>
+<li>
+<p>عمل loft لمادة صلبة (solid) بين profiles</p>
+</li>
+<li>
+<p>إنشاء solids في Civil 3D</p>
+</li>
+</ol>
+</blockquote>
+<p>فلنبدأ!</p>
+<h4 id="corridor-get-corridor-data">الحصول على بيانات Corridor (Get Corridor Data)</h4>
+<p>خطوتنا الأولى هي الحصول على بيانات Corridor. وسنختار نموذج Corridor باسمه، ونحصل على Baseline معيّن داخل Corridor، ثم نحصل على Feature Line داخل Baseline بواسطة point code الخاص به.</p>
+<p><img alt="اختيار Corridor و baseline و feature line" src="../images/ch8-52.png" /></p>
+<h4 id="coordinate-systems-generate-coordinate-systems_1">إنشاء Coordinate Systems (Generate Coordinate Systems)</h4>
+<p>ما سنفعله الآن هو إنشاء <strong>Coordinate Systems</strong> على طول Corridor Feature Lines بين start station و end station المعطيين. وستُستخدم Coordinate Systems هذه لمحاذاة (align) هندسة Block الخاص بملف المركبة على طول Corridor.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إذا كانت Coordinate Systems جديدة عليك، فانظر قسم <a href="part2-core-skills-ch5-6.html">Vector, Plane &amp; Coordinate System</a>.</p>
+</blockquote>
+<p><img alt="الحصول على Coordinate Systems على طول Corridor Feature Lines" src="../images/ch8-53.png" /></p>
+<blockquote>
+<ol>
+<li>لاحظ <strong>XXX</strong> الصغيرة في الركن السفلي الأيمن من العقدة. وهذا يعني أن إعدادات lacing الخاصة بالعقدة مضبوطة على <em>Cross Product</em>، وهو أمر ضروري لإنشاء Coordinate Systems عند قيم station نفسها لكلتا Feature Lines.</li>
+</ol>
+<p><strong>ملاحظة:</strong> إذا كانت node lacing جديدة عليك، فانظر قسم <a href="part2-core-skills-ch5-6.html">What's a List</a>.</p>
+</blockquote>
+<h4 id="block-transform-block-geometry">تحويل هندسة Block (Transform Block Geometry)</h4>
+<p>الآن نحتاج بطريقة ما إلى إنشاء مصفوفة (array) من ملفات المركبة على طول Feature Lines. وما سنفعله هو تحويل الهندسة من Block definition الخاص بملف المركبة باستخدام عقدة <strong>Geometry.Transform</strong>. ومن الصعب فهم هذا المفهوم بصريًا، لذا إليك رسمًا يوضّح ما سيحدث قبل النظر إلى العقد.</p>
+<p><img alt="شرح بصري لتحويل الهندسة بين Coordinate Systems" src="../images/ch8-54.webp" /></p>
+<p>إذن نحن أساسًا نأخذ هندسة Dynamo من Block definition <em>نفسه</em> وننقلها/نُديرها، وننشئ أثناء ذلك مصفوفة على طول Feature Line. عمل رائع! ويبدو ترتيب العقد على النحو التالي.</p>
+<p><img alt="تحويل هندسة Block" src="../images/ch8-55.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>يحصل هذا على Block definition من Document.</p>
+</li>
+<li>
+<p>تحصل هذه العقد على هندسة Dynamo للعناصر (Objects) الموجودة داخل Block.</p>
+</li>
+<li>
+<p>تحدّد هذه العقد أساسًا Coordinate System الذي نحوّل الهندسة <em>منه</em>.</p>
+</li>
+<li>
+<p>وأخيرًا، تقوم هذه العقدة بالعمل الفعلي لتحويل الهندسة.</p>
+</li>
+<li>
+<p>لاحظ lacing من نوع <em>Longest</em> على هذه العقدة.</p>
+</li>
+</ol>
+</blockquote>
+<p>وإليك ما نحصل عليه في Dynamo.</p>
+<p><img alt="هندسة Block الخاص بملف المركبة بعد التحويل" src="../images/ch8-56.png" /></p>
+<h4 id="solids-generate-solids">إنشاء Solids (Generate Solids)</h4>
+<p>أخبار جيدة! لقد انتهى العمل الصعب. والآن نحتاج فقط إلى إنشاء solids بين profiles. ويتم ذلك بسهولة باستخدام عقدة <strong>Solid.ByLoft</strong>.</p>
+<p><img alt="عقدة Solid.ByLoft" src="../images/ch8-57.png" /></p>
+<p>وإليك النتيجة. تذكّر أن هذه هي Dynamo solids — وما زلنا بحاجة إلى إنشائها في Civil 3D.</p>
+<p><img alt="Dynamo solids بعد lofting" src="../images/ch8-58.png" /></p>
+<h4 id="solids-civil-3d-output-solids-to-civil-3d">إخراج Solids إلى Civil 3D (Output Solids to Civil 3D)</h4>
+<p>خطوتنا الأخيرة هي إخراج solids التي أُنشئت إلى Model Space. وسنعطيها لونًا أيضًا بحيث يصبح رؤيتها أسهل بكثير.</p>
+<p><img alt="إخراج solids إلى Civil 3D" src="../images/ch8-59.png" /></p>
+<h4 id="result_3">النتيجة (Result)</h4>
+<p>إليك مثالًا على تشغيل الرسم البياني باستخدام <strong>Dynamo Player</strong>.</p>
+<p><img alt="تشغيل الرسم البياني من Dynamo Player ورؤية النتائج في Civil 3D" src="../images/ch8-60.webp" /></p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إذا كان Dynamo Player جديدًا عليك، فانظر قسم <a href="part4-civil-3d-ch8.html">Dynamo Player</a>.</p>
+<p>🎉 اكتملت المهمة!</p>
+</blockquote>
+<h4 id="ideas_3">أفكار (Ideas)</h4>
+<p>إليك بعض الأفكار لتوسيع قدرات هذا الرسم البياني.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إضافة القدرة على استخدام <strong>نطاقات station مختلفة</strong> لكل track على حدة.</p>
+<p><strong>ملاحظة:</strong> <strong>تقسيم solids إلى أجزاء أصغر</strong> يمكن تحليلها من حيث التعارضات (clashes) بشكل منفصل.</p>
+<p><strong>ملاحظة:</strong> التحقّق مما إذا كانت envelope solids <strong>تتقاطع مع features</strong> وتلوين تلك التي تتعارض.</p>
+</blockquote>
+<h2 id="surveying">المساحة (Surveying)</h2>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/surveying.md</p>
+<ul>
+<li><a href="part4-civil-3d-ch8.html">Point Group Management</a></li>
+</ul>
+<h3 id="point-group-point-group-management">إدارة Point Group (Point Group Management)</h3>
+<p>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/sample-workflows/surveying/point-group-management.md</p>
+<p><img alt="تشغيل الرسم البياني من Dynamo Player ورؤية النتائج في Toolspace" src="../images/ch8-61.webp" /></p>
+<p>يُعدّ العمل مع COGO Points و Point Groups في Civil 3D عنصرًا أساسيًا في كثير من عمليات field-to-finish. ويتألّق Dynamo حقًا عندما يتعلّق الأمر بإدارة البيانات، وفي هذا المثال سنعرض استخدامًا محتملًا واحدًا.</p>
+<h4 id="goal_4">الهدف (Goal)</h4>
+<blockquote>
+<p>🎯 إنشاء Point Group لكل وصف COGO Point فريد.</p>
+</blockquote>
+<h4 id="key-concepts_4">المفاهيم الأساسية (Key Concepts)</h4>
+<blockquote>
+<ul>
+<li>
+<p>العمل مع Lists</p>
+</li>
+<li>
+<p>تجميع العناصر المتشابهة بواسطة عقدة <strong>List.GroupByKey</strong></p>
+</li>
+<li>
+<p>إظهار مخرجات مخصّصة في Dynamo Player</p>
+</li>
+</ul>
+</blockquote>
+<h4 id="version-compatibility_4">توافق الإصدارات (Version Compatibility)</h4>
+<blockquote>
+<p><strong>نجاح:</strong> سيعمل هذا الرسم البياني على <strong>Civil 3D 2020</strong> والإصدارات الأحدث.</p>
+</blockquote>
+<h4 id="dataset_4">مجموعة البيانات (Dataset)</h4>
+<p>ابدأ بتنزيل الملفات النموذجية التالية ثم افتح ملف DWG ورسم Dynamo البياني.</p>
+
+
+<h4 id="solution_4">الحل (Solution)</h4>
+<p>إليك نظرة عامة على المنطق الموجود في هذا الرسم البياني.</p>
+<blockquote>
+<ol>
+<li>
+<p>الحصول على جميع COGO Points الموجودة في Document</p>
+</li>
+<li>
+<p>تجميع COGO Points بحسب الوصف</p>
+</li>
+<li>
+<p>إنشاء Point Groups</p>
+</li>
+<li>
+<p>إخراج ملخّص إلى Dynamo Player</p>
+</li>
+</ol>
+</blockquote>
+<p>فلنبدأ!</p>
+<h4 id="cogo-points-get-cogo-points">الحصول على COGO Points (Get COGO Points)</h4>
+<p>خطوتنا الأولى هي الحصول على جميع Point Groups الموجودة في Document، ثم الحصول على جميع COGO Points الموجودة داخل كل مجموعة. وهذا سيعطينا <em>قائمة متداخلة (nested list)</em> أو "list of lists"، سيكون العمل معها لاحقًا أسهل إذا قمنا بتسطيح كل شيء في قائمة واحدة بواسطة عقدة <strong>List.Flatten</strong>.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إذا كان العمل مع Lists جديدًا عليك، فانظر قسم <a href="part2-core-skills-ch5-6.html">Working with Lists</a>.</p>
+</blockquote>
+<p><img alt="الحصول على جميع Point Groups و COGO Points" src="../images/ch8-62.png" /></p>
+<h4 id="points-group-points-by-description">تجميع Points بحسب الوصف (Group Points by Description)</h4>
+<p>الآن وقد أصبح لدينا جميع COGO Points، نحتاج إلى فصلها إلى مجموعات بناءً على أوصافها. وهذا بالضبط ما تفعله عقدة <strong>List.GroupByKey</strong>. فهي أساسًا تجمّع معًا جميع العناصر التي تشترك في key نفسه.</p>
+<p><img alt="تجميع COGO Points بحسب الوصف" src="../images/ch8-63.png" /></p>
+<h4 id="point-groups-create-point-groups">إنشاء Point Groups (Create Point Groups)</h4>
+<p>لقد انتهى العمل الصعب! والخطوة الأخيرة هي إنشاء Point Groups جديدة في Civil 3D من COGO Points المجمّعة.</p>
+<p><img alt="إنشاء Point Groups جديدة" src="../images/ch8-64.png" /></p>
+<h4 id="output-summary">إخراج الملخّص (Output Summary)</h4>
+<p>عندما تشغّل الرسم البياني، لن يكون هناك ما تراه في المعاينة الخلفية لبرنامج Dynamo لأننا لا نعمل مع أي هندسة. ولذلك، فإن الطريقة الوحيدة لمعرفة ما إذا كان الرسم البياني قد عمل بشكل صحيح هي فحص Toolspace، أو النظر إلى معاينات مخرجات العقد. ومع ذلك، إذا شغّلنا الرسم البياني باستخدام <strong>Dynamo Player</strong>، فيمكننا توفير مزيد من التغذية الراجعة حول نتائج الرسم البياني بإخراج ملخّص لـ Point Groups التي أُنشئت. وكل ما عليك فعله هو النقر بزر الفأرة الأيمن على عقدة وضبطها على <em>Is Output</em>. وفي هذه الحالة نستخدم عقدة <strong>Watch</strong> أُعيدت تسميتها لرؤية النتائج.</p>
+<p><img alt="ضبط عقدة على Is Output سيجعل محتواها يظهر في مخرجات Dynamo Player" src="../images/ch8-65.png" /></p>
+<h4 id="result_4">النتيجة (Result)</h4>
+<p>إليك مثالًا على تشغيل الرسم البياني باستخدام <strong>Dynamo Player</strong>.</p>
+<p><img alt="تشغيل الرسم البياني من Dynamo Player ورؤية النتائج في Toolspace" src="../images/ch8-66.webp" /></p>
+<blockquote>
+<p><strong>ملاحظة:</strong> إذا كان Dynamo Player جديدًا عليك، فانظر قسم <a href="part4-civil-3d-ch8.html">Dynamo Player</a>.</p>
+<p>🎉 اكتملت المهمة!</p>
+</blockquote>
+<h4 id="ideas_4">أفكار (Ideas)</h4>
+<p>إليك بعض الأفكار لتوسيع قدرات هذا الرسم البياني.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> تعديل تجميع points بحيث يعتمد على <strong>الوصف الكامل (full description)</strong> بدلًا من الوصف الخام (raw description).</p>
+<p><strong>ملاحظة:</strong> تجميع points بحسب بعض <strong>الفئات المحدّدة مسبقًا</strong> الأخرى التي تختارها (مثل "Ground shots"، "Monuments" وغيرها).</p>
+<p><strong>ملاحظة:</strong> إنشاء TIN Surfaces تلقائيًا لـ points الموجودة في بعض المجموعات.</p>
+</blockquote>
+<h2 id="advanced-topics">المواضيع المتقدمة (Advanced Topics)</h2>
+<p><em>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/advanced-topics.md</em></p>
+<p>مع مرور الوقت، قد تحتاج إلى تجاوز الأساسيات وفهم النظام الداخلي لبرنامج Dynamo. وستمنحك صفحات هذا القسم مخططًا (blueprint) لفتح الوظائف المتقدمة داخل Dynamo for Civil 3D، بحيث تستطيع الارتقاء برسومك البيانية إلى المستوى التالي.</p>
+<h2 id="object-binding">ربط العناصر (Object Binding)</h2>
+<p><em>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/advanced-topics/object-binding.md</em></p>
+<p>يوجد في Dynamo for Civil 3D نظام قوي جدًا "لتذكّر" العناصر التي أنشأتها كل عقدة. ويُسمّى هذا النظام <strong>Object Binding</strong>، وهو يتيح لرسم Dynamo البياني إنتاج نتائج متّسقة في كل مرة يُشغَّل فيها في المستند نفسه. ورغم أن هذا مرغوب جدًا في حالات كثيرة، فقد ترغب في حالات أخرى في مزيد من التحكّم في سلوك Dynamo. وسيساعدك هذا القسم على فهم كيفية عمل object binding وكيف يمكنك الاستفادة منه.</p>
+<h3 id="example">مثال (Example)</h3>
+<p>تأمّل هذا الرسم البياني الذي ينشئ Circle على الطبقة الحالية في Model Space.</p>
+<p><img alt="رسم بياني بسيط لإنشاء دائرة" src="../images/ch8-67.png" /></p>
+<p><em>رسم بياني بسيط لإنشاء دائرة</em></p>
+<p>شاهد ما يحدث عندما يتغيّر نصف القطر (radius).</p>
+<p><img alt="تغيير إدخال radius في Dynamo" src="../images/ch8-68.webp" /></p>
+<p><em>تغيير إدخال radius في Dynamo</em></p>
+<p>هذا هو object binding أثناء العمل. فالسلوك الافتراضي (default) لبرنامج Dynamo هو <em>تغيير</em> radius الخاص بـ Circle كلما تغيّر إدخال radius، بدلًا من إنشاء Circle جديد في كل مرة. وسبب ذلك أن عقدة <strong>Object.ByGeometry</strong> "تتذكّر" أنها أنشأت هذا الـ Circle <em>المعيّن</em> في كل مرة يُشغَّل فيها الرسم البياني. وعلاوة على ذلك، سيحفظ Dynamo هذه المعلومات بحيث يكون سلوكه هو نفسه تمامًا في المرة التالية التي تفتح فيها مستند Civil 3D وتشغّل الرسم البياني.</p>
+<h3 id="another-example">مثال آخر (Another Example)</h3>
+<p>فلننظر إلى مثال قد ترغب فيه في تغيير سلوك object binding الافتراضي لبرنامج Dynamo. لنفترض أنك تريد إنشاء رسم بياني يضع Text في وسط Circle. ومع ذلك، فإن قصدك من هذا الرسم البياني هو أن يمكن تشغيله مرارًا وتكرارًا وأن يضع Text جديدًا لأي Circle يُختار في كل مرة. وقد يبدو رسم بياني كهذا على النحو التالي.</p>
+<p><img alt="رسم بياني بسيط يضع Text في مركز Circle المختار" src="../images/ch8-69.png" /></p>
+<p><em>رسم بياني بسيط يضع Text في مركز Circle المختار</em></p>
+<p>ومع ذلك، إليك ما يحدث فعليًا عندما يُختار Circle مختلف.</p>
+<p><img alt="سلوك Dynamo الافتراضي عند اختيار Circle جديد" src="../images/ch8-70.webp" /></p>
+<p><em>سلوك Dynamo الافتراضي عند اختيار Circle جديد</em></p>
+<p>يبدو أن Text يُحذف ويُعاد إنشاؤه في كل مرة يُشغَّل فيها الرسم البياني. وفي الحقيقة، <em>يتغيّر</em> موضع Text وفقًا لـ Circle المختار. لذا فهو Text نفسه، لكن في موضع مختلف! ولإنشاء Text جديد في كل مرة، نحتاج إلى تغيير إعدادات object binding في Dynamo بحيث لا يُحتفظ بأي بيانات ربط (انظر Binding Settings أدناه).</p>
+<p><img alt="إعدادات Object binding" src="../images/ch8-71.png" /></p>
+<p><em>إعدادات Object binding</em></p>
+<p>وبعد إجراء هذا التغيير، نحصل على السلوك الذي كنا نبحث عنه.</p>
+<p><img alt="السلوك عند تعطيل Object binding" src="../images/ch8-72.webp" /></p>
+<p><em>السلوك عند تعطيل Object binding</em></p>
+<h3 id="binding-settings">إعدادات الربط (Binding Settings)</h3>
+<p>يتيح Dynamo for Civil 3D تغيير سلوك object binding الافتراضي عن طريق إعدادات <strong>Binding Data Storage</strong> في قائمة <strong>Dynamo</strong>.</p>
+<blockquote>
+<p><strong>ملاحظة:</strong> خيارات Binding Data Storage متاحة في <strong>Civil 3D 2022.1</strong> والإصدارات الأحدث.</p>
+</blockquote>
+<p><img alt="إعدادات Binding Data Storage" src="../images/ch8-73.png" /></p>
+<p>جميع الخيارات مفعّلة افتراضيًا. وإليك ملخّصًا لما يفعله كل خيار.</p>
+<h4 id="1-option-1-no-binding-data-retained">الخيار 1: عدم الاحتفاظ ببيانات الربط (Option 1: No Binding Data Retained)</h4>
+<p>عندما يكون هذا الخيار مفعّلًا، "سينسى" Dynamo العناصر التي أنشأها في المرة السابقة التي شُغّل فيها الرسم البياني. ولذلك يمكن تشغيل الرسم البياني في أي رسم، وفي أي موقف، وسينشئ عناصر جديدة في كل مرة.</p>
+<blockquote>
+<p><strong>متى يُستخدم</strong></p>
+<p>استخدم هذا الخيار عندما تريد أن "ينسى" Dynamo كل شيء عن التشغيل السابق وأن ينشئ عناصر جديدة في كل مرة.</p>
+</blockquote>
+<h4 id="2-dynamo-option-2-store-in-graph-for-dynamo">الخيار 2: التخزين في الرسم البياني لبرنامج Dynamo (Option 2: Store in Graph for Dynamo)</h4>
+<p>يعني هذا الخيار أنه عندما يُحفظ الرسم البياني، ستُسلسل بيانات object binding الوصفية (metadata) في الرسم البياني (ملف <code>.dyn</code>). فإذا أغلقت الرسم البياني وأعدت فتحه وشغّلته في <strong>الرسم نفسه</strong>، فينبغي أن يعمل كل شيء كما تركته. وإذا شغّلت الرسم البياني في <strong>رسم مختلف</strong>، فستُزال بيانات الربط من الرسم البياني وستُنشأ عناصر جديدة. وهذا يعني أنه إذا فتحت الرسم الأصلي وشغّلت الرسم البياني مرة أخرى، فستُنشأ عناصر جديدة بالإضافة إلى العناصر القديمة.</p>
+<blockquote>
+<p><strong>متى يُستخدم</strong></p>
+<p>استخدم هذا الخيار عندما تريد أن "يتذكّر" Dynamo العناصر التي أنشأها في التشغيل السابق في <strong>رسم معيّن</strong>.</p>
+<p><strong>تحذير:</strong> هذا الخيار هو الأنسب للحالات التي يمكن فيها الحفاظ على علاقة 1:1 بين <strong>رسم معيّن</strong> ورسم Dynamo البياني. أما الخياران 1 و 3 فهما أكثر ملاءمة للرسوم البيانية المصمّمة للتشغيل على رسوم متعددة.</p>
+</blockquote>
+<h4 id="3-dynamo-option-3-store-in-drawing-for-dynamo">الخيار 3: التخزين في الرسم لبرنامج Dynamo (Option 3: Store in Drawing For Dynamo)</h4>
+<p>هذا مشابه للخيار 2، والفرق الوحيد هو أن بيانات object binding تُسلسل في الرسم بدلًا من الرسم البياني (ملف <code>.dyn</code>). فإذا أغلقت الرسم البياني وأعدت فتحه وشغّلته في <strong>الرسم نفسه</strong>، فينبغي أن يعمل كل شيء كما تركته. وإذا شغّلت الرسم البياني في <strong>رسم مختلف</strong>، فستظل بيانات الربط محفوظة في الرسم الأصلي لأنها تُحفظ في الرسم بدلًا من الرسم البياني.</p>
+<blockquote>
+<p><strong>متى يُستخدم</strong></p>
+<p>استخدم هذا الخيار عندما تريد استخدام الرسم البياني نفسه في <strong>رسوم متعددة</strong> وتريد أن "يتذكّر" Dynamo ما فعله في كل منها.</p>
+</blockquote>
+<h4 id="4-dynamo-player-option-4-store-in-drawing-for-dynamo-player">الخيار 4: التخزين في الرسم لبرنامج Dynamo Player (Option 4: Store in Drawing For Dynamo Player)</h4>
+<p>أول ما ينبغي ملاحظته حول هذا الخيار هو أنه ليس له أي تأثير في كيفية تفاعل الرسم البياني مع الرسم عند تشغيل الرسم البياني من خلال واجهة Dynamo الرئيسية. وينطبق هذا الخيار <em>فقط</em> عندما يُشغَّل الرسم البياني من خلال Dynamo Player.</p>
+<blockquote>
+<p>إذا كان Dynamo Player جديدًا عليك، فانظر قسم <a href="part4-civil-3d-ch8.html">Dynamo Player</a>.</p>
+</blockquote>
+<p>فإذا شغّلت الرسم البياني من خلال واجهة Dynamo الرئيسية ثم أغلقته وشغّلت الرسم البياني نفسه من خلال Dynamo Player، فسينشئ عناصر جديدة فوق العناصر التي أُنشئت سابقًا. ومع ذلك، بمجرد أن يشغّل Dynamo Player الرسم البياني مرة واحدة، فإنه سيسلسل بيانات object binding في الرسم. ولذلك، إذا شغّلت الرسم البياني من خلال Dynamo Player عدّة مرات، فإنه سيحدّث العناصر بدلًا من إنشاء عناصر جديدة. وإذا شغّلت الرسم البياني من خلال Dynamo Player على <strong>رسم مختلف</strong>، فستظل بيانات الربط محفوظة في الرسم الأصلي لأنها تُحفظ في الرسم بدلًا من الرسم البياني.</p>
+<blockquote>
+<p><strong>متى يُستخدم</strong></p>
+<p>استخدم هذا الخيار عندما تريد تشغيل رسم بياني من خلال Dynamo Player على رسوم متعددة وتريد أن "يتذكّر" ما فعله في كل منها.</p>
+</blockquote>
+<h2 id="python-civil-3d-python-and-civil-3d">Python و Civil 3D (Python and Civil 3D)</h2>
+<p><em>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/advanced-topics/python-and-civil-3d.md</em></p>
+<p>رغم أن Dynamo قوي للغاية بوصفه أداة <a href="part8-developer-ai-appendix-ch14-15.html">برمجة بصرية (visual programming)</a>، فمن الممكن أيضًا تجاوز العقد والأسلاك وكتابة الكود في شكل نصّي. ويمكنك فعل ذلك بطريقتين:</p>
+<ol>
+<li>كتابة <strong>DesignScript</strong> باستخدام Code Block</li>
+<li>كتابة <strong>Python</strong> باستخدام عقدة Python</li>
+</ol>
+<p>وسيركّز هذا القسم على كيفية استخدام Python في بيئة Civil 3D للاستفادة من واجهات برمجة التطبيقات AutoCAD و Civil 3D .NET APIs.</p>
+<blockquote>
+<p>لمزيد من المعلومات العامة حول استخدام Python في Dynamo، انظر قسم <a href="part6-coding-best-practices-ch11-12.html">Python</a>.</p>
+</blockquote>
+<h3 id="api-documentation">توثيق واجهة برمجة التطبيقات (API Documentation)</h3>
+<p>يتوفر لكلٍّ من AutoCAD و Civil 3D عدّة واجهات برمجة تطبيقات (APIs) تتيح للمطوّرين مثلك توسيع المنتج الأساسي بإضافة وظائف مخصّصة. وفي سياق Dynamo، تكون <strong>Managed .NET APIs</strong> هي ذات الصلة. والروابط التالية ضرورية لفهم بنية APIs وكيفية عملها.</p>
+<p><a href="https://help.autodesk.com/view/OARX/2024/ENU/?guid=GUID-C3F3C736-40CF-44A0-9210-55F6A939B6F2">AutoCAD .NET API Developer's Guide</a></p>
+<p><a href="https://help.autodesk.com/view/OARX/2024/ENU/?guid=OARX-ManagedRefGuide-What_s_New">AutoCAD .NET API Reference Guide</a></p>
+<p><a href="https://help.autodesk.com/view/CIV3D/2024/ENU/?guid=GUID-DA303320-B66D-4F4F-A4F4-9FBBEC0754E0">Civil 3D .NET API Developer's Guide</a></p>
+<p><a href="https://help.autodesk.com/view/CIV3D/2024/ENU/?guid=73fd1950-ee31-00b8-4872-c3f328ea1331">Civil 3D .NET API Reference Guide</a></p>
+<blockquote>
+<p>بينما تتقدّم في هذا القسم، قد توجد بعض المفاهيم التي لا تعرفها، مثل قواعد البيانات (databases) والمعاملات (transactions) والطرق (methods) والخصائص (properties) وغيرها. وكثير من هذه المفاهيم هي أساس العمل مع .NET APIs وليست خاصّة بـ Dynamo أو Python. ويخرج عن نطاق هذا القسم من الـ Primer مناقشة هذه الأمور بالتفصيل، لذا ننصح بالرجوع مرارًا إلى الروابط المذكورة أعلاه لمزيد من المعلومات.</p>
+</blockquote>
+<h3 id="code-template">قالب الكود (Code Template)</h3>
+<p>عندما تحرّر عقدة Python جديدة لأول مرة، سيكون فيها كود قالب (template code) موجود مسبقًا لتبدأ به. وإليك تفصيل القالب مع شرح كل كتلة (block).</p>
+<p><img alt="قالب Python الافتراضي في Civil 3D" src="../images/ch8-74.png" /></p>
+<p><em>قالب Python الافتراضي في Civil 3D</em></p>
+<blockquote>
+<ol>
+<li>
+<p>يستورد وحدتَي <code>sys</code> و <code>clr</code>، وكلتاهما ضروريتان لعمل مفسّر Python بشكل صحيح. وعلى وجه الخصوص، تتيح وحدة <code>clr</code> التعامل مع مساحات أسماء .NET (namespaces) أساسًا كما لو كانت حزم Python.</p>
+</li>
+<li>
+<p>يحمّل التجميعات القياسية (assemblies، أي DLLs) للعمل مع Managed .NET APIs الخاصة ببرنامجَي AutoCAD و Civil 3D.</p>
+</li>
+<li>
+<p>يضيف مراجع إلى مساحات أسماء AutoCAD و Civil 3D القياسية. وهذه تعادل توجيهات <code>using</code> أو <code>Imports</code> في C# أو VB.NET (على التوالي).</p>
+</li>
+<li>
+<p>يمكن الوصول إلى منافذ إدخال العقدة من خلال قائمة محدّدة مسبقًا تُسمّى <code>IN</code>. ويمكنك الوصول إلى بيانات منفذ معيّن بواسطة رقم index الخاص به، على سبيل المثال <code>dataInFirstPort = IN[0]</code>.</p>
+</li>
+<li>
+<p>يحصل على Document و Editor النشطين.</p>
+</li>
+<li>
+<p>يقفل Document ويبدأ معاملة قاعدة البيانات (Database transaction).</p>
+</li>
+<li>
+<p>هذا هو المكان الذي ينبغي أن تضع فيه الجزء الأكبر من منطق script الخاص بك.</p>
+</li>
+<li>
+<p>بعد اكتمال عملك الرئيسي، ألغِ التعليق عن هذا السطر لتنفيذ (commit) المعاملة.</p>
+</li>
+<li>
+<p>إذا أردت إخراج أي بيانات من العقدة، فعيّنها إلى متغيّر <code>OUT</code> في نهاية script الخاص بك.</p>
+</li>
+</ol>
+<p><strong>تريد التخصيص؟</strong></p>
+<p>يمكنك تغيير قالب Python الافتراضي بتحرير ملف <code>PythonTemplate.py</code> الموجود في <code>C:\ProgramData\Autodesk\C3D &lt;version&gt;\Dynamo</code>.</p>
+</blockquote>
+<h3 id="example_1">مثال (Example)</h3>
+<p>فلنعمل على مثال لتوضيح بعض المفاهيم الأساسية لكتابة Python scripts في Dynamo for Civil 3D.</p>
+<h4 id="goal_5">الهدف (Goal)</h4>
+<blockquote>
+<p>🎯 الحصول على هندسة حدود جميع Catchments الموجودة في رسم.</p>
+</blockquote>
+<h4 id="dataset_5">مجموعة البيانات (Dataset)</h4>
+<p>إليك الملفات المثال التي يمكنك الرجوع إليها لهذا التمرين.</p>
+<ul>
+
+
+</ul>
+<h4 id="solution-overview">نظرة عامة على الحل (Solution Overview)</h4>
+<p>إليك نظرة عامة على المنطق الموجود في هذا الرسم البياني.</p>
+<blockquote>
+<ol>
+<li>
+<p>مراجعة توثيق Civil 3D API</p>
+</li>
+<li>
+<p>اختيار جميع Catchments الموجودة في المستند بحسب اسم الطبقة</p>
+</li>
+<li>
+<p>"فكّ تغليف" (unwrap) Dynamo Objects للوصول إلى أعضاء Civil 3D API الداخلية</p>
+</li>
+<li>
+<p>إنشاء Dynamo points من AutoCAD points</p>
+</li>
+<li>
+<p>إنشاء PolyCurves من Points</p>
+</li>
+</ol>
+</blockquote>
+<p>فلنبدأ!</p>
+<h4 id="api-review-api-documentation">مراجعة توثيق API (Review API Documentation)</h4>
+<p>قبل أن نبدأ في بناء رسمنا البياني وكتابة الكود، من الجيد النظر إلى توثيق Civil 3D API وفهم ما يتيحه لنا API. وفي هذه الحالة، <a href="https://help.autodesk.com/view/CIV3D/2024/ENU/?guid=d3140831-672f-d9bb-3be7-9886a0e19f5c">توجد خاصية في Catchment class</a> ستعيد نقاط حدود Catchment. ولاحظ أن هذه الخاصية تعيد كائن <code>Point3dCollection</code>، وهو شيء لا يعرف Dynamo ما يفعله به. وبعبارة أخرى، لن نتمكّن من إنشاء PolyCurve من <code>Point3dCollection</code>، ولذلك سنحتاج في نهاية المطاف إلى تحويل كل شيء إلى Dynamo points. والمزيد عن ذلك لاحقًا.</p>
+<h4 id="catchments-get-all-catchments">الحصول على جميع Catchments (Get All Catchments)</h4>
+<p>الآن يمكننا البدء في بناء منطق رسمنا البياني. وأول ما نفعله هو الحصول على قائمة بجميع Catchments الموجودة في Document. وتوجد عقد متاحة لذلك، لذا لا نحتاج إلى تضمينه في Python script. فاستخدام العقد يوفّر شرحًا أفضل لشخص آخر قد يقرأ الرسم البياني (مقارنة بإخفاء قدر كبير من الكود في Python script)، كما أنه يبقي Python script مركّزًا على شيء واحد: إعادة نقاط حدود Catchments.</p>
+<p><img alt="الحصول على جميع Catchments الموجودة في Document بحسب الطبقة" src="../images/ch8-75.png" /></p>
+<p><em>الحصول على جميع Catchments الموجودة في Document بحسب الطبقة</em></p>
+<p>لاحظ هنا أن مخرجات عقدة <strong>All Objects on Layer</strong> هي قائمة من CivilObjects. وسبب ذلك أنه لا توجد حاليًا أي عقد في Dynamo for Civil 3D للعمل مع Catchments، وهذا هو السبب الكامل الذي يجعلنا نحتاج إلى الوصول إلى API من خلال Python.</p>
+<h4 id="unwrapping-objects">فكّ تغليف العناصر (Unwrapping Objects)</h4>
+<p>قبل المضي قدمًا، نحتاج إلى التطرّق باختصار إلى مفهوم مهم. ففي قسم <a href="part4-civil-3d-ch8.html">Node Library</a> ناقشنا كيفية ارتباط Objects و CivilObjects ببعضهما. ولإضافة مزيد من التفصيل إلى ذلك، فإن <strong>Dynamo Object</strong> هو غلاف (wrapper) حول <strong>AutoCAD Entity</strong>. وبالمثل، فإن <strong>Dynamo CivilObject</strong> هو غلاف حول <strong>Civil 3D Entity</strong>. ويمكنك "فكّ تغليف" Object بالوصول إلى خاصيتَي <code>InternalDBObject</code> أو <code>InternalObjectId</code> الخاصتين به.</p>
+<table>
+<thead>
+<tr>
+<th>Dynamo Type</th>
+<th>Wraps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Object</strong><br>Autodesk.AutoCAD.DynamoNodes.Object</td>
+<td><strong>Entity</strong><br>Autodesk.AutoCAD.DatabaseServices.Entity</td>
+</tr>
+<tr>
+<td><strong>CivilObject</strong><br>Autodesk.Civil.DynamoNodes.CivilObject</td>
+<td><strong>Entity</strong><br>Autodesk.Civil.DatabaseServices.Entity</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>تحذير:</strong> كقاعدة عامة، يكون من الأكثر أمانًا عادةً الحصول على Object ID باستخدام خاصية <code>InternalObjectId</code> ثم الوصول إلى العنصر المغلف في معاملة (transaction). وسبب ذلك أن خاصية <code>InternalDBObject</code> ستعيد AutoCAD DBObject لن يكون في حالة قابلة للكتابة (writable).</p>
+</blockquote>
+<h4 id="python-script">Python Script</h4>
+<p>إليك Python script الكامل الذي يقوم بعمل الوصول إلى عناصر Catchment الداخلية والحصول على نقاط حدودها. والأسطر المميّزة هي تلك التي غُيّرت/أُضيفت من كود القالب الافتراضي.</p>
+<blockquote>
+<p>لشرح كل سطر، انقر على النص المسطّر في script. (في الصفحة الأصلية تُعطى هذه الشروح في شكل حواشٍ سفلية (footnotes)؛ وتُقدّم ترجمتها أدناه بالترتيب نفسه.)</p>
+</blockquote>
+<pre><code class="language-python"># Load the Python Standard and DesignScript Libraries
+import sys
+import clr
+
+# Add Assemblies for AutoCAD and Civil3D
+clr.AddReference('AcMgd')
+clr.AddReference('AcCoreMgd')
+clr.AddReference('AcDbMgd')
+clr.AddReference('AecBaseMgd')
+clr.AddReference('AecPropDataMgd')
+clr.AddReference('AeccDbMgd')
+clr.AddReference('ProtoGeometry')
+
+# Import references from AutoCAD
+from Autodesk.AutoCAD.Runtime import *
+from Autodesk.AutoCAD.ApplicationServices import *
+from Autodesk.AutoCAD.EditorInput import *
+from Autodesk.AutoCAD.DatabaseServices import *
+from Autodesk.AutoCAD.Geometry import *
+
+# Import references from Civil3D
+from Autodesk.Civil.ApplicationServices import *
+from Autodesk.Civil.DatabaseServices import *
+from Autodesk.DesignScript.Geometry import Point as DynPoint
+
+# The inputs to this node will be stored as a list in the IN variables.
+objs = IN[0]
+output = []
+if objs is None:
+    sys.exit(&quot;The input is null or empty.&quot;)
+if not isinstance(objs, list):
+    objs = [objs]
+
+adoc = Application.DocumentManager.MdiActiveDocument
+editor = adoc.Editor
+
+with adoc.LockDocument():
+    with adoc.Database as db:
+        with db.TransactionManager.StartTransaction() as t:
+            for obj in objs:
+                id = obj.InternalObjectId
+                aeccObj = t.GetObject(id, OpenMode.ForRead)
+                if isinstance(aeccObj, Catchment):
+                    catchment = aeccObj
+                    acPnts = catchment.BoundaryPolyline3d
+                    dynPnts = []
+                    for acPnt in acPnts:
+                        pnt = DynPoint.ByCoordinates(acPnt.X, acPnt.Y, acPnt.Z)
+                        dynPnts.append(pnt)
+                    output.append(dynPnts)
+
+            # Commit before end transaction
+            t.Commit()
+            pass
+
+# Assign your output to the OUT variable.
+OUT = output
+</code></pre>
+<blockquote>
+<p><strong>تحذير:</strong> كقاعدة عامة، من أفضل الممارسات تضمين الجزء الأكبر من منطق script الخاص بك داخل معاملة (transaction). فهذا يضمن الوصول الآمن إلى العناصر التي يقرأها/يكتبها script الخاص بك. وفي حالات كثيرة، يمكن أن يؤدي ترك المعاملة إلى خطأ فادح (fatal error).</p>
+</blockquote>
+<p><strong>شرح أسطر الكود (حواشي الصفحة الأصلية):</strong></p>
+<ol>
+<li>افتراضيًا، لا تُضمّن مكتبة هندسة Dynamo في بيئة Python. وهدفنا من هذا script هو إخراج قائمة من Dynamo points لحدود Catchment، لذا نحتاج إلى إضافة هذا السطر لإنشاء points لاحقًا.</li>
+<li>يحصل هذا السطر على class المعيّن الذي نحتاجه من مكتبة هندسة Dynamo. ولاحظ أننا نحدّد هنا <code>import Point as DynPoint</code> بدلًا من <code>import *</code>، لأن الأخير سيسبب تعارضًا في الأسماء.</li>
+<li>هنا نعيد تسمية متغيّر <code>dataEnteringNode</code> الافتراضي إلى <code>objs</code> بحيث يكون أكثر وصفًا.</li>
+<li>هنا نحدّد بالضبط منفذ الإدخال الذي يحتوي على البيانات التي نحتاجها، بدلًا من <code>IN</code> الافتراضي، الذي يشير إلى القائمة الكاملة لجميع المدخلات.</li>
+<li>ينشئ هذا قائمة فارغة سنضيف إليها بيانات مخرجاتنا لاحقًا.</li>
+<li>هذا لحماية script الخاص بنا من إدخال فارغ أو null محتمل.</li>
+<li>بدلًا من كسر script، سنخرج رسالة مفيدة لشرح سبب عدم قدرة script على المضي قدمًا.</li>
+<li>يفترض بقية script أن لدينا قائمة من العناصر للعمل معها (بدلًا من عنصر واحد). لكن إذا كان هناك عنصر واحد فقط (أي رسم يحتوي على Catchment واحد)، فما زلنا نريد أن يتمكّن script من العمل.</li>
+<li>إذا لم يكن الإدخال قائمة (أي عنصرًا واحدًا)، فإننا ننشئ ببساطة قائمة جديدة تحتوي على العنصر بوصفه العنصر الوحيد فيها.</li>
+<li>بدء حلقة (loop) لكل عنصر في القائمة.</li>
+<li>"فكّ تغليف" Dynamo object بالحصول على Object ID الخاص به.</li>
+<li>الحصول على العنصر "المغلف" من قاعدة بيانات AutoCAD. ولاحظ أن OpenMode مضبوط هنا على <code>ForRead</code> لأننا لا ننوي إجراء أي تغييرات على العناصر. فنحن فقط "نستعلم" عن البيانات.</li>
+<li>من الممكن أن تحتوي قائمة عناصر الإدخال على مزيج من Catchments وعناصر أخرى ليست Catchment. وسنحتاج إلى التحقّق من هذه الحالة والتعامل معها بشكل مناسب (أي متابعة هذا التكرار من الحلقة فقط إذا كان العنصر Catchment فعليًا).</li>
+<li>إذا وصل script إلى هنا، فنحن نعلم أن العنصر هو Catchment فعليًا. وسنضيف هنا متغيّرًا جديدًا فقط للحفاظ على الاسم نظيفًا ومفهومًا.</li>
+<li>هذا هو المكان الذي نحصل فيه على نقاط حدود Catchment باستخدام الخاصية المناسبة التي رأيناها سابقًا في وثائق API. وكما ذُكر سابقًا، سيعطينا هذا كائن <code>Point3dCollection</code>، وهو أساسًا قائمة من AutoCAD points. وسنحتاج إلى "تحويلها" إلى Dynamo points لكي تكون مفيدة.</li>
+<li>إنشاء قائمة فارغة لتخزين نقاط حدود Catchment هذا.</li>
+<li>بدء حلقة لكل كائن <code>Point3d</code> في <code>Point3dCollection</code>.</li>
+<li>إنشاء Dynamo point باستخدام إحداثيات AutoCAD point.</li>
+<li>إضافة Point إلى القائمة.</li>
+<li>عندما ننتهي من "تحويل" جميع AutoCAD points إلى Dynamo points، نضيف القائمة الناتجة إلى مخرجاتنا. وبعد ذلك، ستتابع الحلقة الخارجية إلى العنصر التالي.</li>
+<li>إلغاء التعليق عن هذا السطر لتنفيذ (commit) المعاملة.</li>
+<li>وأخيرًا، نخرج قائمة Dynamo points.</li>
+</ol>
+<h4 id="polycurves-create-polycurves">إنشاء PolyCurves (Create PolyCurves)</h4>
+<p>في هذه المرحلة، ينبغي أن يخرج Python script قائمة من Dynamo points يمكنك رؤيتها في المعاينة الخلفية. والخطوة الأخيرة هي ببساطة إنشاء PolyCurves من points. ولاحظ أنه كان يمكن تنفيذ ذلك مباشرة في Python script أيضًا، لكننا تركناه عمدًا خارج script في عقدة بحيث يكون أكثر بروزًا. وإليك شكل الرسم البياني النهائي.</p>
+<p><img alt="الرسم البياني النهائي" src="../images/ch8-76.png" /></p>
+<p><em>الرسم البياني النهائي</em></p>
+<h4 id="result_5">النتيجة (Result)</h4>
+<p>وإليك هندسة Dynamo النهائية.</p>
+<p><img alt="Dynamo PolyCurves الناتجة لحدود Catchment" src="../images/ch8-77.png" /></p>
+<p><em>Dynamo PolyCurves الناتجة لحدود Catchment</em></p>
+<blockquote>
+<p>🎉 اكتملت المهمة!</p>
+</blockquote>
+<h3 id="ironpython-cpython-ironpython-vs-cpython">IronPython مقابل CPython (IronPython vs CPython)</h3>
+<p>مجرد ملاحظة قصيرة قبل الانتهاء. بحسب إصدار Civil 3D الذي تستخدمه، قد تكون عقدة Python مهيأة بشكل مختلف. ففي <strong>Civil 3D 2020 و 2021</strong>، استخدم Dynamo أداة تُسمّى <strong>IronPython</strong> لنقل البيانات بين عناصر .NET و Python scripts. ومع ذلك، في <strong>Civil 3D 2022</strong>، انتقل Dynamo إلى استخدام مفسّر Python الأصلي القياسي (الذي يُسمّى أيضًا <strong>CPython</strong>) الذي يستخدم Python 3 بدلًا من ذلك. وتشمل فوائد هذا الانتقال الوصول إلى المكتبات الحديثة الشائعة وميزات المنصة الجديدة، والصيانة الضرورية، وتصحيحات الأمان.</p>
+<blockquote>
+<p>يمكنك قراءة المزيد عن هذا الانتقال وكيفية ترقية scripts القديمة (legacy scripts) على <a href="https://dynamobim.org/why-has-dynamo-switched-to-python-3-should-i-update-too/">Dynamo Blog</a>. وإذا أردت الاستمرار في استخدام IronPython، فكل ما عليك فعله هو تثبيت حزمة <strong>DynamoIronPython2.7</strong> باستخدام Dynamo Package Manager.</p>
+</blockquote>
+<h2 id="dynamo-dynamo-player">مشغّل Dynamo (Dynamo Player)</h2>
+<p><em>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/dynamo-player.md</em></p>
+<p><img alt="تشغيل رسم بياني باستخدام Dynamo Player ورؤية النتائج في Civil 3D" src="../images/ch8-78.webp" /></p>
+<p><em>تشغيل رسم بياني باستخدام Dynamo Player ورؤية النتائج في Civil 3D</em></p>
+<p>يوفّر <strong>Dynamo Player</strong> طريقة سهلة لتشغيل رسوم Dynamo البيانية في Civil 3D. فبمجرد إنشاء الرسم البياني، <strong>لا تلزم خبرة في Dynamo</strong> لاستخدام Player وتشغيل الرسوم البيانية. وهذا يجعل من السهل مشاركة الرسوم البيانية مع آخرين قد لا يكونون مهتمين بالدخول في تفاصيل العقد والأسلاك.</p>
+<blockquote>
+<p>لمزيد من المعلومات حول Dynamo Player في Civil 3D، انظر التوثيق المقدّم على موقع <a href="https://help.autodesk.com/view/CIV3D/2025/ENU/?guid=dynamo_player">Civil 3D Help</a>.</p>
+</blockquote>
+<h2 id="useful-packages">الحزم المفيدة (Useful Packages)</h2>
+<p><em>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/useful-packages.md</em></p>
+<p>حزم Dynamo هي مجموعات أدوات طوّرتها أطراف ثالثة لتوسيع الوظائف الأساسية لبرنامج Dynamo. وهي في متناول الجميع وجاهزة للتنزيل بنقرة زر واحدة.</p>
+<blockquote>
+<p>لمزيد من المعلومات حول كيفية البدء مع الحزم، انظر قسم <a href="part2-core-skills-ch5-6.html">Packages</a>.</p>
+</blockquote>
+<p>إليك قائمة ببعض الحزم الأكثر شعبية التي يمكنها الارتقاء برسوم Dynamo for Civil 3D البيانية الخاصة بك إلى المستوى التالي.</p>
+<h3 id="civil-3d-toolkit">Civil 3D Toolkit</h3>
+<p><em>Civil 3D Toolkit</em> هي حزمة Dynamo for Civil 3D توفّر زيادة كبيرة في قدرات Dynamo من خلال قائمة كبيرة من العقد الإضافية.</p>
+<h4 id="feedback">التغذية الراجعة (Feedback)</h4>
+<p><a href="https://forum.dynamobim.com/t/civil-3d-toolkit-feedback-thread/43570">Civil 3D Toolkit Feedback thread</a></p>
+<h4 id="autodesk-university-related-autodesk-university-classes">فصول Autodesk University ذات الصلة (Related Autodesk University Classes)</h4>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Supercharge-Your-Dynamo-Graph-Civil-3D-Toolkit-2020">Supercharge Your Dynamo Graph with Civil 3D Toolkit | Autodesk University</a></p>
+<h3 id="camber">Camber</h3>
+<p>Camber هي حزمة Dynamo for Civil 3D مفتوحة المصدر تحتوي على مئات العقد للعمل مع Labels و Xrefs و Data Shortcuts و Styles والمزيد.</p>
+<h4 id="feedback_1">التغذية الراجعة (Feedback)</h4>
+<p><a href="https://forum.dynamobim.com/t/camber-feedback-thread/68942">Camber Feedback Thread</a></p>
+<h4 id="source-code">الكود المصدري (Source Code)</h4>
+<p><a href="https://github.com/mzjensen/Camber">https://github.com/mzjensen/Camber</a></p>
+<h3 id="civilconnection">CivilConnection</h3>
+<p><em>CivilConnection</em> هي حزمة Dynamo for Revit مفتوحة المصدر تتيح تبادل المعلومات بين Civil 3D و Dynamo و Revit.</p>
+<h4 id="autodesk-university-related-autodesk-university-classes_1">فصول Autodesk University ذات الصلة (Related Autodesk University Classes)</h4>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Computational-modeling-linear-structure-Civil-3D-Revit-Dynamo-CivilConnection-2019">Computational modeling linear structure with Civil 3D, Revit &amp; Dynamo CivilConnection | Autodesk University</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Bridge-Detailing-20-Computational-modelling-methods-using-Civil-3D-Revit-Dynamo-2019">Bridge Detailing 2.0: Computational modelling methods using Civil 3D, Revit &amp; Dynamo | Autodesk University</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Parametric-modeling-and-automating-placement-Universal-TBM-Rings-2021">Parametric modeling and automating the placement of Universal TBM Rings | Autodesk University</a></p>
+<h4 id="source-code_1">الكود المصدري (Source Code)</h4>
+<p><a href="https://github.com/Autodesk/civilconnection">https://github.com/Autodesk/civilconnection</a></p>
+<h3 id="arkance-systems-nodes">Arkance Systems Nodes</h3>
+<p>Arkance Systems Nodes هي حزمة Dynamo for Civil 3D تحتوي على مجموعة واسعة من العقد المفيدة للعمل مع Dimensions و Tables و Views و Drill Control والمزيد.</p>
+<h4 id="feedback_2">التغذية الراجعة (Feedback)</h4>
+<p><a href="https://forum.dynamobim.com/t/arkance-systems-node-library-feedback-thread/75681">Arkance Systems Node Library Feedback Thread</a></p>
+<h4 id="documentation">التوثيق (Documentation)</h4>
+<p><a href="https://blog.huiz.net/arkance-systems-node-library-for-civil-3d-dynamo/">https://blog.huiz.net/arkance-systems-node-library-for-civil-3d-dynamo/</a></p>
+<h2 id="resources">الموارد (Resources)</h2>
+<p><em>المصدر: https://primer2.dynamobim.org/dynamo-for-civil-3d/resources.md</em></p>
+<p>هذا الـ Primer هو مجرد بداية رحلتك مع Dynamo for Civil 3D. ويتوفر كنز من المعرفة من مجتمع متنامٍ من مستخدمي Dynamo. وبينما تواصل التعلّم، ألقِ نظرة على بعض هذه الموارد.</p>
+<h3 id="civil-3d-help">Civil 3D Help</h3>
+<p><a href="https://help.autodesk.com/view/CIV3D/2024/ENU/?guid=Civil3D_Dynamo_Dynamo_for_Autodesk_Civil_3D_html">https://help.autodesk.com/view/CIV3D/2024/ENU/?guid=Civil3D_Dynamo_Dynamo_for_Autodesk_Civil_3D_html</a></p>
+<h3 id="dynamo-forum">Dynamo Forum</h3>
+<p><a href="https://forum.dynamobim.com/c/civil3d/">https://forum.dynamobim.com/c/civil3d/</a></p>
+<h3 id="autodesk-university">Autodesk University</h3>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Getting-Started-Dynamo-Civil-3D-Beginners-Guide-2019">https://www.autodesk.com/autodesk-university/class/Getting-Started-Dynamo-Civil-3D-Beginners-Guide-2019</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Dynamo-Civil-3D-Introduction-Unlocking-Mystery-Scripting-2019">https://www.autodesk.com/autodesk-university/class/Dynamo-Civil-3D-Introduction-Unlocking-Mystery-Scripting-2019</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Computational-Design-Civil-Engineers-2019">https://www.autodesk.com/autodesk-university/class/Computational-Design-Civil-Engineers-2019</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Mundane-Civil-3D-Tasks-Automate-Dynamo-Civil-3D-2019">https://www.autodesk.com/autodesk-university/class/Mundane-Civil-3D-Tasks-Automate-Dynamo-Civil-3D-2019</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Dynamo-Civil-3D-Automated-Checks-Open-Format-Road-Design-Made-Easy-2021">https://www.autodesk.com/autodesk-university/class/Dynamo-Civil-3D-Automated-Checks-Open-Format-Road-Design-Made-Easy-2021</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Underground-Utility-GIS-Features-Civil-3D-Pipe-Networks-Dynamo-2021">https://www.autodesk.com/autodesk-university/class/Underground-Utility-GIS-Features-Civil-3D-Pipe-Networks-Dynamo-2021</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Civil-3D-and-Dynamo-Dynamic-Culvert-Design-and-Analysis-2019">https://www.autodesk.com/autodesk-university/class/Civil-3D-and-Dynamo-Dynamic-Culvert-Design-and-Analysis-2019</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Generating-Transforming-and-Analyzing-Railway-Design-Data-Civil-3D-and-Dynamo-2019">https://www.autodesk.com/autodesk-university/class/Generating-Transforming-and-Analyzing-Railway-Design-Data-Civil-3D-and-Dynamo-2019</a></p>
+<p><a href="https://www.autodesk.com/autodesk-university/class/Optimize-Road-Design-Dynamo-Civil-3D-and-Generative-Design-2021">https://www.autodesk.com/autodesk-university/class/Optimize-Road-Design-Dynamo-Civil-3D-and-Generative-Design-2021</a></p>
+<h3 id="books">الكتب (Books)</h3>
+<p><a href="https://books.huiz.net/book/dynamo-for-civil-3d/">https://books.huiz.net/book/dynamo-for-civil-3d/</a></p></body></html>

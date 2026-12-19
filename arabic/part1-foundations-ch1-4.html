@@ -1,0 +1,740 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Primer — الترجمة العربية — part1-foundations-ch1-4</title><style>
+body{font-family:'Noto Naskh Arabic',serif;font-size:18px;line-height:2.0;max-width:900px;margin:auto;padding:20px;color:#1a1a1a;direction:rtl;text-align:right}
+h1{color:#0b4f6c;border-bottom:2px solid #0b4f6c;line-height:1.6} h2,h3,h4{color:#0b4f6c;line-height:1.7}
+img{max-width:100%;height:auto;display:block;margin:10px auto}
+a{color:#0b6fa4;direction:ltr;unicode-bidi:embed;word-break:break-all}
+blockquote{border-right:4px solid #0b4f6c;margin-right:0;padding-right:14px;background:#f2f7f9}
+code{direction:ltr;unicode-bidi:embed;font-size:14px}
+pre{direction:ltr;text-align:left;background:#f6f6f6;padding:10px;overflow-x:auto;line-height:1.45}
+table{border-collapse:collapse;margin:10px 0} td,th{border:1px solid #ccc;padding:4px 8px}
+@page{size:A4;margin:15mm}
+@media print{body{font-size:13.5pt;max-width:none} img{max-height:240mm;object-fit:contain} h1{page-break-before:always} h1:first-of-type{page-break-before:auto}}
+a{text-decoration:none}a:hover{text-decoration:underline}</style></head><body><h1 id="dynamo-primer">Dynamo Primer — الترجمة العربية</h1>
+<h2 id="about">حول (About)</h2>
+<h3 id="dynamo-v213">لـ Dynamo v2.13 والإصدارات الأحدث</h3>
+<p><img alt="شعار Dynamo" src="../images/about-01.jpg" /></p>
+<blockquote>
+<p>Dynamo منصة برمجة بصرية مفتوحة المصدر للمصممين.</p>
+</blockquote>
+<h3 id="_1">مرحباً</h3>
+<p>لقد فتحت Dynamo Primer، وهو دليل شامل للبرمجة البصرية في Autodesk Dynamo. هذا الـ Primer مشروع مستمر لتعليم أساسيات البرمجة. تشمل موضوعاته العمل مع الهندسة الحاسوبية، وأفضل الممارسات في التصميم القائم على القواعد، واستخدامات البرمجة في مختلف المجالات، والمزيد مع منصة Dynamo.</p>
+<p>يمكن استخدام قوة Dynamo في كثير من الأنشطة المتعلقة بالتصميم. يوفر لك Dynamo طرقاً سهلة كثيرة للبدء:</p>
+<ul>
+<li><strong>Explore:</strong> جرّب البرمجة البصرية لأول مرة</li>
+<li><strong>Connect:</strong> اربط سير العمل بين برامج مختلفة</li>
+<li><strong>Engage:</strong> تواصل مع مجتمع نشط من المستخدمين والمساهمين والمطورين</li>
+<li><strong>Develop:</strong> طوّر منصة مفتوحة المصدر للتحسين المستمر</li>
+</ul>
+<p>نظراً لازدياد فرص العمل مع Dynamo، نحتاج إلى وثيقة بهذا المستوى — وذلك هو Dynamo Primer.</p>
+<p>لمعرفة ما يمكنك تعلمه من هذا الـ Primer، اطّلع على Primer User Guide.</p>
+<p>نواصل تحسين Dynamo باستمرار، لذا قد تبدو بعض الميزات مختلفة عما هو معروض في هذا الـ Primer. ومع ذلك، ستوصف جميع تغييرات الوظائف بدقة.</p>
+<h3 id="_2">مفتوح المصدر</h3>
+<p>مشروع Dynamo Primer مفتوح المصدر. نحن ملتزمون بتقديم محتوى عالي الجودة ونرحب بملاحظاتكم. إذا أردتم الإشارة إلى مشكلة، فيرجى النشر في صفحة قضايا GitHub الخاصة بنا:
+https://github.com/DynamoDS/DynamoPrimerNew/issues</p>
+<p>إذا أردتم إضافة قسم جديد، أو إجراء تعديل، أو المساهمة في هذا المشروع بأي شكل، فاطّلعوا على مستودع GitHub للبدء:
+https://github.com/DynamoDS/DynamoPrimerNew</p>
+<h3 id="dynamo-primer_1">مشروع Dynamo Primer</h3>
+<p>Dynamo Primer مشروع مفتوح المصدر، بدأه Matt Jezyk وفريق تطوير Dynamo في Autodesk.</p>
+<ul>
+<li>كُلّفت <strong>Mode Lab</strong> بكتابة الطبعة الأولى من الـ Primer.</li>
+<li>كُلّف <strong>John Pierson (Parallax Team)</strong> بتحديث الـ Primer وفقاً لتغييرات Dynamo 2.0.</li>
+<li>كُلّفت <strong>Matterlab</strong> بتحديث الـ Primer وفقاً لتغييرات Dynamo 2.13.</li>
+<li>كُلّفت <strong>Archilizer</strong> بتحديث الـ Primer وفقاً لتغييرات Dynamo 2.17.</li>
+<li>كُلّفت <strong>Wood Rodgers</strong> بتحديث الـ Primer بمحتوى Dynamo for Civil 3D.</li>
+</ul>
+<h3 id="_3">شكر وتقدير</h3>
+<p>شكر خاص لـ Ian Keough على بدء مشروع Dynamo وقيادته.</p>
+<p>وشكر أيضاً لـ Matt Jezyk وIan Keough وZach Kron وRacel Amour وColin McCrone، الذين جعل تعاونهم الحماسي وفرصة المشاركة في نطاق واسع من مشاريع Dynamo هذا العمل ممكناً.</p>
+<h3 id="_4">البرمجيات والموارد</h3>
+<p><strong>Dynamo:</strong> لأحدث إصدار مستقر، تفضلوا بزيارة هذا الموقع:
+https://dynamobuilds.com</p>
+<p>ملاحظة: منذ Revit 2020، يأتي Dynamo مضمّناً مع إصدارات Revit، لذا لم تعد هناك حاجة إلى تثبيته يدوياً بشكل منفصل.</p>
+<p><strong>DynamoBIM:</strong> أفضل مصدر للمعلومات الإضافية ومواد التعلم والمنتديات هو موقع DynamoBIM:
+https://dynamobim.org</p>
+<p><strong>Dynamo GitHub:</strong> Dynamo مشروع تطوير مفتوح المصدر. للمساهمة، اطّلعوا على DynamoDS:
+https://github.com/DynamoDS/Dynamo</p>
+<p><strong>التواصل:</strong> أخبرونا عن أي مشكلة تتعلق بهذه الوثيقة:
+Dynamo@autodesk.com</p>
+<h3 id="_5">الترخيص</h3>
+<p>Copyright 2023 Autodesk</p>
+<p>مرخّص بموجب Apache License, Version 2.0.</p>
+<hr />
+<p><em>هذه هي الترجمة العربية لصفحة حول (About) في Dynamo Primer. المصدر الأصلي: https://primer2.dynamobim.org/</em></p>
+<hr />
+<h1 id="1-introduction">الفصل 1: المقدمة (Introduction)</h1>
+<p><em>المصدر الأصلي: https://primer2.dynamobim.org/1_introduction.md</em></p>
+<p>بعد أن بدأ كإضافة لنمذجة معلومات البناء (BIM) في Revit، تطور Dynamo الآن ليصبح أشياء كثيرة. قبل كل شيء، هو منصة تتيح للمصممين تجربة البرمجة البصرية وحل المشكلات وبناء أدواتهم الخاصة. لنبدأ رحلتنا مع Dynamo بفهم بعض الخلفية — ما هو، وكيف أتقدم نحو استخدامه؟</p>
+<p><img alt="Dynamo Ecosystem" src="../images/ch1a-01.jpg" /></p>
+<h2 id="11-dynamo">1.1 ما هو Dynamo وكيف يعمل؟</h2>
+<p><em>المصدر الأصلي: https://primer2.dynamobim.org/1_introduction/1-what-is-dynamo.md</em></p>
+<p>Dynamo تطبيق <a href="part8-developer-ai-appendix-ch14-15.html">برمجة بصرية</a> يمكن تنزيله وتشغيله إما في وضع "Sandbox" المستقل، أو استخدامه كمكوّن إضافي لبرامج أخرى مثل Revit أو FormIt أو Civil 3D.</p>
+<blockquote>
+<p><strong>معلومات:</strong> تعرّفوا على المزيد حول <a href="https://dynamobim.org/a-new-way-to-get-dynamo-sandbox/">الفرق بين Dynamo Core / Revit / Sandbox</a>.</p>
+</blockquote>
+<h3 id="the-process">العملية (The Process)</h3>
+<p>يتيح لنا Dynamo العمل ضمن عملية برمجة بصرية نربط فيها العناصر ببعضها لتحديد العلاقات وتسلسل الإجراءات التي تشكّل خوارزميات مخصصة. يمكننا استخدام خوارزمياتنا لمهام كثيرة — من معالجة البيانات إلى إنشاء الهندسة — كل ذلك في الوقت الفعلي ودون كتابة كلمة واحدة من <code>code</code>.</p>
+<p><img alt="العقد والأسلاك — تدفق البيانات" src="../images/ch1b-01.jpg" /></p>
+<h3 id="nodes-wires">توصيل Nodes وWires</h3>
+<p>العقد (Nodes) والأسلاك (Wires) هي المكونات الرئيسية في Dynamo التي تدعم عملية <a href="part8-developer-ai-appendix-ch14-15.html">البرمجة البصرية</a>. فهي تساعد على إقامة علاقات بصرية ونظامية قوية بين أجزاء التصميم. أثناء تطوير سير عمل التصميم وتحسينه، صِلوا العقد بسهولة بنقرة بسيطة بالفأرة.</p>
+<p><img alt="توصيل العقد بواسطة الأسلاك" src="../images/ch1b-02.webp" /></p>
+<h2 id="dynamo">ما الذي يمكن أن يحققه Dynamo؟</h2>
+<p>من استخدام البرمجة البصرية لسير عمل المشاريع إلى تطوير أدوات مخصصة، يُعد Dynamo جزءاً أساسياً من تطبيقات مثيرة كثيرة.</p>
+<p><a href="http://www.pinterest.com/modelabnyc/dynamo-in-action/">تابعوا لوحة Dynamo in Action على Pinterest.</a></p>
+<h2 id="12-primer-user-guide-dynamo">1.2 Primer User Guide ومجتمع Dynamo والمنصة</h2>
+<p><em>المصدر الأصلي: https://primer2.dynamobim.org/1_introduction/2-primer-user-guide-dynamo-community-and-platform.md</em></p>
+<p>يتضمن هذا الـ Primer فصولاً طُوّرت مع Mode Lab. تركز هذه الفصول على الأساسيات التي ستحتاجونها لبدء إنشاء برامجكم البصرية مع Dynamo، وتقدم إرشادات مهمة حول كيفية الارتقاء بـ Dynamo إلى مستويات أبعد.</p>
+<h3 id="primer-user-guide">Primer User Guide</h3>
+<p>صُمم هذا الدليل لقراء من خلفيات ومستويات مهارة مختلفة. يمكن العثور على مقدمة عامة حول إعداد Dynamo وواجهة المستخدم والمفاهيم الرئيسية في الأقسام التالية؛ ونوصي المستخدمين الجدد بقراءة هذه الموضوعات حتماً:</p>
+<ul>
+<li><a href="part1-foundations-ch1-4.html">ما هو Dynamo وكيف يعمل؟</a></li>
+<li><a href="part1-foundations-ch1-4.html">الإعداد لـ Dynamo</a></li>
+<li><a href="part1-foundations-ch1-4.html">User Interface</a></li>
+<li><a href="part1-foundations-ch1-4.html">Nodes وWires</a></li>
+</ul>
+<p>وللمستخدمين الراغبين في فهم عميق لكل عنصر، مثل عقدة معينة والمفهوم الكامن خلفها، فقد شرحنا الأساسيات في فصل مخصص:</p>
+<ul>
+<li><a href="part2-core-skills-ch5-6.html">Essential Nodes وConcepts</a></li>
+</ul>
+<p>إذا أردتم رؤية مثال عملي على سير عمل Dynamo، فقد أدرجنا بعض الرسوم البيانية في قسم Sample Workflows. اتبعوا التعليمات المرفقة لإنشاء رسوم Dynamo البيانية الخاصة بكم:</p>
+<ul>
+<li><a href="part7-sample-workflows-ch13.html">Parametric Vase</a></li>
+</ul>
+<p><img alt="مثال Parametric Vase" src="../images/ch1c-01.webp" /></p>
+<ul>
+<li><a href="part7-sample-workflows-ch13.html">Attractor points</a></li>
+</ul>
+<p><img alt="مثال Attractor points" src="../images/ch1c-02.webp" /></p>
+<blockquote>
+<p><strong>معلومات:</strong> مع شرحنا لموضوعات Dynamo المختلفة، قد تجدون تمارين موضوعية إضافية في الفصول اللاحقة. توجد <strong>التمارين (Exercises)</strong> عادةً في القسم الأخير من كل صفحة.</p>
+</blockquote>
+<h3 id="community">المجتمع (Community)</h3>
+<p>لولا مجموعة قوية من المستخدمين المتحمسين والمساهمين النشطين، لما كان Dynamo ما هو عليه اليوم. تواصلوا مع المجتمع بمتابعة <a href="http://dynamobim.org/blog/">المدونة</a>، أو إضافة عملكم إلى المعرض، أو مناقشة Dynamo في <a href="https://forum.dynamobim.com">المنتدى</a>.</p>
+<p><img alt="Dynamo Forum" src="../images/ch1c-03.png" /></p>
+<h3 id="platform">المنصة (Platform)</h3>
+<p>صُمم Dynamo كأداة برمجة بصرية للمصممين، تتيح لنا بناء أدوات يمكنها استخدام أي منتج من منتجات Autodesk له مكتبات خارجية أو واجهة برمجة تطبيقات (API). مع Dynamo Sandbox يمكننا تطوير برامج في تطبيق على نمط "Sandbox" — لكن منظومة Dynamo تنمو باستمرار.</p>
+<p>الكود المصدري لهذا المشروع مفتوح المصدر، ما يتيح لنا توسيع وظائفه حسب رغبتنا. اطّلعوا على المشروع على GitHub وشاهدوا أعمال المستخدمين قيد التطوير الذين يخصصون Dynamo.</p>
+<p><img alt="Dynamo GitHub Repo" src="../images/ch1c-04.png" /></p>
+<blockquote>
+<p>تصفحوا، وانسخوا (Fork)، وابدأوا بتوسيع Dynamo وفقاً لاحتياجاتكم.</p>
+</blockquote>
+<hr />
+<h1 id="2-dynamo-setup-for-dynamo">الفصل 2: الإعداد لـ Dynamo (Setup for Dynamo)</h1>
+<p>المصدر الأصلي: https://primer2.dynamobim.org/2_setup_for_dynamo.md</p>
+<h3 id="dynamo-dynamo-sandbox">Dynamo كامتداد مقابل Dynamo Sandbox</h3>
+<p>Dynamo مشروع تطوير نشط مفتوح المصدر. اطّلعوا على <a href="http://dynamobim.org/download/">قائمة البرامج التي تدعم Dynamo</a>.</p>
+<p><img alt="Dynamo for Revit" src="../images/ch2-01.png" />
+<img alt="Dynamo for Civil 3D" src="../images/ch2-02.png" />
+<img alt="Dynamo for Alias Design" src="../images/ch2-03.png" />
+<img alt="Dynamo for FormIt" src="../images/ch2-04.png" />
+<img alt="Dynamo for Advance Steel" src="../images/ch2-05.png" />
+<img alt="Dynamo for Robot Structural Analysis" src="../images/ch2-06.png" />
+<img alt="Dynamo for Forma" src="../images/ch2-07.png" /></p>
+<h3 id="dynamo-launch-dynamo-as-extension">تشغيل Dynamo كامتداد (Launch Dynamo as Extension)</h3>
+<p>يأتي Dynamo مثبّتاً مسبقاً مع برامج مثل <strong>Revit3D</strong> و<strong>FormIt</strong> و<strong>Civil3D</strong> وغيرها.</p>
+<p>لبدء الاستخدام، شغّلوه من لوحة شريط الأدوات لديكم. بحسب البرنامج الذي تستخدمونه، توجد أيقونة التشغيل عادةً في Menu &gt; علامة تبويب <strong>Manage</strong>. انقروا أيقونة Dynamo لتشغيله.</p>
+<p><img alt="أيقونة Dynamo" src="../images/ch2-08.png" />
+<img alt="تشغيل Dynamo من Revit" src="../images/ch2-09.jpg" /></p>
+<p>لمزيد من الإرشادات حول استخدام Dynamo مع برنامج معين، نوصي بالاطلاع على الأقسام التالية:</p>
+<ul>
+<li><a href="part3-revit-ch7.html">Dynamo for Revit</a></li>
+<li><a href="part4-civil-3d-ch8.html">Dynamo for Civil 3D</a></li>
+</ul>
+<p>إذا أردتم استخدام Dynamo كتطبيق مستقل، فتابعوا القراءة لإرشادات تنزيل Sandbox.</p>
+<h3 id="dynamo-sandbox-get-dynamo-sandbox">الحصول على Dynamo Sandbox (Get Dynamo Sandbox)</h3>
+<h4 id="download">التنزيل (Download)</h4>
+<p>الإصدارات الرسمية والسابقة وما قبل الإصدار، كلها متاحة من صفحة التنزيل. اذهبوا إلى صفحة <a href="http://dynamobim.org/download/">Get Dynamo</a> وانقروا <strong>Download</strong> للإصدار الرسمي المنشور.</p>
+<p><img alt="صفحة تنزيل Dynamo" src="../images/ch2-10.png" /></p>
+<p>إذا كنتم تبحثون عن إصدارات سابقة أو إصدارات تطويرية 'bleeding edge'، فيمكن العثور على جميع الإصدارات في أسفل الصفحة نفسها.</p>
+<p><img alt="جميع بنيات Dynamo Sandbox" src="../images/ch2-11.png" /></p>
+<blockquote>
+<p><strong>معلومات:</strong> قد يتضمن تطوير 'Bleeding edge' بعض الميزات الجديدة والتجريبية التي لم تُختبر بالكامل بعد، لذا قد تكون غير مستقرة. باستخدامها قد تكتشفون أخطاءً أو مشكلات؛ ساعدونا في تحسين التطبيق بالإبلاغ عن المشكلات إلى فريقنا.</p>
+<p>يُنصح المتعلمون الجدد بتنزيل الإصدار الرسمي المستقر فقط.</p>
+</blockquote>
+<h4 id="unzip">فك الضغط (Unzip)</h4>
+<p>قبل تشغيل أي إصدار تم تنزيله، من الضروري فك ضغط محتوياته في مجلد من اختياركم.</p>
+<p>لهذه الخطوة، نزّلوا <a href="https://www.7-zip.org/download.html">7zip</a> وثبّتوه على حاسوبكم.</p>
+<p>انقروا بزر الفأرة الأيمن على ملف Zip واختاروا <strong>Extract All</strong>.</p>
+<p><img alt="استخراج ملف Zip" src="../images/ch2-12.png" /></p>
+<p>اختاروا وجهة لفك ضغط جميع الملفات.</p>
+<p><img alt="اختيار مجلد وجهة الاستخراج" src="../images/ch2-13.png" /></p>
+<h4 id="launching">التشغيل (Launching)</h4>
+<p>انقروا نقراً مزدوجاً على <strong>DynamoSandbox.exe</strong> في مجلد الوجهة لديكم لتشغيله.</p>
+<p><img alt="ملف DynamoSandbox.exe" src="../images/ch2-14.jpg" /></p>
+<p>ستظهر لكم شاشة بدء DynamoSandbox على هذا النحو.</p>
+<p><img alt="شاشة بدء Dynamo" src="../images/ch2-15.png" /></p>
+<p>تهانينا، لقد أكملتم إعداد استخدام DynamoSandbox!</p>
+<blockquote>
+<p><strong>معلومات:</strong> <strong>Geometry</strong> وظيفة إضافية في Dynamo Sandbox متاحة فقط للمستخدمين الذين لديهم اشتراك أو ترخيص حالي لبرامج Autodesk التالية: Revit وRobot Structural Analysis وFormIt وCivil 3D. تتيح <strong>Geometry</strong> للمستخدمين استيراد الهندسة وإنشاءها وتحريرها وتصديرها من Dynamo Sandbox.</p>
+</blockquote>
+<hr />
+<h1 id="3-user-interface">الفصل 3: واجهة المستخدم (User Interface)</h1>
+<p>المصدر الأصلي: https://primer2.dynamobim.org/3_user_interface</p>
+<h3 id="user-interface-overview">نظرة عامة على واجهة المستخدم (User Interface Overview)</h3>
+<p>واجهة مستخدم Dynamo (UI) منظمة في خمسة أجزاء رئيسية. سنلقي هنا نظرة عامة موجزة عليها ونشرح Workspace وLibrary بمزيد من التفصيل في الأقسام التالية.</p>
+<p><img alt="الأجزاء الرئيسية الخمسة لواجهة مستخدم Dynamo" src="../images/ch3-01.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Menus</p>
+</li>
+<li>
+<p>Toolbar</p>
+</li>
+<li>
+<p>Library</p>
+</li>
+<li>
+<p>Workspace</p>
+</li>
+<li>
+<p>Execution bar</p>
+</li>
+</ol>
+</blockquote>
+<h3 id="menus">القوائم (Menus)</h3>
+<p><img alt="قوائم Dynamo" src="../images/ch3-02.jpg" /></p>
+<p>هنا توجد قوائم الوظائف الأساسية لتطبيق Dynamo. وكما في معظم برامج Windows، تتعلق أول قائمتين بعمليات إدارة الملفات والاختيار وتحرير المحتوى. أما القوائم المتبقية فهي في الغالب خاصة بـ Dynamo.</p>
+<h4 id="dynamo-dynamo-menus">قوائم Dynamo (Dynamo Menus)</h4>
+<p>يمكن العثور على المعلومات العامة والإعدادات في قائمة <strong>Dynamo</strong> المنسدلة.</p>
+<p><img alt="قائمة Dynamo المنسدلة" src="../images/ch3-03.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>About — تعرّفوا على إصدار Dynamo المثبّت على جهازكم.</p>
+</li>
+<li>
+<p>Agreement to Collect Usability Data — يتيح لكم هذا السماح بمشاركة بيانات المستخدم لتحسين Dynamo أو رفض ذلك.</p>
+</li>
+<li>
+<p>Preferences — تتضمن إعدادات مثل دقة النقطة العشرية في التطبيق وجودة عرض الهندسة.</p>
+</li>
+<li>
+<p>Exit Dynamo</p>
+</li>
+</ol>
+</blockquote>
+<h4 id="help">المساعدة (Help)</h4>
+<p>إذا علقتم في مكان ما، فاطّلعوا على قائمة <strong>Help</strong>. يمكنكم الوصول إلى أحد مواقع Dynamo المرجعية عبر متصفح الإنترنت لديكم.</p>
+<p><img alt="قائمة Help" src="../images/ch3-04.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Interactive Guides — جولات ترشدكم خطوة بخطوة عبر ميزات Dynamo المختلفة.</p>
+</li>
+<li>
+<p>Samples — ملفات أمثلة للمرجع. متاحة فقط في البرامج المضيفة، ومنها Revit وCivil 3D.</p>
+</li>
+<li>
+<p>Dynamo Dictionary — مورد يحتوي على توثيق جميع العقد.</p>
+</li>
+<li>
+<p>Dynamo Website — موقع يحتوي على معلومات عن Dynamo وروابط لموارد مثل المنتدى والمدونة وغيرها.</p>
+</li>
+<li>
+<p>Dynamo Repository — اطّلعوا على مشروع Dynamo على GitHub.</p>
+</li>
+<li>
+<p>Dynamo Project Wiki — اطّلعوا على الويكي لتعلم التطوير عبر Dynamo API والمكتبات والأدوات الداعمة.</p>
+</li>
+<li>
+<p>Display Start Page — عودوا إلى صفحة بدء Dynamo أثناء وجودكم داخل وثيقة.</p>
+</li>
+<li>
+<p>Report A Bug — افتحوا Issue على GitHub.</p>
+</li>
+</ol>
+</blockquote>
+<h3 id="toolbar">شريط الأدوات (Toolbar)</h3>
+<p>يحتوي شريط أدوات Dynamo على أزرار وصول سريع للعمل مع الملفات، بالإضافة إلى أمري Undo [Ctrl + Z] وRedo [Ctrl + Y]. وفي أقصى اليمين يوجد زر آخر يصدّر لقطة من مساحة العمل، وهو مفيد للغاية للتوثيق والمشاركة.</p>
+<ul>
+<li><img alt="أيقونة New" src="../images/ch3-05.jpg" /> New — إنشاء ملف .dyn جديد</li>
+<li><img alt="أيقونة Open" src="../images/ch3-06.png" /> Open — فتح ملف .dyn (مساحة عمل) أو .dyf (عقدة مخصصة) موجود</li>
+<li><img alt="أيقونة Save" src="../images/ch3-07.png" /> Save/Save As — حفظ ملف .dyn أو .dyf النشط لديكم</li>
+<li><img alt="أيقونة Undo" src="../images/ch3-08.jpg" /> Undo — التراجع عن آخر إجراء قمتم به</li>
+<li><img alt="أيقونة Redo" src="../images/ch3-09.jpg" /> Redo — إعادة الإجراء التالي</li>
+<li><img alt="أيقونة Screenshot" src="../images/ch3-10.png" /> Export Workspace as Image — تصدير مساحة العمل المرئية كملف PNG</li>
+</ul>
+<h3 id="library">المكتبة (Library)</h3>
+<p>مكتبة Dynamo مجموعة من المكتبات الوظيفية، وتحتوي كل مكتبة على عقد مجمّعة حسب الفئة (Category). وهي تتكون من المكتبات الأساسية المدرجة أثناء التثبيت الافتراضي لـ Dynamo. ومع استمرارنا في التعريف باستخدامه، سنبين كيفية توسيع الوظائف الأساسية عبر العقد المخصصة (Custom Nodes) والحزم الإضافية (Packages). سيقدم قسم <a href="part1-foundations-ch1-4.html">Library</a> إرشادات أكثر تفصيلاً حول استخدامه.</p>
+<p><img alt="Dynamo Library" src="../images/ch3-11.png" /></p>
+<h3 id="workspace">مساحة العمل (Workspace)</h3>
+<p>مساحة العمل هي المكان الذي نرتّب فيه برامجنا البصرية؛ ويمكنكم أيضاً تغيير إعداد Preview الخاص بها من هنا لعرض الهندسيات ثلاثية الأبعاد. لمزيد من التفاصيل، اطّلعوا على <a href="part1-foundations-ch1-4.html">Workspace</a>.</p>
+<p><img alt="Dynamo Workspace" src="../images/ch3-12.webp" /></p>
+<h3 id="execution-bar">شريط التنفيذ (Execution Bar)</h3>
+<p>شغّلوا نص Dynamo الخاص بكم من هنا. انقروا أيقونة القائمة المنسدلة على زر Execution للتبديل بين الأوضاع المختلفة.</p>
+<p><img alt="Execution Bar" src="../images/ch3-13.webp" /></p>
+<ul>
+<li>Automatic: يعمل النص الخاص بكم تلقائياً. تُحدّث التغييرات في الوقت الفعلي.</li>
+<li>Manual: يعمل النص فقط عند النقر على زر 'Run'. مفيد لإجراء تغييرات على نص معقد و'ثقيل'.</li>
+<li>Periodic: هذا الخيار يكون رمادياً بشكل افتراضي. ولا يتوفر إلا عند استخدام عقدة <em>DateTime.Now</em>. يمكنكم ضبط الرسم البياني ليعمل تلقائياً على فترات محددة.</li>
+</ul>
+<p><img alt="Execution Bar مع عقدة DateTime" src="../images/ch3-14.jpg" /></p>
+<h2 id="31-workspace">3.1 Workspace</h2>
+<p>المصدر الأصلي: https://primer2.dynamobim.org/3_user_interface/1-workspace</p>
+<h3 id="main-workspace">مساحة العمل الرئيسية (Main Workspace)</h3>
+<p>تتكون مساحة عمل Dynamo من أربعة عناصر رئيسية.</p>
+<p><img alt="العناصر الرئيسية الأربعة لمساحة العمل" src="../images/ch3-15.png" /></p>
+<blockquote>
+<ol>
+<li>
+<p>جميع علامات التبويب النشطة (All Active Tabs)</p>
+</li>
+<li>
+<p>Preview Mode</p>
+</li>
+<li>
+<p>Zoom/Pan Controls</p>
+</li>
+<li>
+<p>عقدة في مساحة العمل (Node in Workspace)</p>
+</li>
+</ol>
+</blockquote>
+<h3 id="all-active-tabs">جميع علامات التبويب النشطة (All Active Tabs)</h3>
+<p>عند فتح ملف جديد، ستفتح مساحة عمل رئيسية (Home Workspace) جديدة بشكل افتراضي.</p>
+<p><img alt="علامة تبويب Home Workspace" src="../images/ch3-16.png" /></p>
+<p>يمكنكم إنشاء عقدة مخصصة وفتحها في مساحة عمل العقدة المخصصة (Custom Node Workspace).</p>
+<p><img alt="علامة تبويب Custom Node Workspace" src="../images/ch3-17.png" /></p>
+<blockquote>
+<p><strong>معلومات:</strong> يُسمح بمساحة عمل رئيسية واحدة فقط في كل نافذة Dynamo، لكن يمكنكم فتح مساحات عمل عقد مخصصة متعددة في علامات تبويب.</p>
+</blockquote>
+<h3 id="preview-mode">وضع المعاينة (Preview Mode)</h3>
+<p>توجد 3 طرق للتبديل بين المعاينات المختلفة:</p>
+<p>a. استخدام الأيقونات الموجودة في الأعلى إلى اليمين</p>
+<ul>
+<li><img alt="أيقونة Graph Preview" src="../images/ch3-18.jpg" /> Graph Preview</li>
+<li><img alt="أيقونة 3D Preview" src="../images/ch3-19.jpg" /> 3D Preview</li>
+</ul>
+<p>b. النقر بزر الفأرة الأيمن في مساحة العمل</p>
+<ul>
+<li>الانتقال من 3D Preview إلى Graph Preview</li>
+</ul>
+<p><img alt="النقر بزر الفأرة الأيمن للانتقال إلى Graph View" src="../images/ch3-20.jpg" /></p>
+<ul>
+<li>الانتقال من Graph Preview إلى 3D Preview</li>
+</ul>
+<p><img alt="النقر بزر الفأرة الأيمن للانتقال إلى Geometry (3D) View" src="../images/ch3-21.jpg" /></p>
+<p>c. استخدام اختصار لوحة المفاتيح (Ctrl+B)</p>
+<h3 id="zoompan-controls">عناصر تحكم التكبير/التحريك (Zoom/Pan Controls)</h3>
+<p>يمكنكم استخدام الأيقونات أو الفأرة للتنقل في أي مساحة عمل.</p>
+<p>a. في وضع <strong>Graph Preview</strong></p>
+<ul>
+<li>استخدام الأيقونات:</li>
+<li><img alt="أيقونة Zoom to fit" src="../images/ch3-22.jpg" /> Zoom to fit</li>
+<li><img alt="أيقونة Zoom in" src="../images/ch3-23.jpg" /> Zoom in</li>
+<li><img alt="أيقونة Zoom out" src="../images/ch3-24.jpg" /> Zoom out</li>
+<li>
+<p><img alt="أيقونة Pan" src="../images/ch3-25.jpg" /> Pan</p>
+</li>
+<li>
+<p>استخدام الفأرة:</p>
+</li>
+<li>النقر بالزر الأيسر — الاختيار (Select)</li>
+<li>النقر بالزر الأيسر والسحب — مربع اختيار لتحديد عقد متعددة</li>
+<li>التمرير بالعجلة الوسطى لأعلى/لأسفل — التكبير/التصغير</li>
+<li>النقر بالزر الأوسط والسحب — التحريك (Pan)</li>
+<li>النقر بزر الفأرة الأيمن في أي مكان على اللوحة — فتح In-Canvas Search</li>
+</ul>
+<p><img alt="In-Canvas Search" src="../images/ch3-26.webp" /></p>
+<p>b. في وضع <strong>3D Preview</strong></p>
+<ul>
+<li>استخدام الأيقونات:</li>
+<li><img alt="أيقونة Zoom to fit" src="../images/ch3-22.jpg" /> Zoom to fit</li>
+<li><img alt="أيقونة Zoom in" src="../images/ch3-23.jpg" /> Zoom in</li>
+<li><img alt="أيقونة Zoom out" src="../images/ch3-24.jpg" /> Zoom out</li>
+<li><img alt="أيقونة Pan" src="../images/ch3-25.jpg" /> Pan</li>
+<li>
+<p><img alt="أيقونة Orbit" src="../images/ch3-27.jpg" /> Orbit</p>
+</li>
+<li>
+<p>استخدام الفأرة:</p>
+</li>
+<li>التمرير بالعجلة الوسطى لأعلى/لأسفل — التكبير/التصغير</li>
+<li>النقر بالزر الأوسط والسحب — التحريك (Pan)</li>
+<li>النقر بزر الفأرة الأيمن والسحب — الدوران (Orbit)</li>
+</ul>
+<h3 id="node-in-workspace">عقدة في مساحة العمل (Node in Workspace)</h3>
+<p>انقروا بالزر الأيسر لتحديد أي عقدة.</p>
+<p>لتحديد عقد متعددة، انقروا واسحبوا لإنشاء مربع اختيار.</p>
+<p><img alt="تحديد عقد متعددة بمربع الاختيار" src="../images/ch3-28.webp" /></p>
+<h2 id="32-library">3.2 Library</h2>
+<p>المصدر الأصلي: https://primer2.dynamobim.org/3_user_interface/2-library</p>
+<p>تحتوي المكتبة على جميع العقد المحمّلة، بما فيها عقد الفئات الافتراضية العشر التي تأتي مع التثبيت، بالإضافة إلى أي عقد مخصصة أو حزم محمّلة إضافياً. تُنظّم العقد في المكتبة هرمياً داخل مكتبات وفئات وفئات فرعية حيثما كان ذلك مناسباً.</p>
+<p><img alt="واجهة Dynamo Library" src="../images/ch3-29.png" /></p>
+<ul>
+<li>Basic Nodes: تأتي مع التثبيت الافتراضي.</li>
+<li>Custom Nodes: احفظوا إجراءاتكم كثيرة الاستخدام أو رسماً بيانياً خاصاً كعقد مخصصة. يمكنكم أيضاً مشاركة عقدكم المخصصة مع المجتمع.</li>
+<li>عقد من Package Manager: مجموعة من العقد المخصصة المنشورة.</li>
+</ul>
+<p>سنستعرض <a href="#library-hierarchy-for-categories">تسلسل الفئات الهرمي (hierarchy)</a>، ونبين كيف يمكنكم <a href="#search-by-hierarchy">البحث بسرعة من المكتبة</a>، ونتعرف على بعض <a href="#frequently-used-nodes">العقد كثيرة الاستخدام</a> منها.</p>
+<h3 id="library-hierarchy-for-categories">التسلسل الهرمي للمكتبة للفئات (Library Hierarchy for Categories)</h3>
+<p>تصفح هذه الفئات هو أسرع طريقة لفهم ما يمكننا إضافته إلى مساحة العمل لدينا، وأفضل طريقة لاكتشاف عقد جديدة لم تستخدموها من قبل.</p>
+<p>تصفحوا المكتبة بالنقر على القوائم لتوسيع كل فئة وفئتها الفرعية.</p>
+<blockquote>
+<p><strong>معلومات:</strong> قوائم Geometry هي الأفضل للبدء لأنها تحتوي على أكبر عدد من العقد.</p>
+</blockquote>
+<p><img alt="فئات المكتبة: Library وCategory وSubcategory وNode" src="../images/ch3-30.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Library</p>
+</li>
+<li>
+<p>Category</p>
+</li>
+<li>
+<p>Subcategory</p>
+</li>
+<li>
+<p>Node</p>
+</li>
+</ol>
+</blockquote>
+<p>وتصنّف هذه العقد داخل الفئة الفرعية نفسها أكثر بحسب ما إذا كانت العقد <strong>تنشئ (Create)</strong> البيانات، أو تنفذ <strong>إجراءً (Action)</strong>، أو <strong>تستعلم (Query)</strong> عن البيانات.</p>
+<ul>
+<li><img alt="أيقونة Create" src="../images/ch3-31.jpg" /> <strong>Create</strong>: إنشاء أو تكوين هندسة من الصفر. مثلاً دائرة.</li>
+<li><img alt="أيقونة Action" src="../images/ch3-32.jpg" /> <strong>Action</strong>: تنفيذ عملية على كائن. مثلاً تغيير مقياس الدائرة.</li>
+<li><img alt="أيقونة Query" src="../images/ch3-33.jpg" /> <strong>Query</strong>: الحصول على خاصية لكائن موجود مسبقاً. مثلاً الحصول على نصف قطر الدائرة.</li>
+</ul>
+<p>مرّروا الفأرة فوق عقدة (hover) لإظهار معلومات أكثر تفصيلاً تتجاوز اسمها وأيقونتها. يوفر لنا هذا طريقة سريعة لفهم ما تفعله العقدة، وما ستحتاجه للمدخلات، وما ستعطيه كمخرج.</p>
+<p><img alt="تفاصيل العقدة: Description وIcon وInput(s) وOutput(s)" src="../images/ch3-34.jpg" /></p>
+<blockquote>
+<ol>
+<li>
+<p>Description — شرح العقدة بلغة بسيطة</p>
+</li>
+<li>
+<p>Icon — نسخة أكبر من الأيقونة الموجودة في قائمة المكتبة</p>
+</li>
+<li>
+<p>Input(s) — الاسم ونوع البيانات وبنية البيانات</p>
+</li>
+<li>
+<p>Output(s) — نوع البيانات وبنيتها</p>
+</li>
+</ol>
+</blockquote>
+<h3 id="quick-search-in-library">البحث السريع في المكتبة (Quick search in Library)</h3>
+<p>إذا كنتم تعرفون بوضوح نسبي أي عقدة تريدون إضافتها إلى مساحة العمل لديكم، فاكتبوا في حقل <strong>Search</strong> للعثور على جميع العقد المطابقة.</p>
+<p>انقروا لتحديد العقدة التي تريدون إضافتها أو اضغطوا Enter لإضافة العقد المظللة إلى مركز مساحة العمل.</p>
+<p><img alt="البحث في المكتبة" src="../images/ch3-35.jpg" /></p>
+<h4 id="search-by-hierarchy">البحث بحسب التسلسل الهرمي (Search by hierarchy)</h4>
+<p>بالإضافة إلى استخدام الكلمات المفتاحية للعثور على العقد، يمكننا كتابة التسلسل الهرمي في حقل البحث مفصولاً بنقاط، أو مع Code Blocks (التي تستخدم <em>لغة Dynamo النصية</em>).</p>
+<p>يظهر التسلسل الهرمي لكل مكتبة في اسم العقد المضافة إلى مساحة العمل.</p>
+<p>كتابة أجزاء مختلفة من موضع العقدة في التسلسل الهرمي للمكتبة بصيغة <code>library.category.nodeName</code> تعطي نتائج مختلفة:</p>
+<ul>
+<li><code>library.category.nodeName</code></li>
+</ul>
+<p><img alt="البحث بالتسلسل الهرمي: geometry.point.byCoordinates" src="../images/ch3-36.jpg" /></p>
+<ul>
+<li><code>category.nodeName</code></li>
+</ul>
+<p><img alt="البحث بالتسلسل الهرمي: point.byCoordinates" src="../images/ch3-37.jpg" /></p>
+<ul>
+<li><code>nodeName</code> أو <code>keyword</code></li>
+</ul>
+<p><img alt="البحث بالتسلسل الهرمي: byCoordinates" src="../images/ch3-38.jpg" /></p>
+<p>عموماً، سيظهر اسم العقدة في مساحة العمل بصيغة <code>category.nodeName</code>، رغم وجود بعض الاستثناءات الجديرة بالذكر خاصة في فئتي Input وView.</p>
+<p>احذروا العقد ذات الأسماء المتطابقة ولاحظوا فرق الفئة:</p>
+<ul>
+<li>ستتضمن عقد معظم المكتبات صيغة الفئة.</li>
+</ul>
+<p><img alt="تتضمن معظم العقد صيغة الفئة" src="../images/ch3-39.jpg" /></p>
+<ul>
+<li><code>Point.ByCoordinates</code> و<code>UV.ByCoordinates</code> لهما الاسم نفسه لكنهما يأتيان من فئتين مختلفتين.</li>
+</ul>
+<p><img alt="الاسم نفسه، فئات مختلفة" src="../images/ch3-40.jpg" /></p>
+<ul>
+<li>تشمل الاستثناءات الجديرة بالذكر Built-in Functions وCore.Input وCore.View وOperators.</li>
+</ul>
+<p><img alt="الاستثناءات: Built-in Functions وCore.Input وCore.View وOperators" src="../images/ch3-41.jpg" /></p>
+<h3 id="frequently-used-nodes">العقد كثيرة الاستخدام (Frequently Used Nodes)</h3>
+<p>يتضمن التثبيت الأساسي لـ Dynamo مئات العقد؛ فأيها ضروري لتطوير برامجنا البصرية؟ لنركز على تلك التي تتيح لنا تحديد معلمات برنامجنا (<strong>Input</strong>)، وعرض نتائج عملية عقدة (<strong>Watch</strong>)، وتحديد المدخلات أو الوظائف عبر اختصار (<strong>Code Block</strong>).</p>
+<h4 id="input-nodes">عقد الإدخال (Input Nodes)</h4>
+<p>عقد الإدخال هي الوسيلة الأساسية لمستخدم برنامجنا البصري — سواء كنتم أنتم أنفسكم أو شخصاً آخر — للتفاعل مع المعلمات المهمة. بعض ما هو متاح من Core Library:</p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>الصورة</th>
+<th>Node</th>
+<th>الصورة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boolean</td>
+<td><img alt="عقدة Boolean" src="../images/ch3-42.jpg" /></td>
+<td>Number</td>
+<td><img alt="عقدة Number" src="../images/ch3-43.jpg" /></td>
+</tr>
+<tr>
+<td>String</td>
+<td><img alt="عقدة String" src="../images/ch3-44.jpg" /></td>
+<td>Number Slider</td>
+<td><img alt="عقدة Number Slider" src="../images/ch3-45.jpg" /></td>
+</tr>
+<tr>
+<td>Directory Path</td>
+<td><img alt="عقدة Directory Path" src="../images/ch3-46.jpg" /></td>
+<td>Integer Slider</td>
+<td><img alt="عقدة Integer Slider" src="../images/ch3-47.jpg" /></td>
+</tr>
+<tr>
+<td>File Path</td>
+<td><img alt="عقدة File Path" src="../images/ch3-48.jpg" /></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="watch-watch3d">Watch وWatch3D</h4>
+<p>عقد Watch ضرورية لإدارة البيانات المتدفقة في برنامجكم البصري. يمكنكم عرض نتيجة عقدة عبر <strong>Node data preview</strong> بتمرير الفأرة فوق العقدة.</p>
+<p><img alt="Node data preview" src="../images/ch3-49.jpg" /></p>
+<p>سيكون من المفيد إبقاؤها معروضة في عقدة <strong>Watch</strong>.</p>
+<p><img alt="عقدة Watch" src="../images/ch3-50.jpg" /></p>
+<p>أو اعرضوا نتائج الهندسة عبر عقدة <strong>Watch3D</strong>.</p>
+<p><img alt="عقدة Watch3D" src="../images/ch3-51.webp" /></p>
+<p>توجد هاتان العقدتان في فئة View في Core Library.</p>
+<blockquote>
+<p><strong>نصيحة:</strong> أحياناً قد تشتت 3D Preview الانتباه عندما يحتوي برنامجكم البصري على عقد كثيرة. فكّروا في إلغاء تحديد خيار Showing Background Preview في قائمة Settings واستخدام عقدة Watch3D لمعاينة هندستكم.</p>
+</blockquote>
+<h4 id="code-block">Code Block</h4>
+<p>يمكن استخدام عقد Code Block لتحديد كتلة من الكود بأسطر مفصولة بفواصل منقوطة. يمكن أن يكون ذلك بسيطاً مثل <code>X/Y</code>.</p>
+<p>يمكننا أيضاً استخدام Code Blocks كاختصار لتحديد إدخال رقمي (Number Input) أو لاستدعاء وظيفة عقدة أخرى. يتبع بناء الجملة للقيام بذلك اصطلاح التسمية في لغة Dynamo النصية <a href="part6-coding-best-practices-ch11-12.html">DesignScript</a>.</p>
+<p>فيما يلي عرض بسيط (مع تعليمات) لاستخدام Code Blocks في النص الخاص بكم.</p>
+<p><img alt="عرض Code Block" src="../images/ch3-52.webp" /></p>
+<ol>
+<li>انقروا نقراً مزدوجاً لإنشاء عقدة Code Block.</li>
+<li>اكتبوا <code>Circle.ByCenterPointRadius(x,y);</code>.</li>
+<li>انقروا على مساحة العمل لإنهاء التحديد؛ سيضيف ذلك مدخلي <code>x</code> و<code>y</code> تلقائياً.</li>
+<li>أنشئوا عقدة Point.ByCoordinates ومنزلق أرقام (Number Slider)، ثم صِلوهما بمدخلات Code Block.</li>
+<li>تظهر نتيجة تشغيل البرنامج البصري كدائرة في 3D Preview.</li>
+</ol>
+<h2 id="33-dynamo-home">3.3 الصور المصغرة للرسوم البيانية لـ Dynamo Home</h2>
+<p>المصدر الأصلي: https://primer2.dynamobim.org/3_user_interface/3-graph-thumbnails</p>
+<p>يعرض Dynamo Home الصور المصغرة للرسوم البيانية على بطاقة عريضة. نسبة البطاقة 16:9. يضع Home الصورة في المركز ويقصّها من الأعلى والأسفل.</p>
+<p>قد تبدو صورة مصغرة مربعة كاملة في Generative Design، الذي يعرض المربع بأكمله. وقد تفقد الصورة نفسها العناوين أو الشعارات في Home.</p>
+<p>ينطبق هذا على أي رسم بياني (<code>.dyn</code>)، وليس فقط على الرسوم البيانية داخل حزمة. عيّنوا الصورة في Graph Properties. تُحفظ الصورة في ملف الرسم البياني.</p>
+<blockquote>
+<p><strong>معلومات:</strong> احتفظوا بالعناوين والشعارات والصورة المركزية في <strong>المنطقة الآمنة (safe area)</strong> الوسطى. استخدموا الجزأين العلوي والسفلي من الصورة المصغرة المربعة كخلفية فقط.</p>
+</blockquote>
+<h3 id="thumbnail-templates">قوالب الصور المصغرة (Thumbnail templates)</h3>
+<p>نزّلوا قالباً وصمّموا فوقه. الشريط المركزي الداكن هو ما يعرضه Home. الشريطان الفاتحان العلوي والسفلي يُقصّان في Home. يعرض Generative Design المربع بأكمله.</p>
+<blockquote>
+<p>نزّلوا قالب SVG للتحرير في تطبيق متجهات، أو قالب PNG لوضع العمل الفني في محرر صور. (يمكن تنزيل القوالب من الصفحة الأصلية.)</p>
+</blockquote>
+<p><img alt="قالب صورة مصغرة مربعة: يظهر الشريط المركزي الداكن في Dynamo Home؛ ويُقصّ الشريطان الفاتحان العلوي والسفلي في Home ويبقيان ظاهرين في Generative Design" src="../images/ch3-53.png" /></p>
+<p><em>يظهر الشريط المركزي الداكن في Home. ويُقصّ الشريطان الفاتحان العلوي والسفلي.</em></p>
+<h3 id="compose-the-thumbnail">تكوين الصورة المصغرة (Compose the thumbnail)</h3>
+<ol>
+<li>افتحوا قالب SVG أو PNG في محرر صور.</li>
+<li>ضعوا عملكم الفني على المربع الوردي في القالب.</li>
+<li>احتفظوا بالعنوان والشعار والصورة المركزية داخل الشريط المركزي الداكن.</li>
+<li>استخدموا الشريطين الفاتحين العلوي والسفلي للون الخلفية أو عمل فني إضافي فقط.</li>
+<li>أخفوا الدليل الوردي أو احذفوه، ثم صدّروا PNG <strong>مربعاً</strong>.</li>
+</ol>
+<p>استخدموا صورة <strong>مربعة</strong> (1:1). يعرض Home دائماً الشريط المركزي الداكن كقصّ 16:9. لا يغيّر حجم البكسل القصّ. إذا بدأتم بملف فارغ بدلاً من القالب، فاجعلوه مربعاً. قالب الصورة المصغرة نفسه بحجم 840 × 840 بكسل.</p>
+<h3 id="_6">إضافة الصورة المصغرة إلى الرسم البياني</h3>
+<p>يقرأ Home الصورة المصغرة من ملف الرسم البياني (<code>.dyn</code>)، وليس من نموذج نشر Package Manager.</p>
+<ol>
+<li>افتحوا الرسم البياني في Dynamo.</li>
+<li>اذهبوا إلى <strong>File &gt; Show Graph Properties &gt; General</strong>.</li>
+<li>أضيفوا PNG الذي صدّرتموه إلى حقل الصورة.</li>
+<li>احفظوا الرسم البياني.</li>
+</ol>
+<p>إذا ذهب الرسم البياني إلى حزمة، فأدرجوا ذلك الـ <code>.dyn</code> عند النشر. انظروا <a href="part2-core-skills-ch5-6.html">Publishing a Package</a>.</p>
+<h3 id="home">التحقق من النتيجة في Home</h3>
+<ol>
+<li>افتحوا Dynamo Home.</li>
+<li>تحت Recent، اعثروا على الرسم البياني الذي حفظتموه للتو.</li>
+<li>تحققوا من ظهور العنوان والشعار بالكامل على البطاقة.</li>
+</ol>
+<p>إذا كان النص مقصوصاً، فحرّكوه نحو المركز، وأعيدوا تصدير الصورة وحدّثوا Graph Properties. لا تعتمدوا على Generative Design وحده. يعرض Generative Design المربع بأكمله.</p>
+<h2 id="34-node-help">3.4 مساعدة العقدة (Node Help)</h2>
+<p>المصدر الأصلي: https://primer2.dynamobim.org/3_user_interface/4-node-help</p>
+<p>لكل عقدة في Dynamo وظيفة، لكن الاسم المكتوب على العقدة لا يخبركم دائماً بكل شيء. ما الذي يتوقعه كل مدخل؟ ما الذي يخرج؟ كيف تبدو العقدة في رسم بياني حقيقي؟</p>
+<p>تجيب مساعدة العقدة عن هذه الأسئلة دون مغادرة Dynamo. إنها توثيق مدمج لكل عقدة، يُعرض في لوحة تسمى <strong>Documentation Browser</strong>. وبالنسبة لمعظم العقد الجاهزة، تتضمن مساعدة العقدة أيضاً شرحاً مطولاً ورسماً بيانياً مثالاً يمكنكم إضافته إلى مساحة العمل لديكم.</p>
+<blockquote>
+<p><strong>معلومات:</strong> تبحثون عن Dynamo Dictionary؟ مساعدة العقدة هي المكان الذي يوجد فيه الآن ذلك التوثيق لكل عقدة داخل Dynamo.</p>
+</blockquote>
+<h3 id="node-help">فتح مساعدة العقدة (Node Help)</h3>
+<p>توجد طريقتان لفتح المساعدة لعقدة:</p>
+<ul>
+<li>انقروا بزر الفأرة الأيمن على العقدة واختاروا <strong>Help...</strong>.</li>
+<li>حدّدوا العقدة واضغطوا <strong>F1</strong>.</li>
+</ul>
+<p><img alt="قائمة النقر بزر الفأرة الأيمن لعقدة Circle.ByCenterPointRadius، وفي أسفلها Help... واختصار F1" src="../images/ch3-54.jpg" /></p>
+<p><em>انقروا بزر الفأرة الأيمن على العقدة واختاروا Help...، أو حدّدوها واضغطوا F1.</em></p>
+<p>يفتح Documentation Browser على الجانب الأيمن من النافذة. ويبقى مفتوحاً أثناء عملكم، لذا يمكنكم إبقاؤه بجانب الرسم البياني لديكم. لعرض مساعدة عقدة مختلفة، حدّدوا تلك العقدة واضغطوا <strong>F1</strong> مرة أخرى.</p>
+<p><img alt="عقدة Circle.ByCenterPointRadius في مساحة العمل في Dynamo ومساعدة العقدة الخاصة بها مفتوحة في لوحة Documentation Browser على اليمين" src="../images/ch3-55.jpg" /></p>
+<p><em>تفتح مساعدة العقدة في Documentation Browser بجانب الرسم البياني لديكم.</em></p>
+<h3 id="_7">ما الذي يوجد في صفحة مساعدة العقدة</h3>
+<p>لنستعرض صفحة مساعدة <strong>Circle.ByCenterPointRadius</strong> من الأعلى إلى الأسفل.</p>
+<p><img alt="الجزء العلوي من صفحة مساعدة عقدة Circle.ByCenterPointRadius، يعرض اسم العقدة واسمها الكامل وموضعها في المكتبة وقسم Node Information مع Description وIn Depth وExample File" src="../images/ch3-56.jpg" /></p>
+<p><em>الجزء العلوي من صفحة مساعدة العقدة.</em></p>
+<p>تبدأ الصفحة بثلاثة أسطر تعرّف العقدة:</p>
+<ol>
+<li>اسم العقدة، كما يظهر على العقدة.</li>
+<li>الاسم الكامل للعقدة، بما فيه فضاء الأسماء (namespace) الخاص بها. هذا مفيد عندما يكون لعقدتين الاسم المختصر نفسه.</li>
+<li>أين توجد العقدة في المكتبة. هنا، هي <strong>Geometry</strong> &gt; <strong>Curves</strong> &gt; <strong>Circle</strong>.</li>
+</ol>
+<p>يلي ذلك قسم <strong>Node Information</strong>:</p>
+<ul>
+<li><strong>Description</strong> هو الشرح المختصر نفسه الذي ترونه عند تمرير الفأرة فوق العقدة. وأسفله توقيع العقدة، الذي يسرد كل مدخل مع نوعه وقيمته الافتراضية، يليه نوع المخرج.</li>
+<li><strong>In Depth</strong> يشرح بمزيد من التفصيل ما تفعله العقدة، ويشرح المثال الذي يليه.</li>
+<li><strong>Example File</strong> يعرض صورة لرسم بياني صغير يستخدم العقدة.</li>
+</ul>
+<p>أخيراً، يسرد قسم <strong>Inputs and Outputs</strong> كل مدخل ومخرج في جدول. ولكل مدخل، سترون اسمه ونوعه وشرحه وقيمته الافتراضية. ولكل مخرج، سترون اسمه وشرحه ونوع بياناته.</p>
+<p><img alt="قسم Inputs and Outputs لـ Circle.ByCenterPointRadius. مدخل centerPoint هو Point يكون افتراضياً Point.ByCoordinates(0, 0, 0). مدخل radius هو double يكون افتراضياً 1. والمخرج هو Circle" src="../images/ch3-57.jpg" /></p>
+<p><em>يوضح Inputs and Outputs ما تتوقعه العقدة وما تعيده.</em></p>
+<p>تخبركم القيم الافتراضية بما تستخدمه العقدة عندما لا يكون أي مدخل متصلاً. على سبيل المثال، إذا تركتم مدخل <em>radius</em> في <strong>Circle.ByCenterPointRadius</strong> فارغاً، فإن العقدة تنشئ دائرة نصف قطرها 1.</p>
+<h3 id="_8">إضافة المثال إلى مساحة العمل لديكم</h3>
+<p>القراءة عن عقدة مفيدة. وتجربتها أفضل من ذلك. على الحافة اليمنى لصورة المثال توجد أربعة أزرار:</p>
+<ul>
+<li><strong>Zoom in</strong> و<strong>Zoom out</strong> يغيران حجم الصورة.</li>
+<li><strong>Zoom to fit</strong> يلائم المثال بأكمله في منطقة الصورة.</li>
+<li><strong>Add to workspace</strong>، الزر السفلي، يضيف الرسم البياني المثال إلى مساحة العمل لديكم.</li>
+</ul>
+<p><img alt="صورة Example File لـ Circle.ByCenterPointRadius. كتلة كود وعقدة Point.ByCoordinates ومنزلق أرقام تغذّي عقدة الدائرة. أزرار Zoom in وZoom out وZoom to fit وAdd to workspace على الحافة اليمنى" src="../images/ch3-58.jpg" /></p>
+<p><em>استخدموا الزر السفلي لإضافة الرسم البياني المثال إلى مساحة العمل لديكم.</em></p>
+<p>عند اختيار <strong>Add to workspace</strong>، يضيف Dynamo عقد المثال كمجموعة. عنوان المجموعة هو الاسم الكامل للعقدة، وعنوانها الفرعي "Inserted Dynamo graph".</p>
+<p><img alt="الرسم البياني المثال مضاف إلى مساحة العمل كمجموعة، عنوانها Autodesk.DesignScript.Geometry.Circle.ByCenterPointRadius. في الأسفل إلى اليسار وضع التشغيل مضبوط على Manual، مع زر Run" src="../images/ch3-59.jpg" /></p>
+<p><em>يُضاف المثال كمجموعة، ويتغير وضع التشغيل إلى Manual.</em></p>
+<blockquote>
+<p><strong>تحذير:</strong> إضافة المثال تغيّر وضع التشغيل إلى <strong>Manual</strong>. هذا يمنع العقد الجديدة من العمل قبل أن تكونوا مستعدين. اختاروا <strong>Run</strong> عندما تريدون رؤية النتيجة.</p>
+</blockquote>
+<p>المثال الآن لكم لاستكشافه. غيّروا القيم، وبدّلوا العقد، وانظروا ما يحدث. عندما تفهمون كيف تتصرف العقدة، انقلوها إلى الرسم البياني لديكم.</p>
+<h3 id="packages">مساعدة العقدة للحزم (Packages)</h3>
+<p>مساعدة العقدة ليست للعقد الجاهزة فقط. يمكن لمؤلفي الحزم كتابة صفحات المساعدة الخاصة بهم بـ Markdown وإدراجها في مجلد <code>doc</code> في الحزمة. وعند فتح مساعدة عقدة من إحدى تلك الحزم، يعرض Documentation Browser صفحة ذلك المؤلف.</p>
+<p>إذا لم يكن لعقدة أي توثيق إضافي، فإن صفحة المساعدة الخاصة بها تعرض مع ذلك المعلومات التي يعرفها Dynamo عنها، مثل شرحها ومدخلاتها ومخرجاتها.</p>
+<p>لكتابة مساعدة لعقد الحزمة لديكم، انظروا <a href="part8-developer-ai-appendix-ch14-15.html">Advanced Dynamo Node Customization</a>.</p>
+<h3 id="_9">بعض التاريخ</h3>
+<p>ظهر Documentation Browser لأول مرة في Dynamo 2.6. وأضاف <a href="https://dynamobim.org/dynamo-core-2-11-release/">Dynamo 2.11</a> التوثيق لكل عقدة، لتتمكنوا من فتح المساعدة من عقدة وليتمكن مؤلفو الحزم من إضافة صفحاتهم. ومنذ ذلك الحين، أُضيفت مساعدة معمقة مع رسوم بيانية أمثلة لأكثر من 1,000 عقدة جاهزة، بـ 14 لغة.</p>
+<p>الآن بعد أن عرفتم أين تجدون المساعدة، يمكنكم استكشاف أي عقدة بثقة. كلما فاجأتكم عقدة، حدّدوها واضغطوا <strong>F1</strong>.</p>
+<hr />
+<h1 id="4-nodes-and-wires">الفصل 4: العقد والأسلاك (Nodes and Wires)</h1>
+<p>المصدر الأصلي: https://primer2.dynamobim.org/4_nodes_and_wires.md</p>
+<h2 id="nodes">العقد (Nodes)</h2>
+<p>العقد (<strong>Nodes</strong>) في Dynamo هي الكائنات التي توصّلونها ببعضها لإنشاء برنامج بصري. تنفذ كل عقدة (<strong>Node</strong>) عملية — أحياناً يمكن أن يكون ذلك بسيطاً مثل تخزين رقم، أو يمكن أن يكون عملية أكثر تعقيداً، مثل إنشاء هندسة أو الاستعلام عن معلومات عنها (querying).</p>
+<h3 id="anatomy-of-a-node">تشريح العقدة (Anatomy of a Node)</h3>
+<p>تتكون معظم العقد في Dynamo من خمسة أجزاء. ورغم وجود بعض الاستثناءات، مثل عقد الإدخال (Input Nodes)، فلا يزال من الممكن وصف بنية كل عقدة على النحو التالي:</p>
+<p><img alt="تشريح العقدة، يعرض أجزاءها الخمسة" src="../images/ch4-01.jpg" /></p>
+<p><em>تشريح العقدة.</em></p>
+<blockquote>
+<ol>
+<li>Name — اسم العقدة، وفقاً لاصطلاح التسمية <code>Category.Name</code></li>
+<li>Main body — الجزء الرئيسي من العقدة — النقر بزر الفأرة الأيمن هنا يُظهر خيارات على مستوى العقدة بأكملها</li>
+<li>Ports (In وOut) — مستقبلات للأسلاك، تزود العقدة ببيانات الإدخال وتعطي أيضاً نتائج عملية العقدة</li>
+<li>Default Value — انقروا بزر الفأرة الأيمن على منفذ إدخال — لبعض العقد قيم افتراضية يمكن استخدامها أو عدم استخدامها.</li>
+<li>Lacing Icon — يشير إلى <a href="part2-core-skills-ch5-6.html">خيار Lacing</a> المعيّن لدمج مدخلات القوائم ببعضها (المزيد عن ذلك لاحقاً)</li>
+</ol>
+</blockquote>
+<h3 id="nodes-inputoutput-ports">منافذ إدخال/إخراج العقد (Nodes' Input/Output Ports)</h3>
+<p>تسمى مدخلات العقد ومخرجاتها منافذ (Ports)، وتعمل كمستقبلات للأسلاك. تدخل البيانات إلى العقدة عبر المنافذ على الجانب الأيسر وتخرج من الجانب الأيمن بعد أن تنفذ العقدة عمليتها.</p>
+<p>تتوقع المنافذ تلقي نوع معين (type) من البيانات. على سبيل المثال، توصيل رقم مثل <em>2.75</em> بمنافذ عقدة Point By Coordinates سينشئ Point بنجاح؛ لكن إذا زوّدنا المنفذ نفسه بـ <em>"Red"</em>، فستكون النتيجة خطأً.</p>
+<blockquote>
+<p><strong>معلومات:</strong> نصيحة: مرّروا الفأرة فوق منفذ لعرض تلميح يحتوي على نوع البيانات المتوقع.</p>
+</blockquote>
+<p><img alt="تلميح على منفذ إدخال العقدة، يعرض تسمية المنفذ ونوع البيانات والقيمة الافتراضية" src="../images/ch4-02.jpg" /></p>
+<p><em>تمرير الفأرة فوق منفذ الإدخال يُظهر التلميح.</em></p>
+<blockquote>
+<ol>
+<li>Port Label</li>
+<li>Tool Tip</li>
+<li>Data Type</li>
+<li>Default Value</li>
+</ol>
+</blockquote>
+<h3 id="node-states">حالات العقدة (Node States)</h3>
+<p>يشير Dynamo إلى حالة تشغيل برنامجكم البصري بعرض العقد بأنماط ألوان مختلفة بحسب حالة كل عقدة. تُصنّف الحالات بهذا الترتيب: Error &gt; Warning &gt; Info &gt; Preview.</p>
+<p>تمرير الفأرة فوق الاسم أو المنافذ أو النقر عليها بزر الفأرة الأيمن يُظهر معلومات وخيارات إضافية.</p>
+<p><img alt="عقد في حالات مختلفة، تشمل مدخلات مستوفاة وغير مستوفاة، ودالة، ومحددة، ومجمّدة، ومعاينة متوقفة، وتحذيراً، وخطأً، ومعلومات" src="../images/ch4-03.png" /></p>
+<p><em>حالات العقدة المختلفة.</em></p>
+<blockquote>
+<ol>
+<li>Satisfied inputs — العقدة التي على منافذ إدخالها أشرطة عمودية زرقاء موصلة جيداً وجميع مدخلاتها موصلة بنجاح.</li>
+<li>Unsatisfied inputs – العقدة التي على واحد أو أكثر من منافذ إدخالها شريط عمودي أحمر تحتاج تلك المدخلات إلى التوصيل.</li>
+<li>Function – العقدة التي تُخرج دالة وعلى منفذ إخراجها شريط عمودي رمادي هي عقدة دالة.</li>
+<li>Selected - العقد المحددة حالياً لها تمييز بلون مائي (aqua) حول حافتها.</li>
+<li>Frozen - العقدة الزرقاء الشفافة مجمّدة، ما يوقف تشغيل العقدة.</li>
+<li>Preview off - شريط الحالة الرمادي أسفل العقدة وأيقونة العين <img alt="أيقونة عين Preview off" src="../images/ch4-04.jpg" /> يشيران إلى أن معاينة الهندسة للعقدة متوقفة.</li>
+<li>Warning - شريط الحالة الأصفر أسفل العقدة يُظهر حالة Warning، ما يعني أن العقدة إما ينقصها بيانات إدخال أو قد تكون أنواع بياناتها خاطئة.</li>
+<li>Error - شريط الحالة الأحمر أسفل العقدة يشير إلى أن العقدة في حالة Error.</li>
+<li>Info - شريط الحالة الأزرق أسفل العقدة يُظهر حالة Info، التي تلفت الانتباه إلى معلومات مفيدة عن العقد. قد تنشأ هذه الحالة عندما تقتربون من القيمة القصوى المدعومة من العقدة، أو تستخدمون العقدة بطريقة لها آثار محتملة على الأداء، وما إلى ذلك.</li>
+</ol>
+</blockquote>
+<h4 id="handling-error-or-warning-nodes">التعامل مع العقد ذات الخطأ أو التحذير (Handling Error or Warning Nodes)</h4>
+<p>إذا كان في برنامجكم البصري تحذير أو أخطاء، فسيقدم Dynamo معلومات إضافية عن المشكلة. أي عقدة صفراء (Yellow) سيكون لها أيضاً تلميح فوق اسمها. لتكبيره وعرضه، مرّروا الفأرة فوق أيقونة تلميح التحذير <img alt="أيقونة Warning" src="../images/ch4-05.png" /> أو الخطأ <img alt="أيقونة Error" src="../images/ch4-06.png" />.</p>
+<blockquote>
+<p><strong>معلومات:</strong> نصيحة: مع أخذ معلومات التلميح هذه في الاعتبار، راجعوا العقد في الاتجاه العلوي (upstream) لمعرفة ما إذا كان هناك خطأ في نوع البيانات أو بنية البيانات المطلوبة.</p>
+</blockquote>
+<p><img alt="عقد مع تلميح تحذير، يوضح أن Null أو عدم وجود بيانات لا يمكن فهمه كـ Double أي رقم" src="../images/ch4-07.jpg" /></p>
+<p><em>يشرح تلميح التحذير المشكلة.</em></p>
+<blockquote>
+<ol>
+<li>Warning Tooltip - "Null" أو عدم وجود بيانات لا يمكن فهمه كـ Double، أي رقم</li>
+<li>استخدموا عقدة Watch لمراجعة بيانات الإدخال</li>
+<li>عقدة Number في الاتجاه العلوي تخزّن "Red"، لا رقماً</li>
+</ol>
+</blockquote>
+<h3 id="freezing-nodes">تجميد العقد (Freezing Nodes)</h3>
+<p>في بعض الحالات، قد تريدون إيقاف تشغيل عقد معينة في برنامجكم البصري. يمكنكم القيام بذلك بـ "تجميد" العقدة، وهو خيار في قائمة النقر بزر الفأرة الأيمن للعقدة.</p>
+<p><img alt="خيار Freeze في قائمة النقر بزر الفأرة الأيمن للعقدة" src="../images/ch4-08.png" /></p>
+<p><em>خيار تجميد العقدة موجود في قائمة النقر بزر الفأرة الأيمن الخاصة بها.</em></p>
+<p>تجميد عقدة يجمّد أيضاً عقدها في الاتجاه السفلي (downstream). بعبارة أخرى، جميع العقد التي تعتمد على مخرج عقدة مجمّدة ستتجمّد أيضاً.</p>
+<p><img alt="تجميد عقدة يجمّد أيضاً عقدها في الاتجاه السفلي" src="../images/ch4-09.webp" /></p>
+<p><em>تجميد عقدة يجمّد أيضاً عقدها في الاتجاه السفلي.</em></p>
+<h2 id="wires">الأسلاك (Wires)</h2>
+<p>تتصل الأسلاك لإنشاء علاقات بين العقد وإقامة تدفق برنامجنا البصري. يمكننا اعتبارها حرفياً أسلاكاً كهربائية تحمل نبضات البيانات من كائن إلى آخر.</p>
+<h3 id="program-flow">تدفق البرنامج (Program Flow)</h3>
+<p>توصّل الأسلاك منفذ إخراج عقدة بمنفذ إدخال عقدة أخرى. هذه الاتجاهية تقيم <strong>تدفق البيانات (Flow of Data)</strong> في البرنامج البصري.</p>
+<p>منافذ الإدخال على اليسار ومنافذ الإخراج تقع على يمين العقد، لذا يمكننا عموماً القول إن تدفق البرنامج يتقدم من اليسار إلى اليمين.</p>
+<p><img alt="تدفق البيانات بين العقد عبر الأسلاك، من اليسار إلى اليمين" src="../images/ch4-10.jpg" /></p>
+<p><em>تتدفق البيانات من اليسار إلى اليمين.</em></p>
+<h3 id="creating-wires">إنشاء الأسلاك (Creating Wires)</h3>
+<p>أنشئوا سلكاً بالنقر بالزر الأيسر على منفذ، ثم النقر بالزر الأيسر على منفذ عقدة أخرى لإنشاء اتصال. عندما نكون في طور إنشاء اتصال، سيبدو السلك متقطعاً، وسيتحول إلى خطوط متصلة عند توصيله بنجاح.</p>
+<p>ستتدفق البيانات دائماً عبر هذا السلك من المخرج إلى المدخل؛ لكن بحسب ترتيب النقر على المنافذ الموصلة، يمكننا إنشاء سلك في أي اتجاه.</p>
+<p><img alt="إنشاء سلك من منفذ إلى آخر" src="../images/ch4-11.webp" /></p>
+<p><em>إنشاء سلك.</em></p>
+<h3 id="editing-wires">تحرير الأسلاك (Editing Wires)</h3>
+<p>كثيراً ما نريد ضبط تدفق البرنامج في برنامجنا البصري بتحرير الاتصالات التي تمثلها الأسلاك. لتحرير سلك، انقروا بالزر الأيسر على منفذ إدخال العقدة الموصلة مسبقاً. لديكم الآن خياران:</p>
+<ul>
+<li>تغيير الاتصال إلى منفذ إدخال، انقروا بالزر الأيسر على منفذ إدخال آخر</li>
+</ul>
+<p><img alt="تغيير اتصال السلك إلى منفذ إدخال آخر" src="../images/ch4-12.webp" /></p>
+<p><em>تغيير اتصال السلك.</em></p>
+<ul>
+<li>لإزالة السلك، اسحبوا السلك بعيداً وانقروا بالزر الأيسر على مساحة العمل</li>
+</ul>
+<p><img alt="إزالة السلك بسحبه بعيداً والنقر على مساحة العمل" src="../images/ch4-13.webp" /></p>
+<p><em>إزالة السلك.</em></p>
+<ul>
+<li>إعادة توصيل أسلاك متعددة باستخدام Shift+النقر بالزر الأيسر</li>
+</ul>
+<p><img alt="إعادة توصيل أسلاك متعددة باستخدام Shift+النقر بالزر الأيسر" src="../images/ch4-14.webp" /></p>
+<p><em>إعادة توصيل أسلاك متعددة.</em></p>
+<ul>
+<li>إنشاء نسخة (duplicate) من سلك باستخدام Ctrl+النقر بالزر الأيسر</li>
+</ul>
+<p><img alt="إنشاء نسخة من سلك باستخدام Ctrl+النقر بالزر الأيسر" src="../images/ch4-15.webp" /></p>
+<p><em>إنشاء نسخة من السلك.</em></p>
+<h4 id="default-vs-highlighted-wires">الأسلاك الافتراضية مقابل المظللة (Default vs Highlighted Wires)</h4>
+<p>بشكل افتراضي، ستُعاين أسلاكنا بحدّ رمادي. وعند تحديد عقدة، سيعرض هذا أي سلك موصّل بالتمييز المائي نفسه مثل العقدة.</p>
+<p><img alt="مقارنة السلك الرمادي الافتراضي والسلك المائي المظلل" src="../images/ch4-16.jpg" /></p>
+<p><em>الأسلاك الافتراضية مقابل المظللة.</em></p>
+<blockquote>
+<ol>
+<li>Highlighted Wire</li>
+<li>Default Wire</li>
+</ol>
+</blockquote>
+<p><strong>إخفاء الأسلاك بشكل افتراضي (Hide Wires by Default)</strong></p>
+<p>إذا فضّلتم إخفاء الأسلاك في الرسم البياني لديكم، فيمكنكم الحصول على هذا الخيار بإلغاء تحديد View &gt; Connectors &gt; Show Connectors.</p>
+<p>مع هذا الإعداد، ستظهر فقط العقد المحددة وأسلاكها الموصلة بتمييز مائي فاتح.</p>
+<p><img alt="إخفاء الأسلاك بشكل افتراضي بإلغاء تحديد Show Connectors في View &gt; Connectors" src="../images/ch4-17.webp" /></p>
+<p><em>إخفاء الأسلاك بشكل افتراضي.</em></p>
+<h4 id="hide-individual-wire-only">إخفاء سلك فردي فقط (Hide Individual Wire Only)</h4>
+<p>يمكنكم أيضاً إخفاء السلك المحدد فقط بالنقر بزر الفأرة الأيمن على مخرج العقدة &gt; اختيار Hide Wires.</p>
+<p><img alt="إخفاء السلك المحدد فقط بالنقر بزر الفأرة الأيمن على مخرج العقدة واختيار Hide Wires" src="../images/ch4-18.webp" /></p>
+<p><em>إخفاء السلك المحدد فقط.</em></p></body></html>
