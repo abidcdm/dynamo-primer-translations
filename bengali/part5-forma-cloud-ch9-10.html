@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Primer — বাংলা অনুবাদ — part5-forma-cloud-ch9-10</title><style>
+body{font-family:'Noto Sans Bengali','Noto Serif Bengali',sans-serif;font-size:18px;line-height:1.9;max-width:900px;margin:auto;padding:20px;color:#1a1a1a}
+h1{color:#0b4f6c;border-bottom:2px solid #0b4f6c;line-height:1.6} h2,h3,h4{color:#0b4f6c;line-height:1.7}
+img{max-width:100%;height:auto;display:block;margin:10px auto}
+a{color:#0b6fa4;word-break:break-all}
+blockquote{border-left:4px solid #0b4f6c;margin-left:0;padding-left:14px;background:#f2f7f9}
+code{font-size:14px}
+pre{background:#f6f6f6;padding:10px;overflow-x:auto;line-height:1.45}
+table{border-collapse:collapse;margin:10px 0} td,th{border:1px solid #ccc;padding:4px 8px}
+@page{size:A4;margin:15mm}
+@media print{body{font-size:13.5pt;max-width:none} img{max-height:240mm;object-fit:contain} h1{page-break-before:always} h1:first-of-type{page-break-before:auto}}
+a{text-decoration:none}a:hover{text-decoration:underline}</style></head><body><h1 id="9-forma-dynamo-dynamo-in-forma">অধ্যায় 9: Forma-তে Dynamo (Dynamo in Forma)</h1>
+<blockquote>
+<p>উৎস: https://primer2.dynamobim.org/dynamo-in-forma-beta.md</p>
+</blockquote>
+<p>Dynamo, Forma-তে একটি extension হিসেবে পাওয়া যায়। বর্তমানে এটি দুটি রূপে আসে: একটি desktop-সংযুক্ত রূপ, এবং একটি cloud-ভিত্তিক integration যা closed beta হিসেবে রয়েছে। Desktop রূপ সম্পর্কে এই <a href="https://dynamobim.org/dynamo-in-forma/">blog post</a>-এ আরও পড়ুন, এবং beta cloud integration সম্পর্কে এই <a href="https://dynamobim.org/dynamo-as-a-service-powers-up-dynamo-player-in-forma/">blog post</a>-এ পড়ুন। লক্ষ করুন যে blog-টি closed beta পর্যায়ে প্রকাশিত হয়েছিল; cloud integration বর্তমানে open beta-তে রয়েছে এবং সব Forma ব্যবহারকারীর জন্য উপলব্ধ।</p>
+<h3 id="autodesk-forma">Autodesk Forma কী?</h3>
+<p>Autodesk Forma হলো একটি cloud software যা pre-design এবং schematic design-এর জন্য শক্তিশালী, অথচ সহজে ব্যবহারযোগ্য AI-powered tools দেয়। Architects এবং designers, Forma ব্যবহার করে মিনিটের মধ্যে জটিল 3D designs তৈরি করেন, real-time environmental analysis-এর মাধ্যমে জীবনযাত্রার মান (living quality) এবং sustainability উন্নত করেন, এবং Revit, Rhino ও Dynamo-র সঙ্গে সাবলীলভাবে যুক্ত হয়ে design প্রক্রিয়াকে এগিয়ে নেন। আপনি এখানে আরও জানতে পারেন এবং আপনার ফ্রি trial শুরু করতে বা কিনতে পারেন: <a href="https://www.autodesk.com/products/forma/overview?term=1-YEAR&amp;tab=subscription">Autodesk Forma</a>। Forma, AEC Collection-এর অংশ হিসেবে অন্তর্ভুক্ত।</p>
+<h3 id="forma-dynamo-player">Forma-তে Dynamo Player কী?</h3>
+<p>Dynamo Player হলো একটি extension যা Forma ব্যবহারকারীদের জন্য design automation-এর নানা সক্ষমতা নিয়ে আসে। Forma-র সঙ্গে Dynamo Player ব্যবহারের কয়েকটি প্রধান সুবিধা হলো:</p>
+<ul>
+<li>
+<p><strong>সহজ স্বয়ংক্রিয় প্রক্রিয়া (Streamlined Automation):</strong> Dynamo Player, Forma-তে পুনরাবৃত্তিমূলক কাজ ও workflows স্বয়ংক্রিয় করার প্রক্রিয়াকে সহজ করে। Dynamo-র visual programming environment দিয়ে তৈরি custom graphs মাত্র কয়েকটি clicks-এর মাধ্যমে সরাসরি Forma-র ভেতরেই চালানো যায়। Graphs, Dynamo Player-এর ভেতরে একটি তালিকা আকারে দেখানো হয়, ফলে প্রয়োজনে সেগুলো বেছে নেওয়া ও চালানো সহজ হয়ে যায়। এই সহজ প্রক্রিয়া আপনাকে পুনরাবৃত্তিমূলক কাজ দ্রুত সম্পন্ন করতে দেয়, ভুল কমায় এবং কার্যকারিতা বাড়ায়।</p>
+</li>
+<li>
+<p><strong>সহজে ব্যবহারযোগ্য interface (Easy-to-Use Interface):</strong> Dynamo Player একটি user-friendly interface দেয় যা এটিকে Forma ব্যবহারকারীদের জন্য সহজলভ্য করে তোলে, এবং এর জন্য Dynamo-র দক্ষতা প্রয়োজন হয় না। ভবিষ্যতে, আমরা আরও sample graphs প্রকাশের পরিকল্পনা করছি যা developers বা advanced coding দক্ষতার ওপর নির্ভর না করেই আপনাকে Dynamo-powered automations-এ প্রবেশাধিকার দেবে।</p>
+</li>
+<li>
+<p><strong>কাস্টমাইজযোগ্য parameters (Customizable Parameters):</strong> Dynamo Player আপনাকে আপনার automation graphs-এর জন্য input parameters নির্ধারণ করতে দেয়, ফলে আপনি graph-এর আচরণকে আপনার নির্দিষ্ট project-এর প্রয়োজন অনুযায়ী মানিয়ে নিতে পারেন। আপনি options এবং values সেট করতে পারেন যেগুলো graph প্রতিবার চালানোর সময় সহজে বদলানো যায়, যা বিভিন্ন পরিস্থিতির জন্য নমনীয়তা ও অভিযোজনযোগ্যতা দেয়।</p>
+</li>
+<li>
+<p><strong>পুনঃব্যবহার ও শেয়ারিং (Reusability and Sharing):</strong> Dynamo Player, Forma ব্যবহারকারীদের মধ্যে সহযোগিতা ও জ্ঞান ভাগাভাগিকে উৎসাহিত করে। Automation graphs সংরক্ষণ করে একাধিক sites-এ পুনরায় ব্যবহার করা যায়, যা ধারাবাহিকতা ও কার্যকারিতা নিশ্চিত করে। এছাড়া, আপনি আপনার scripts Forma community-তে অন্যদের সঙ্গে share করতে পারেন, ফলে তারা আপনার automation solutions থেকে উপকৃত হতে পারে এবং একইভাবে আপনিও তাদের solutions থেকে।</p>
+</li>
+</ul>
+<h2 id="forma-dynamo-player-set-up-dynamo-player-in-forma">Forma-তে Dynamo Player সেট আপ করা (Set Up Dynamo Player in Forma)</h2>
+<blockquote>
+<p>উৎস: https://primer2.dynamobim.org/dynamo-in-forma-beta/set-up-dynamo-player-in-forma.md</p>
+</blockquote>
+<p>Forma-র সঙ্গে Dynamo ব্যবহারের জন্য আপনার দুটি options রয়েছে: cloud-ভিত্তিক Dynamo as a Service (DaaS), অথবা desktop Dynamo। আপনি কী করতে চান তার ওপর নির্ভর করে প্রতিটির নিজস্ব সুবিধা রয়েছে, তাই শুরু করার আগে ভেবে দেখুন কোন option-টি আপনার প্রয়োজন সবচেয়ে ভালোভাবে পূরণ করে। তবে, মনে রাখবেন যে আপনি যেকোনো সময় এই options-এর মধ্যে বদলাতে পারেন।</p>
+<p><strong>Dynamo as a Service এবং Dynamo Desktop-এর তুলনা</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dynamo as a Service</th>
+<th>Desktop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>সহজ setup</td>
+<td>একাধিক ধাপের installation প্রক্রিয়া</td>
+</tr>
+<tr>
+<td>Dynamo install করার বা খোলা রাখার প্রয়োজন নেই</td>
+<td>Dynamo খোলা রাখতে হয়</td>
+</tr>
+<tr>
+<td>যে graph ইতিমধ্যে Dynamo-তে খোলা আছে তা চিনতে পারে না</td>
+<td>একটি button click দিয়ে Player-এ সেই graph খুলুন যা Dynamo-তে খোলা আছে</td>
+</tr>
+<tr>
+<td>Python ব্যবহার করা যায় না</td>
+<td>Python ব্যবহার করা যায়</td>
+</tr>
+<tr>
+<td>শুধু অনুমোদিত (sanctioned) packages ব্যবহার করা যায়</td>
+<td>যেকোনো package ব্যবহার করা যায়</td>
+</tr>
+</tbody>
+</table>
+<p>এই পৃষ্ঠায়, আমরা ব্যাখ্যা করব কীভাবে দুটি options-ই সেট আপ করা যায়।</p>
+<h3 id="dynamo-as-a-service">Dynamo as a Service সেট আপ করা</h3>
+<p>Forma-তে Dynamo বর্তমানে early access open beta হিসেবে উপলব্ধ, যার অর্থ features এবং user interface ঘন ঘন বদলাতে পারে।</p>
+<p>প্রথমে, চলুন Forma-তে Dynamo Player install করি।</p>
+<ol>
+<li>
+<p>আপনার Forma site-এ, বাম sidebar-এ <strong>Extensions</strong>-এ যান এবং <strong>Add extension</strong>-এ click করুন। এতে Autodesk App Store খুলে যায়।</p>
+</li>
+<li>
+<p>Dynamo খুঁজুন, এবং Dynamo Player Beta যোগ করুন। Disclaimer পড়ুন এবং <strong>Agree</strong>-তে click করুন।</p>
+</li>
+</ol>
+<p><img alt="Forma-তে Dynamo Player Beta install করা" src="../images/ch9-01.png" /></p>
+<ol>
+<li>
+<p>এখন Dynamo Player আপনার Extensions-এ উপলব্ধ। এটি খুলতে এতে click করুন।</p>
+</li>
+<li>
+<p>এখন আপনি Dynamo Player ব্যবহারের জন্য প্রস্তুত!</p>
+</li>
+</ol>
+<h3 id="dynamo-desktop">Dynamo Desktop সেট আপ করা</h3>
+<p>Dynamo Desktop ব্যবহারের জন্য আপনার Dynamo প্রয়োজন হবে, তা stand-alone Sandbox হিসেবে হোক বা Revit বা Civil 3D-র সঙ্গে যুক্ত হোক। আপনার DynamoForma package-ও প্রয়োজন হবে।</p>
+<h4 id="revit">Revit</h4>
+<p>Revit-এ Dynamo এবং DynamoForma package সেট আপ করতে এই নির্দেশনাগুলো অনুসরণ করুন।</p>
+<ol>
+<li>
+<p>নিশ্চিত করুন যে আপনার Revit 2024.1 বা তার পরের version install করা আছে।</p>
+</li>
+<li>
+<p>Manage &gt; Dynamo-তে গিয়ে Revit থেকে Dynamo খুলুন।</p>
+</li>
+<li>
+<p>Dynamo-তে, DynamoForma package install করুন। Packages &gt; Package Manager-এ যান, তারপর DynamoForma খুঁজুন।</p>
+</li>
+<li>
+<p>আপনার যদি Revit 2024 থাকে তবে DynamoForma for 2.x package install করুন।</p>
+</li>
+<li>
+<p>আপনার যদি Revit 2025 থাকে তবে DynamoForma package install করুন।</p>
+</li>
+</ol>
+<h4 id="civil-3d">Civil 3D</h4>
+<p>Civil 3D-তে Dynamo এবং DynamoForma package সেট আপ করতে এই নির্দেশনাগুলো অনুসরণ করুন।</p>
+<ol>
+<li>
+<p>নিশ্চিত করুন যে আপনার Civil 3D 2024.1 বা তার পরের version install করা আছে।</p>
+</li>
+<li>
+<p>Manage &gt; Dynamo-তে গিয়ে Civil 3D থেকে Dynamo খুলুন।</p>
+</li>
+<li>
+<p>Dynamo-তে, DynamoForma package install করুন। Packages &gt; Package Manager-এ যান, তারপর DynamoForma খুঁজুন।</p>
+</li>
+<li>
+<p>আপনার যদি Civil 3D 2024 থাকে তবে DynamoForma for 2.x package install করুন।</p>
+</li>
+<li>
+<p>আপনার যদি Civil 3D 2025 থাকে তবে DynamoForma package install করুন।</p>
+</li>
+</ol>
+<h4 id="dynamo-sandbox">Dynamo Sandbox</h4>
+<p>Dynamo Sandbox এবং DynamoForma package install করতে এই নির্দেশনাগুলো অনুসরণ করুন।</p>
+<ol>
+<li>
+<p><a href="https://dynamobuilds.com/">Dynamo builds</a> থেকে Dynamo 2.18.0 বা তার পরের version download করুন। সেরা অভিজ্ঞতার জন্য, সবচেয়ে স্থিতিশীল versions-গুলোর মধ্যে সর্বশেষটি বেছে নিন, যেগুলো সবার ওপরে তালিকাভুক্ত।</p>
+</li>
+<li>
+<p>Daily versions হলো development versions এবং এতে অসম্পূর্ণ বা চলমান কাজের features থাকতে পারে।</p>
+</li>
+<li>
+<p><a href="https://7-zip.org/">7zip</a> ব্যবহার করে Dynamo আপনার পছন্দের folder-এ extract করুন।</p>
+</li>
+<li>
+<p>Dynamo install folder থেকে DynamoSandbox.exe চালান।</p>
+</li>
+<li>
+<p>Dynamo-তে, DynamoForma package install করুন। Packages &gt; Package Manager-এ যান, তারপর DynamoForma খুঁজুন।</p>
+</li>
+<li>
+<p>আপনার যদি Dynamo 2.x থাকে তবে DynamoForma for 2.x package install করুন।</p>
+</li>
+<li>
+<p>আপনার যদি Dynamo 3.x থাকে তবে DynamoForma package install করুন।</p>
+</li>
+</ol>
+<p>Dynamo install হয়ে গেলে, আপনি এটি Forma-র সঙ্গে ব্যবহারের জন্য প্রস্তুত। Forma-তে Dynamo-র desktop option চালানোর সময়, Dynamo Player extension ব্যবহার করতে পারার জন্য আপনাকে Dynamo খোলা রাখতে হবে।</p>
+<h4 id="forma-dynamo-desktop-">Forma-তে Dynamo Desktop-এ প্রবেশ</h4>
+<p>প্রথমে, চলুন Forma-তে Dynamo Player install করি।</p>
+<ol>
+<li>
+<p>আপনার Forma site-এ, বাম sidebar-এ <strong>Extensions</strong>-এ যান এবং <strong>Add extension</strong>-এ click করুন। এতে Autodesk App Store খুলে যায়।</p>
+</li>
+<li>
+<p>Dynamo খুঁজুন, এবং Dynamo Player Beta যোগ করুন। Disclaimer পড়ুন এবং <strong>Agree</strong>-তে click করুন।</p>
+</li>
+</ol>
+<p><img alt="Forma-তে Dynamo Player Beta install করা" src="../images/ch9-01.png" /></p>
+<ol>
+<li>
+<p>এখন Dynamo Player আপনার Extensions-এ উপলব্ধ। এটি খুলতে এতে click করুন।</p>
+</li>
+<li>
+<p>ওপরের দিকে, Dynamo Desktop-এ প্রবেশের জন্য Desktop-এ click করুন।</p>
+</li>
+</ol>
+<p><img alt="Dynamo Player-এ Desktop option" src="../images/ch9-02.png" /></p>
+<ol>
+<li>এখন আপনি Dynamo Player ব্যবহারের জন্য প্রস্তুত! আপনার যদি ইতিমধ্যে Dynamo-তে কোনো graph খোলা থাকে তবে সেটি Player-এ দেখতে শুধু <strong>Connected graph</strong>-এর নিচে Open-এ click করুন।</li>
+</ol>
+<h2 id="dynamo-player-graphs-share-add-and-share-graphs-in-dynamo-player">Dynamo Player-এ Graphs যোগ করা ও Share করা (Add and Share Graphs in Dynamo Player)</h2>
+<blockquote>
+<p>উৎস: https://primer2.dynamobim.org/dynamo-in-forma-beta/add-and-share-graphs-in-dynamo-player.md</p>
+</blockquote>
+<p>Dynamo Player সেট আপ করে নেওয়ার পর, আপনি Player-এ files খুলতে পারেন। আপনি যদি desktop রূপ ব্যবহার করেন তবে আপনাকে Dynamo-ও খোলা রাখতে হবে।</p>
+<p><img alt="Dynamo Desktop-এ সংযুক্ত graph খোলা" src="../images/ch9-03.png" /></p>
+<p><em>Dynamo Desktop-এ সংযুক্ত graph খোলা (Open a connected graph in Dynamo Desktop)</em></p>
+<p>আপনি যদি Dynamo Desktop ব্যবহার করেন তবে Player সেই graph-টিকে চিনে নেবে যা বর্তমানে Dynamo-তে খোলা আছে এবং আপনাকে সেটি Player-এ খোলার option দেবে।</p>
+<p><img alt="Dynamo Player-এ graphs-এ প্রবেশ" src="../images/ch9-04.png" /></p>
+<p>Service এবং Desktop দুটি tabs-এই, আপনি <strong>Upload graph</strong> [ 1 ] নামে একটি জায়গা পাবেন যেখানে আপনি .dyn files drag and drop করে Player-এ যোগ করতে পারেন। বিকল্পভাবে, files খুঁজে যোগ করার জন্য dialog খুলতে সেই জায়গায় click করুন।</p>
+<p>যে graphs আপনি upload করেন সেগুলো <strong>Uploaded graphs</strong> [ 2 ]-এর নিচে দেখা যায়। আপনি graph খুলতে পারেন অথবা graph remove, download, বা share করার জন্য options menu (তিনটি বিন্দু)-তে click করতে পারেন।</p>
+<p>Graphs কোনো site বা hub [ 3 ]-এ share করা যায়। একটি hub-এ একাধিক sites থাকে। Graph share করতে, <strong>Share graph</strong>-এ click করুন এবং graph-এর বিবরণ লিখুন। আপনি বেছে নিতে পারেন graph-টি site-এ share করবেন নাকি hub-এ। <strong>Share</strong>-এ click করলেই, graph-টি সেই অন্য ব্যবহারকারীদের জন্য উপলব্ধ হয়ে যায় যাদের ওই site বা hub-এ প্রবেশাধিকার রয়েছে।</p>
+<p><img alt="Graph share করা" src="../images/ch9-05.png" /></p>
+<p><em>Graph share করা (Sharing a graph)</em></p>
+<p>Dynamo Player, <strong>Graphs provided by Autodesk</strong> section [ 4 ]-এ কয়েকটি আগে থেকে তৈরি graphs নিয়ে আসে। এগুলো খোঁজ ও পরীক্ষা-নিরীক্ষার জন্য চমৎকার সূচনা বিন্দু!</p>
+<h2 id="dynamo-player-graphs-run-graphs-in-dynamo-player">Dynamo Player-এ Graphs চালানো (Run Graphs in Dynamo Player)</h2>
+<blockquote>
+<p>উৎস: https://primer2.dynamobim.org/dynamo-in-forma-beta/run-graphs-in-dynamo-player.md</p>
+</blockquote>
+<p>যখন আপনি কোনো graph খোলেন তখন Is Input হিসেবে চিহ্নিত nodes, Player-এ দেখা যায়, এবং আপনি সেগুলোর সঙ্গে interact করতে পারেন।</p>
+<p><img alt="Dynamo Player-এ graph-এর inputs এবং Run button" src="../images/ch9-06.png" /></p>
+<p>কিছু inputs-এর জন্য, আপনাকে selection mode-এ নিয়ে যাওয়া হবে যেখানে আপনি scene-এ elements বেছে নিতে পারেন। Selection গ্রহণ করে graph inputs দেখায় ফিরে যেতে <strong>Confirm selection</strong>-এ click করুন।</p>
+<p><img alt="Scene-এ elements বেছে নেওয়া" src="../images/ch9-07.png" /></p>
+<p>আপনার graph চালাতে Player-এ <strong>Run</strong>-এ click করুন। এটি সম্পন্ন হওয়ার পর, Is Output হিসেবে চিহ্নিত Watch এবং Watch 3D nodes এভাবে দেখানো হবে:</p>
+<p><img alt="Watch node-এর output" src="../images/ch9-08.png" /></p>
+<p>যে graphs geometry তৈরি করে সেগুলো আপনাকে geometry-র preview দেখার এবং তা আপনার site-এ যোগ করার option দেয়। Preview on ও off করতে চোখের (eye) icon-এ click করুন, তারপর geometry আপনার site-এ যোগ করতে <strong>Add</strong>-এ click করুন।</p>
+<p><img alt="Geometry-র preview দেখা এবং site-এ যোগ করা" src="../images/ch9-09.png" /></p>
+<h2 id="desktop-dynamo-dynamo-compute-service-dynamo-compute-service-differences-with-desktop-dynamo">Desktop Dynamo-র তুলনায় Dynamo Compute Service-এর পার্থক্য (Dynamo compute service differences with Desktop Dynamo)</h2>
+<blockquote>
+<p>উৎস: https://primer2.dynamobim.org/dynamo-in-forma-beta/dynamo-compute-service-differences-with-desktop-dynamo.md</p>
+</blockquote>
+<p>এই পৃষ্ঠাটি সেই পার্থক্যগুলো তুলে ধরে যেগুলো সম্পর্কে Dynamo compute service-এর cloud context-এ চলার জন্য Dynamo programs লেখার সময় আপনার সচেতন থাকা উচিত।</p>
+<h2 id="daas">DaaS কী?</h2>
+<p>আপনি এমন নথি দেখে থাকতে পারেন যেখানে DaaS, Dynamo as a Service, বা Dynamo Cloud Compute-এর উল্লেখ করা হয়েছে। এগুলো সবই একই জিনিসের দিকে ইঙ্গিত করে: Dynamo-র core runtime যা cloud context-এ চলছে। এর অর্থ আপনার graph আপনার machine-এ চলছে না। DaaS-এ বর্তমানে শুধু Forma-র জন্য Dynamo Player extension-এর মাধ্যমে প্রবেশ করা যায়, যেখানে ব্যবহারকারীরা desktop environment-এ তৈরি <code>.dyn</code> files upload ও manage করতে পারেন, তাদের সহকর্মীদের extension-এর মাধ্যমে share করা <code>.dyn</code> files চালাতে পারেন, অথবা Autodesk-এর পক্ষ থেকে samples হিসেবে দেওয়া আগে থেকে load করা <code>.dyn</code> routines ব্যবহার করতে পারেন।</p>
+<p>যেহেতু আপনার graphs এই cloud context-এ চলে, এবং আপনার machine-এ নয়, তাই DaaS বর্তমানে ঐতিহ্যবাহী Dynamo host contexts (Revit, Civil 3D, ইত্যাদি) সরাসরি ব্যবহার করতে পারে না। আপনি যদি আপনার graph-এ এই programs-এর types ব্যবহার করতে চান তবে আপনাকে সেগুলোকে <code>Data.Remember</code> node বা graph-এর ভেতরে serialization-এর অন্যান্য কৌশল ব্যবহার করে graph-এ serialize (save) করতে হবে। এগুলো সেই workflows-এর মতো যেগুলো আপনাকে Revit-এ Generative Design-এর জন্য graphs লেখার সময় ব্যবহার করতে হয়।</p>
+<p>Dynamo compute service সম্পর্কে আরও তথ্যের জন্য <a href="part5-forma-cloud-ch9-10.html">Dynamo compute service docs</a> দেখুন।</p>
+<h2 id="dynamo-version-code">Dynamo-র কোন version আমার code চালাচ্ছে?</h2>
+<p>এই version-টি 3.x-এর ওপর ভিত্তি করে তৈরি এবং Dynamo-র open-source master branch-এর ভিত্তিতে ঘন ঘন update করা হয়।</p>
+<h2 id="dynamo-version-packagesnodes">Dynamo-র এই version-এ কোন packages/nodes উপলব্ধ?</h2>
+<ul>
+<li>
+<p>বেশিরভাগ core nodes, কিছু নির্দিষ্ট সীমাবদ্ধতার জন্য পরের section দেখুন।</p>
+</li>
+<li>
+<p>Forma API-র সঙ্গে interact করার জন্য <code>DynamoFormaBeta</code> package।</p>
+</li>
+<li>
+<p>Voxelization / কার্যকর analysis-এর জন্য <code>VASA</code>।</p>
+</li>
+<li>
+<p>Mesh manipulation-এর জন্য <code>MeshToolKit</code>। Mesh toolkit, Dynamo 3.4 থেকে শুরু করে out-of-the-box-ও উপলব্ধ।</p>
+</li>
+<li>
+<p>দরকারি algorithms-এর জন্য <code>RefineryToolkit</code> যা clash test, view distance, shortest path, isovist ইত্যাদির অনুমতি দেয়।</p>
+</li>
+</ul>
+<h2 id="daas-graphs">DaaS-এর জন্য graphs লেখার সময় আমাকে কোন বিষয়ে সচেতন থাকতে হবে?</h2>
+<ul>
+<li>
+<p>Python nodes কাজ করবে না। এগুলো <em>বর্তমানে</em> শুধু চলতে ব্যর্থ হবে।</p>
+</li>
+<li>
+<p>Custom packages ব্যবহার করা যাবে না।</p>
+</li>
+<li>
+<p>UI nodes-এর UI/view layer চলবে না। আমরা আশা করি না যে এটি core functionality-র জন্য সমস্যা হবে, তবে আপনি যদি custom UI-ওয়ালা node সংক্রান্ত কোনো bug দেখেন তবে এটি মনে রাখা ভালো।</p>
+</li>
+<li>
+<p>শুধু Windows-এ চলা functionality কাজ করবে না। উদাহরণস্বরূপ, আপনি যদি Windows registry বা WPF ব্যবহারের চেষ্টা করেন তবে এটি ব্যর্থ হবে।</p>
+</li>
+<li>
+<p>View extensions load হবে না।</p>
+</li>
+<li>
+<p>Filesystem nodes খুব একটা কাজে আসবে না। আপনার local machine-এ যে files-এর আপনি উল্লেখ করেন সেগুলো DaaS-এ চলার সময় উপস্থিত থাকবে না।</p>
+</li>
+<li>
+<p>Excel/DSOffice interop nodes কাজ করবে না। Open XML nodes-এর কাজ করা উচিত।</p>
+</li>
+<li>
+<p>সাধারণভাবে network requests কাজ করবে না, তবে আপনি Forma API-তে calls করতে পারেন।</p>
+</li>
+</ul>
+<h2 id="_1">আমাকে এসব কীভাবে মনে রাখতে হবে? এটি বদলে গেলে কী হবে?</h2>
+<ul>
+<li>ভবিষ্যতে, আমরা desktop-এর জন্য Dynamo-র ভেতরে tooling দেওয়ার ইচ্ছা রাখি যা নিশ্চিত করা সহজ করে দেবে যে আপনার graph দুটি contexts-এই একইভাবে চলবে।</li>
+</ul>
+<h2 id="_2">এর দাম কত?</h2>
+<ul>
+<li>এই Beta চলাকালে, compute time-এর জন্য বর্তমানে কোনো মূল্য নেওয়া হয় না।</li>
+</ul>
+<h2 id="_3">আমি কীভাবে শুরু করব?</h2>
+<p>শুরু করতে <a href="https://dynamobim.org/dynamo-as-a-service-powers-up-dynamo-player-in-forma/">blog post</a>, <a href="https://www.youtube.com/playlist?list=PLY-ggSrSwbZqlbQG1i45bpT8clCJp08wD">YouTube series</a> বা Forma Extension-এ Samples দেখুন। এগুলো আপনাকে পথ দেখাবে:</p>
+<ul>
+<li>
+<p>Autodesk Forma-তে প্রবেশ পেতে।</p>
+</li>
+<li>
+<p>Desktop-এ Dynamo-র জন্য DynamoFormaBeta এবং Forma-তে Dynamo Extension install করতে।</p>
+</li>
+<li>
+<p>আপনার প্রথম graph লিখতে।</p>
+</li>
+</ul>
+<h2 id="security">Security</h2>
+<ul>
+<li>
+<p>সচেতন থাকুন যে আপনার share করা graphs, Forma-তে সংরক্ষিত থাকে।</p>
+</li>
+<li>
+<p>Graph চালানোর সর্বোচ্চ সময় বর্তমানে 30 মিনিটের কম। এই মান বদলাতে পারে।</p>
+</li>
+<li>
+<p>Execution requests, rate limited, তাই আপনি যদি খুব কম সময়ে অনেক compute requests করেন তবে আপনি errors দেখতে পারেন।</p>
+</li>
+</ul>
+<h1 id="10-dynamo-cloud-compute-dynamo-cloud-compute">অধ্যায় 10: Dynamo Cloud Compute (Dynamo Cloud Compute)</h1>
+<h2 id="dynamo-cloud-compute">Dynamo Cloud Compute</h2>
+<p>উৎস: https://primer2.dynamobim.org/dynamo-compute-service.md</p>
+<p>Dynamo Cloud Compute, Dynamo-র visual programming runtime-এর শক্তিকে cloud-এ নিয়ে আসে। আপনার graphs আপনার local machine-এ চালানোর বদলে, compute service সেগুলোকে একটি সুরক্ষিত (secure) cloud environment-এ execute করে এবং ফলাফল ফেরত পাঠিয়ে দেয়।</p>
+<h3 id="dynamo-what-is-dynamo">Dynamo কী? (What is Dynamo?)</h3>
+<p>Dynamo হলো একটি visual programming language এবং authoring environment যা আপনাকে nodes-কে একটি graph-এ পরস্পরের সঙ্গে যুক্ত করে programs তৈরি করার সুবিধা দেয়। Dynamo runtime এই graphs execute করে, যার মাধ্যমে আপনি জটিল কাজ automate করতে পারেন, geometry তৈরি (generate) করতে পারেন, এবং অন্য software-এর সঙ্গে integrate করতে পারেন।</p>
+<h3 id="compute-service-how-the-compute-service-works">Compute Service কীভাবে কাজ করে (How the Compute Service Works)</h3>
+<p>যখন আপনি Dynamo কোনো cloud-based client-এর মাধ্যমে ব্যবহার করেন (যেমন Forma-তে Dynamo Player), তখন আপনার <code>.dyn</code> graph files execution-এর জন্য compute service-এ পাঠানো হয়। এই service:</p>
+<ol>
+<li>
+<p>আপনার graph এবং যেকোনো input parameters গ্রহণ করে</p>
+</li>
+<li>
+<p>আপনার graph-কে একটি isolated (বিচ্ছিন্ন) cloud environment-এ execute করে</p>
+</li>
+<li>
+<p>ফলাফল client application-এ ফেরত পাঠিয়ে দেয়</p>
+</li>
+</ol>
+<p>এই cloud-based পদ্ধতির অর্থ হলো আপনি Dynamo locally install না করেই Dynamo graphs চালাতে পারেন, এবং জটিল operations-এর জন্য cloud computing-এর শক্তি কাজে লাগাতে পারেন।</p>
+<h3 id="dynamo-cloud-compute-why-use-the-dynamo-cloud-compute">Dynamo Cloud Compute কেন ব্যবহার করবেন? (Why Use the Dynamo Cloud Compute?)</h3>
+<p>Dynamo Cloud Compute এমন scenarios সম্ভব করে যেখানে আপনি চান:</p>
+<p><strong>Desktop Installation ছাড়াই Graphs চালান (Run Graphs Without Desktop Installation)</strong>: Dynamo graphs সরাসরি web applications থেকে execute করুন, ব্যবহারকারীদের তাদের machines-এ Dynamo Desktop install করতে না হয়েই।</p>
+<p><strong>সহযোগিতা ও শেয়ার করুন (Collaborate and Share)</strong>: Graphs team members-দের সঙ্গে share করুন যারা সেগুলো Forma-র মতো web interfaces-এর মাধ্যমে চালাতে পারে, ফলে আপনার পুরো organization-এ automated workflows ছড়িয়ে দেওয়া সহজ হয়ে যায়।</p>
+<p><strong>Cloud Computing কাজে লাগান (Leverage Cloud Computing)</strong>: সেই computationally intensive operations-এর জন্য cloud infrastructure-এর সুবিধা নিন যেগুলোতে local machines-এ বেশি সময় লাগতে পারে।</p>
+<p><strong>Execution Environment মানসম্মত করুন (Standardize Execution Environment)</strong>: Graphs একটি controlled cloud environment-এ চালিয়ে বিভিন্ন ব্যবহারকারী ও machines-এ একই রকম আচরণ (consistent behavior) নিশ্চিত করুন।</p>
+<p><strong>Forma-র সঙ্গে যুক্ত হোন (Connect to Forma)</strong>: Dynamo ব্যবহার করে Forma API-র সঙ্গে interact করুন। <a href="https://dynamobim.org/design-to-configuration-your-rules-in-forma-and-revit-via-dynamo-part-1/">আরও বিবরণের জন্য এই blog post দেখুন।</a></p>
+<h3 id="key-characteristics">গুরুত্বপূর্ণ বৈশিষ্ট্য (Key Characteristics)</h3>
+<p><strong>Cloud Execution</strong>: আপনার graphs cloud-এ চলে, আপনার local machine-এ নয়। এর অর্থ:</p>
+<ul>
+<li>
+<p>Graphs চালানোর জন্য Dynamo Desktop install করার প্রয়োজন নেই</p>
+</li>
+<li>
+<p>Cloud computing resources-এ প্রবেশাধিকার</p>
+</li>
+<li>
+<p>বিভিন্ন ব্যবহারকারীর জন্য একই execution environment</p>
+</li>
+</ul>
+<p><strong>Security</strong>: এই service প্রতিটি ব্যবহারকারীর graphs isolated environments-এ execute করে যাতে data-র security ও privacy নিশ্চিত করা যায়। আপনার graphs ও data অন্য ব্যবহারকারীদের থেকে আলাদা রাখা হয়।</p>
+<p><strong>Asynchronous Processing</strong>: Graph execution asynchronously হয় — clients একটি job জমা (submit) দেয় এবং তা সম্পন্ন না হওয়া পর্যন্ত এর status পরীক্ষা করতে পারে। এতে আপনার workflow block না হয়েই দীর্ঘ সময় ধরে চলা computations সম্ভব হয়।</p>
+<h3 id="current-availability">বর্তমান উপলব্ধতা (Current Availability)</h3>
+<p>Dynamo Cloud Compute বর্তমানে নিম্নলিখিতের মাধ্যমে উপলব্ধ:</p>
+<ul>
+<li><strong>Forma Open Beta-তে Dynamo Player</strong>: Autodesk Forma-র web interface-এ সরাসরি Dynamo graphs upload, share ও execute করুন</li>
+</ul>
+<h3 id="learn-more">আরও জানুন (Learn More)</h3>
+<ul>
+<li>
+<p><a href="part5-forma-cloud-ch9-10.html">Dynamo cloud compute differences with Desktop Dynamo</a> — cloud execution-এর জন্য graphs লেখার সময় গুরুত্বপূর্ণ পার্থক্য যেগুলো সম্পর্কে সচেতন থাকা জরুরি</p>
+</li>
+<li>
+<p><a href="part5-forma-cloud-ch9-10.html">Engine Lifecycle</a> — supported engine versions এবং তাদের lifecycle সম্পর্কে তথ্য</p>
+</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>নোট: Beta Service</strong>\</p>
+<p>Dynamo Cloud Compute বর্তমানে beta-তে রয়েছে। এই নথিতে বর্ণিত support timelines এবং update policies আমাদের বর্তমান উদ্দেশ্যের (intentions) প্রতিফলন, যখন আমরা এই service নিয়ে পরীক্ষা-নিরীক্ষা করছি এবং এটিকে উন্নত করছি। এগুলো নিশ্চয়তা (guarantees) নয় এবং ব্যবহারকারীদের feedback ও operational অভিজ্ঞতার ভিত্তিতে বদলাতে পারে।</p>
+</blockquote>
+<h2 id="engine-lifecycle">Engine Lifecycle</h2>
+<p>উৎস: https://primer2.dynamobim.org/dynamo-compute-service/engine-lifecycle.md</p>
+<p>এই নথিটি Dynamo Cloud Compute-এর জন্য update cadence এবং support policy বর্ণনা করে। এই নথিতে এটিকে পরস্পর পরিবর্তনযোগ্যভাবে "the service"-ও বলা হতে পারে।</p>
+<p>এটি জানায় engine versions কীভাবে manage করা হয়, updates কখন হয়, এবং cloud-এ Dynamo graphs চালানোর সময় ব্যবহারকারীরা কী আশা করতে পারেন।</p>
+<hr />
+<h3 id="update-cadence">Update Cadence</h3>
+<p>বিভিন্ন ব্যবহারকারীর প্রয়োজন পূরণ করতে, Dynamo Cloud Compute <strong>দুটি আলাদা engine tracks</strong> বজায় রাখে। প্রতিটি track একটি নির্দিষ্ট উদ্দেশ্য পূরণ করে এবং নিজের update schedule-এ চলে:</p>
+<h4 id="stable-engine-production">Stable Engine (Production)</h4>
+<p>Stable engine-কে production environments-এ reliability ও consistency-র জন্য design করা হয়েছে। এটি DynamoCore Runtime-এর সর্বশেষ stable release-এর ওপর ভিত্তি করে তৈরি এবং তখন update হয় যখন official Dynamo releases, Dynamo desktop ব্যবহারকারীদের জন্য উপলব্ধ হয়ে যায়। শুরুতে আমরা DynamoRevit-এর update cadence অনুসরণ করব।</p>
+<p>এই track সেই production workloads-এর জন্য যেখানে reliability ও predictability অত্যন্ত গুরুত্বপূর্ণ। যখন আপনি stable engine ব্যবহার করেন, তখন আপনি আশা করতে পারেন যে updates, Dynamo-র public release schedule অনুযায়ী হবে, ফলে আপনি পরিবর্তনের প্রস্তুতি নেওয়ার এবং আপনার workflows প্রভাবিত হওয়ার আগে আপনার graphs test করার সময় পাবেন।</p>
+<h4 id="preview-engine-preview-daily-sandbox">Preview Engine (Preview / Daily Sandbox)</h4>
+<p>Preview engine, Dynamo-তে সর্বশেষ developments-এ আগেভাগে প্রবেশ (early access) দেয়। এটি DynamoCore Runtime-এর সর্বশেষ development build-এর ওপর ভিত্তি করে তৈরি এবং নতুন features ও bug fixes merge হওয়ার সঙ্গে সঙ্গে ঘন ঘন (frequently) update হতে থাকে।</p>
+<p>এই track সেই ব্যবহারকারীদের জন্য আদর্শ যারা আসন্ন পরিবর্তন test করতে চান, নতুন features-এর official release-এর আগে সেগুলো নিয়ে পরীক্ষা করতে চান, বা যাচাই করতে চান যে তাদের graphs Dynamo-র ভবিষ্যৎ versions-এর সঙ্গেও কাজ করতে থাকবে। Preview engine আপনাকে পরিবর্তনের চেয়ে এগিয়ে থাকতে এবং Dynamo team-কে feedback দিতে সক্ষম করে।</p>
+<hr />
+<h3 id="support-timeline">Support Timeline</h3>
+<p>প্রতিটি engine version কতদিন supported থাকে তা বোঝা আপনাকে maintenance windows ও graph updates-এর পরিকল্পনায় সাহায্য করে।</p>
+<h4 id="stable-engine">Stable Engine</h4>
+<p>Stable engine তখন updates পায় যখন Dynamo, Revit-এ Dynamo Core-এর কোনো নতুন stable release প্রকাশ করে। প্রতিটি stable version ততক্ষণ উপলব্ধ ও supported থাকে যতক্ষণ পরবর্তী stable release service-এ deploy না করা হয়।</p>
+<p>উদাহরণস্বরূপ, service যদি বর্তমানে Dynamo 3.6 (stable) চালায়, তবে সেটি ওই version-ই চালাতে থাকবে যতক্ষণ Dynamo 4.0 ব্যবহারকারীদের জন্য generally available না হয় (সাধারণত যখন এটি Revit-এ অন্তর্ভুক্ত হয়ে আসে)। এই পর্যায়ে, service-কে Dynamo 4.0 (stable)-এ update করে দেওয়া হবে।</p>
+<p>এই পদ্ধতি নিশ্চিত করে যে cloud service তার সঙ্গে সামঞ্জস্যপূর্ণ (in sync) থাকবে যা বেশিরভাগ ব্যবহারকারী desktop environments-এ অনুভব করেন।</p>
+<h4 id="preview-engine">Preview Engine</h4>
+<p>Preview engine, Dynamo-র সর্বশেষ development branch থেকে ক্রমাগত update হতে থাকে। প্রতিটি version-এ development এগিয়ে যাওয়ার সঙ্গে সঙ্গে, preview engine সেই পরিবর্তনগুলো track করে।</p>
+<p>উদাহরণস্বরূপ, যখন Dynamo 4.1 সক্রিয় development-এ থাকবে, তখন preview engine-এ "Dynamo Cloud Compute Service 4.1" label থাকতে পারে। যখন development version 4.2-এর দিকে সরে যাবে, তখন preview engine সেই পরিবর্তনগুলো track করা শুরু করবে এবং এতে "Dynamo Cloud Compute Service 4.2" label লাগতে পারে।</p>
+<p>যেহেতু preview engine ঘন ঘন update হয়, তাই আপনার মাঝে মাঝে breaking changes বা experimental features আশা করা উচিত। এটি production workflows-এর বদলে testing ও validation-এর জন্য সেরা।</p>
+<hr />
+<h3 id="engine-choosing-the-right-engine">সঠিক Engine বেছে নেওয়া (Choosing the Right Engine)</h3>
+<p>কোন engine track ব্যবহার করা হবে তা সিদ্ধান্ত নেওয়ার সময়:</p>
+<ul>
+<li>
+<p><strong>Stable বেছে নিন</strong> যদি আপনার production workflows-এর জন্য পূর্বানুমেয় (predictable), tested আচরণ প্রয়োজন হয়, বা যদি আপনি এমন end users-এর কাছে graphs deploy করছেন যারা একই রকম ফলাফল আশা করে।</p>
+</li>
+<li>
+<p><strong>Preview বেছে নিন</strong> যদি আপনি নতুন features আগেভাগে test করতে চান, যাচাই করতে চান যে আপনার graphs আসন্ন versions-এর সঙ্গে কাজ করবে, বা Dynamo development-এ feedback দিতে চান।</p>
+</li>
+</ul>
+<p>দুটি engines-ই একই core Dynamo runtime চালায়, পার্থক্য শুধু এতে যে সেগুলো কখন ও কত ঘন ঘন updates পায়।</p>
+<hr />
+<blockquote>
+<p><strong>নোট: Beta Service</strong>\</p>
+<p>Dynamo Cloud Compute বর্তমানে beta-তে রয়েছে। এই নথিতে বর্ণিত support timelines এবং update policies আমাদের বর্তমান উদ্দেশ্যের (intentions) প্রতিফলন, যখন আমরা এই service নিয়ে পরীক্ষা-নিরীক্ষা করছি এবং এটিকে উন্নত করছি। এগুলো নিশ্চয়তা (guarantees) নয় এবং ব্যবহারকারীদের feedback ও operational অভিজ্ঞতার ভিত্তিতে বদলাতে পারে।</p>
+</blockquote></body></html>
