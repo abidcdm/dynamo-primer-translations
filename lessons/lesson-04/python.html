@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 04 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style></head><body id="top">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 04 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top">
 <img src="lesson-04-title.png" alt="Dynamo Lesson 04 title">
 <h1>Lesson 04 — The same work done in Python</h1>
 <p><b>Date:</b> 25 December 2026 · <a href="index.html">← Back to Lesson 04 (nodes)</a></p>
@@ -10,10 +10,13 @@
 <li>Inputs come in as <code>IN[0]</code>, <code>IN[1]</code>… The answer goes out through <code>OUT</code>. Today we need no wire in: the values are written inside the code, like the Code Blocks in the main lesson.</li></ol>
 <h2>What does "import" mean?</h2>
 <p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
-<p>Today we do need one toolbox: <code>math</code>. Python's own <code>round</code> is a basic tool, already there. But floor and ceiling live in the <code>math</code> toolbox, so the first line is <code>import math</code>. After that we write <code>math.floor</code> and <code>math.ceil</code> — note Python says <code>ceil</code>, while the Dynamo node is called <code>Math.Ceiling</code>. Same job, shorter name.</p>
+<p>Today we do need one toolbox: <code>math</code>. Python's own <code>round</code> is a basic tool, already there. But floor and ceiling live in the <code>math</code> toolbox, so the code has <code>import math</code> on line 3, right after two comment lines that say this is the complete code and that <code>math</code> is the only import needed. No Revit <code>clr</code> lines are needed in this lesson. After that we write <code>math.floor</code> and <code>math.ceil</code> — note Python says <code>ceil</code>, while the Dynamo node is called <code>Math.Ceiling</code>. Same job, shorter name.</p>
 <h2>Copy this code</h2>
 <p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b></p>
-<pre id="copy-code">import math
+<p><b>This is the complete code, from the first line to <code>OUT</code>.</b> Copy every line, including the comment lines at the top. There is nothing to add before it and nothing after it.</p>
+<pre id="copy-code"># Complete code - copy every line from here to OUT.
+# Only one import is needed: math (line 3 below).
+import math
 value = 12.678
 digits = 2
 rounded = round(value, digits)
@@ -24,19 +27,21 @@ OUT = [rounded, floor, ceiling]</pre>
 <h2>Line by line — why we wrote it</h2>
 <table>
 <tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
-<tr><td><b>Line 1</b></td><td><code>import math</code></td><td>Bring the math toolbox here. We need it for floor and ceiling.</td><td>— (no node)</td></tr>
-<tr><td><b>Line 2</b></td><td><code>value = 12.678</code></td><td>Our decimal number, put in a box named <code>value</code>.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 3</b></td><td><code>digits = 2</code></td><td>Keep two decimal places when rounding.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 4</b></td><td><code>rounded = round(value, digits)</code></td><td>Nearest value with 2 decimal places: 12.678 → 12.68.</td><td><code>Math.Round</code></td></tr>
-<tr><td><b>Line 5</b></td><td><code>floor = math.floor(value)</code></td><td>Always down: 12.678 → 12.</td><td><code>Math.Floor</code></td></tr>
-<tr><td><b>Line 6</b></td><td><code>ceiling = math.ceil(value)</code></td><td>Always up: 12.678 → 13. Python writes <code>ceil</code>, Dynamo writes <code>Ceiling</code>.</td><td><code>Math.Ceiling</code></td></tr>
-<tr><td><b>Line 7</b></td><td><code>OUT = [rounded, floor, ceiling]</code></td><td>Send all three answers out together. This is our three Watch nodes in one line.</td><td><code>Watch</code> x 3</td></tr>
+<tr><td><b>Line 1</b></td><td><code># Complete code - copy every line from here to OUT.</code></td><td>A note for humans. Python ignores lines starting with <code>#</code>. It tells you this block is the whole code: nothing is missing before it or after it.</td><td>— (note only)</td></tr>
+<tr><td><b>Line 2</b></td><td><code># Only one import is needed: math (line 3 below).</code></td><td>Another note. This lesson needs the <code>math</code> toolbox only — no Revit <code>clr</code> lines.</td><td>— (note only)</td></tr>
+<tr><td><b>Line 3</b></td><td><code>import math</code></td><td>Bring the math toolbox here. We need it for floor and ceiling.</td><td>— (no node)</td></tr>
+<tr><td><b>Line 4</b></td><td><code>value = 12.678</code></td><td>Our decimal number, put in a box named <code>value</code>.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 5</b></td><td><code>digits = 2</code></td><td>Keep two decimal places when rounding.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 6</b></td><td><code>rounded = round(value, digits)</code></td><td>Nearest value with 2 decimal places: 12.678 → 12.68.</td><td><code>Math.Round</code></td></tr>
+<tr><td><b>Line 7</b></td><td><code>floor = math.floor(value)</code></td><td>Always down: 12.678 → 12.</td><td><code>Math.Floor</code></td></tr>
+<tr><td><b>Line 8</b></td><td><code>ceiling = math.ceil(value)</code></td><td>Always up: 12.678 → 13. Python writes <code>ceil</code>, Dynamo writes <code>Ceiling</code>.</td><td><code>Math.Ceiling</code></td></tr>
+<tr><td><b>Line 9</b></td><td><code>OUT = [rounded, floor, ceiling]</code></td><td>Send all three answers out together. This is our three Watch nodes in one line.</td><td><code>Watch</code> x 3</td></tr>
 </table>
 <h2>Exercise</h2>
 <ol><li>Change <code>digits</code> to 0. What is <code>OUT</code>? (Answer: <code>[13.0, 12, 13]</code> — Python shows <code>13.0</code> because <code>value</code> is a decimal number. That is normal.)</li>
 <li>Change <code>value</code> to 7.234, keep <code>digits = 2</code>. What are the three answers?</li>
-<li>Delete line 1, <code>import math</code>, and run. What error do you get, and why?</li>
-<li>Think: is <code>round</code> inside the <code>math</code> toolbox, or is it a basic Python tool? How does line 4 show this?</li></ol>
+<li>Delete line 3, <code>import math</code>, and run. What error do you get, and why?</li>
+<li>Think: is <code>round</code> inside the <code>math</code> toolbox, or is it a basic Python tool? How does line 6 show this?</li></ol>
 <p><a href="index.html">← Back to Lesson 04 (nodes)</a></p>
 <p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
 <p style="text-align:center"><a href="#top">↑ Start</a> &nbsp; <a href="#end">↓ End</a></p><a id="end"></a></body></html>

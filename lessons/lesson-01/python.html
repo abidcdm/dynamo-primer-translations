@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 01 — Python, line by line</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code,pre{background:#eef4f8}code{padding:2px 6px;border-radius:4px}pre{padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style></head><body id="top">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 01 — Python, line by line</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code,pre{background:#eef4f8}code{padding:2px 6px;border-radius:4px}pre{padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top">
 <img src="lesson-01-title.png" alt="Dynamo Lesson 01 title">
 <h1>Lesson 01 — The same work done in Python</h1>
 <p><b>Date:</b> 22 December 2026 · <a href="index.html">← Back to Lesson 01 (nodes)</a></p>
@@ -14,15 +14,9 @@
 
 <h2>What does "import" mean?</h2>
 <p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
-<p>For this first simple lesson (numbers and text only), we need <b>no import at all</b>. That is why the code below starts directly with our work.</p>
-<p>Later, when we work with Revit (walls, sheets, elements), we first bring the Revit toolbox. The standard starting lines look like this:</p>
-<pre>import clr
-clr.AddReference('RevitServices')
-from RevitServices.Persistence import DocumentManager
-from RevitServices.Transactions import TransactionManager
-
-doc = DocumentManager.Instance.CurrentDBDocument
-# ---- our actual work starts below this line ----</pre>
+<p>For this first simple lesson (numbers and text only), we need <b>no import at all</b>. That is why the complete code below starts with two comment lines saying no import is needed, and then goes straight to our work.</p>
+<p>Later, when we work with Revit (walls, sheets, elements), we first bring the Revit toolbox with standard starting lines. Those future lines are explained in the table below so you recognise them later.</p>
+<p><b>Do not copy those Revit lines in this lesson.</b> They are <b>not</b> part of this lesson's code. This lesson's complete code is the single block under "Copy this code" below, and it needs no import at all.</p>
 <table>
 <tr><th>Line</th><th>Why we wrote it (easy)</th></tr>
 <tr><td><code>import clr</code></td><td>Bring the bridge that lets Python talk to Revit / .NET. Without it, Revit libraries will not load.</td></tr>
@@ -32,10 +26,13 @@ doc = DocumentManager.Instance.CurrentDBDocument
 <tr><td><code>doc = DocumentManager.Instance.CurrentDBDocument</code></td><td>Put the currently open Revit file in a box named <code>doc</code>. Now we can ask it for walls, sheets, etc.</td></tr>
 <tr><td><code># ---- our actual work starts below ----</code></td><td>Lines starting with <code>#</code> are notes for humans. Python ignores them. Everything above is standard setup; our own work starts after it.</td></tr>
 </table>
-<p><b>Remember:</b> setup lines are almost the same in every Revit Python script. Do not memorise them now — copy them, and focus on the work below them. In this lesson we use no Revit, so we skip the setup completely.</p>
+<p><b>Remember:</b> setup lines are almost the same in every Revit Python script. Do not memorise them now. In this lesson we use no Revit, so we skip the setup completely — do not add it to the code below.</p>
 <h2>Copy this code</h2>
 <p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b> It will work.</p>
-<pre id="copy-code">length = 3000
+<p><b>This is the complete code, from the first line to <code>OUT</code>.</b> Copy every line, including the comment lines at the top. There is nothing to add before it and nothing after it.</p>
+<pre id="copy-code"># Complete code - copy every line from here to OUT.
+# No import is needed in this lesson.
+length = 3000
 width = 2000
 name = "Wall"
 is_visible = True
@@ -48,13 +45,15 @@ OUT = [total, letters]</pre>
 <p>Now we learn to write it ourselves, one line at a time.</p>
 <table>
 <tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
-<tr><td><b>Line 1</b></td><td><code>length = 3000</code></td><td>Make a box named <code>length</code> and put 3000 in it.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 2</b></td><td><code>width = 2000</code></td><td>Second box, second number.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 3</b></td><td><code>name = "Wall"</code></td><td>Text goes in quotes. Text is called a String.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 4</b></td><td><code>is_visible = True</code></td><td>Yes/no value. In Python: <code>True</code> / <code>False</code>, capital letter.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 5</b></td><td><code>total = length + width</code></td><td>Add the two numbers. Answer: 5000.</td><td><code>Math.Sum</code></td></tr>
-<tr><td><b>Line 6</b></td><td><code>letters = len(name)</code></td><td><code>len()</code> counts letters. "Wall" = 4.</td><td><code>String.Length</code></td></tr>
-<tr><td><b>Line 7</b></td><td><code>OUT = [total, letters]</code></td><td>Send the answer out of the Python node. <code>OUT</code> is the door.</td><td>Node output</td></tr>
+<tr><td><b>Line 1</b></td><td><code># Complete code - copy every line from here to OUT.</code></td><td>A note for humans. Python ignores lines starting with <code>#</code>. It tells you this block is the whole code: nothing is missing before it or after it.</td><td>— (note only)</td></tr>
+<tr><td><b>Line 2</b></td><td><code># No import is needed in this lesson.</code></td><td>Another note. This lesson uses only basic Python tools, so there is no <code>import</code> line and no Revit <code>clr</code> lines to copy.</td><td>— (note only)</td></tr>
+<tr><td><b>Line 3</b></td><td><code>length = 3000</code></td><td>Make a box named <code>length</code> and put 3000 in it.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 4</b></td><td><code>width = 2000</code></td><td>Second box, second number.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 5</b></td><td><code>name = "Wall"</code></td><td>Text goes in quotes. Text is called a String.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 6</b></td><td><code>is_visible = True</code></td><td>Yes/no value. In Python: <code>True</code> / <code>False</code>, capital letter.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 7</b></td><td><code>total = length + width</code></td><td>Add the two numbers. Answer: 5000.</td><td><code>Math.Sum</code></td></tr>
+<tr><td><b>Line 8</b></td><td><code>letters = len(name)</code></td><td><code>len()</code> counts letters. "Wall" = 4.</td><td><code>String.Length</code></td></tr>
+<tr><td><b>Line 9</b></td><td><code>OUT = [total, letters]</code></td><td>Send the answer out of the Python node. <code>OUT</code> is the door.</td><td>Node output</td></tr>
 </table>
 <h2>Exercise</h2>
 <ol><li>Change <code>length</code> to 4500. What is <code>total</code>?</li>

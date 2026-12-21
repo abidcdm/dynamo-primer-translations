@@ -58,7 +58,7 @@
    ],
    "Replication": "Disabled",
    "Description": "Python Script",
-   "Code": "values = IN[0]\nresult = []\nfor v in values:\n    result.append(v * 2)\nOUT = result",
+   "Code": "# Complete code - no import needed for this lesson (numbers and lists only)\nvalues = IN[0]\nresult = []\nfor v in values:\n    result.append(v * 2)\nOUT = result",
    "Engine": "CPython3",
    "EngineName": "CPython3",
    "VariableInputPorts": true,

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 03 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code,pre{background:#eef4f8}code{padding:2px 6px;border-radius:4px}pre{padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style></head><body id="top">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 03 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code,pre{background:#eef4f8}code{padding:2px 6px;border-radius:4px}pre{padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top">
 <img src="lesson-03-title.png" alt="Dynamo Lesson 03 title">
 <h1>Lesson 03 — The same work done in Python</h1>
 <p><b>Date:</b> 24 December 2026 · <a href="index.html">← Back to Lesson 03 (nodes)</a></p>
@@ -13,10 +13,13 @@
 </ol>
 <h2>What does "import" mean?</h2>
 <p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
-<p>For this simple lesson (numbers only), we need <b>no import at all</b>. Add, subtract, multiply and divide are basic tools, already in Python. The code starts directly with our work.</p>
+<p>For this simple lesson (numbers only), we need <b>no import at all</b>. Add, subtract, multiply and divide are basic tools, already in Python. The complete code below starts with two comment lines saying no import is needed, and then goes straight to our work.</p>
 <h2>Copy this code</h2>
 <p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b></p>
-<pre id="copy-code">a = 12
+<p><b>This is the complete code, from the first line to <code>OUT</code>.</b> Copy every line, including the comment lines at the top. There is nothing to add before it and nothing after it.</p>
+<pre id="copy-code"># Complete code - copy every line from here to OUT.
+# No import is needed in this lesson.
+a = 12
 b = 4
 add = a + b
 subtract = a - b
@@ -27,18 +30,20 @@ OUT = [add, subtract, multiply, divide]</pre>
 <h2>Line by line — why we wrote it</h2>
 <table>
 <tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
-<tr><td><b>Line 1</b></td><td><code>a = 12</code></td><td>First number, put in a box named <code>a</code>.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 2</b></td><td><code>b = 4</code></td><td>Second number, put in a box named <code>b</code>.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 3</b></td><td><code>add = a + b</code></td><td>Add the two numbers: 12 + 4 = 16.</td><td><code>+</code></td></tr>
-<tr><td><b>Line 4</b></td><td><code>subtract = a - b</code></td><td>Subtract: 12 - 4 = 8. Order matters, <code>a</code> first.</td><td><code>-</code></td></tr>
-<tr><td><b>Line 5</b></td><td><code>multiply = a * b</code></td><td>Multiply: 12 x 4 = 48. Python writes multiply as <code>*</code>, same as Dynamo.</td><td><code>*</code></td></tr>
-<tr><td><b>Line 6</b></td><td><code>divide = a / b</code></td><td>Divide: 12 / 4 = 3.0. Order matters, and never divide by zero — Python will stop with an error.</td><td><code>/</code></td></tr>
-<tr><td><b>Line 7</b></td><td><code>OUT = [add, subtract, multiply, divide]</code></td><td>Send all four answers out together. This is our four Watch nodes in one line.</td><td><code>Watch</code> x 4</td></tr>
+<tr><td><b>Line 1</b></td><td><code># Complete code - copy every line from here to OUT.</code></td><td>A note for humans. Python ignores lines starting with <code>#</code>. It tells you this block is the whole code: nothing is missing before it or after it.</td><td>— (note only)</td></tr>
+<tr><td><b>Line 2</b></td><td><code># No import is needed in this lesson.</code></td><td>Another note. This lesson uses only basic Python tools, so there is no <code>import</code> line and no Revit <code>clr</code> lines to copy.</td><td>— (note only)</td></tr>
+<tr><td><b>Line 3</b></td><td><code>a = 12</code></td><td>First number, put in a box named <code>a</code>.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 4</b></td><td><code>b = 4</code></td><td>Second number, put in a box named <code>b</code>.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 5</b></td><td><code>add = a + b</code></td><td>Add the two numbers: 12 + 4 = 16.</td><td><code>+</code></td></tr>
+<tr><td><b>Line 6</b></td><td><code>subtract = a - b</code></td><td>Subtract: 12 - 4 = 8. Order matters, <code>a</code> first.</td><td><code>-</code></td></tr>
+<tr><td><b>Line 7</b></td><td><code>multiply = a * b</code></td><td>Multiply: 12 x 4 = 48. Python writes multiply as <code>*</code>, same as Dynamo.</td><td><code>*</code></td></tr>
+<tr><td><b>Line 8</b></td><td><code>divide = a / b</code></td><td>Divide: 12 / 4 = 3.0. Order matters, and never divide by zero — Python will stop with an error.</td><td><code>/</code></td></tr>
+<tr><td><b>Line 9</b></td><td><code>OUT = [add, subtract, multiply, divide]</code></td><td>Send all four answers out together. This is our four Watch nodes in one line.</td><td><code>Watch</code> x 4</td></tr>
 </table>
 <h2>Exercise</h2>
 <ol><li>Change <code>a</code> to 20. What is <code>OUT</code>? (Answer: <code>[24, 16, 80, 5.0]</code>)</li>
 <li>Change <code>b</code> to 6, keep <code>a = 12</code>. What are the four answers?</li>
-<li>Swap line 4 to <code>subtract = b - a</code>. What changes, and why?</li>
+<li>Swap line 6 to <code>subtract = b - a</code>. What changes, and why?</li>
 <li>Think, do not run: what happens if <code>b = 0</code>?</li></ol>
 <p><a href="index.html">← Back to Lesson 03 (nodes)</a></p>
 <p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>

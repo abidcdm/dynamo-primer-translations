@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 02 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code,pre{background:#eef4f8}code{padding:2px 6px;border-radius:4px}pre{padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style></head><body id="top">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 02 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code,pre{background:#eef4f8}code{padding:2px 6px;border-radius:4px}pre{padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top">
 <img src="lesson-02-title.png" alt="Dynamo Lesson 02 title">
 <h1>Lesson 02 — The same work done in Python</h1>
 <p><b>Date:</b> 23 December 2026 · <a href="index.html">← Back to Lesson 02 (nodes)</a></p>
@@ -13,10 +13,13 @@
 </ol>
 <h2>What does "import" mean?</h2>
 <p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
-<p>For this simple lesson (numbers only), we need <b>no import at all</b>. The code starts directly with our work. Later, with Revit, we will bring the Revit toolbox first — those standard lines were explained in Lesson 01 Python.</p>
+<p>For this simple lesson (numbers only), we need <b>no import at all</b>. The complete code below starts with two comment lines saying no import is needed, and then goes straight to our work. Later, with Revit, we will bring the Revit toolbox first — those standard lines were explained in Lesson 01 Python, and they are not part of this lesson's code.</p>
 <h2>Copy this code</h2>
 <p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b> Connect the Integer Slider (3000) to the Python node first.</p>
-<pre id="copy-code">length = IN[0]
+<p><b>This is the complete code, from the first line to <code>OUT</code>.</b> Copy every line, including the comment lines at the top. There is nothing to add before it and nothing after it.</p>
+<pre id="copy-code"># Complete code - copy every line from here to OUT.
+# No import is needed in this lesson.
+length = IN[0]
 width = 2000
 total = length + width
 OUT = [length, total]</pre>
@@ -24,10 +27,12 @@ OUT = [length, total]</pre>
 <h2>Line by line — why we wrote it</h2>
 <table>
 <tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
-<tr><td><b>Line 1</b></td><td><code>length = IN[0]</code></td><td>Take the value coming in on the wire (the slider) and put it in a box named <code>length</code>.</td><td><code>Integer Slider</code></td></tr>
-<tr><td><b>Line 2</b></td><td><code>width = 2000</code></td><td>Second number, fixed.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 3</b></td><td><code>total = length + width</code></td><td>Add the two numbers.</td><td><code>+</code></td></tr>
-<tr><td><b>Line 4</b></td><td><code>OUT = [length, total]</code></td><td>Send both answers out. This is our Watch: we see length and total together.</td><td><code>Watch</code></td></tr>
+<tr><td><b>Line 1</b></td><td><code># Complete code - copy every line from here to OUT.</code></td><td>A note for humans. Python ignores lines starting with <code>#</code>. It tells you this block is the whole code: nothing is missing before it or after it.</td><td>— (note only)</td></tr>
+<tr><td><b>Line 2</b></td><td><code># No import is needed in this lesson.</code></td><td>Another note. This lesson uses only basic Python tools, so there is no <code>import</code> line and no Revit <code>clr</code> lines to copy.</td><td>— (note only)</td></tr>
+<tr><td><b>Line 3</b></td><td><code>length = IN[0]</code></td><td>Take the value coming in on the wire (the slider) and put it in a box named <code>length</code>.</td><td><code>Integer Slider</code></td></tr>
+<tr><td><b>Line 4</b></td><td><code>width = 2000</code></td><td>Second number, fixed.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 5</b></td><td><code>total = length + width</code></td><td>Add the two numbers.</td><td><code>+</code></td></tr>
+<tr><td><b>Line 6</b></td><td><code>OUT = [length, total]</code></td><td>Send both answers out. This is our Watch: we see length and total together.</td><td><code>Watch</code></td></tr>
 </table>
 <p><b>Safe habit in Python too:</b> keep Run on Manual, move the slider one step, press Run, look at the answer. Only then use it in Revit.</p>
 <h2>Exercise</h2>

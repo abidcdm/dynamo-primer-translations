@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 02 — Watch, Sliders &amp; Safe Changes</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body id="top">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 02 — Watch, Sliders &amp; Safe Changes</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top">
 <img src="lesson-02-title.png" alt="Dynamo Lesson 02 title">
 <h1>Lesson 02 — Watch, Sliders and Changing Values Safely</h1>
 <p><b>Date:</b> 23 December 2026</p>
@@ -28,10 +28,34 @@
 <li>Move the slider to 1000, then to 6000. What are the two totals?</li>
 <li>Change the slider Step to 100. Now move it once. How much did length change?</li></ol>
 <div dir="rtl" lang="ur">
-<h2>اردو میں آسان بات</h2>
-<p>سلائیڈر نمبر کو آہستہ اور محفوظ طریقے سے بدلتا ہے۔ <span dir="ltr"><code>Watch</code></span> جواب دکھاتا ہے۔ پہلے دیکھیں، پھر چلائیں۔ یہی محفوظ عادت ہے۔</p>
-<p>چار اصول: پہلے کم سے کم اور زیادہ سے زیادہ حد رکھیں۔ سلائیڈر آہستہ چلائیں۔ <span dir="ltr">Run</span> کو <span dir="ltr">Manual</span> پر رکھیں تاکہ <span dir="ltr">Run</span> دبائے بغیر کچھ نہ بدلے۔ اور جواب پہلے <span dir="ltr">Watch</span> میں دیکھیں، پھر آگے استعمال کریں۔</p>
-<p>مشق: سلائیڈر کو 3500 پر لے جائیں اور جواب خود دیکھیں۔</p>
+<h2>اردو میں مکمل سبق</h2>
+<h3>سبق 02 — <span dir="ltr">Watch</span>، سلائیڈر اور قیمتیں محفوظ طریقے سے بدلنا</h3>
+<p><b>تاریخ:</b> 23 دسمبر 2026</p>
+<h3>آسان خیال</h3>
+<p>سلائیڈر نمبر کو آہستہ بدلتا ہے۔ سلائیڈر نمبر کو محفوظ طریقے سے بدلتا ہے۔ <span dir="ltr"><code>Watch</code></span> جواب دکھاتا ہے۔ ہم پہلے دیکھتے ہیں۔ پھر ہم چلاتے ہیں۔ یہی محفوظ عادت ہے۔</p>
+<p><b>یہ سبق کیسے پڑھیں:</b> 1) نیچے دیے گئے نوڈ پڑھیں۔ 2) مشق کریں۔ 3) <span dir="ltr">Python</span> والا صفحہ صرف اس وقت کھولیں جب آپ <span dir="ltr">Python</span> چاہتے ہوں۔</p>
+<h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
+<p><span dir="ltr">Dynamo</span> کی تلاش میں <b>تلاش والا لفظ</b> استعمال کریں۔ یا بائیں طرف <b>لائبریری کا راستہ</b> کھولیں۔</p>
+<table>
+<tr><th>نوڈ کا اصل نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
+<tr><td><span dir="ltr"><code>Integer Slider</code></span><br><span dir="ltr">length = 3000</span><br><span dir="ltr">Min 1000, Max 6000, Step 250</span></td><td><span dir="ltr"><code>integer slider</code></span> یا <span dir="ltr"><code>slider</code></span></td><td><span dir="ltr">Input → Integer Slider</span></td><td>لمبائی آہستہ بدلیں۔ <span dir="ltr">Min/Max</span> غلط بڑی قیمت کو روکتے ہیں۔ <span dir="ltr">Step 250</span> کا مطلب ہے کہ یہ ایک بار میں 250 آگے بڑھتا ہے: <span dir="ltr">3000, 3250, 3500…</span></td></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">width = 2000;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>— (<span dir="ltr">double-click empty canvas</span> — خالی کینوس پر دو بار کلک کریں)</td><td>دوسرا نمبر ہے۔ آج یہ ویسا ہی رہے گا۔ یہ نہیں بدلے گا۔</td></tr>
+<tr><td><span dir="ltr"><code>+</code></span></td><td><span dir="ltr"><code>+</code></span></td><td><span dir="ltr">Math → +</span></td><td>جمع کریں: <span dir="ltr">3000 + 2000 =</span> <b>5000</b>۔</td></tr>
+<tr><td><span dir="ltr"><code>Watch</code></span> (<span dir="ltr">length</span>)</td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr">View → Watch</span></td><td>سلائیڈر کی قیمت صاف دیکھیں: <b>3000</b>۔</td></tr>
+<tr><td><span dir="ltr"><code>Watch</code></span> (<span dir="ltr">total</span>)</td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr">View → Watch</span></td><td>آخری جواب دیکھیں۔ اسے کہیں استعمال کرنے سے پہلے دیکھیں: <b>5000</b>۔</td></tr>
+</table>
+<p><b>لائبریری میں اسی خاندان کا اور نوڈ بھی ہے:</b> <span dir="ltr"><code>Number Slider</code></span> (تلاش <span dir="ltr"><code>number slider</code></span>، <span dir="ltr">Input → Number Slider</span>)۔ خیال وہی ہے۔ فرق یہ ہے کہ اس میں اعشاری قیمتیں بھی آتی ہیں، جیسے 3.5۔ پورے نمبروں کے لیے <span dir="ltr"><code>Integer Slider</code></span> استعمال کریں۔</p>
+<h3>قیمتیں محفوظ طریقے سے بدلیں — 4 اصول</h3>
+<ol>
+<li><b>پہلے <span dir="ltr">Min</span> اور <span dir="ltr">Max</span> رکھیں۔</b> سلائیڈر ان سے باہر نہیں جا سکتا۔</li>
+<li><b>آہستہ چلائیں۔ ایک وقت میں ایک قدم لیں۔</b> ہر قدم کے بعد <span dir="ltr"><code>Watch</code></span> دیکھیں۔</li>
+<li><b><span dir="ltr">Run = Manual</span> رکھیں۔</b> <span dir="ltr">Dynamo</span> کے نیچے والے حصے میں <span dir="ltr">Run</span> کو <span dir="ltr">Manual</span> پر رکھیں۔ جب تک آپ <b><span dir="ltr">Run</span></b> نہیں دبائیں گے، <span dir="ltr">Revit</span> میں کچھ نہیں بدلے گا۔ <span dir="ltr">Automatic</span> بعد کے لیے ہے۔ وہ اس وقت استعمال کریں جب آپ کو پورا یقین ہو۔</li>
+<li><b>پہلے <span dir="ltr">Watch</span> دیکھیں۔ بعد میں استعمال کریں۔</b> اگر <span dir="ltr">Watch</span> غلط نمبر دکھائے تو اسے ابھی <span dir="ltr">Revit</span> سے نہ جوڑیں۔ پہلے قیمت ٹھیک کریں۔</li>
+</ol>
+<h3>مشق — خود کر کے دیکھیں</h3>
+<ol><li>سلائیڈر کو 3500 پر لے جائیں۔ <span dir="ltr">Watch (total)</span> کیا دکھاتا ہے؟ (جواب: 5500)</li>
+<li>سلائیڈر کو پہلے 1000 پر لے جائیں۔ پھر اسے 6000 پر لے جائیں۔ دونوں جمع کتنے ہوں گے؟</li>
+<li>سلائیڈر کا <span dir="ltr">Step</span> بدل کر 100 کر دیں۔ اب اسے ایک بار چلائیں۔ <span dir="ltr">length</span> کتنا بدلا؟</li></ol>
 </div>
 <div class="py">
 <p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>

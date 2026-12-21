@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 03 — Math: Add, Subtract, Multiply, Divide</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body id="top">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 03 — Math: Add, Subtract, Multiply, Divide</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top">
 <img src="lesson-03-title.png" alt="Dynamo Lesson 03 title">
 <h1>Lesson 03 — Math: Add, Subtract, Multiply, Divide</h1>
 <p><b>Date:</b> 24 December 2026</p>
@@ -29,10 +29,35 @@
 <li>Swap the wires on the <code>-</code> node only: <code>b</code> to <code>x</code>, <code>a</code> to <code>y</code>. What does Watch show, and why?</li>
 <li>Think, do not run: what happens if <code>b = 0</code>? Which Watch has no answer?</li></ol>
 <div dir="rtl" lang="ur">
-<h2>اردو میں آسان بات</h2>
-<p>آج ہم حساب کے چار بنیادی کام سیکھ رہے ہیں: جمع، تفریق، ضرب اور تقسیم۔ دو نمبر ہیں، <span dir="ltr">a = 12</span> اور <span dir="ltr">b = 4</span>۔ جواب یہ ہیں: <span dir="ltr">16، 8، 48، 3</span>۔</p>
-<p>دو اصول یاد رکھیں۔ پہلا: تفریق اور تقسیم میں ترتیب اہم ہے، پہلا نمبر پہلے اور دوسرا نمبر دوسرے نمبر پر لگائیں۔ دوسرا: صفر سے تقسیم کبھی نہ کریں، اس کا کوئی جواب نہیں ہوتا۔</p>
-<p>مشق: <span dir="ltr">a</span> کو 20 کر کے چاروں جواب خود دیکھیں۔</p>
+<h2>اردو میں مکمل سبق</h2>
+<h3>سبق 03 — حساب: جمع، تفریق، ضرب اور تقسیم</h3>
+<p><b>تاریخ:</b> 24 دسمبر 2026</p>
+<h3>آسان خیال</h3>
+<p>دو نمبر اندر جاتے ہیں: <span dir="ltr"><code>a = 12</code></span> اور <span dir="ltr"><code>b = 4</code></span>۔ چار <span dir="ltr">Math</span> نوڈ چار کام کرتے ہیں۔ چار <span dir="ltr"><code>Watch</code></span> نوڈ چار جواب دکھاتے ہیں: <b><span dir="ltr">16, 8, 48, 3</span></b>۔</p>
+<p><b>یہ سبق کیسے پڑھیں:</b> 1) نیچے دیے گئے نوڈ پڑھیں۔ 2) مشق کریں۔ 3) <span dir="ltr">Python</span> والا صفحہ صرف اس وقت کھولیں جب آپ <span dir="ltr">Python</span> چاہتے ہوں۔</p>
+<h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
+<p><span dir="ltr">Dynamo</span> کی تلاش میں <b>تلاش والا لفظ</b> استعمال کریں۔ یا بائیں طرف <b>لائبریری کا راستہ</b> کھولیں۔ یہاں ہر <span dir="ltr">Math</span> نوڈ کے دو ان پٹ ہیں۔ <span dir="ltr"><code>x</code></span> پہلا ہے۔ <span dir="ltr"><code>y</code></span> دوسرا ہے۔ اس لیے ہم <span dir="ltr"><code>a</code></span> کو <span dir="ltr"><code>x</code></span> سے جوڑتے ہیں۔ ہم <span dir="ltr"><code>b</code></span> کو <span dir="ltr"><code>y</code></span> سے جوڑتے ہیں۔ ہر بار ایسا ہی کریں۔</p>
+<table>
+<tr><th>نوڈ کا اصل نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">a = 12;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>— (<span dir="ltr">double-click empty canvas</span> — خالی کینوس پر دو بار کلک کریں)</td><td>پہلا نمبر ہے۔ یہ چاروں <span dir="ltr">Math</span> نوڈ پر <span dir="ltr"><code>x</code></span> کو جاتا ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">b = 4;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>— (<span dir="ltr">double-click empty canvas</span> — خالی کینوس پر دو بار کلک کریں)</td><td>دوسرا نمبر ہے۔ یہ چاروں <span dir="ltr">Math</span> نوڈ پر <span dir="ltr"><code>y</code></span> کو جاتا ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>+</code></span></td><td><span dir="ltr"><code>+</code></span></td><td><span dir="ltr">Math → +</span></td><td>جمع کریں: <span dir="ltr">12 + 4 =</span> <b>16</b>۔</td></tr>
+<tr><td><span dir="ltr"><code>-</code></span></td><td><span dir="ltr"><code>-</code></span></td><td><span dir="ltr">Math → -</span></td><td>تفریق کریں: <span dir="ltr">12 - 4 =</span> <b>8</b>۔ ترتیب اہم ہے۔ <span dir="ltr">4 - 12</span> سے <span dir="ltr">-8</span> آئے گا۔</td></tr>
+<tr><td><span dir="ltr"><code>*</code></span></td><td><span dir="ltr"><code>*</code></span></td><td><span dir="ltr">Math → *</span></td><td>ضرب کریں: <span dir="ltr">12 x 4 =</span> <b>48</b>۔ <span dir="ltr">Dynamo</span> اور <span dir="ltr">Python</span> میں ضرب <span dir="ltr"><code>*</code></span> لکھا جاتا ہے۔ ضرب کو <span dir="ltr">x</span> نہیں لکھتے۔</td></tr>
+<tr><td><span dir="ltr"><code>/</code></span></td><td><span dir="ltr"><code>/</code></span></td><td><span dir="ltr">Math → /</span></td><td>تقسیم کریں: <span dir="ltr">12 / 4 =</span> <b>3</b>۔ ترتیب اہم ہے۔ <span dir="ltr">4 / 12</span> ایک چھوٹا اعشاری نمبر ہے۔ یہ 3 نہیں ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>Watch</code></span> <span dir="ltr">x 4</span></td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr">View → Watch</span></td><td>ہر جواب کے لیے ایک <span dir="ltr">Watch</span> ہے: <b><span dir="ltr">16, 8, 48, 3</span></b>۔ پہلے دیکھیں۔ پھر جواب استعمال کریں۔</td></tr>
+</table>
+<h3>یاد رکھنے کے دو اصول</h3>
+<ol>
+<li><b><span dir="ltr"><code>-</code></span> اور <span dir="ltr"><code>/</code></span> میں ترتیب اہم ہے۔</b> <span dir="ltr"><code>x</code></span> پہلا ہے۔ <span dir="ltr"><code>y</code></span> دوسرا ہے۔ <span dir="ltr">12 - 4 = 8</span> ہے۔ لیکن <span dir="ltr">4 - 12 = -8</span> ہے۔ <span dir="ltr">12 / 4 = 3</span> ہے۔ لیکن <span dir="ltr">4 / 12</span>، 3 نہیں ہے۔ <span dir="ltr"><code>+</code></span> اور <span dir="ltr"><code>*</code></span> میں ترتیب بدلنے سے جواب نہیں بدلتا۔</li>
+<li><b>صفر سے کبھی تقسیم نہ کریں۔</b> اگر <span dir="ltr"><code>b</code></span> صفر ہو جائے تو <span dir="ltr"><code>/</code></span> نوڈ جواب نہیں دے سکتا۔ اصل منصوبے میں اس سے اسکرپٹ رک جاتا ہے۔ اس لیے ہمیشہ پہلے دوسرا نمبر دیکھیں۔</li>
+</ol>
+<p><b>اصل کام میں یہ کہاں استعمال ہوتا ہے:</b> کل لمبائی کے لیے لمبائیاں جمع کریں۔ باقی معلوم کرنے کے لیے تفریق کریں۔ رقبے کے لیے لمبائی کو چوڑائی سے ضرب کریں۔ کل لمبائی کو برابر حصوں میں بانٹنے کے لیے تقسیم کریں۔ مثال کے طور پر 12 میٹر کو 4 حصوں میں بانٹیں تو ہر حصہ 3 میٹر ہو گا۔</p>
+<h3>مشق — خود کر کے دیکھیں</h3>
+<ol><li><span dir="ltr"><code>a</code></span> کو 20 کر دیں۔ اب چاروں جواب کیا ہوں گے؟ (جواب: <span dir="ltr">24, 16, 80, 5</span>)</li>
+<li><span dir="ltr"><code>b</code></span> کو 6 کر دیں۔ <span dir="ltr"><code>a = 12</code></span> ویسا ہی رکھیں۔ چاروں جواب کیا ہوں گے؟</li>
+<li>صرف <span dir="ltr"><code>-</code></span> نوڈ کی تاریں بدل دیں۔ <span dir="ltr"><code>b</code></span> کو <span dir="ltr"><code>x</code></span> سے جوڑیں۔ <span dir="ltr"><code>a</code></span> کو <span dir="ltr"><code>y</code></span> سے جوڑیں۔ <span dir="ltr">Watch</span> کیا دکھاتا ہے؟ اور کیوں؟</li>
+<li>سوچیں، چلائیں نہیں: اگر <span dir="ltr"><code>b = 0</code></span> ہو جائے تو کیا ہو گا؟ کس <span dir="ltr">Watch</span> کا کوئی جواب نہیں ہو گا؟</li></ol>
 </div>
 <div class="py">
 <p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>

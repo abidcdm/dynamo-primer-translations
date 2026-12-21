@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 09 — Geometry / Curve: Line and Its Length</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body id="top">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 09 — Geometry / Curve: Line and Its Length</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere}code{word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top">
 <img src="lesson-09-title.png" alt="Dynamo Lesson 09 title">
 <h1>Lesson 09 — Geometry / Curve: Line and Its Length</h1>
 <p><b>Date:</b> 30 December 2026</p>
@@ -30,10 +30,39 @@
 <li>Swap the two point wires on the line node. Does the length change? What does change?</li>
 <li>Think: you need a line exactly 5000 long running only along X. What end point do you type?</li></ol>
 <div dir="rtl" lang="ur">
-<h2>اردو میں آسان بات</h2>
-<p>آج ہم دو پوائنٹ جوڑ کر <span dir="ltr">Line</span> بنا رہے ہیں۔ شروع کا پوائنٹ <span dir="ltr">(0, 0, 0)</span> ہے اور آخر کا پوائنٹ <span dir="ltr">(3000, 4000, 0)</span>۔ <span dir="ltr">Line.ByStartPointEndPoint</span> لائن بناتا ہے اور <span dir="ltr">Curve.Length</span> اس کی لمبائی بتاتا ہے: <span dir="ltr">5000</span>۔</p>
-<p>یاد رکھیں: سیدھی لمبائی 5000 ہے، 3000 جمع 4000 یعنی 7000 نہیں۔ یہ وہی 3-4-5 مثلث ہے جو کل ویکٹر میں تھی، آج وہ اصل لائن بن گئی ہے۔</p>
-<p>مشق: <span dir="ltr">endX = 6000</span> اور <span dir="ltr">endY = 8000</span> کر کے لمبائی خود دیکھیں۔</p>
+<h2>اردو میں مکمل سبق</h2>
+<h3>سبق 09 — جیومیٹری / خم دار لکیر: لائن اور اس کی لمبائی</h3>
+<p><b>تاریخ:</b> 30 دسمبر 2026</p>
+<h3>آسان خیال</h3>
+<p>دو پوائنٹ ہیں۔ ایک لائن ہے۔ شروع کا پوائنٹ <span dir="ltr"><code>(0, 0, 0)</code></span> ہے۔ آخر کا پوائنٹ <span dir="ltr"><code>(3000, 4000, 0)</code></span> ہے۔ <span dir="ltr"><code>Line.ByStartPointEndPoint</code></span> ان دونوں کو جوڑتا ہے۔ <span dir="ltr"><code>Curve.Length</code></span> لائن کو ناپتا ہے۔ جواب <b>5000</b> ہے۔ یہ وہی 3-4-5 مثلث ہے جو کل ویکٹر میں تھی۔ لائن ڈائنامو میں سب سے آسان <b>خم دار لکیر</b> ہے۔</p>
+<p><b>یہ سبق کیسے پڑھیں:</b> 1) نیچے نوڈ دیکھیں۔ 2) مشق کریں۔ 3) پائتھن والا صفحہ صرف تب کھولیں جب آپ پائتھن چاہتے ہوں۔</p>
+<h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
+<p>ڈائنامو کی تلاش میں <b>تلاش والا لفظ</b> استعمال کریں۔ یا بائیں طرف <b>لائبریری کا راستہ</b> کھولیں۔ ایک <span dir="ltr"><code>zero = 0;</code></span> کوڈ بلاک چار بار استعمال ہوا ہے۔ شروع کا ایکس صفر ہے۔ شروع کا وائی صفر ہے۔ شروع کا زیڈ صفر ہے۔ آخر کا زیڈ بھی صفر ہے۔ اس لیے اس ایک کوڈ بلاک سے ایک تار ان چاروں ان پٹ تک جاتی ہے۔ صرف آخر کے پوائنٹ کو نئے نمبر چاہییں۔ وہ نمبر <span dir="ltr"><code>endX = 3000</code></span> اور <span dir="ltr"><code>endY = 4000</code></span> ہیں۔</p>
+<table>
+<tr><th>نوڈ کا اصل نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>zero = 0;</code></span></td><td><span dir="ltr"><code>double-click canvas</code></span></td><td>— <span dir="ltr"><code>(double-click empty canvas)</code></span></td><td>یہ چار بار استعمال ہوا ہے۔ شروع کا ایکس، وائی، زیڈ اور آخر کا زیڈ۔ ایک نمبر ہے۔ چار تاریں ہیں۔ یہ جائز ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>endX = 3000;</code></span></td><td><span dir="ltr"><code>double-click canvas</code></span></td><td>— <span dir="ltr"><code>(double-click empty canvas)</code></span></td><td>آخر کے پوائنٹ کا ایکس کی طرف فاصلہ۔</td></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>endY = 4000;</code></span></td><td><span dir="ltr"><code>double-click canvas</code></span></td><td>— <span dir="ltr"><code>(double-click empty canvas)</code></span></td><td>آخر کے پوائنٹ کا وائی کی طرف فاصلہ۔</td></tr>
+<tr><td><span dir="ltr"><code>Point.ByCoordinates</code></span> × 2</td><td><span dir="ltr"><code>Point.ByCoordinates</code></span></td><td><span dir="ltr"><code>Geometry → Point → Create → Point.ByCoordinates</code></span></td><td>شروع کا پوائنٹ (0, 0, 0) ہے۔ آخر کا پوائنٹ (3000, 4000, 0) ہے۔ یہ سبق 07 والا کام ہے۔ یہ کام دو بار ہوا ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>Line.ByStartPointEndPoint</code></span></td><td><span dir="ltr"><code>Line.ByStartPointEndPoint</code></span></td><td><span dir="ltr"><code>Geometry → Curve → Line → Create → Line.ByStartPointEndPoint</code></span></td><td>یہ شروع کو آخر سے سیدھی لائن سے جوڑتا ہے۔ پہلا ان پٹ <span dir="ltr"><code>startPoint</code></span> ہے۔ دوسرا ان پٹ <span dir="ltr"><code>endPoint</code></span> ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>Watch</code></span></td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr"><code>View → Watch</code></span></td><td>یہ لائن دکھاتا ہے۔ اس سے ہم جانچ سکتے ہیں کہ لائن بن گئی ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>Curve.Length</code></span></td><td><span dir="ltr"><code>Curve.Length</code></span></td><td><span dir="ltr"><code>Geometry → Curve → Query → Curve.Length</code></span></td><td>یہ لائن کو ناپتا ہے۔ جواب <b>5000</b> ہے۔ اس کا نام <span dir="ltr"><code>Curve.Length</code></span> ہے۔ وجہ یہ ہے کہ لائن خم دار لکیر کی ایک قسم ہے۔ یہی نوڈ بعد میں کمان اور دائرے کو بھی ناپے گا۔</td></tr>
+<tr><td><span dir="ltr"><code>Watch</code></span></td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr"><code>View → Watch</code></span></td><td>یہ لمبائی دکھاتا ہے۔ لمبائی <b>5000</b> ہے۔</td></tr>
+</table>
+
+<h3>دو اصول یاد رکھیں</h3>
+<ol>
+<li><b>شروع اور آخر کے کام الگ الگ ہیں۔</b> پہلے <span dir="ltr"><code>startPoint</code></span> ہے۔ پھر <span dir="ltr"><code>endPoint</code></span> ہے۔ ان کو الٹ دیں تو لمبائی 5000 ہی رہے گی۔ لیکن لائن کی سمت الٹ جائے گی۔ بعد میں آپ خم دار لکیر کو پوائنٹ میں بانٹیں گے۔ تب پوائنٹ کی ترتیب شروع سے آخر کی طرف ہوگی۔ اس لیے یہ الٹا کرنا اہم ہوگا۔</li>
+<li><b>یہاں لمبائی سیدھا فاصلہ ہے۔</b> ایک طرف 3000 ہے۔ دوسری طرف 4000 ہے۔ سیدھا جواب 5000 ہے۔ یہ 3000 جمع 4000 یعنی 7000 نہیں ہے۔ ایکس کے ساتھ چلنا پھر وائی کے ساتھ چلنا لمبا راستہ ہے۔ سیدھی لائن چھوٹی ہے۔ یہ سبق 08 کی 3-4-5 مثلث ہے۔ آج وہ اصل لائن بن گئی ہے۔</li>
+</ol>
+<p><b>اصل کام میں یہ کہاں استعمال ہوتا ہے:</b> لائنیں اسکرپٹ کی ریڑھ کی ہڈی ہیں۔ دیوار کے درمیان کی لائن۔ گرڈ لائن۔ پائپ اور ڈکٹ کا راستہ۔ حد کی لائن۔ فیملی لگانے کے راستے۔ پہلے لائن بنائیں۔ پھر اس کی لمبائی جانچیں۔ پھر اسے بانٹیں یا اس پر کچھ بنائیں۔ یہ طریقہ یہیں سے شروع ہوتا ہے۔</p>
+<h3>مشق — خود کر کے دیکھیں</h3>
+<ol>
+<li><span dir="ltr"><code>endX</code></span> کو 6000 کر دیں۔ <span dir="ltr"><code>endY</code></span> کو 8000 کر دیں۔ <span dir="ltr"><code>Curve.Length</code></span> کیا آئے گا؟ (جواب: 10000۔)</li>
+<li><span dir="ltr"><code>endY = 0</code></span> رکھیں۔ <span dir="ltr"><code>endX = 3000</code></span> رہنے دیں۔ لمبائی کیا ہے؟ لائن کس طرف جاتی ہے؟</li>
+<li>لائن والے نوڈ پر دو پوائنٹ کی تاریں الٹ دیں۔ کیا لمبائی بدلتی ہے؟ کیا چیز بدلتی ہے؟</li>
+<li>سوچیں: آپ کو ٹھیک 5000 لمبی لائن چاہیے۔ وہ صرف ایکس کی طرف جائے۔ آپ آخر کا پوائنٹ کیا لکھیں گے؟</li>
+</ol>
 </div>
 <div class="py">
 <p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>

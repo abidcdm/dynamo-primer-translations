@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 08 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style></head><body id="top">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 08 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top">
 <img src="lesson-08-title.png" alt="Dynamo Lesson 08 title">
 <h1>Lesson 08 — The same work done in Python</h1>
 <p><b>Date:</b> 29 December 2026 · <a href="index.html">← Back to Lesson 08 (nodes)</a></p>
@@ -14,10 +14,11 @@
 </ol>
 <h2>What does "import" mean?</h2>
 <p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
-<p>Today we need one toolbox: <code>math</code>, because length needs a square root. So the first line is <code>import math</code> — "bring the maths toolbox here." After that, <code>math.sqrt(...)</code> means "use the square-root tool from that toolbox."</p>
+<p>Today we need one toolbox: <code>math</code>, because length needs a square root. So line 2 of the complete code below is <code>import math</code> — "bring the maths toolbox here." Line 1 is only a comment saying the block is complete; copy from that comment line down to <code>OUT</code>. No clr/Revit import is needed today. After that, <code>math.sqrt(...)</code> means "use the square-root tool from that toolbox."</p>
 <h2>Copy this code</h2>
-<p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b></p>
-<pre id="copy-code">import math
+<p>If something goes wrong, do not worry. <b>Copy the whole code below — from the first line to <code>OUT</code> — paste it into your Python node, and run it. This is the complete code; nothing before or after it is needed.</b></p>
+<pre id="copy-code"># Complete code: copy from this first line to OUT. Only import math is needed; no clr/Revit import is needed.
+import math
 x = 3000
 y = 4000
 z = 0
@@ -29,14 +30,15 @@ OUT = [vector, length, normalized]</pre>
 <h2>Line by line — why we wrote it</h2>
 <table>
 <tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
-<tr><td><b>Line 1</b></td><td><code>import math</code></td><td>Bring the maths toolbox. We need its square-root tool for the length.</td><td>—</td></tr>
-<tr><td><b>Line 2</b></td><td><code>x = 3000</code></td><td>Move along X.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 3</b></td><td><code>y = 4000</code></td><td>Move along Y.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 4</b></td><td><code>z = 0</code></td><td>Move up: zero, flat.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 5</b></td><td><code>vector = (x, y, z)</code></td><td>The three numbers together in brackets mirror the vector. Not real Dynamo geometry — same numbers, same order.</td><td><code>Vector.ByCoordinates</code></td></tr>
-<tr><td><b>Line 6</b></td><td><code>length = math.sqrt(x*x + y*y + z*z)</code></td><td>The 3-4-5 rule: square each number, add, square-root. 3000² + 4000² = 5000², so length = 5000.0.</td><td><code>Vector.Length</code></td></tr>
-<tr><td><b>Line 7</b></td><td><code>normalized = (x/length, y/length, z/length)</code></td><td>Divide every number by the length: 3000/5000 = 0.6, 4000/5000 = 0.8. Same direction, length now 1.</td><td><code>Vector.Normalized</code></td></tr>
-<tr><td><b>Line 8</b></td><td><code>OUT = [vector, length, normalized]</code></td><td>Send all three answers out together — our three Watch nodes in one line.</td><td><code>Watch</code> x 3</td></tr>
+<tr><td><b>Line 1</b></td><td><code># Complete code: copy from this first line to OUT. Only import math is needed; no clr/Revit import is needed.</code></td><td>A comment (starts with <code>#</code>). Python ignores it. It tells you this block is complete: only <code>import math</code> on the next line is needed, no clr/Revit import.</td><td>—</td></tr>
+<tr><td><b>Line 2</b></td><td><code>import math</code></td><td>Bring the maths toolbox. We need its square-root tool for the length.</td><td>—</td></tr>
+<tr><td><b>Line 3</b></td><td><code>x = 3000</code></td><td>Move along X.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 4</b></td><td><code>y = 4000</code></td><td>Move along Y.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 5</b></td><td><code>z = 0</code></td><td>Move up: zero, flat.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 6</b></td><td><code>vector = (x, y, z)</code></td><td>The three numbers together in brackets mirror the vector. Not real Dynamo geometry — same numbers, same order.</td><td><code>Vector.ByCoordinates</code></td></tr>
+<tr><td><b>Line 7</b></td><td><code>length = math.sqrt(x*x + y*y + z*z)</code></td><td>The 3-4-5 rule: square each number, add, square-root. 3000² + 4000² = 5000², so length = 5000.0.</td><td><code>Vector.Length</code></td></tr>
+<tr><td><b>Line 8</b></td><td><code>normalized = (x/length, y/length, z/length)</code></td><td>Divide every number by the length: 3000/5000 = 0.6, 4000/5000 = 0.8. Same direction, length now 1.</td><td><code>Vector.Normalized</code></td></tr>
+<tr><td><b>Line 9</b></td><td><code>OUT = [vector, length, normalized]</code></td><td>Send all three answers out together — our three Watch nodes in one line.</td><td><code>Watch</code> x 3</td></tr>
 </table>
 <h2>Exercise</h2>
 <ol><li>Change <code>x</code> to 6000 and <code>y</code> to 8000. What is <code>OUT</code>? (Answer: <code>[(6000, 8000, 0), 10000.0, (0.6, 0.8, 0.0)]</code>)</li>

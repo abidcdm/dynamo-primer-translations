@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 06 — Core / List: Get an Item by Index, Count, First and Last</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body id="top">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 06 — Core / List: Get an Item by Index, Count, First and Last</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top">
 <img src="lesson-06-title.png" alt="Dynamo Lesson 06 title">
 <h1>Lesson 06 — Core / List: Get an Item by Index, Count, First and Last</h1>
 <p><b>Date:</b> 27 December 2026</p>
@@ -30,10 +30,38 @@
 <li>Change <code>index</code> to 1. A friend says "index 1 means the first item". What answer proves him wrong?</li>
 <li>Think, do not run yet: the count is 4. Is there an item at index 4? What is the biggest safe index?</li></ol>
 <div dir="rtl" lang="ur">
-<h2>اردو میں آسان بات</h2>
-<p>ہماری لسٹ <span dir="ltr">[10, 20, 30, 40]</span> ہے۔ ہر چیز کی ایک جگہ ہے، اس کو انڈیکس کہتے ہیں، اور انڈیکس <span dir="ltr">0</span> سے شروع ہوتا ہے، <span dir="ltr">1</span> سے نہیں۔ اس لیے انڈیکس <span dir="ltr">2</span> پر تیسری چیز ہے، یعنی <span dir="ltr">30</span>۔</p>
-<p><span dir="ltr">List.Count</span> بتاتا ہے کہ لسٹ میں <span dir="ltr">4</span> چیزیں ہیں۔ <span dir="ltr">List.FirstItem</span> پہلی چیز <span dir="ltr">10</span> اور <span dir="ltr">List.LastItem</span> آخری چیز <span dir="ltr">40</span> دیتا ہے۔</p>
-<p>مشق: انڈیکس کو <span dir="ltr">0</span> کر کے جواب خود دیکھیں۔</p>
+<h2>اردو میں مکمل سبق</h2>
+<p><b>سبق 06 — <span dir="ltr"><code>Core / List</code></span>: انڈیکس سے چیز نکالیں، تعداد، پہلی اور آخری چیز</b></p>
+<p><b>تاریخ:</b> 27 دسمبر 2026</p>
+<h3>آسان خیال</h3>
+<p>ہماری لسٹ <span dir="ltr"><code>[10, 20, 30, 40]</code></span> ہے۔ ہر چیز کی ایک جگہ کا نمبر ہوتا ہے۔ اس نمبر کو <b>انڈیکس</b> کہتے ہیں۔ انڈیکس <b>0</b> سے شروع ہوتا ہے، 1 سے نہیں۔ اس لیے انڈیکس 0 پر 10 ہے۔ انڈیکس 1 پر 20 ہے۔ انڈیکس 2 پر <b>30</b> ہے۔ انڈیکس 3 پر 40 ہے۔ آج <span dir="ltr"><code>List.GetItemAtIndex</code></span> میں <span dir="ltr"><code>index = 2</code></span> دینے سے <b>30</b> ملتا ہے۔ <span dir="ltr"><code>List.Count</code></span> سے <b>4</b> ملتا ہے۔ <span dir="ltr"><code>List.FirstItem</code></span> سے <b>10</b> ملتا ہے۔ <span dir="ltr"><code>List.LastItem</code></span> سے <b>40</b> ملتا ہے۔</p>
+<p><b>یہ سبق کیسے پڑھیں:</b> 1) پہلے نیچے دیے گئے نوڈ دیکھیں۔ 2) پھر مشق کریں۔ 3) پائتھن والا صفحہ صرف اس وقت دیکھیں جب آپ پائتھن سیکھنا چاہیں۔</p>
+<h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
+<p>ڈائنامو میں تلاش کے لیے <b>تلاش والا لفظ</b> لکھیں۔ یا بائیں طرف سے <b>لائبریری کا راستہ</b> کھولیں۔ چاروں لسٹ نوڈ میں ایک ہی <span dir="ltr"><code>list</code></span> اِن پٹ ہے۔ اس لیے کوڈ بلاک کی ایک ہی تار چاروں نوڈ میں جاتی ہے۔ صرف <span dir="ltr"><code>List.GetItemAtIndex</code></span> کو دوسرا اِن پٹ بھی چاہیے۔ وہ اِن پٹ <span dir="ltr"><code>index</code></span> ہے۔</p>
+<table>
+<tr><th>نوڈ کا اصل نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>values = [10, 20, 30, 40];</code></span></td><td>کینوس پر ڈبل کلک کریں (<span dir="ltr"><code>double-click canvas</code></span>)</td><td>— (خالی کینوس پر ڈبل کلک کریں) (<span dir="ltr"><code>double-click empty canvas</code></span>)</td><td>یہ ہماری لسٹ ہے۔ آج کے ڈائنامو میں یہ چوکور بریکٹ <span dir="ltr"><code>[ ]</code></span> سے لکھی جاتی ہے۔ یہ چاروں لسٹ نوڈ کے <span dir="ltr"><code>list</code></span> اِن پٹ میں جاتی ہے۔ نوٹ: بہت پرانی ڈائنامو مثالوں میں لسٹ گھنگریالے بریکٹ <span dir="ltr"><code>{ }</code></span> سے لکھی جاتی تھی۔ آج کے ڈائنامو میں <span dir="ltr"><code>{ }</code></span> سے کوئی اور چیز بنتی ہے، یعنی ڈکشنری۔ اس لیے لسٹ کے لیے ہمیشہ <span dir="ltr"><code>[ ]</code></span> استعمال کریں۔</td></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>index = 2;</code></span></td><td>کینوس پر ڈبل کلک کریں (<span dir="ltr"><code>double-click canvas</code></span>)</td><td>— (خالی کینوس پر ڈبل کلک کریں) (<span dir="ltr"><code>double-click empty canvas</code></span>)</td><td>یہ وہ جگہ ہے جو ہم چاہتے ہیں۔ یہ صرف <span dir="ltr"><code>List.GetItemAtIndex</code></span> کے <span dir="ltr"><code>index</code></span> اِن پٹ میں جاتا ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>List.GetItemAtIndex</code></span></td><td><span dir="ltr"><code>List.GetItemAtIndex</code></span></td><td><span dir="ltr"><code>Core → List → List.GetItemAtIndex</code></span></td><td>یہ انڈیکس سے ایک چیز نکالتا ہے۔ انڈیکس 2 پر <b>تیسری</b> چیز ہے: <b>30</b>۔</td></tr>
+<tr><td><span dir="ltr"><code>List.Count</code></span></td><td><span dir="ltr"><code>List.Count</code></span></td><td><span dir="ltr"><code>Core → List → List.Count</code></span></td><td>کتنی چیزیں ہیں؟ <b>4</b>۔ اس لیے آخری انڈیکس 4 − 1 = 3 ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>List.FirstItem</code></span></td><td><span dir="ltr"><code>List.FirstItem</code></span></td><td><span dir="ltr"><code>Core → List → List.FirstItem</code></span></td><td>یہ پہلی چیز دیتا ہے۔ پہلی چیز کا انڈیکس 0 ہے: <b>10</b>۔ اس کے لیے انڈیکس اِن پٹ نہیں چاہیے۔</td></tr>
+<tr><td><span dir="ltr"><code>List.LastItem</code></span></td><td><span dir="ltr"><code>List.LastItem</code></span></td><td><span dir="ltr"><code>Core → List → List.LastItem</code></span></td><td>یہ آخری چیز دیتا ہے۔ یہاں آخری چیز کا انڈیکس 3 ہے: <b>40</b>۔ اس کے لیے انڈیکس اِن پٹ نہیں چاہیے۔ اس لیے لسٹ بڑی ہو جائے تب بھی جواب درست رہتا ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>Watch</code></span> x 4</td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr"><code>View → Watch</code></span></td><td>ہر جواب کے لیے ایک <span dir="ltr"><code>Watch</code></span> ہے: <b>30، 4، 10، 40</b>۔</td></tr>
+</table>
+<h3>یاد رکھنے کے تین اصول</h3>
+<ol>
+<li><b>انڈیکس 0 سے شروع ہوتا ہے۔</b> پہلی چیز کا انڈیکس 0 ہے۔ دوسری کا 1 ہے۔ تیسری کا 2 ہے۔ اگر آپ پہلی چیز سمجھ کر انڈیکس 1 مانگیں گے تو دوسری چیز ملے گی۔ یہ نئے سیکھنے والوں کی بہت عام غلطی ہے۔</li>
+<li><b>آخری انڈیکس = تعداد − 1۔</b> تعداد 4 ہے۔ اس لیے انڈیکس 0، 1، 2 اور 3 ہیں۔ اس لسٹ میں انڈیکس 4 پر کوئی چیز نہیں ہے۔ انڈیکس چننے سے پہلے <span dir="ltr"><code>List.Count</code></span> دیکھ لیں۔</li>
+<li><b>جب پہلی یا آخری چیز چاہیے تو <span dir="ltr"><code>FirstItem</code></span> / <span dir="ltr"><code>LastItem</code></span> استعمال کریں۔</b> اگر لسٹ کا سائز بدل سکتا ہے تو آخری انڈیکس خود نہ لکھیں۔ <span dir="ltr"><code>List.LastItem</code></span> خود آخر تلاش کر لیتا ہے۔</li>
+</ol>
+<p><b>اصل کام میں یہ کہاں استعمال ہوتا ہے:</b> پہلا لیول لیں۔ آخری گرڈ لیں۔ رپورٹ سے ایک کالم لیں۔ یا منتخب چیزوں میں سے پہلی چیز لیں۔ پہلے گننے سے پتہ چلتا ہے کہ انتخاب میں کچھ ملا بھی ہے یا نہیں۔ اگر تعداد 0 ہو تو رک جائیں اور جانچ کریں۔ یہ جانچ اس سے پہلے کریں کہ اسکرپٹ کوئی غلط چیز بدل دے۔</p>
+<h3>مشق — خود کر کے دیکھیں</h3>
+<ol>
+<li><span dir="ltr"><code>index</code></span> کو 0 کر دیں۔ <span dir="ltr"><code>List.GetItemAtIndex</code></span> کیا دکھائے گا؟ (جواب: 10، پہلی چیز)</li>
+<li><span dir="ltr"><code>index</code></span> کو 3 کر دیں۔ کیا ملے گا؟ اور کون سا دوسرا نوڈ بھی یہی جواب دیتا ہے؟</li>
+<li><span dir="ltr"><code>index</code></span> کو 1 کر دیں۔ ایک دوست کہتا ہے: ”انڈیکس 1 کا مطلب پہلی چیز ہے۔“ کون سا جواب ثابت کرے گا کہ وہ غلط ہے؟</li>
+<li>سوچیں، ابھی نہ چلائیں: تعداد 4 ہے۔ کیا انڈیکس 4 پر کوئی چیز ہے؟ سب سے بڑا محفوظ انڈیکس کون سا ہے؟</li>
+</ol>
 </div>
 <div class="py"><p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
 <p><a href="python.html">The same work done in Python — line by line →</a></p></div>

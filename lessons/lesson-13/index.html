@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 13 — Display: Color Preview</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}.warn{background:#fdecec;border:1px solid #e8a8a8;border-radius:12px;padding:14px 20px;margin:20px 0}</style></head><body id="top">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 13 — Display: Color Preview</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}.warn{background:#fdecec;border:1px solid #e8a8a8;border-radius:12px;padding:14px 20px;margin:20px 0}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere}code{word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top">
 <img src="lesson-13-title.png" alt="Dynamo Lesson 13 title">
 <h1>Lesson 13 — Display: Color Preview</h1>
 <p><b>Date:</b> 3 January 2027</p>
@@ -24,10 +24,37 @@
 <li>Set alpha to 128. What happens to the sphere? Then set alpha to 0 — where did it go?</li>
 <li>Change radius to 10, then to 1. Does the color change, or only the size?</li></ol>
 <div dir="rtl" lang="ur">
-<h2>اردو میں آسان بات</h2>
-<p>آج ہم ایک گولہ بنائیں گے اور اسے سرخ رنگ دیں گے۔ رنگ چار نمبروں سے بنتا ہے: <span dir="ltr">alpha, red, green, blue</span>۔ ہر نمبر صفر سے 255 تک ہوتا ہے۔ <span dir="ltr">255, 255, 0, 0</span> کا مطلب ہے مکمل سرخ رنگ۔</p>
-<p>سب سے اہم بات: یہ رنگ صرف <span dir="ltr">Dynamo</span> کی جھلک یعنی <span dir="ltr">preview</span> میں نظر آتا ہے۔ <span dir="ltr">Revit</span> کے کسی عنصر کا رنگ یا مٹیریل تبدیل نہیں ہوتا۔</p>
-<p>مشق: سرخ کو صفر اور سبز کو 255 کر کے گولے کو سبز بنائیں۔</p>
+<h2>اردو میں مکمل سبق</h2>
+<h3>سبق 13 — دکھانا: رنگ کی جھلک</h3>
+<p><b>تاریخ:</b> 3 جنوری 2027</p>
+<h3>آسان خیال</h3>
+<p>ایک گولہ بنائیں۔ پھر سرخ رنگ بنائیں۔ پھر دونوں کو جوڑ دیں۔ <span dir="ltr"><code>Dynamo</code></span> جھلک یعنی <span dir="ltr"><code>preview</code></span> میں <b>سرخ گولہ</b> دکھائے گا۔ <span dir="ltr"><code>Revit</code></span> میں کوئی چیز تبدیل نہیں ہوگی۔ یہ صرف دیکھنے اور جانچنے کے لیے ہے۔</p>
+<p><b>یہ سبق کیسے پڑھیں:</b> 1) نیچے دیے گئے نوڈ دیکھیں۔ 2) مشق کریں۔ 3) <span dir="ltr"><code>Python</code></span> والا صفحہ صرف اس وقت دیکھیں جب آپ <span dir="ltr"><code>Python</code></span> سیکھنا چاہیں۔</p>
+<h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
+<p><span dir="ltr"><code>Dynamo</code></span> کی تلاش میں <b>تلاش والا لفظ</b> لکھیں۔ یا بائیں طرف <b>لائبریری کا راستہ</b> کھولیں۔ مختلف <span dir="ltr"><code>Dynamo</code></span> ورژن میں لائبریری کے راستے تھوڑے بدل سکتے ہیں۔ اس لیے تلاش کرنا محفوظ طریقہ ہے۔</p>
+<table><tr><th>اصل نوڈ کا نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم یہ کیوں استعمال کرتے ہیں</th></tr>
+<tr><td><span dir="ltr"><code>Point.ByCoordinates</code></span></td><td><span dir="ltr"><code>Point.ByCoordinates</code></span></td><td><span dir="ltr"><code>Geometry → Point → ByCoordinates</code></span></td><td>یہ گولے کا مرکز ہے۔ اس میں کوئی تار نہیں آتی۔ <span dir="ltr"><code>x</code></span>، <span dir="ltr"><code>y</code></span> اور <span dir="ltr"><code>z</code></span> اپنی پہلے سے طے شدہ قدر 0 استعمال کرتے ہیں۔ اس لیے نقطہ اصل جگہ یعنی (0, 0, 0) پر ہوتا ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>Integer Slider</code></span> — رداس یعنی <span dir="ltr"><code>radius</code></span></td><td><span dir="ltr"><code>Integer Slider</code></span></td><td><span dir="ltr"><code>Input → Basic → Integer Slider</code></span></td><td>رداس 5 ہے۔ اسے سرکائیں تو گولہ بڑا یا چھوٹا ہو جائے گا۔</td></tr>
+<tr><td><span dir="ltr"><code>Sphere.ByCenterPointRadius</code></span></td><td><span dir="ltr"><code>Sphere.ByCenterPointRadius</code></span></td><td><span dir="ltr"><code>Geometry → Sphere → ByCenterPointRadius</code></span></td><td>یہ گولہ بناتا ہے۔ مرکز کا نقطہ <span dir="ltr"><code>centerPoint</code></span> میں دیں۔ سائز <span dir="ltr"><code>radius</code></span> میں دیں۔</td></tr>
+<tr><td><span dir="ltr"><code>Integer Slider</code></span> × 4 — <span dir="ltr"><code>alpha</code></span>، سرخ، سبز، نیلا</td><td><span dir="ltr"><code>Integer Slider</code></span></td><td><span dir="ltr"><code>Input → Basic → Integer Slider</code></span></td><td>یہ رنگ کے چار نمبر ہیں۔ ہر نمبر 0 سے 255 تک ہوتا ہے۔ <span dir="ltr"><code>alpha</code></span> 255 ہے۔ سرخ 255 ہے۔ سبز 0 ہے۔ نیلا 0 ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>Color.ByARGB</code></span></td><td><span dir="ltr"><code>Color.ByARGB</code></span></td><td><span dir="ltr"><code>Display → Color → ByARGB</code></span></td><td>یہ چار نمبروں سے ایک رنگ بناتا ہے۔ ترتیب یہ ہے: <span dir="ltr"><code>alpha</code></span>، پھر <span dir="ltr"><code>red</code></span>، پھر <span dir="ltr"><code>green</code></span>، پھر <span dir="ltr"><code>blue</code></span>۔ 255، 255، 0، 0 کا مطلب مکمل سرخ رنگ ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>GeometryColor.ByGeometryColor</code></span></td><td><span dir="ltr"><code>ByGeometryColor</code></span></td><td><span dir="ltr"><code>Display → GeometryColor → ByGeometryColor</code></span></td><td>یہ جھلک کے لیے شکل پر رنگ لگاتا ہے۔ گولہ <span dir="ltr"><code>geometry</code></span> میں دیں۔ رنگ <span dir="ltr"><code>color</code></span> میں دیں۔</td></tr></table>
+<div class="warn"><b>نوڈ کے نام کی بات:</b> یہاں اصل نوڈ <span dir="ltr"><code>GeometryColor.ByGeometryColor</code></span> استعمال ہوا ہے۔ بہت پرانے <span dir="ltr"><code>Dynamo</code></span> میں اسے <span dir="ltr"><code>Display.ByGeometryColor</code></span> کہا جاتا تھا۔ اگر آپ کے ورژن میں ایک نام تلاش میں نہ ملے تو دوسرا نام آزمائیں۔ کام ایک ہی ہے۔ اس کے دو اِن پٹ ہیں: شکل اور رنگ۔</div>
+<h3>یاد رکھنے کے اصول</h3>
+<ol>
+<li><b><span dir="ltr"><code>Alpha</code></span> شفافیت ہے۔</b> <span dir="ltr"><code>Alpha</code></span> 255 ہو تو رنگ مکمل ٹھوس نظر آتا ہے۔ <span dir="ltr"><code>Alpha</code></span> 0 ہو تو مکمل شفاف ہوتا ہے، یعنی نظر نہیں آتا۔ <span dir="ltr"><code>Alpha</code></span> 128 ہو تو آدھا شفاف نظر آتا ہے۔</li>
+<li><b>ترتیب <span dir="ltr"><code>A-R-G-B</code></span> ہے۔</b> پہلے <span dir="ltr"><code>alpha</code></span> آتا ہے۔ پھر سرخ، سبز اور نیلا آتا ہے۔ اگر ترتیب بدل دیں تو رنگ بدل جائے گا۔ <span dir="ltr"><code>Dynamo</code></span> آپ کو کوئی تنبیہ نہیں دے گا۔</li>
+<li><b>یہ صرف جھلک ہے۔</b> یہ <span dir="ltr"><code>Dynamo</code></span> کی شکل کو <span dir="ltr"><code>Dynamo</code></span> کی جھلک میں رنگ دیتا ہے۔ یہ <span dir="ltr"><code>Revit</code></span> کے کسی عنصر کا رنگ تبدیل <b>نہیں</b> کرتا۔ یہ اس کا مٹیریل بھی تبدیل نہیں کرتا۔ یہ <span dir="ltr"><code>view override</code></span> بھی تبدیل نہیں کرتا۔ <span dir="ltr"><code>Dynamo</code></span> بند کرنے سے یہ ختم ہو جاتا ہے۔ کسی <span dir="ltr"><code>view</code></span> میں <span dir="ltr"><code>Revit</code></span> کے عناصر کو رنگ دینا ایک الگ اور بعد کا سبق ہے۔</li>
+<li>اگر سادہ گولے کی جھلک سرخ گولے کو چھپا دے تو <span dir="ltr"><code>Sphere.ByCenterPointRadius</code></span> نوڈ پر دائیں کلک کریں۔ پھر اس کی شکل کی جھلک بند کر دیں۔ صرف رنگ والی جھلک چالو رہنے دیں۔</li>
+</ol>
+<p><b>اصل کام میں یہ کہاں استعمال ہوتا ہے:</b> رنگوں کے ذریعے جانچ کرنے میں۔ مثال کے طور پر ملے ہوئے ٹکراؤ والے نقطے سرخ دکھائیں۔ جانچی ہوئی دیواریں سبز دکھائیں۔ مسئلے والے عناصر پیلے دکھائیں۔ یہ سب <span dir="ltr"><code>Dynamo</code></span> کی جھلک میں دکھائیں۔ اس طرح ماڈل میں کوئی تبدیلی کرنے سے پہلے آپ کی آنکھ مسئلے جلدی تلاش کر لیتی ہے۔</p>
+<h3>مشق — خود کر کے دیکھیں</h3>
+<ol>
+<li>اسے سبز بنائیں۔ کون سے دو سلائیڈر بدلیں گے؟ (جواب: سرخ 0 اور سبز 255۔ <span dir="ltr"><code>alpha</code></span> 255 ہی رہے گا۔ نیلا 0 ہی رہے گا۔)</li>
+<li>اسے پیلا بنائیں۔ سرخ 255 رکھیں۔ سبز 255 رکھیں۔ نیلا 0 رکھیں۔ آپ کو کیا نظر آتا ہے؟</li>
+<li><span dir="ltr"><code>alpha</code></span> کو 128 کر دیں۔ گولے کو کیا ہوتا ہے؟ پھر <span dir="ltr"><code>alpha</code></span> کو 0 کر دیں۔ گولہ کہاں گیا؟</li>
+<li>رداس کو پہلے 10 کریں۔ پھر 1 کریں۔ کیا رنگ بدلتا ہے یا صرف سائز بدلتا ہے؟</li>
+</ol>
 </div>
 <div class="py"><p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
 <p><a href="python.html">The same work done in Python — line by line →</a></p></div>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 18 — Script / Python: IN, OUT and a Simple Loop</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body id="top">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 18 — Script / Python: IN, OUT and a Simple Loop</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top">
 <img src="lesson-18-title.png" alt="Dynamo Lesson 18 title">
 <h1>Lesson 18 — Script / Python: IN, OUT and a Simple Loop</h1>
 <p><b>Date:</b> 8 January 2027</p>
@@ -37,11 +37,40 @@ OUT = result</pre>
 <li>Add <code>4000</code> to the Code Block list. What is the new OUT?</li>
 <li>Change the loop line to <code>result.append(v + 500)</code>. What are the three answers?</li>
 <li>Think, do not run: what happens if you delete the <code>OUT = result</code> line?</li></ol>
-<div dir="rtl" lang="ur">
-<h2>اردو میں آسان بات</h2>
-<p>آج ہم پہلی بار <span dir="ltr">Python</span> نوڈ استعمال کر رہے ہیں۔ ایک فہرست اندر جاتی ہے: <span dir="ltr">[1000, 2000, 3000]</span> اور جواب آتا ہے: <span dir="ltr">[2000, 4000, 6000]</span>، یعنی ہر نمبر دگنا۔</p>
-<p>تین باتیں یاد رکھیں۔ پہلی: <span dir="ltr">IN[0]</span> پوری فہرست ہے جو پہلی تار سے اندر آئی۔ دوسری: <span dir="ltr">for</span> والا چکر ہر نمبر کو ایک ایک کر کے لیتا ہے۔ تیسری: جواب ہمیشہ <span dir="ltr">OUT</span> سے باہر بھیجیں، ورنہ کچھ باہر نہیں آئے گا۔</p>
-<p>مشق: <span dir="ltr">v * 2</span> کو <span dir="ltr">v * 3</span> کر کے جواب خود دیکھیں۔</p>
+<div dir="rtl" lang="ur"><h2>اردو میں مکمل سبق</h2>
+<p><b>سبق 18 — اسکرپٹ / پائتھن:</b> <span dir="ltr"><code>IN</code></span>، <span dir="ltr"><code>OUT</code></span> اور ایک سادہ چکر</p>
+<p><b>تاریخ:</b> 8 جنوری 2027</p>
+<h3>آسان خیال</h3>
+<p>ایک فہرست اندر جاتی ہے: <span dir="ltr"><code>[1000, 2000, 3000]</code></span>۔ ایک <span dir="ltr"><code>Python Script</code></span> نوڈ سادہ چکر سے ہر قیمت کو دگنا کرتا ہے۔ <span dir="ltr"><code>Watch</code></span> جواب دکھاتا ہے: <b><span dir="ltr"><code>[2000, 4000, 6000]</code></span></b>۔</p>
+<p><b>یہ سبق کیسے پڑھیں:</b> 1) نیچے دیے گئے نوڈ دیکھیں۔ 2) مشق کریں۔ 3) پائتھن والا صفحہ صرف اس وقت کھولیں جب آپ پائتھن چاہتے ہوں۔ آج اصل سبق خود پائتھن نوڈ ہے۔ اس لیے پائتھن والا صفحہ اسی کوڈ کو لائن بہ لائن سمجھاتا ہے۔</p>
+<h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
+<p>صرف تین نوڈ ہیں۔ <span dir="ltr"><code>Code Block</code></span> سے آنے والی تار پائتھن نوڈ کے پہلے ان پٹ میں جاتی ہے۔ کوڈ کے اندر اس ان پٹ کو <span dir="ltr"><code>IN[0]</code></span> کہتے ہیں۔ یہ <b>پوری فہرست</b> ہے، صرف ایک نمبر نہیں۔ جواب <span dir="ltr"><code>OUT</code></span> سے باہر جاتا ہے۔</p>
+<table><tr><th>اصل نوڈ کا نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>values = [1000, 2000, 3000];</code></span></td><td>کینوس پر دو بار کلک کریں</td><td>— (خالی کینوس پر دو بار کلک کریں)</td><td>یہ ہماری ان پٹ فہرست ہے۔ <span dir="ltr"><code>Dynamo 2.x</code></span> میں فہرست مربع بریکٹ <span dir="ltr"><code>[ ]</code></span> سے لکھی جاتی ہے۔ گھنگریالے بریکٹ <span dir="ltr"><code>{{ }}</code></span> فہرست نہیں بناتے، وہ لغت یعنی ڈکشنری بناتے ہیں۔ یہاں انہیں استعمال نہ کریں۔</td></tr>
+<tr><td><span dir="ltr"><code>Python Script</code></span><br><span dir="ltr"><code>IN[0] → loop → OUT</code></span></td><td><span dir="ltr"><code>python</code></span></td><td><span dir="ltr"><code>Script → Python Script</code></span></td><td>کوڈ دیکھنے کے لیے اس پر دو بار کلک کریں۔ یہ فہرست اندر لیتا ہے۔ ہر قیمت کو ایک ایک کر کے دگنا کرتا ہے۔ پھر نئی فہرست باہر بھیج دیتا ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>Watch</code></span></td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr"><code>View → Watch</code></span></td><td>یہ جواب دکھاتا ہے: <b><span dir="ltr"><code>[2000, 4000, 6000]</code></span></b>۔ پہلے جواب دیکھیں۔ پھر اسے استعمال کریں۔</td></tr></table>
+<h3>پائتھن نوڈ کے اندر کا کوڈ</h3>
+<pre dir="ltr" style="text-align:left">values = IN[0]
+result = []
+for v in values:
+    result.append(v * 2)
+OUT = result</pre>
+<ul>
+<li><span dir="ltr"><code>IN[0]</code></span> وہ <b>پوری فہرست</b> <span dir="ltr"><code>[1000, 2000, 3000]</code></span> ہے جو پہلی تار سے اندر آئی۔ <span dir="ltr"><code>[0]</code></span> کا مطلب ہے ”پہلا ان پٹ“۔ گنتی 0 سے شروع ہوتی ہے۔</li>
+<li><span dir="ltr"><code>result = []</code></span> ایک خالی فہرست بناتا ہے۔ یہ جواب جمع کرنے کے لیے تیار ہے۔</li>
+<li><span dir="ltr"><code>for v in values:</code></span> چکر ہے۔ یہ ہر قیمت کو ایک ایک کر کے لیتا ہے۔ پہلے <span dir="ltr"><code>v = 1000</code></span> ہوتا ہے۔ پھر <span dir="ltr"><code>2000</code></span> ہوتا ہے۔ پھر <span dir="ltr"><code>3000</code></span> ہوتا ہے۔ اس کے نیچے اندر کی طرف ہٹی ہوئی لائن ہر بار چلتی ہے۔</li>
+<li><span dir="ltr"><code>result.append(v * 2)</code></span> قیمت کو دگنا کرتا ہے۔ پھر اسے <span dir="ltr"><code>result</code></span> کے آخر میں جوڑ دیتا ہے۔</li>
+<li><span dir="ltr"><code>OUT = result</code></span> جواب <span dir="ltr"><code>[2000, 4000, 6000]</code></span> نوڈ سے باہر <span dir="ltr"><code>Watch</code></span> کو بھیج دیتا ہے۔</li>
+</ul>
+<h3>یاد رکھنے کے دو اصول</h3><ol>
+<li><b><span dir="ltr"><code>IN</code></span> ان پٹ کی فہرست ہے۔</b> <span dir="ltr"><code>IN[0]</code></span> پہلی تار ہے۔ <span dir="ltr"><code>IN[1]</code></span> دوسری تار ہوگی۔ یہاں ایک تار پوری فہرست لاتی ہے۔ اس لیے <span dir="ltr"><code>IN[0]</code></span> وہی فہرست ہے۔ اگر کوئی تار نہ جوڑی جائے تو کوڈ کے پاس کام کرنے کے لیے کچھ نہیں ہوگا۔ پھر غلطی آئے گی۔</li>
+<li><b>اندر کی طرف ہٹی ہوئی جگہ کوڈ کا حصہ ہے۔</b> <span dir="ltr"><code>append</code></span> والی لائن <span dir="ltr"><code>for</code></span> کے نیچے اندر کی طرف ہٹی رہنی چاہیے۔ اسی سے پائتھن سمجھتا ہے کہ یہ لائن چکر کا حصہ ہے۔ اور ہمیشہ آخر میں <span dir="ltr"><code>OUT = ...</code></span> لکھیں۔ ورنہ کچھ باہر نہیں آئے گا۔</li></ol>
+<p><b>اصل کام میں یہ کہاں استعمال ہوتا ہے:</b> یہی چکر والا طریقہ بہت سی ریوٹ چیزوں پر ایک ساتھ کام کرتا ہے۔ مثال کے طور پر ہر دیوار کی لمبائی، ہر کمرے کا رقبہ، اور ہر شیٹ کا نمبر۔ <span dir="ltr"><code>v * 2</code></span> کو اپنے اصل اصول سے بدل دیں۔ پھر چکر یہ کام پوری فہرست کے لیے کرے گا۔ فہرست کتنی ہی لمبی کیوں نہ ہو۔</p>
+<h3>مشق — خود کر کے دیکھیں</h3><ol>
+<li><span dir="ltr"><code>v * 2</code></span> کو <span dir="ltr"><code>v * 3</code></span> کر دیں۔ <span dir="ltr"><code>Watch</code></span> کیا دکھاتا ہے؟ (جواب: <span dir="ltr"><code>[3000, 6000, 9000]</code></span>)</li>
+<li><span dir="ltr"><code>Code Block</code></span> کی فہرست میں <span dir="ltr"><code>4000</code></span> جوڑ دیں۔ نیا <span dir="ltr"><code>OUT</code></span> کیا ہوگا؟</li>
+<li>چکر والی لائن کو <span dir="ltr"><code>result.append(v + 500)</code></span> کر دیں۔ تین جواب کیا ہوں گے؟</li>
+<li>سوچیں، چلائیں نہیں: اگر آپ <span dir="ltr"><code>OUT = result</code></span> والی لائن مٹا دیں تو کیا ہوگا؟</li></ol>
 </div>
 <div class="py">
 <p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>

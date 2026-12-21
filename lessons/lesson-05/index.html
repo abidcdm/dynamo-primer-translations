@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 05 — Core / List: Make a List — List.Create and Range 1..10</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body id="top">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 05 — Core / List: Make a List — List.Create and Range 1..10</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top">
 <img src="lesson-05-title.png" alt="Dynamo Lesson 05 title">
 <h1>Lesson 05 — Core / List: Make a List — List.Create and Range 1..10</h1>
 <p><b>Date:</b> 26 December 2026</p>
@@ -28,10 +28,36 @@
 <li>Change the range to <code>numbers = 0..10;</code>. Before you run, guess the count. Then run and check.</li>
 <li>Swap the wires of <code>b</code> and <code>c</code> on <code>List.Create</code>. What list do you get now, and why?</li></ol>
 <div dir="rtl" lang="ur">
-<h2>اردو میں آسان بات</h2>
-<p>لسٹ کئی چیزوں کو ایک ساتھ، ایک ترتیب میں رکھتی ہے۔ آج ہم دو طریقوں سے لسٹ بنا رہے ہیں۔ <span dir="ltr">List.Create</span> تین نمبر <span dir="ltr">10, 20, 30</span> کو ایک لسٹ میں جمع کرتا ہے۔ <span dir="ltr">1..10</span> والی لائن ایک سے دس تک کے نمبر بناتی ہے۔</p>
-<p><span dir="ltr">List.Count</span> بتاتا ہے کہ لسٹ میں کتنی چیزیں ہیں۔ پہلی لسٹ میں <span dir="ltr">3</span> اور دوسری میں <span dir="ltr">10</span>۔ یاد رکھیں، <span dir="ltr">1..10</span> میں دونوں سرے شامل ہیں۔</p>
-<p>مشق: <span dir="ltr">1..5</span> کر کے لسٹ اور تعداد خود دیکھیں۔</p>
+<h2>اردو میں مکمل سبق</h2>
+<p><b>سبق 05 — <span dir="ltr"><code>Core / List</code></span>: لسٹ بنائیں — <span dir="ltr"><code>List.Create</code></span> اور رینج <span dir="ltr"><code>1..10</code></span></b></p>
+<p><b>تاریخ:</b> 26 دسمبر 2026</p>
+<h3>آسان خیال</h3>
+<p>لسٹ کئی چیزوں کو ایک ساتھ رکھتی ہے۔ چیزیں ایک ترتیب میں رہتی ہیں۔ آج ہم دو طریقوں سے لسٹ بنائیں گے۔ پہلا طریقہ <span dir="ltr"><code>List.Create</code></span> ہے۔ یہ <span dir="ltr"><code>10, 20, 30</code></span> کو ایک لسٹ میں جمع کرتا ہے۔ دوسرا طریقہ کوڈ بلاک کی رینج <span dir="ltr"><code>1..10</code></span> ہے۔ یہ لسٹ <span dir="ltr"><code>1, 2, 3, …, 10</code></span> بناتی ہے۔ <span dir="ltr"><code>List.Count</code></span> بتاتا ہے کہ ہر لسٹ میں کتنی چیزیں ہیں۔ جواب <b>3</b> اور <b>10</b> ہیں۔</p>
+<p><b>یہ سبق کیسے پڑھیں:</b> 1) پہلے نیچے دیے گئے نوڈ دیکھیں۔ 2) پھر مشق کریں۔ 3) پائتھن والا صفحہ صرف اس وقت دیکھیں جب آپ پائتھن سیکھنا چاہیں۔</p>
+<h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
+<p>ڈائنامو میں تلاش کے لیے <b>تلاش والا لفظ</b> لکھیں۔ یا بائیں طرف سے <b>لائبریری کا راستہ</b> کھولیں۔ <span dir="ltr"><code>List.Create</code></span> میں شروع میں تین اِن پٹ ہوتے ہیں: <span dir="ltr"><code>item0</code></span>، <span dir="ltr"><code>item1</code></span> اور <span dir="ltr"><code>item2</code></span>۔ اگر زیادہ چیزیں چاہیے ہوں تو نوڈ پر <b>+</b> والا بٹن استعمال کریں۔ اگر کم چیزیں چاہیے ہوں تو <b>−</b> والا بٹن استعمال کریں۔ تاروں کی ترتیب ہی لسٹ کی ترتیب ہوتی ہے۔</p>
+<table>
+<tr><th>نوڈ کا اصل نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>a = 10;  b = 20;  c = 30;</code></span></td><td>کینوس پر ڈبل کلک کریں (<span dir="ltr"><code>double-click canvas</code></span>)</td><td>— (خالی کینوس پر ڈبل کلک کریں) (<span dir="ltr"><code>double-click empty canvas</code></span>)</td><td>تین الگ الگ نمبر ہیں۔ یہ تین کوڈ بلاک میں لکھے ہیں۔ ہر نمبر ایک <span dir="ltr"><code>item</code></span> اِن پٹ میں جاتا ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>List.Create</code></span></td><td><span dir="ltr"><code>List.Create</code></span></td><td><span dir="ltr"><code>Core → List → List.Create</code></span></td><td>یہ تینوں نمبروں کو ایک لسٹ میں جمع کرتا ہے۔ ترتیب تاروں والی ہوتی ہے: <b><span dir="ltr"><code>[10, 20, 30]</code></span></b>۔</td></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>numbers = 1..10;</code></span></td><td>کینوس پر ڈبل کلک کریں (<span dir="ltr"><code>double-click canvas</code></span>)</td><td>— (خالی کینوس پر ڈبل کلک کریں) (<span dir="ltr"><code>double-click empty canvas</code></span>)</td><td>یہ ایک رینج ہے۔ دو نقطے <span dir="ltr"><code>..</code></span> کا مطلب ہے ”یہاں سے … وہاں تک“۔ یہ ایک ہی لائن میں لسٹ <b><span dir="ltr"><code>1, 2, 3, 4, 5, 6, 7, 8, 9, 10</code></span></b> بناتی ہے۔ دونوں سرے شامل ہوتے ہیں۔</td></tr>
+<tr><td><span dir="ltr"><code>List.Count</code></span> x 2</td><td><span dir="ltr"><code>List.Count</code></span></td><td><span dir="ltr"><code>Core → List → List.Count</code></span></td><td>لسٹ میں کتنی چیزیں ہیں؟ <span dir="ltr"><code>[10, 20, 30]</code></span> کا جواب <b>3</b> ہے۔ <span dir="ltr"><code>1..10</code></span> کا جواب <b>10</b> ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>Watch</code></span> x 4</td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr"><code>View → Watch</code></span></td><td>ہر لسٹ اور ہر تعداد دیکھیں۔ <span dir="ltr"><code>Watch</code></span> میں لسٹ کی چیزیں ایک کے نیچے ایک نظر آتی ہیں۔ ہر چیز کے بائیں طرف ایک چھوٹا انڈیکس نمبر ہوتا ہے۔ انڈیکس 0 سے شروع ہوتا ہے۔ اگلے سبق میں ہم یہی انڈیکس استعمال کریں گے۔</td></tr>
+</table>
+<h3>یاد رکھنے کے تین اصول</h3>
+<ol>
+<li><b>لسٹ میں ترتیب اہم ہوتی ہے۔</b> <span dir="ltr"><code>[10, 20, 30]</code></span> اور <span dir="ltr"><code>[30, 20, 10]</code></span> ایک جیسی نہیں ہیں۔ جو تار <span dir="ltr"><code>List.Create</code></span> میں سب سے پہلے جاتی ہے، وہی پہلی چیز بنتی ہے۔</li>
+<li><b>رینج میں دونوں سرے شامل ہوتے ہیں۔</b> <span dir="ltr"><code>1..10</code></span> سے دس نمبر ملتے ہیں۔ 1 اور 10 دونوں شامل ہیں۔ اس لیے <span dir="ltr"><code>0..10</code></span> سے گیارہ نمبر ملتے ہیں، دس نہیں۔ بھروسا کرنے سے پہلے گن لیں۔</li>
+<li><b>ایک لسٹ یعنی ایک تار۔</b> تین تاروں پر تین نمبر تھے۔ اب وہ ایک تار پر ایک لسٹ بن گئے۔ یہی اصل فائدہ ہے۔ بعد والے نوڈ پوری لسٹ پر ایک ساتھ کام کر سکتے ہیں۔</li>
+</ol>
+<p><b>اصل کام میں یہ کہاں استعمال ہوتا ہے:</b> ڈائنامو میں تقریباً ہر چیز لسٹ ہوتی ہے۔ مثلاً سارے دروازے، سارے بیم اور سارے لیول۔ <span dir="ltr"><code>List.Create</code></span> الگ الگ چیزوں کو ایک لسٹ میں جمع کرتا ہے۔ مثلاً کسی رپورٹ کے کالم۔ رینج سے جگہیں بنتی ہیں۔ مثلاً ہر 1 میٹر پر پوائنٹ، یا گرڈ نمبر 1 سے 10 تک۔ <span dir="ltr"><code>List.Count</code></span> جواب دیتا ہے: ”ہمیں کتنی چیزیں ملیں؟“ ماڈل بدلنے سے پہلے ہمیشہ یہ تعداد دیکھیں۔</p>
+<h3>مشق — خود کر کے دیکھیں</h3>
+<ol>
+<li><span dir="ltr"><code>List.Create</code></span> پر <b>+</b> دبائیں۔ چوتھا کوڈ بلاک <span dir="ltr"><code>d = 40;</code></span> نئے اِن پٹ میں لگائیں۔ لسٹ کیا بنے گی؟ تعداد کیا ہوگی؟ (جواب: <span dir="ltr"><code>[10, 20, 30, 40]</code></span>، تعداد 4)</li>
+<li>رینج بدل کر <span dir="ltr"><code>numbers = 1..5;</code></span> کر دیں۔ لسٹ کیا بنے گی؟ تعداد کیا ہوگی؟</li>
+<li>رینج بدل کر <span dir="ltr"><code>numbers = 0..10;</code></span> کر دیں۔ چلانے سے پہلے تعداد کا اندازہ لگائیں۔ پھر چلا کر دیکھیں۔</li>
+<li><span dir="ltr"><code>List.Create</code></span> پر <span dir="ltr"><code>b</code></span> اور <span dir="ltr"><code>c</code></span> کی تاریں آپس میں بدل دیں۔ اب کون سی لسٹ ملے گی؟ کیوں؟</li>
+</ol>
 </div>
 <div class="py"><p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
 <p><a href="python.html">The same work done in Python — line by line →</a></p></div>

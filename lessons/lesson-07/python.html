@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 07 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style></head><body id="top">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 07 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top">
 <img src="lesson-07-title.png" alt="Dynamo Lesson 07 title">
 <h1>Lesson 07 — The same work done in Python</h1>
 <p><b>Date:</b> 28 December 2026 · <a href="index.html">← Back to Lesson 07 (nodes)</a></p>
@@ -14,10 +14,11 @@
 </ol>
 <h2>What does "import" mean?</h2>
 <p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
-<p>For this simple lesson (numbers only), we need <b>no import at all</b>. Writing numbers in brackets and reading them back are basic tools, already in Python. The code starts directly with our work.</p>
+<p>For this simple lesson (numbers only), we need <b>no import at all</b>. Writing numbers in brackets and reading them back are basic tools, already in Python. So the complete code below has <b>no import line</b>. Its first line is only a comment (starting with <code>#</code>) saying so — copy that comment line too, and copy everything down to <code>OUT</code>. Nothing before or after the block is needed.</p>
 <h2>Copy this code</h2>
-<p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b></p>
-<pre id="copy-code">x = 3000
+<p>If something goes wrong, do not worry. <b>Copy the whole code below — from the first line to <code>OUT</code> — paste it into your Python node, and run it. This is the complete code; nothing before or after it is needed.</b></p>
+<pre id="copy-code"># Complete code: copy from this first line to OUT. No import is needed in this lesson.
+x = 3000
 y = 2000
 z = 0
 point = (x, y, z)
@@ -28,13 +29,14 @@ OUT = [point, point_x, point_y]</pre>
 <h2>Line by line — why we wrote it</h2>
 <table>
 <tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
-<tr><td><b>Line 1</b></td><td><code>x = 3000</code></td><td>Distance along X, in a box named <code>x</code>.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 2</b></td><td><code>y = 2000</code></td><td>Distance across Y.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 3</b></td><td><code>z = 0</code></td><td>Height. Zero = ground level.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 4</b></td><td><code>point = (x, y, z)</code></td><td>Put the three numbers together in brackets. This tuple mirrors the point: same three numbers, same order. It is not real Dynamo geometry.</td><td><code>Point.ByCoordinates</code></td></tr>
-<tr><td><b>Line 5</b></td><td><code>point_x = point[0]</code></td><td>Read the first number back. Python counts from 0, so <code>[0]</code> is X: 3000.</td><td><code>Point.X</code></td></tr>
-<tr><td><b>Line 6</b></td><td><code>point_y = point[1]</code></td><td>Read the second number back: Y = 2000.</td><td><code>Point.Y</code></td></tr>
-<tr><td><b>Line 7</b></td><td><code>OUT = [point, point_x, point_y]</code></td><td>Send all three answers out together — our three Watch nodes in one line.</td><td><code>Watch</code> x 3</td></tr>
+<tr><td><b>Line 1</b></td><td><code># Complete code: copy from this first line to OUT. No import is needed in this lesson.</code></td><td>A comment (starts with <code>#</code>). Python ignores it. It tells you this block is complete and no import is needed.</td><td>—</td></tr>
+<tr><td><b>Line 2</b></td><td><code>x = 3000</code></td><td>Distance along X, in a box named <code>x</code>.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 3</b></td><td><code>y = 2000</code></td><td>Distance across Y.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 4</b></td><td><code>z = 0</code></td><td>Height. Zero = ground level.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 5</b></td><td><code>point = (x, y, z)</code></td><td>Put the three numbers together in brackets. This tuple mirrors the point: same three numbers, same order. It is not real Dynamo geometry.</td><td><code>Point.ByCoordinates</code></td></tr>
+<tr><td><b>Line 6</b></td><td><code>point_x = point[0]</code></td><td>Read the first number back. Python counts from 0, so <code>[0]</code> is X: 3000.</td><td><code>Point.X</code></td></tr>
+<tr><td><b>Line 7</b></td><td><code>point_y = point[1]</code></td><td>Read the second number back: Y = 2000.</td><td><code>Point.Y</code></td></tr>
+<tr><td><b>Line 8</b></td><td><code>OUT = [point, point_x, point_y]</code></td><td>Send all three answers out together — our three Watch nodes in one line.</td><td><code>Watch</code> x 3</td></tr>
 </table>
 <h2>Exercise</h2>
 <ol><li>Change <code>x</code> to 5000. What is <code>OUT</code>? (Answer: <code>[(5000, 2000, 0), 5000, 2000]</code>)</li>
