@@ -3,6 +3,41 @@
 <h1>Lesson 01 — Python: the same work, line by line</h1>
 <p><b>Date:</b> 22 December 2026 · <a href="index.html">← Back to Lesson 01 (nodes)</a></p>
 <p>This page is only for learners who want Python. The main lesson is with nodes. Here we do the <b>same work</b> in Python, one line at a time.</p>
+<h2>Copy this code</h2>
+<p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b> It will work.</p>
+<div dir="rtl" lang="ur"><p>اگر کوئی غلطی آ جائے تو فکر نہ کریں۔ <b>نیچے والا پورا کوڈ نقل (copy) کریں، اپنے Python نوڈ میں چسپاں (paste) کریں اور چلائیں۔</b> یہ چل جائے گا۔</p></div>
+<pre id="copy-code">length = 3000
+width = 2000
+name = "Wall"
+is_visible = True
+total = length + width
+letters = len(name)
+OUT = [total, letters]</pre>
+<p><b>How:</b> select all the code above → copy → open the Python node in Dynamo → paste → Run / Accept. Answer should be <code>[5000, 4]</code>.</p>
+
+<h2>Line by line — why we wrote it</h2>
+<p>Now we learn to write it ourselves, one line at a time.</p>
+<table>
+<tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
+<tr><td><b>Line 1</b></td><td><code>length = 3000</code></td><td>Make a box named <code>length</code> and put 3000 in it.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 2</b></td><td><code>width = 2000</code></td><td>Second box, second number.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 3</b></td><td><code>name = "Wall"</code></td><td>Text goes in quotes. Text is called a String.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 4</b></td><td><code>is_visible = True</code></td><td>Yes/no value. In Python: <code>True</code> / <code>False</code>, capital letter.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 5</b></td><td><code>total = length + width</code></td><td>Add the two numbers. Answer: 5000.</td><td><code>Math.Sum</code></td></tr>
+<tr><td><b>Line 6</b></td><td><code>letters = len(name)</code></td><td><code>len()</code> counts letters. "Wall" = 4.</td><td><code>String.Length</code></td></tr>
+<tr><td><b>Line 7</b></td><td><code>OUT = [total, letters]</code></td><td>Send the answer out of the Python node. <code>OUT</code> is the door.</td><td>Node output</td></tr>
+</table>
+<div dir="rtl" lang="ur">
+<h3>لائن بہ لائن — اردو میں</h3>
+<p><b>لائن 1:</b> <span dir="ltr"><code>length</code></span> نام کا ڈبہ بنایا اور اس میں 3000 رکھا۔<br>
+<b>لائن 2:</b> دوسرا ڈبہ، دوسرا نمبر۔<br>
+<b>لائن 3:</b> لفظ ہمیشہ کوٹیشن میں لکھتے ہیں۔<br>
+<b>لائن 4:</b> ہاں کے لیے <span dir="ltr"><code>True</code></span> بڑے حرف سے۔<br>
+<b>لائن 5:</b> دونوں نمبر جمع کیے، جواب 5000۔<br>
+<b>لائن 6:</b> <span dir="ltr"><code>len()</code></span> حروف گنتا ہے، "Wall" کے 4 حروف۔<br>
+<b>لائن 7:</b> جواب <span dir="ltr"><code>OUT</code></span> سے باہر بھیجا۔</p>
+</div>
+
 <h2>First: how to open the Python node</h2>
 <ol>
 <li>In Dynamo, go to the Library on the left.</li>
@@ -14,7 +49,7 @@
 
 <h2>What does "import" mean?</h2>
 <p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
-<p>For this first simple lesson (numbers and text only), we need <b>no import at all</b>. That is why the code below starts directly with our work.</p>
+<p>For this first simple lesson (numbers and text only), we need <b>no import at all</b>. That is why the code above starts directly with our work.</p>
 <p>Later, when we work with Revit (walls, sheets, elements), we first bring the Revit toolbox. The standard starting lines look like this:</p>
 <pre>import clr
 clr.AddReference('RevitServices')
@@ -41,25 +76,6 @@ doc = DocumentManager.Instance.CurrentDBDocument
 <p>جب ہم Revit کے ساتھ کام کریں گے تو شروع کی معیاری لائنیں لکھیں گے، جن سے Revit کی فائل ملتی ہے۔ وہ لائنیں تقریباً ہر اسکرپٹ میں ایک جیسی ہوتی ہیں — ابھی یاد نہ کریں، صرف نقل کریں۔ اصل کام ان لائنوں کے نیچے سے شروع ہوتا ہے۔</p>
 </div>
 
-<h2>The full code (this lesson — no import needed)</h2>
-<pre>length = 3000
-width = 2000
-name = "Wall"
-is_visible = True
-total = length + width
-letters = len(name)
-OUT = [total, letters]</pre>
-<h2>Line by line — why we wrote it</h2>
-<table>
-<tr><th>Line</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
-<tr><td><code>length = 3000</code></td><td>Make a box named <code>length</code> and put 3000 in it.</td><td><code>Code Block</code> length = 3000;</td></tr>
-<tr><td><code>width = 2000</code></td><td>Second box, second number.</td><td><code>Code Block</code> width = 2000;</td></tr>
-<tr><td><code>name = "Wall"</code></td><td>Text goes in quotes. Text is called a String.</td><td><code>Code Block</code> name = "Wall";</td></tr>
-<tr><td><code>is_visible = True</code></td><td>Yes/no value. In Python: <code>True</code> / <code>False</code>, capital letter.</td><td><code>Code Block</code> isVisible = true;</td></tr>
-<tr><td><code>total = length + width</code></td><td>Add the two numbers. Answer: 5000.</td><td><code>Math.Sum</code></td></tr>
-<tr><td><code>letters = len(name)</code></td><td><code>len()</code> counts letters. "Wall" = 4.</td><td><code>String.Length</code></td></tr>
-<tr><td><code>OUT = [total, letters]</code></td><td>Send the answer out of the Python node. <code>OUT</code> is the door.</td><td>Node output port</td></tr>
-</table>
 <h2>Exercise</h2>
 <ol><li>Change <code>length</code> to 4500. What is <code>total</code>?</li>
 <li>Change <code>name</code> to "Column". What is <code>letters</code>?</li>
