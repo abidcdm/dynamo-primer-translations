@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 03 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code,pre{background:#eef4f8}code{padding:2px 6px;border-radius:4px}pre{padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style></head><body>
+<img src="lesson-03-title.png" alt="Dynamo Lesson 03 title">
+<h1>Lesson 03 — The same work done in Python</h1>
+<p><b>Date:</b> 24 December 2026 · <a href="index.html">← Back to Lesson 03 (nodes)</a></p>
+<p>This page is only for learners who want Python. The main lesson is with nodes. Here we do the <b>same work</b> in Python, one line at a time.</p>
+<h2>First: how to open the Python node</h2>
+<ol>
+<li>In Dynamo, go to the Library on the left.</li>
+<li>Search: type <code>Python</code>.</li>
+<li>Choose <code>Python Script</code>.</li>
+<li>Double-click the node to open the code window. Write code there, then press <b>Run</b> / Accept.</li>
+<li>Inputs come in as <code>IN[0]</code>, <code>IN[1]</code>… The answer goes out through <code>OUT</code>. Today we need no wire in: both numbers are written inside the code, like the two Code Blocks in the main lesson.</li>
+</ol>
+<h2>What does "import" mean?</h2>
+<p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
+<p>For this simple lesson (numbers only), we need <b>no import at all</b>. Add, subtract, multiply and divide are basic tools, already in Python. The code starts directly with our work.</p>
+<h2>Copy this code</h2>
+<p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b></p>
+<pre id="copy-code">a = 12
+b = 4
+add = a + b
+subtract = a - b
+multiply = a * b
+divide = a / b
+OUT = [add, subtract, multiply, divide]</pre>
+<p><b>How:</b> select all the code above → copy → open the Python node in Dynamo → paste → Run / Accept. The answer should be <code>[16, 8, 48, 3.0]</code>. Notice <code>3.0</code>, not <code>3</code>: in Python, <code>/</code> always gives a decimal answer. That is normal, not a mistake.</p>
+<h2>Line by line — why we wrote it</h2>
+<table>
+<tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
+<tr><td><b>Line 1</b></td><td><code>a = 12</code></td><td>First number, put in a box named <code>a</code>.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 2</b></td><td><code>b = 4</code></td><td>Second number, put in a box named <code>b</code>.</td><td><code>Code Block</code></td></tr>
+<tr><td><b>Line 3</b></td><td><code>add = a + b</code></td><td>Add the two numbers: 12 + 4 = 16.</td><td><code>+</code></td></tr>
+<tr><td><b>Line 4</b></td><td><code>subtract = a - b</code></td><td>Subtract: 12 - 4 = 8. Order matters, <code>a</code> first.</td><td><code>-</code></td></tr>
+<tr><td><b>Line 5</b></td><td><code>multiply = a * b</code></td><td>Multiply: 12 x 4 = 48. Python writes multiply as <code>*</code>, same as Dynamo.</td><td><code>*</code></td></tr>
+<tr><td><b>Line 6</b></td><td><code>divide = a / b</code></td><td>Divide: 12 / 4 = 3.0. Order matters, and never divide by zero — Python will stop with an error.</td><td><code>/</code></td></tr>
+<tr><td><b>Line 7</b></td><td><code>OUT = [add, subtract, multiply, divide]</code></td><td>Send all four answers out together. This is our four Watch nodes in one line.</td><td><code>Watch</code> x 4</td></tr>
+</table>
+<h2>Exercise</h2>
+<ol><li>Change <code>a</code> to 20. What is <code>OUT</code>? (Answer: <code>[24, 16, 80, 5.0]</code>)</li>
+<li>Change <code>b</code> to 6, keep <code>a = 12</code>. What are the four answers?</li>
+<li>Swap line 4 to <code>subtract = b - a</code>. What changes, and why?</li>
+<li>Think, do not run: what happens if <code>b = 0</code>?</li></ol>
+<p><a href="index.html">← Back to Lesson 03 (nodes)</a></p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+</body></html>

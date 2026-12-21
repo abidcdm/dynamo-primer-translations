@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 03 — Math: Add, Subtract, Multiply, Divide</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body>
+<img src="lesson-03-title.png" alt="Dynamo Lesson 03 title">
+<h1>Lesson 03 — Math: Add, Subtract, Multiply, Divide</h1>
+<p><b>Date:</b> 24 December 2026</p>
+<p><b>Easy idea:</b> Two numbers go in: <code>a = 12</code> and <code>b = 4</code>. Four Math nodes do four jobs. Four <code>Watch</code> nodes show four answers: <b>16, 8, 48, 3</b>.</p>
+<p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
+<img src="lesson-03-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. Every Math node here has two inputs: <code>x</code> first, <code>y</code> second. So we connect <code>a</code> to <code>x</code> and <code>b</code> to <code>y</code> — every time.</p>
+<table>
+<tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
+<tr><td><code>Code Block</code><br>a = 12;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>First number. It goes to <code>x</code> on all four Math nodes.</td></tr>
+<tr><td><code>Code Block</code><br>b = 4;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Second number. It goes to <code>y</code> on all four Math nodes.</td></tr>
+<tr><td><code>+</code></td><td><code>+</code></td><td>Math → +</td><td>Add: 12 + 4 = <b>16</b>.</td></tr>
+<tr><td><code>-</code></td><td><code>-</code></td><td>Math → -</td><td>Subtract: 12 - 4 = <b>8</b>. Order matters: 4 - 12 would give -8.</td></tr>
+<tr><td><code>*</code></td><td><code>*</code></td><td>Math → *</td><td>Multiply: 12 x 4 = <b>48</b>. In Dynamo and Python, multiply is written <code>*</code>, not x.</td></tr>
+<tr><td><code>/</code></td><td><code>/</code></td><td>Math → /</td><td>Divide: 12 / 4 = <b>3</b>. Order matters: 4 / 12 is a small decimal, not 3.</td></tr>
+<tr><td><code>Watch</code> x 4</td><td><code>watch</code></td><td>View → Watch</td><td>One Watch for each answer: <b>16, 8, 48, 3</b>. Look first, then use the answer.</td></tr>
+</table>
+<h2>Two rules to remember</h2>
+<ol>
+<li><b>Order matters for <code>-</code> and <code>/</code>.</b> <code>x</code> is first, <code>y</code> is second. 12 - 4 = 8, but 4 - 12 = -8. 12 / 4 = 3, but 4 / 12 is not 3. For <code>+</code> and <code>*</code>, order does not change the answer.</li>
+<li><b>Never divide by zero.</b> If <code>b</code> becomes 0, the <code>/</code> node cannot give an answer. In a real project this stops the script, so always check the second number first.</li>
+</ol>
+<p><b>Where this is used in real work:</b> add lengths for a total, subtract to find what is left, multiply length x width for area, divide a total length into equal parts — for example 12 metres divided by 4 bays = 3 metres each.</p>
+<h2>Exercise — try yourself</h2>
+<ol><li>Change <code>a</code> to 20. What are the four answers now? (Answer: 24, 16, 80, 5)</li>
+<li>Change <code>b</code> to 6, keep <code>a = 12</code>. What are the four answers?</li>
+<li>Swap the wires on the <code>-</code> node only: <code>b</code> to <code>x</code>, <code>a</code> to <code>y</code>. What does Watch show, and why?</li>
+<li>Think, do not run: what happens if <code>b = 0</code>? Which Watch has no answer?</li></ol>
+<div dir="rtl" lang="ur">
+<h2>اردو میں آسان بات</h2>
+<p>آج ہم حساب کے چار بنیادی کام سیکھ رہے ہیں: جمع، تفریق، ضرب اور تقسیم۔ دو نمبر ہیں، <span dir="ltr">a = 12</span> اور <span dir="ltr">b = 4</span>۔ جواب یہ ہیں: <span dir="ltr">16، 8، 48، 3</span>۔</p>
+<p>دو اصول یاد رکھیں۔ پہلا: تفریق اور تقسیم میں ترتیب اہم ہے، پہلا نمبر پہلے اور دوسرا نمبر دوسرے نمبر پر لگائیں۔ دوسرا: صفر سے تقسیم کبھی نہ کریں، اس کا کوئی جواب نہیں ہوتا۔</p>
+<p>مشق: <span dir="ltr">a</span> کو 20 کر کے چاروں جواب خود دیکھیں۔</p>
+</div>
+<div class="py">
+<p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
+<p><a href="python.html">The same work done in Python — line by line →</a></p>
+</div>
+<p><a href="Lesson-03-Math.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-02/">← Lesson 02</a></td><td><b>Lesson 04 →</b><br><small>coming soon</small></td></tr><tr><td colspan="2"><a href="python.html">Lesson 03 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table><p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-03/" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 03 — Math: Add, Subtract, Multiply, Divide #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p><p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2003%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-03/%20%23abidcdm" target="_blank">🟢 WhatsApp</a></p></body></html>
