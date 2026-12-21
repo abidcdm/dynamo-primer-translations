@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 01</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px}code,pre{background:#eef4f8;padding:2px 6px}pre{padding:14px;overflow:auto}</style></head><body>
+<img src="lesson-01-title.png" alt="Lesson 01 title">
+<h1>Lesson 01 — Library Top: Input Nodes</h1><p><b>Date:</b> 22 December 2026</p>
+<p>Easy idea: Dynamo needs values first. We give a number, a word, and true/false. Then Dynamo uses them.</p>
+<img src="lesson-01-graph.png" alt="Script graph">
+<h2>Why each node?</h2><table><tr><th>Node</th><th>Why we use it</th></tr>
+<tr><td>Code Block: length = 3000</td><td>Store a number with a clear name.</td></tr>
+<tr><td>Code Block: width = 2000</td><td>Second number, easy to change.</td></tr>
+<tr><td>Code Block: name = "Wall"</td><td>Store text (string).</td></tr>
+<tr><td>Code Block: isVisible = true</td><td>Yes/no value (boolean).</td></tr>
+<tr><td>Math.Sum</td><td>Add numbers: 3000 + 2000 = 5000.</td></tr>
+<tr><td>String.Length</td><td>Count letters: Wall = 4.</td></tr></table>
+<h2>Python</h2><pre>length = 3000
+width = 2000
+name = "Wall"
+is_visible = True
+OUT = [length + width, len(name)]</pre>
+<h2>Exercise</h2><ol><li>Change length to 4500. What is the sum?</li><li>Change name to "Column". What is String.Length?</li><li>Make isVisible = false.</li></ol>
+<div dir="rtl" lang="ur"><h2>اردو میں آسان بات</h2><p>Dynamo کو پہلے قیمت چاہیے۔ ہم نمبر، لفظ اور ہاں/نہ دیتے ہیں۔ پھر Dynamo ان کو استعمال کرتا ہے۔</p><p>مشق: length کو 4500 کریں، name کو Column کریں، اور جواب دیکھیں۔</p></div>
+<p><a href="Lesson-01-Library-Input.dyn">Download .dyn</a> — structure checked, not yet run in Dynamo/Revit.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p></body></html>

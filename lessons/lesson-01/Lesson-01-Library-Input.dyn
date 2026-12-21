@@ -1,0 +1,317 @@
+{
+  "Uuid": "c53ae2ef-b874-4c06-8611-ca7d467ac023",
+  "IsCustomNode": false,
+  "Description": "Lesson 01 - Top of Dynamo library: Input nodes. Urdu+English. Not tested in Dynamo yet.",
+  "Name": "Lesson-01-Library-Input",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "92c166e0197f4f1da81929f419110a0d",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "c663752e24f645e2a9ede772995e106c",
+          "Name": "startX",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Code Block",
+      "Code": "length = 3000;",
+      "Name": "Input: number"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "850704fbbccd44a291c603278242d948",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "9b33240ea895474583927b451882832d",
+          "Name": "startX",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Code Block",
+      "Code": "width = 2000;",
+      "Name": "Input: number"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "4c30c093911848d9974ac5e4061a2980",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "38de5ac3b4654c238814de8ba041f8b2",
+          "Name": "startX",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Code Block",
+      "Code": "name = \"Wall\";",
+      "Name": "Input: string"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "9bd1b045ede44e8b9494356d28386189",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "193a0079af1741af92376d515c19afb5",
+          "Name": "startX",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Code Block",
+      "Code": "isVisible = true;",
+      "Name": "Input: boolean"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "51808770b5314150a018592769664d18",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "0f662b5f71344dbbbdc345922fcac060",
+          "Name": "x",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "b66d65ac9eed4284b05a470af8c9bf62",
+          "Name": "y",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "b3000dd2379343f7bf95c9d880ce8e95",
+          "Name": "z",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "4e73e509c5214d079efb6d90337b44e5",
+          "Name": "Point",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Point.ByCoordinates",
+      "FunctionSignature": "Autodesk.DesignScript.Geometry.Point.ByCoordinates@double,double,double",
+      "Name": "Add numbers"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "5b4f4c72c6f34040bd33aa861b585b9f",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "e2c427cdcf434c128ec250fc1f3b43a6",
+          "Name": "x",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "94644f5440114075af81b761f55bab0f",
+          "Name": "y",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "a1e3221d01504ac1b4e6a0d94f2529e1",
+          "Name": "z",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "e361926da83743189e1d353095b5a977",
+          "Name": "Point",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Point.ByCoordinates",
+      "FunctionSignature": "Autodesk.DesignScript.Geometry.Point.ByCoordinates@double,double,double",
+      "Name": "Count letters"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "c663752e24f645e2a9ede772995e106c",
+      "End": "0f662b5f71344dbbbdc345922fcac060",
+      "Id": "c7add16eb0b74904a3311216f228edf7",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9b33240ea895474583927b451882832d",
+      "End": "b66d65ac9eed4284b05a470af8c9bf62",
+      "Id": "3267b923752d4e3b8c4fa7060d4c5018",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "38de5ac3b4654c238814de8ba041f8b2",
+      "End": "e2c427cdcf434c128ec250fc1f3b43a6",
+      "Id": "65a863c2b8fd4b528c497bbb9acaded5",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "EnableLegacyPolyCurveBehavior": false,
+  "Thumbnail": "",
+  "GraphDocumentationURL": "",
+  "ExtensionWorkspaceData": [],
+  "Author": "Abid Sarfraz Khan",
+  "Linting": {
+    "activeLinter": "None",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1,
+      "HasRunWithoutCrash": false,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.19.3.6394",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": 0,
+      "EyeY": 0,
+      "EyeZ": 50,
+      "LookX": 0,
+      "LookY": 0,
+      "LookZ": 0,
+      "UpX": 0,
+      "UpY": 1,
+      "UpZ": 0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "92c166e0197f4f1da81929f419110a0d",
+        "Name": "startX",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 100,
+        "Y": 100
+      },
+      {
+        "Id": "850704fbbccd44a291c603278242d948",
+        "Name": "startY",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 420,
+        "Y": 100
+      },
+      {
+        "Id": "4c30c093911848d9974ac5e4061a2980",
+        "Name": "startZ",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 740,
+        "Y": 100
+      },
+      {
+        "Id": "9bd1b045ede44e8b9494356d28386189",
+        "Name": "dx",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 100,
+        "Y": 320
+      },
+      {
+        "Id": "51808770b5314150a018592769664d18",
+        "Name": "dy",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 420,
+        "Y": 320
+      },
+      {
+        "Id": "5b4f4c72c6f34040bd33aa861b585b9f",
+        "Name": "dz",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 740,
+        "Y": 320
+      }
+    ],
+    "Annotations": [],
+    "X": 0,
+    "Y": 0,
+    "Zoom": 1
+  }
+}
