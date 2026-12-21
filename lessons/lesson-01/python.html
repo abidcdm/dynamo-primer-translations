@@ -3,7 +3,45 @@
 <h1>Lesson 01 — Python: the same work, line by line</h1>
 <p><b>Date:</b> 22 December 2026 · <a href="index.html">← Back to Lesson 01 (nodes)</a></p>
 <p>This page is only for learners who want Python. The main lesson is with nodes. Here we do the <b>same work</b> in Python, one line at a time.</p>
-<h2>The full code</h2>
+<h2>First: how to open the Python node</h2>
+<ol>
+<li>In Dynamo, go to the Library on the left.</li>
+<li>Search: type <code>Python</code>.</li>
+<li>Choose <code>Python Script</code> (in new versions: <code>Python Script</code> / <code>Python Node</code>).</li>
+<li>Double-click the node to open the code window. Write code there, then press <b>Run</b> / Accept.</li>
+<li>Inputs come in as <code>IN[0]</code>, <code>IN[1]</code>… The answer goes out through <code>OUT</code>.</li>
+</ol>
+
+<h2>What does "import" mean?</h2>
+<p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
+<p>For this first simple lesson (numbers and text only), we need <b>no import at all</b>. That is why the code below starts directly with our work.</p>
+<p>Later, when we work with Revit (walls, sheets, elements), we first bring the Revit toolbox. The standard starting lines look like this:</p>
+<pre>import clr
+clr.AddReference('RevitServices')
+from RevitServices.Persistence import DocumentManager
+from RevitServices.Transactions import TransactionManager
+
+doc = DocumentManager.Instance.CurrentDBDocument
+# ---- our actual work starts below this line ----</pre>
+<table>
+<tr><th>Line</th><th>Why we wrote it (easy)</th></tr>
+<tr><td><code>import clr</code></td><td>Bring the bridge that lets Python talk to Revit / .NET. Without it, Revit libraries will not load.</td></tr>
+<tr><td><code>clr.AddReference('RevitServices')</code></td><td>Tell Dynamo: load the RevitServices toolbox.</td></tr>
+<tr><td><code>from RevitServices.Persistence import DocumentManager</code></td><td>Bring the tool that gives us the open Revit file (the document).</td></tr>
+<tr><td><code>from RevitServices.Transactions import TransactionManager</code></td><td>Bring the tool to start/finish changes in Revit safely. Revit does not allow changes without a transaction.</td></tr>
+<tr><td><code>doc = DocumentManager.Instance.CurrentDBDocument</code></td><td>Put the currently open Revit file in a box named <code>doc</code>. Now we can ask it for walls, sheets, etc.</td></tr>
+<tr><td><code># ---- our actual work starts below ----</code></td><td>Lines starting with <code>#</code> are notes for humans. Python ignores them. Everything above is standard setup; our own work starts after it.</td></tr>
+</table>
+<p><b>Remember:</b> setup lines are almost the same in every Revit Python script. Do not memorise them now — copy them, and focus on the work below them. In this lesson we use no Revit, so we skip the setup completely.</p>
+
+<div dir="rtl" lang="ur">
+<h2>شروع میں آسان بات — امپورٹ کیا ہے؟</h2>
+<p>Python نوڈ کھولنے کے لیے بائیں طرف لائبریری میں <span dir="ltr"><code>Python</code></span> لکھ کر تلاش کریں، پھر نوڈ پر دو بار کلک کریں۔ کوڈ وہیں لکھا جاتا ہے۔</p>
+<p><span dir="ltr"><code>import</code></span> کا مطلب ہے: ”وہ اوزاروں والا ڈبہ یہاں لے آؤ، مجھے اس کی ضرورت ہے۔“ اس پہلے آسان سبق میں صرف نمبر اور لفظ ہیں، اس لیے کسی امپورٹ کی ضرورت نہیں۔</p>
+<p>جب ہم Revit کے ساتھ کام کریں گے تو شروع کی معیاری لائنیں لکھیں گے، جن سے Revit کی فائل ملتی ہے۔ وہ لائنیں تقریباً ہر اسکرپٹ میں ایک جیسی ہوتی ہیں — ابھی یاد نہ کریں، صرف نقل کریں۔ اصل کام ان لائنوں کے نیچے سے شروع ہوتا ہے۔</p>
+</div>
+
+<h2>The full code (this lesson — no import needed)</h2>
 <pre>length = 3000
 width = 2000
 name = "Wall"
