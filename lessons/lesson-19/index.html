@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 19 — Script / Code Block: DesignScript Lists, Ranges and Conditions</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body>
+<img src="lesson-19-title.png" alt="Dynamo Lesson 19 title">
+<h1>Lesson 19 — Script / Code Block: DesignScript Lists, Ranges and Conditions</h1>
+<p><b>Date:</b> 9 January 2027</p>
+<p><b>Easy idea:</b> One <code>Code Block</code>, three lines of DesignScript. Line 1 makes the numbers <b>1 to 10</b>. Line 2 doubles them: <b>2, 4, 6 … 20</b>. Line 3 labels each one <b>"small"</b> or <b>"big"</b>. Three <code>Watch</code> nodes show the three answers.</p>
+<p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
+<img src="lesson-19-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>DesignScript is the language inside a Code Block. Each line you write becomes one output port on the right side of the block, in order: <code>numbers</code>, <code>doubled</code>, <code>check</code>. Wire each port to its own Watch.</p>
+<table>
+<tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
+<tr><td><code>Code Block</code><br>numbers = 1..10;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td><code>1..10</code> is a <b>range</b>: Dynamo makes the whole list 1, 2, 3 … 10 for you. Both ends are included.</td></tr>
+<tr><td><code>Code Block</code> (same block)<br>doubled = numbers * 2;</td><td>— same block, line 2</td><td>—</td><td>One number times a list: Dynamo repeats the job for every item. This is called <b>replication</b> — no loop needed. Answer: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.</td></tr>
+<tr><td><code>Code Block</code> (same block)<br>check = numbers &gt; 5 ? "big" : "small";</td><td>— same block, line 3</td><td>—</td><td>A condition in one line. Read it as: <i>is the number &gt; 5? If yes "big", if no "small"</i>. It also repeats for every item: five "small" (1–5), then five "big" (6–10).</td></tr>
+<tr><td><code>Watch</code> x 3</td><td><code>watch</code></td><td>View → Watch</td><td>One Watch for each output port, so you see all three lists.</td></tr>
+</table>
+<h2>Three rules to remember</h2>
+<ol>
+<li><b>Every line ends with a semicolon <code>;</code></b> It tells Dynamo "this line is finished". Forget it and the block shows an error. This is DesignScript — Python does not use semicolons.</li>
+<li><b>The condition reads <code>test ? value-if-true : value-if-false</code>.</b> The <code>?</code> asks the question, the <code>:</code> separates the two answers. Note 5 itself is "small", because 5 is not <i>greater than</i> 5.</li>
+<li><b>A list in, a list out.</b> <code>numbers * 2</code> and the condition both work on the whole list at once (replication). You do not write a loop in DesignScript for this.</li>
+</ol>
+<p><b>Where this is used in real work:</b> ranges make grid positions, bay numbers and point rows in one line (<code>0..30000..6000</code> steps by 6000). Conditions label items for a report — for example wall lengths over 3000 marked "big", the rest "small", exactly like tomorrow's lesson.</p>
+<h2>Exercise — try yourself</h2>
+<ol><li>Change line 1 to <code>numbers = 1..5;</code> What are <code>doubled</code> and <code>check</code> now? (Answer: doubled 2, 4, 6, 8, 10; check all five "small")</li>
+<li>Change the condition to <code>numbers &gt; 7 ? "big" : "small"</code>. How many "big" now?</li>
+<li>Change line 2 to <code>doubled = numbers + 100;</code> What does Watch show?</li>
+<li>Think, do not run: what happens if you delete the semicolon at the end of line 1?</li></ol>
+<div dir="rtl" lang="ur">
+<h2>اردو میں آسان بات</h2>
+<p>آج ایک ہی <span dir="ltr">Code Block</span> میں تین لائنیں لکھ رہے ہیں۔ پہلی لائن 1 سے 10 تک نمبر بناتی ہے، دوسری ہر نمبر کو دگنا کرتی ہے، اور تیسری ہر نمبر کو <span dir="ltr">"small"</span> یا <span dir="ltr">"big"</span> کہتی ہے۔</p>
+<p>تین اصول یاد رکھیں۔ پہلا: ہر لائن کے آخر میں <span dir="ltr">;</span> ضرور لگائیں۔ دوسرا: شرط اس طرح پڑھیں — نمبر 5 سے بڑا ہے؟ ہاں تو <span dir="ltr">"big"</span>، نہیں تو <span dir="ltr">"small"</span>۔ تیسرا: فہرست پر کام خود بخود ہر نمبر کے لیے دہرایا جاتا ہے، چکر لکھنے کی ضرورت نہیں۔</p>
+<p>مشق: پہلی لائن <span dir="ltr">1..5</span> کر کے تینوں جواب خود دیکھیں۔</p>
+</div>
+<div class="py">
+<p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
+<p><a href="python.html">The same work done in Python — line by line →</a></p>
+</div>
+<p><a href="Lesson-19-Code-Block-DesignScript.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-18/">← Lesson 18</a></td><td><a href="../lesson-20/">Lesson 20 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 19 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table><p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-19%2F" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 19 — Script / Code Block: DesignScript Lists, Ranges and Conditions #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p><p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2019%20https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-19%2F%20%23abidcdm%20%23Dynamo%20%23Revit%20%23BIM%20%23ComputationalDesign" target="_blank">🟢 WhatsApp</a></p></body></html>

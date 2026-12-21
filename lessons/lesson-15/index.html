@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 15 — Revit Parameters: Read Wall Comments</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}.warn{background:#fdecec;border:1px solid #e8a8a8;border-radius:12px;padding:14px 20px;margin:20px 0}</style></head><body>
+<img src="lesson-15-title.png" alt="Dynamo Lesson 15 title">
+<h1>Lesson 15 — Revit Parameters: Read Wall Comments</h1>
+<p><b>Date:</b> 5 January 2027</p>
+
+<p><b>Easy idea:</b> Get all walls, then read each wall's <b>Comments</b> parameter. Watch shows a list of values — one per wall. Many will be <b>empty</b>, and that is normal: empty means nobody typed a comment on that wall yet.</p>
+<p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
+<div class="warn"><b>Before you run:</b> this is a <b>read-only</b> lesson — it only reads values, it changes nothing. Still, follow the safe habit every time: open a <b>copy / test model</b> first, set Dynamo run to <b>Manual</b>, check that <code>Categories</code> says <b>Walls</b> and the String says exactly <code>Comments</code>, then press Run.</div>
+<img src="lesson-15-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. The Revit nodes only exist in <b>Dynamo for Revit</b> (opened from inside Revit).</p>
+<table><tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr><tr><td><code>Categories</code> — set to <b>Walls</b></td><td><code>Categories</code></td><td>Revit → Selection → Categories</td><td>Choose the category: Walls (saved in the .dyn as <code>OST_Walls</code>). Check the dropdown before running.</td></tr><tr><td><code>All Elements of Category</code></td><td><code>All Elements of Category</code></td><td>Revit → Selection → All Elements of Category</td><td>Every wall element in the model, as a list — same as Lesson 14.</td></tr><tr><td><code>String</code> — <code>Comments</code></td><td><code>String</code></td><td>Input → Basic → String</td><td>The parameter name as text: <code>Comments</code>. Spelling must match Revit exactly, including the capital C.</td></tr><tr><td><code>Element.GetParameterValueByName</code></td><td><code>GetParameterValueByName</code></td><td>Revit → Elements → Element → GetParameterValueByName</td><td>Reads one parameter from each element: wall list into <code>element</code>, the name <code>Comments</code> into <code>parameterName</code>. Out comes one value per wall, in the same order.</td></tr><tr><td><code>Watch</code> — Comments values</td><td><code>watch</code></td><td>View → Watch</td><td>Shows the values list. Empty items are walls with no comment typed yet.</td></tr></table>
+<h2>Rules to remember</h2>
+<ol>
+<li><b>The name must match exactly.</b> <code>Comments</code> works. <code>comments</code>, <code>Comment</code> or <code>Comments </code> (extra space) will not find the parameter — you get empty/null values, often with no clear error. When values look wrong, check the spelling first.</li>
+<li><b>Comments is an instance parameter.</b> Each wall has its own Comments value — wall A can say "checked" while wall B is empty. That is why the output is a list with one value per wall. (A <i>type</i> parameter would be shared by all walls of one wall type — a later lesson.)</li>
+<li><b>Empty is a real answer.</b> Blank/null in Watch usually means "parameter exists, nothing typed yet" — not a broken script. Test it: type a comment on one wall in Revit, run again, and find your text in the list.</li>
+<li><b>Read-only means safe.</b> Nothing is written to the model. The writing twin of this node, <code>Element.SetParameterByName</code>, is a later lesson and needs much more care.</li>
+</ol>
+<p><b>Where this is used in real work:</b> reading Mark, Comments, Level, fire rating or any parameter from hundreds of elements at once — for checks, schedules, Excel exports and finding elements where data is missing.</p>
+<h2>Exercise — try yourself</h2>
+<ol><li>In your test model, select one wall in Revit and type <code>TEST-01</code> in its Comments. Run the script. Can you find <code>TEST-01</code> in Watch?</li>
+<li>Change the String to <code>Mark</code> and run. What values do you get? Change it back to <code>Comments</code> after.</li>
+<li>Change the String to <code>comments</code> (small c) and run. What happens? This is the exact-spelling rule — see it with your own eyes.</li>
+<li>Think: the values list has the same length as the wall list from Lesson 14. Why must that be true?</li></ol>
+<div dir="rtl" lang="ur">
+<h2>اردو میں آسان بات</h2>
+<p>آج ہم تمام دیواروں کا <span dir="ltr">Comments</span> پیرامیٹر پڑھیں گے۔ <span dir="ltr">String</span> میں بالکل درست نام لکھیں: <span dir="ltr">Comments</span>۔ ایک حرف بھی غلط ہوا تو قدر نہیں ملے گی۔</p>
+<p>ہر دیوار کی اپنی قدر ہوتی ہے، اس لیے جواب ایک فہرست کی صورت میں آئے گا۔ خالی جگہ کا مطلب ہے کہ اس دیوار پر ابھی کوئی تبصرہ نہیں لکھا گیا۔ یہ اسکرپٹ صرف پڑھتا ہے، ماڈل میں کچھ تبدیل نہیں کرتا۔ پہلے کاپی یا ٹیسٹ ماڈل میں چلائیں اور <span dir="ltr">Manual</span> رن رکھیں۔</p>
+<p>مشق: ایک دیوار کے <span dir="ltr">Comments</span> میں کچھ لکھ کر اسکرپٹ دوبارہ چلائیں اور وہ لفظ فہرست میں تلاش کریں۔</p>
+</div>
+<div class="py"><p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
+<p><a href="python.html">The same work done in Python — line by line →</a></p></div>
+<p><a href="Lesson-15-Wall-Comments.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit. Check the nodes and selections yourself before running, and run it first in a copy / test model.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-14/">← Lesson 14</a></td><td><a href="../lesson-16/">Lesson 16 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 15 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table>
+<p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-15%2F" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 15 — Revit Parameters: Read Wall Comments #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p>
+<p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2015%20%E2%80%94%20Revit%20Parameters%3A%20Read%20Wall%20Comments%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-15/%20%23abidcdm%20%23Dynamo%20%23Revit%20%23BIM%20%23ComputationalDesign" target="_blank">🟢 WhatsApp</a></p></body></html>

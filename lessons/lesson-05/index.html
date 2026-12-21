@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 05 — Core / List: Make a List — List.Create and Range 1..10</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body>
+<img src="lesson-05-title.png" alt="Dynamo Lesson 05 title">
+<h1>Lesson 05 — Core / List: Make a List — List.Create and Range 1..10</h1>
+<p><b>Date:</b> 26 December 2026</p>
+<p><b>Easy idea:</b> A list keeps many items together, in order. Today we make a list in two ways: <code>List.Create</code> gathers <code>10, 20, 30</code> into one list, and a Code Block range <code>1..10</code> makes the list <code>1, 2, 3, …, 10</code>. <code>List.Count</code> tells us how many items are in each list: <b>3</b> and <b>10</b>.</p>
+<p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
+<img src="lesson-05-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. <code>List.Create</code> starts with inputs <code>item0</code>, <code>item1</code>, <code>item2</code>. Use the <b>+</b> button on the node if you need more items, and the <b>−</b> button for fewer. The order of the wires is the order of the list.</p>
+<table>
+<tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
+<tr><td><code>Code Block</code><br>a = 10; &nbsp; b = 20; &nbsp; c = 30;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Three single numbers, in three Code Blocks. Each one goes to one <code>item</code> input.</td></tr>
+<tr><td><code>List.Create</code></td><td><code>List.Create</code></td><td>Core → List → List.Create</td><td>Gathers the three numbers into one list, in wire order: <b>[10, 20, 30]</b>.</td></tr>
+<tr><td><code>Code Block</code><br>numbers = 1..10;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>A range. Two dots <code>..</code> means "from … to …". It makes the list <b>1, 2, 3, 4, 5, 6, 7, 8, 9, 10</b> in one line. Both ends are included.</td></tr>
+<tr><td><code>List.Count</code> x 2</td><td><code>List.Count</code></td><td>Core → List → List.Count</td><td>How many items are in the list? For [10, 20, 30] the answer is <b>3</b>. For 1..10 the answer is <b>10</b>.</td></tr>
+<tr><td><code>Watch</code> x 4</td><td><code>watch</code></td><td>View → Watch</td><td>See each list and each count. In Watch, a list shows its items one under another, each with a small index number on the left, starting at 0. We use that index in the next lesson.</td></tr>
+</table>
+<h2>Three rules to remember</h2>
+<ol>
+<li><b>Order matters in a list.</b> [10, 20, 30] is not the same as [30, 20, 10]. The first wire into <code>List.Create</code> becomes the first item.</li>
+<li><b>A range includes both ends.</b> <code>1..10</code> gives ten numbers, 1 and 10 included. So <code>0..10</code> gives eleven numbers, not ten. Count before you trust.</li>
+<li><b>One list is one wire.</b> Three numbers on three wires become one list on one wire. That is the whole point: later nodes can work on the whole list at once.</li>
+</ol>
+<p><b>Where this is used in real work:</b> almost everything in Dynamo is a list — all doors, all beams, all levels. <code>List.Create</code> gathers separate things into one list, for example the columns of a report. A range makes positions, for example points every 1 metre, or grid numbers 1 to 10. <code>List.Count</code> answers "how many did we get?" — always check it before you change a model.</p>
+<h2>Exercise — try yourself</h2>
+<ol><li>Press <b>+</b> on <code>List.Create</code> and add a fourth Code Block, <code>d = 40;</code>, to the new input. What is the list, and what is the count? (Answer: [10, 20, 30, 40], count 4)</li>
+<li>Change the range to <code>numbers = 1..5;</code>. What is the list, and what is the count?</li>
+<li>Change the range to <code>numbers = 0..10;</code>. Before you run, guess the count. Then run and check.</li>
+<li>Swap the wires of <code>b</code> and <code>c</code> on <code>List.Create</code>. What list do you get now, and why?</li></ol>
+<div dir="rtl" lang="ur">
+<h2>اردو میں آسان بات</h2>
+<p>لسٹ کئی چیزوں کو ایک ساتھ، ایک ترتیب میں رکھتی ہے۔ آج ہم دو طریقوں سے لسٹ بنا رہے ہیں۔ <span dir="ltr">List.Create</span> تین نمبر <span dir="ltr">10, 20, 30</span> کو ایک لسٹ میں جمع کرتا ہے۔ <span dir="ltr">1..10</span> والی لائن ایک سے دس تک کے نمبر بناتی ہے۔</p>
+<p><span dir="ltr">List.Count</span> بتاتا ہے کہ لسٹ میں کتنی چیزیں ہیں۔ پہلی لسٹ میں <span dir="ltr">3</span> اور دوسری میں <span dir="ltr">10</span>۔ یاد رکھیں، <span dir="ltr">1..10</span> میں دونوں سرے شامل ہیں۔</p>
+<p>مشق: <span dir="ltr">1..5</span> کر کے لسٹ اور تعداد خود دیکھیں۔</p>
+</div>
+<div class="py"><p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
+<p><a href="python.html">The same work done in Python — line by line →</a></p></div>
+<p><a href="Lesson-05-Make-A-List.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-04/">← Lesson 04</a></td><td><a href="../lesson-06/">Lesson 06 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 05 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table>
+<p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-05%2F" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 05 — Core / List: Make a List — List.Create and Range 1..10 #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p>
+<p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2005%20%E2%80%94%20Core%20/%20List%3A%20Make%20a%20List%20%E2%80%94%20List.Create%20and%20Range%201..10%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-05/%20%23abidcdm%20%23Dynamo%20%23Revit%20%23BIM%20%23ComputationalDesign" target="_blank">🟢 WhatsApp</a><br><small>#abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p></body></html>

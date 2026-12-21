@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 19 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}a{color:#0b6fa4;font-weight:bold}</style></head><body>
+<img src="lesson-19-title.png" alt="Dynamo Lesson 19 title">
+<h1>Lesson 19 — The same work done in Python</h1>
+<p><b>Date:</b> 9 January 2027 · <a href="index.html">← Back to Lesson 19 (nodes)</a></p>
+<p>This page is only for learners who want Python. The main lesson is with nodes. Here we do the <b>same work</b> in Python, one line at a time.</p>
+<h2>First: how to open the Python node</h2>
+<ol><li>In Dynamo, go to the Library on the left.</li>
+<li>Search: type <code>Python</code>.</li>
+<li>Choose <code>Python Script</code>.</li>
+<li>Double-click the node to open the code window. Write code there, then press <b>Run</b> / Accept.</li><li>Inputs come in as <code>IN[0]</code>, <code>IN[1]</code>… The answer goes out through <code>OUT</code>. Today we need no wire in: the numbers are made inside the code, like the Code Block in the main lesson.</li></ol>
+<h2>What does "import" mean?</h2>
+<p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
+<p>For this simple lesson (numbers and lists only), we need <b>no import at all</b>. Lists and loops are basic tools, already in Python. The code starts directly with our work. Later, for Revit work, we will import Revit toolboxes.</p>
+<h2>Copy this code</h2>
+<p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b></p>
+<pre id="copy-code">numbers = list(range(1, 11))
+doubled = [n * 2 for n in numbers]
+check = [&quot;big&quot; if n &gt; 5 else &quot;small&quot; for n in numbers]
+OUT = [numbers, doubled, check]</pre>
+<p><p><b>How:</b> select all the code above → copy → open the Python node in Dynamo → paste → Run / Accept. The answer is three lists together: <code>[[1, 2, …, 10], [2, 4, …, 20], ['small' x5, 'big' x5]]</code>. Notice: no semicolons in Python.</p></p>
+<h2>Line by line — why we wrote it</h2>
+<table>
+<tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
+<tr><td><b>Line 1</b></td><td><code>numbers = list(range(1, 11))</code></td><td>Make the numbers 1 to 10. Careful: Python <code>range(1, 11)</code> stops <i>before</i> 11, so we write 11 to get 10. <code>list(...)</code> turns it into a real list. DesignScript <code>1..10</code> includes both ends; Python range does not include the last number.</td><td>Code Block line 1</td></tr><tr><td><b>Line 2</b></td><td><code>doubled = [n * 2 for n in numbers]</code></td><td>A list comprehension: "for each n in numbers, put n * 2 in the new list". One short line does the loop from Lesson 18. Answer: 2, 4, 6 … 20.</td><td>Code Block line 2</td></tr><tr><td><b>Line 3</b></td><td><code>check = [&quot;big&quot; if n &gt; 5 else &quot;small&quot; for n in numbers]</code></td><td>Same comprehension, with a condition. Python reads it in a different order than DesignScript: <i>"big" if n &gt; 5 else "small"</i> — answer first, question after. Five "small" (1–5), five "big" (6–10).</td><td>Code Block line 3</td></tr><tr><td><b>Line 4</b></td><td><code>OUT = [numbers, doubled, check]</code></td><td>Send all three lists out together. This is our three Watch nodes in one line.</td><td>Watch x 3</td></tr>
+</table>
+<h2>Exercise</h2>
+<ol><li>Change line 1 to <code>numbers = list(range(1, 6))</code>. What are <code>doubled</code> and <code>check</code>? (Answer: doubled [2, 4, 6, 8, 10]; check all five "small")</li><li>Change the condition to <code>n &gt; 7</code>. How many "big" now?</li><li>Change line 2 to <code>[n + 100 for n in numbers]</code>. What is OUT?</li><li>Think: why does <code>range(1, 10)</code> give only up to 9?</li></ol>
+<p><a href="index.html">← Back to Lesson 19 (nodes)</a></p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+</body></html>

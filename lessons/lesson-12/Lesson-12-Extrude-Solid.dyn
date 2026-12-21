@@ -1,0 +1,422 @@
+{
+ "Uuid": "85258888-5310-4d8d-97a7-b95442cd0c43",
+ "IsCustomNode": false,
+ "Description": "Lesson 12 - Geometry / Solid: Extrude a Rectangle, Volume. Urdu+English. Structure checked, not yet run in Dynamo/Revit.",
+ "Name": "Lesson-12-Extrude-Solid",
+ "ElementResolver": {
+  "ResolutionMap": {}
+ },
+ "Inputs": [],
+ "Outputs": [],
+ "Nodes": [
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "359d147240a04ba882405f9d38f009cc",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "d9de4aac92e94102adb58d1a9a46c966",
+     "Name": "width",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Name": "Code Block \u2014 width",
+   "Code": "width = 6000;"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "e2d367a4df114bb1ab8836853b54295a",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "76f2b72a4715430783dff30e9653fb56",
+     "Name": "length",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Name": "Code Block \u2014 length",
+   "Code": "length = 4000;"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "ba73391316ca42c3b63056959b840723",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "e5bf6c107ceb436d99250ea9384ed241",
+     "Name": "height",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Name": "Code Block \u2014 height",
+   "Code": "height = 3000;"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "e747f5db42214bf1ae506310b0d624f8",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "717e6a0340c341b39e4493ceb9d92849",
+     "Name": "coordinateSystem",
+     "Description": "",
+     "UsingDefaultValue": true,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "2f7fd62caa58477f9fe5a69456392a19",
+     "Name": "width",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "663a732251034fde9cbe4f3e484837f2",
+     "Name": "length",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "5e31fe2b3d9a4752b2532aaf7349afbe",
+     "Name": "Rectangle",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Rectangle.ByWidthLength",
+   "Name": "Rectangle.ByWidthLength",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Rectangle.ByWidthLength@Autodesk.DesignScript.Geometry.CoordinateSystem,double,double"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "e8243e011b5b465797722c807bc23f34",
+   "NodeType": "FunctionNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "b775e0b3d5e74ce69b78ccf599731703",
+     "Name": "Vector",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Vector.ZAxis",
+   "Name": "Vector.ZAxis",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Vector.ZAxis"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "76b00882e4b1419ebc1937802283c87b",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "ddd8774948e448998562bf00eccc3e10",
+     "Name": "curve",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "00b8a0032b4e4a46b1855b45463f84d4",
+     "Name": "direction",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "ad3dfdad0ef8499b8f11af65d40cb59a",
+     "Name": "distance",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "6642a9286d3d4f7a824dab452912079d",
+     "Name": "Solid",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Curve.ExtrudeAsSolid",
+   "Name": "Curve.ExtrudeAsSolid",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Curve.ExtrudeAsSolid@Autodesk.DesignScript.Geometry.Vector,double"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "b5b41682270143b4a443948b87c62083",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "76d4b4102f574ef3b778a71437405b3d",
+     "Name": "solid",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "649dd7f86d7e460ab5dda19e3d1e5c57",
+     "Name": "double",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Solid.Volume",
+   "Name": "Solid.Volume",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Solid.Volume"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "14028f0cc9e946eb9685750687f1b93c",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "480dd410e94a4cb99b651fef8763e02f",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "e792f4381be94ce6a598e3a387e5aee9",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 volume"
+  }
+ ],
+ "Connectors": [
+  {
+   "Start": "d9de4aac92e94102adb58d1a9a46c966",
+   "End": "2f7fd62caa58477f9fe5a69456392a19",
+   "Id": "7d7fa62dd4424094a9bea15c4aef94c1",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "76f2b72a4715430783dff30e9653fb56",
+   "End": "663a732251034fde9cbe4f3e484837f2",
+   "Id": "c0f69bd92a6b43aabb938ffbeabb375b",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "5e31fe2b3d9a4752b2532aaf7349afbe",
+   "End": "ddd8774948e448998562bf00eccc3e10",
+   "Id": "a6bc8f406ee143df87bd6eef7338eb10",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "b775e0b3d5e74ce69b78ccf599731703",
+   "End": "00b8a0032b4e4a46b1855b45463f84d4",
+   "Id": "aa73cbb4f9d94c59bd1742b6bf0468e0",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "e5bf6c107ceb436d99250ea9384ed241",
+   "End": "ad3dfdad0ef8499b8f11af65d40cb59a",
+   "Id": "77e658f9dfc4427b8abe4d4a574529ac",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "6642a9286d3d4f7a824dab452912079d",
+   "End": "76d4b4102f574ef3b778a71437405b3d",
+   "Id": "f59e034771a94db8ba08dbd6aa309ca9",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "649dd7f86d7e460ab5dda19e3d1e5c57",
+   "End": "480dd410e94a4cb99b651fef8763e02f",
+   "Id": "dd594414866648ff998599e7db9e989a",
+   "IsHidden": "False"
+  }
+ ],
+ "Dependencies": [],
+ "NodeLibraryDependencies": [],
+ "EnableLegacyPolyCurveBehavior": false,
+ "Thumbnail": "",
+ "GraphDocumentationURL": "",
+ "ExtensionWorkspaceData": [],
+ "Author": "Abid Sarfraz Khan",
+ "Linting": {
+  "activeLinter": "None",
+  "warningCount": 0,
+  "errorCount": 0
+ },
+ "Bindings": [],
+ "View": {
+  "Dynamo": {
+   "ScaleFactor": 1,
+   "HasRunWithoutCrash": false,
+   "IsVisibleInDynamoLibrary": true,
+   "Version": "2.19.3.6394",
+   "RunType": "Manual",
+   "RunPeriod": "1000"
+  },
+  "Camera": {
+   "Name": "_Background Preview",
+   "EyeX": 0,
+   "EyeY": 0,
+   "EyeZ": 50,
+   "LookX": 0,
+   "LookY": 0,
+   "LookZ": 0,
+   "UpX": 0,
+   "UpY": 1,
+   "UpZ": 0
+  },
+  "ConnectorPins": [],
+  "NodeViews": [
+   {
+    "Id": "359d147240a04ba882405f9d38f009cc",
+    "Name": "Code Block \u2014 width",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 60
+   },
+   {
+    "Id": "e2d367a4df114bb1ab8836853b54295a",
+    "Name": "Code Block \u2014 length",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 340
+   },
+   {
+    "Id": "ba73391316ca42c3b63056959b840723",
+    "Name": "Code Block \u2014 height",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 620
+   },
+   {
+    "Id": "e747f5db42214bf1ae506310b0d624f8",
+    "Name": "Rectangle.ByWidthLength",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 460,
+    "Y": 180
+   },
+   {
+    "Id": "e8243e011b5b465797722c807bc23f34",
+    "Name": "Vector.ZAxis",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 460,
+    "Y": 620
+   },
+   {
+    "Id": "76b00882e4b1419ebc1937802283c87b",
+    "Name": "Curve.ExtrudeAsSolid",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 920,
+    "Y": 300
+   },
+   {
+    "Id": "b5b41682270143b4a443948b87c62083",
+    "Name": "Solid.Volume",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1360,
+    "Y": 300
+   },
+   {
+    "Id": "14028f0cc9e946eb9685750687f1b93c",
+    "Name": "Watch \u2014 volume",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1720,
+    "Y": 300
+   }
+  ],
+  "Annotations": [],
+  "X": 0,
+  "Y": 0,
+  "Zoom": 1
+ }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 09 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style></head><body>
+<img src="lesson-09-title.png" alt="Dynamo Lesson 09 title">
+<h1>Lesson 09 — The same work done in Python</h1>
+<p><b>Date:</b> 30 December 2026 · <a href="index.html">← Back to Lesson 09 (nodes)</a></p>
+<p>This page is only for learners who want Python. The main lesson is with nodes. Here we do the <b>same work</b> in Python, one line at a time.</p>
+<p><b>One honest note first:</b> on this page Python works with simple numbers in brackets (a <i>tuple</i>, like <code>(3000, 2000, 0)</code>). It mirrors the same numbers and answers as the nodes, but it does <b>not</b> create real Dynamo/Revit geometry. Making real geometry in Python needs an extra import of the Dynamo geometry library — we will do that in a later lesson, not today.</p>
+<h2>First: how to open the Python node</h2>
+<ol>
+<li>In Dynamo, go to the Library on the left.</li>
+<li>Search: type <code>Python</code>.</li>
+<li>Choose <code>Python Script</code>.</li>
+<li>Double-click the node to open the code window. Write code there, then press <b>Run</b> / Accept.</li>
+<li>Inputs come in as <code>IN[0]</code>, <code>IN[1]</code>… The answer goes out through <code>OUT</code>. Today we need no wire in: all numbers are written inside the code, like the Code Blocks in the main lesson.</li>
+</ol>
+<h2>What does "import" mean?</h2>
+<p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
+<p>Today we need one toolbox: <code>math</code>, because length needs a square root. So the first line is <code>import math</code> — "bring the maths toolbox here." After that, <code>math.sqrt(...)</code> means "use the square-root tool from that toolbox."</p>
+<h2>Copy this code</h2>
+<p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b></p>
+<pre id="copy-code">import math
+start = (0, 0, 0)
+end = (3000, 4000, 0)
+dx = end[0] - start[0]
+dy = end[1] - start[1]
+dz = end[2] - start[2]
+length = math.sqrt(dx*dx + dy*dy + dz*dz)
+OUT = [start, end, length]</pre>
+<p><b>How:</b> select all the code above → copy → open the Python node in Dynamo → paste → Run / Accept. The answer should be <code>[(0, 0, 0), (3000, 4000, 0), 5000.0]</code> — start, end, and the length. Same length as the <code>Curve.Length</code> Watch: 5000. <code>5000.0</code> with a decimal is normal in Python.</p>
+<h2>Line by line — why we wrote it</h2>
+<table>
+<tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
+<tr><td><b>Line 1</b></td><td><code>import math</code></td><td>Bring the maths toolbox. We need its square-root tool for the length.</td><td>—</td></tr>
+<tr><td><b>Line 2</b></td><td><code>start = (0, 0, 0)</code></td><td>Start point as three numbers in brackets. It mirrors the point; it is not real Dynamo geometry.</td><td><code>Point.ByCoordinates</code></td></tr>
+<tr><td><b>Line 3</b></td><td><code>end = (3000, 4000, 0)</code></td><td>End point, same way.</td><td><code>Point.ByCoordinates</code></td></tr>
+<tr><td><b>Line 4</b></td><td><code>dx = end[0] - start[0]</code></td><td>Difference along X: 3000 - 0 = 3000. This difference is the vector from Lesson 08.</td><td>— (thinking step)</td></tr>
+<tr><td><b>Line 5</b></td><td><code>dy = end[1] - start[1]</code></td><td>Difference along Y: 4000 - 0 = 4000.</td><td>— (thinking step)</td></tr>
+<tr><td><b>Line 6</b></td><td><code>dz = end[2] - start[2]</code></td><td>Difference up: 0 - 0 = 0. Flat line.</td><td>— (thinking step)</td></tr>
+<tr><td><b>Line 7</b></td><td><code>length = math.sqrt(dx*dx + dy*dy + dz*dz)</code></td><td>The 3-4-5 rule on the differences: length = 5000.0. In the node lesson, <code>Curve.Length</code> does this measuring for us.</td><td><code>Curve.Length</code></td></tr>
+<tr><td><b>Line 8</b></td><td><code>OUT = [start, end, length]</code></td><td>Send start, end and length out together. There is no line object here — Python numbers only, mirroring the node answers.</td><td><code>Watch</code> x 2</td></tr>
+</table>
+<h2>Exercise</h2>
+<ol><li>Change <code>end</code> to <code>(6000, 8000, 0)</code>. What is <code>OUT</code>? (Answer: <code>[(0, 0, 0), (6000, 8000, 0), 10000.0]</code>)</li>
+<li>Move the start: <code>start = (1000, 0, 0)</code>, keep the end. What is the length now? Work it out before running.</li>
+<li>Think: why do we subtract start from end first, instead of using the end numbers directly? When would the two ways give different answers?</li></ol>
+<p><a href="index.html">← Back to Lesson 09 (nodes)</a></p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+</body></html>

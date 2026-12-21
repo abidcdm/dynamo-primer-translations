@@ -1,0 +1,257 @@
+{
+  "Uuid": "5c4a6f82-714f-4c66-9965-24cc84b6cef3",
+  "IsCustomNode": false,
+  "Description": "Lesson 17 - Revit Family: FamilyInstance.ByPoint at (0,0,0). WRITE TO REVIT: test model/copy first, Manual run, select your own loaded point-based family type in Family Types placeholder first, freeze FamilyInstance.ByPoint to check selection first. Structure checked, not yet run in Dynamo/Revit.",
+  "Name": "Lesson-17-FamilyInstance-ByPoint",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "DSRevitNodesUI.FamilyTypes, DSRevitNodesUI",
+      "Id": "d67dba0a4e774753be21900690ea67a5",
+      "NodeType": "ExtensionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "11b84fb12a764c09b2997794d10bea3a",
+          "Name": "Family Type",
+          "Description": "The selected Family Type.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "All loaded Family Types. PLACEHOLDER: select your own loaded point-based family type before running.",
+      "SelectedIndex": -1,
+      "SelectedString": "",
+      "Name": "Family Types \u2014 SELECT YOUR OWN"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "169a4e561afc4e4c8f0e9c994ce3bd4e",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "4502e850803b440b9d5dcd389199a2ba",
+          "Name": "x",
+          "Description": "X coordinate",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "fa2184bfc4ae4a94baf4d3c066f440d3",
+          "Name": "y",
+          "Description": "Y coordinate",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "6f6844f11704441b9ccc568f49c24430",
+          "Name": "z",
+          "Description": "Z coordinate",
+          "UsingDefaultValue": true,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "0f20ecec34754a358f9ff3b8c34d1a6c",
+          "Name": "Point",
+          "Description": "Point at (0, 0, 0) using default x/y/z = 0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Point.ByCoordinates",
+      "FunctionSignature": "Autodesk.DesignScript.Geometry.Point.ByCoordinates@double,double,double",
+      "Name": "Point.ByCoordinates (0,0,0)"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "586162fb7d0f48b98f4a1249fa2b1ba3",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "178a0e23fcb74bd2b5661266596c0ac4",
+          "Name": "familyType",
+          "Description": "Revit.Elements.FamilyType",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "0b5602b5ca49458196988f7547726537",
+          "Name": "point",
+          "Description": "Autodesk.DesignScript.Geometry.Point",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "4d9b0f69405c492d80e2747bf31e56f7",
+          "Name": "FamilyInstance",
+          "Description": "The placed family instance.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Place a family instance at a point.",
+      "FunctionSignature": "Revit.Elements.FamilyInstance.ByPoint@Revit.Elements.FamilyType,Autodesk.DesignScript.Geometry.Point",
+      "Name": "FamilyInstance.ByPoint"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+      "Id": "730ee87f2f8740aca35ce99ba30f13dc",
+      "NodeType": "WatchNode",
+      "Inputs": [
+        {
+          "Id": "fcb94b6b806344ee964518e1982a0989",
+          "Name": "input",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "c2124c17b29f4af0b6b171aa4850b7de",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Watch",
+      "Name": "Watch \u2014 placed instance"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "11b84fb12a764c09b2997794d10bea3a",
+      "End": "178a0e23fcb74bd2b5661266596c0ac4",
+      "Id": "50b77e71221c434cab818f28e0fd4a39",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "0f20ecec34754a358f9ff3b8c34d1a6c",
+      "End": "0b5602b5ca49458196988f7547726537",
+      "Id": "b52e4922bdeb43dc81bc28e8770a6046",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4d9b0f69405c492d80e2747bf31e56f7",
+      "End": "fcb94b6b806344ee964518e1982a0989",
+      "Id": "da02626b1b264c938609129130be31eb",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "EnableLegacyPolyCurveBehavior": true,
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [],
+  "Author": "Abid Sarfraz Khan",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1,
+      "HasRunWithoutCrash": false,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.19.3.6394",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": 0,
+      "EyeY": 0,
+      "EyeZ": 50,
+      "LookX": 0,
+      "LookY": 0,
+      "LookZ": 0,
+      "UpX": 0,
+      "UpY": 1,
+      "UpZ": 0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "d67dba0a4e774753be21900690ea67a5",
+        "Name": "Family Types \u2014 SELECT YOUR OWN",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 80,
+        "Y": 120
+      },
+      {
+        "Id": "169a4e561afc4e4c8f0e9c994ce3bd4e",
+        "Name": "Point.ByCoordinates (0,0,0)",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 80,
+        "Y": 420
+      },
+      {
+        "Id": "586162fb7d0f48b98f4a1249fa2b1ba3",
+        "Name": "FamilyInstance.ByPoint",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 520,
+        "Y": 260
+      },
+      {
+        "Id": "730ee87f2f8740aca35ce99ba30f13dc",
+        "Name": "Watch \u2014 placed instance",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 960,
+        "Y": 260
+      }
+    ],
+    "Annotations": [],
+    "X": 0,
+    "Y": 0,
+    "Zoom": 1
+  }
+}

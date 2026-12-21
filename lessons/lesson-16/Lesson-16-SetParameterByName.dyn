@@ -1,0 +1,414 @@
+{
+  "Uuid": "fb32f61d-0c9c-4cb5-97bb-ead011631a87",
+  "IsCustomNode": false,
+  "Description": "Lesson 16 - Revit Parameters: Element.SetParameterByName, Walls Comments = Test. WRITE TO REVIT: test model/copy first, Manual run, freeze SetParameterByName and check List.Count first. Structure checked, not yet run in Dynamo/Revit. Verify Categories shows Walls and String values on open.",
+  "Name": "Lesson-16-SetParameterByName",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "DSRevitNodesUI.Categories, DSRevitNodesUI",
+      "Id": "4fe4e4e96d3d4285875645576d66b7ed",
+      "NodeType": "ExtensionNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "aa572aa715fc45deb546d4df03df0d45",
+          "Name": "Category",
+          "Description": "The selected Category.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "All built-in categories.",
+      "SelectedIndex": -1,
+      "SelectedString": "OST_Walls",
+      "Name": "Categories"
+    },
+    {
+      "ConcreteType": "DSRevitNodesUI.ElementsOfCategory, DSRevitNodesUI",
+      "Id": "d8bba07c4b7b48d2ac9ebfadd4b04c86",
+      "NodeType": "ExtensionNode",
+      "Inputs": [
+        {
+          "Id": "5fe6a7665e2442ce9746b0ff0a87ccc0",
+          "Name": "Category",
+          "Description": "The Category",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "dfdc5c82635c4321acf96d9ce32282b9",
+          "Name": "Elements",
+          "Description": "An element class.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Get all elements of the specified category from the model.",
+      "Name": "All Elements of Category"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.StringInput, DynamoCore",
+      "Id": "cc0b3eb545384fb082dc3f3f55edcf18",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "9de6c62bccb9470f841ab81f02eade0f",
+          "Name": "string",
+          "Description": "String value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "String input.",
+      "Value": "Comments",
+      "Name": "String \u2014 parameterName"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.StringInput, DynamoCore",
+      "Id": "ad4faa4b70f54c098aeaf6529c930330",
+      "NodeType": "StringInputNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "4966e2ab162e4829b093ed0e4bb9ce4e",
+          "Name": "string",
+          "Description": "String value",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "String input.",
+      "Value": "Test",
+      "Name": "String \u2014 value"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "4a1949ec54b1438ca3a70ac72cb4368b",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "dea170470c0542ecab645eb67ff526e8",
+          "Name": "list",
+          "Description": "List to count",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "c8dfc19e306448d097d91b1e23f9cbfb",
+          "Name": "int",
+          "Description": "Number of items",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Returns the number of items in a list.",
+      "FunctionSignature": "DSCore.List.Count@var[]..[]",
+      "Name": "List.Count"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "6769ad7501904f4abc7ff7c535ab794e",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "a2d05f7b8be94fdf84b068fd5061a6f1",
+          "Name": "element",
+          "Description": "Revit.Elements.Element",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "126bdb24af7345978b21313091bba2f3",
+          "Name": "parameterName",
+          "Description": "The name of the parameter.\n\nstring",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "6917c88b83534c7091fcb4ead7f77552",
+          "Name": "value",
+          "Description": "The value to set.\n\nvar",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "b2f41527854347fbaa922dad4c642d31",
+          "Name": "element",
+          "Description": "The element with the parameter set.",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Auto",
+      "Description": "Set the value of one of the element's parameters.",
+      "FunctionSignature": "Revit.Elements.Element.SetParameterByName@string,var",
+      "Name": "Element.SetParameterByName"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+      "Id": "fc19b958342243e7b7465b38ddbcc5cb",
+      "NodeType": "WatchNode",
+      "Inputs": [
+        {
+          "Id": "427ce7949c504c7297b87405525a67cd",
+          "Name": "input",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "62276ebf3ce64bdaa5a995f2059f9a58",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Watch",
+      "Name": "Watch \u2014 wall count (check first)"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+      "Id": "44eb39509ade47128cc7d328569f37e9",
+      "NodeType": "WatchNode",
+      "Inputs": [
+        {
+          "Id": "0ca66df574374ecba5118c4becefe854",
+          "Name": "input",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "7b3e98e59612468384cddb563c85abfa",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Watch",
+      "Name": "Watch \u2014 elements written"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "aa572aa715fc45deb546d4df03df0d45",
+      "End": "5fe6a7665e2442ce9746b0ff0a87ccc0",
+      "Id": "b54a30aa2a00433e8db0f9a5ff18fe1e",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "dfdc5c82635c4321acf96d9ce32282b9",
+      "End": "dea170470c0542ecab645eb67ff526e8",
+      "Id": "45a50bb61be84c9da83384a87322a5aa",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c8dfc19e306448d097d91b1e23f9cbfb",
+      "End": "427ce7949c504c7297b87405525a67cd",
+      "Id": "0a2f3baab8e34eeca1e8957f9b888963",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "dfdc5c82635c4321acf96d9ce32282b9",
+      "End": "a2d05f7b8be94fdf84b068fd5061a6f1",
+      "Id": "ee4cef3615894ae8a1570a452c322c2c",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "9de6c62bccb9470f841ab81f02eade0f",
+      "End": "126bdb24af7345978b21313091bba2f3",
+      "Id": "66fc160e7ba243e88c5104b61e16cd51",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4966e2ab162e4829b093ed0e4bb9ce4e",
+      "End": "6917c88b83534c7091fcb4ead7f77552",
+      "Id": "f98a1644a27c4ea4b407a3847fe1df4a",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "b2f41527854347fbaa922dad4c642d31",
+      "End": "0ca66df574374ecba5118c4becefe854",
+      "Id": "b187db2c74ae4f01a09d4e8071f163f5",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "EnableLegacyPolyCurveBehavior": true,
+  "Thumbnail": "",
+  "GraphDocumentationURL": null,
+  "ExtensionWorkspaceData": [],
+  "Author": "Abid Sarfraz Khan",
+  "Linting": {
+    "activeLinter": "None",
+    "activeLinterId": "7b75fb44-43fd-4631-a878-29f4d5d8399a",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1,
+      "HasRunWithoutCrash": false,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.19.3.6394",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": 0,
+      "EyeY": 0,
+      "EyeZ": 50,
+      "LookX": 0,
+      "LookY": 0,
+      "LookZ": 0,
+      "UpX": 0,
+      "UpY": 1,
+      "UpZ": 0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "4fe4e4e96d3d4285875645576d66b7ed",
+        "Name": "Categories",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 80,
+        "Y": 120
+      },
+      {
+        "Id": "d8bba07c4b7b48d2ac9ebfadd4b04c86",
+        "Name": "All Elements of Category",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 420,
+        "Y": 120
+      },
+      {
+        "Id": "cc0b3eb545384fb082dc3f3f55edcf18",
+        "Name": "String \u2014 parameterName",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 420,
+        "Y": 420
+      },
+      {
+        "Id": "ad4faa4b70f54c098aeaf6529c930330",
+        "Name": "String \u2014 value",
+        "IsSetAsInput": true,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 420,
+        "Y": 620
+      },
+      {
+        "Id": "4a1949ec54b1438ca3a70ac72cb4368b",
+        "Name": "List.Count",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 780,
+        "Y": 60
+      },
+      {
+        "Id": "6769ad7501904f4abc7ff7c535ab794e",
+        "Name": "Element.SetParameterByName",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 780,
+        "Y": 360
+      },
+      {
+        "Id": "fc19b958342243e7b7465b38ddbcc5cb",
+        "Name": "Watch \u2014 wall count (check first)",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1180,
+        "Y": 60
+      },
+      {
+        "Id": "44eb39509ade47128cc7d328569f37e9",
+        "Name": "Watch \u2014 elements written",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1180,
+        "Y": 360
+      }
+    ],
+    "Annotations": [],
+    "X": 0,
+    "Y": 0,
+    "Zoom": 1
+  }
+}

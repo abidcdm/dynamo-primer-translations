@@ -1,0 +1,413 @@
+{
+ "Uuid": "3518a6a3-ab1e-4072-afc2-510656784b82",
+ "IsCustomNode": false,
+ "Description": "Lesson 04 - Math: Round, Floor, Ceiling and Units. Urdu+English. Structure checked, not yet run in Dynamo/Revit.",
+ "Name": "Lesson-04-Round-Floor-Ceiling",
+ "ElementResolver": {
+  "ResolutionMap": {}
+ },
+ "Inputs": [],
+ "Outputs": [],
+ "Nodes": [
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "0e55840a54fe4dab8005cf95b7da3841",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "f2348751a8164b218b51ac9e7309d51e",
+     "Name": "digits",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Name": "Code Block \u2014 digits",
+   "Code": "digits = 2;"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "8cd9d91644e84dee82a8e63fad11ccee",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "075c2f2ac91a494594888a257f9890e9",
+     "Name": "value",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Name": "Code Block \u2014 value",
+   "Code": "value = 12.678;"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "963a2587e99046c791be38d147e9aefe",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "70e82cde68664582a989fa0734ad5cbf",
+     "Name": "number",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "692db1777aea4f94970f4309a837af0e",
+     "Name": "digits",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "67402eff46b0417f922992fdff1f4e63",
+     "Name": "result",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Math.Round",
+   "Name": "Math.Round",
+   "FunctionSignature": "DSCore.Math.Round@double,int"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "4216fb1b4cff4aba95b78fc86d05feb5",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "3fa2df050680465cbb77401beb3b0421",
+     "Name": "number",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "862459f7e17f406098ecf64434b20013",
+     "Name": "result",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Math.Floor",
+   "Name": "Math.Floor",
+   "FunctionSignature": "DSCore.Math.Floor@double"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "0d183494738245b3b359bd6afb860fb3",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "7e3157c52065445a9611751ded580e27",
+     "Name": "number",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "de30d3372eba4d8e8daa9123b86280a4",
+     "Name": "result",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Math.Ceiling",
+   "Name": "Math.Ceiling",
+   "FunctionSignature": "DSCore.Math.Ceiling@double"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "b43c773b96d74254a7028bdc403995d8",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "9814a635502e4ec6ae358963f15dca6b",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "3c9b72c41b424f08a3f9d4ba4d070330",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 round"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "f277acf27ae6423fb27197d0f4a3c315",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "a45b913905a9459f96af1a5b1ff9b2d5",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "439cfb237655435b917bbe3ac18da134",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 floor"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "138f0938255145a78eef823ff1809e1a",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "5a19fd4082e54cdab8f5e4b2aea01ee8",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "b16741bdf8044abe9f3dd8729e159e3e",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 ceiling"
+  }
+ ],
+ "Connectors": [
+  {
+   "Start": "075c2f2ac91a494594888a257f9890e9",
+   "End": "70e82cde68664582a989fa0734ad5cbf",
+   "Id": "f2953d01124f433c874ee8dbe6df8aac",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "f2348751a8164b218b51ac9e7309d51e",
+   "End": "692db1777aea4f94970f4309a837af0e",
+   "Id": "da0bec868bd043769c3c0a123223969b",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "075c2f2ac91a494594888a257f9890e9",
+   "End": "3fa2df050680465cbb77401beb3b0421",
+   "Id": "1bdec1ccefeb45018b7c33f1fc5b920d",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "075c2f2ac91a494594888a257f9890e9",
+   "End": "7e3157c52065445a9611751ded580e27",
+   "Id": "63e839ae7e0340d982da0c72f5c7338f",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "67402eff46b0417f922992fdff1f4e63",
+   "End": "9814a635502e4ec6ae358963f15dca6b",
+   "Id": "33d009ba43e141098789a9e2f7068e47",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "862459f7e17f406098ecf64434b20013",
+   "End": "a45b913905a9459f96af1a5b1ff9b2d5",
+   "Id": "a8b37a5bad2544359c364e88096bd632",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "de30d3372eba4d8e8daa9123b86280a4",
+   "End": "5a19fd4082e54cdab8f5e4b2aea01ee8",
+   "Id": "e1dc7e6e4cc443bab745d9fa6a11b4c9",
+   "IsHidden": "False"
+  }
+ ],
+ "Dependencies": [],
+ "NodeLibraryDependencies": [],
+ "EnableLegacyPolyCurveBehavior": false,
+ "Thumbnail": "",
+ "GraphDocumentationURL": "",
+ "ExtensionWorkspaceData": [],
+ "Author": "Abid Sarfraz Khan",
+ "Linting": {
+  "activeLinter": "None",
+  "warningCount": 0,
+  "errorCount": 0
+ },
+ "Bindings": [],
+ "View": {
+  "Dynamo": {
+   "ScaleFactor": 1,
+   "HasRunWithoutCrash": false,
+   "IsVisibleInDynamoLibrary": true,
+   "Version": "2.19.3.6394",
+   "RunType": "Manual",
+   "RunPeriod": "1000"
+  },
+  "Camera": {
+   "Name": "_Background Preview",
+   "EyeX": 0,
+   "EyeY": 0,
+   "EyeZ": 50,
+   "LookX": 0,
+   "LookY": 0,
+   "LookZ": 0,
+   "UpX": 0,
+   "UpY": 1,
+   "UpZ": 0
+  },
+  "ConnectorPins": [],
+  "NodeViews": [
+   {
+    "Id": "0e55840a54fe4dab8005cf95b7da3841",
+    "Name": "Code Block \u2014 digits",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 40
+   },
+   {
+    "Id": "8cd9d91644e84dee82a8e63fad11ccee",
+    "Name": "Code Block \u2014 value",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 380
+   },
+   {
+    "Id": "963a2587e99046c791be38d147e9aefe",
+    "Name": "Math.Round",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 520,
+    "Y": 40
+   },
+   {
+    "Id": "4216fb1b4cff4aba95b78fc86d05feb5",
+    "Name": "Math.Floor",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 520,
+    "Y": 380
+   },
+   {
+    "Id": "0d183494738245b3b359bd6afb860fb3",
+    "Name": "Math.Ceiling",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 520,
+    "Y": 700
+   },
+   {
+    "Id": "b43c773b96d74254a7028bdc403995d8",
+    "Name": "Watch \u2014 round",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 920,
+    "Y": 40
+   },
+   {
+    "Id": "f277acf27ae6423fb27197d0f4a3c315",
+    "Name": "Watch \u2014 floor",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 920,
+    "Y": 380
+   },
+   {
+    "Id": "138f0938255145a78eef823ff1809e1a",
+    "Name": "Watch \u2014 ceiling",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 920,
+    "Y": 700
+   }
+  ],
+  "Annotations": [],
+  "X": 0,
+  "Y": 0,
+  "Zoom": 1
+ }
+}

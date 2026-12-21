@@ -1,0 +1,184 @@
+{
+ "Uuid": "9859beba-45f1-4759-9dc4-872a32b1f002",
+ "IsCustomNode": false,
+ "Description": "Lesson 18 - Python node: IN, OUT and a simple loop. Urdu+English. Structure checked, not yet run in Dynamo/Revit.",
+ "Name": "Lesson-18-Python-IN-OUT-Loop",
+ "ElementResolver": {
+  "ResolutionMap": {}
+ },
+ "Inputs": [],
+ "Outputs": [],
+ "Nodes": [
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "53b9df9bbf224e0ca47d1c792ffcd186",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "f33338814fd443b0b0ebd4a1823c16d2",
+     "Name": "values",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Code": "values = [1000, 2000, 3000];",
+   "Name": "Code Block \u2014 values"
+  },
+  {
+   "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+   "Id": "e273627c389144afa58b6fb87f3effb4",
+   "NodeType": "PythonScriptNode",
+   "Inputs": [
+    {
+     "Id": "9bae08369b9242d786e60f81515a61bd",
+     "Name": "IN[0]",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "b8b5e5d9d3fe4ccd9430b0dcd54381de",
+     "Name": "OUT",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Python Script",
+   "Code": "values = IN[0]\nresult = []\nfor v in values:\n    result.append(v * 2)\nOUT = result",
+   "Engine": "CPython3",
+   "EngineName": "CPython3",
+   "VariableInputPorts": true,
+   "Name": "Python Script"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "e9567d7713dd4029babaa34c5a2a6189",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "faeac8b2498d46a0aedfd4c168002c6f",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "db60a8dac88c4d4dade28b33d5175649",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 OUT"
+  }
+ ],
+ "Connectors": [
+  {
+   "Start": "f33338814fd443b0b0ebd4a1823c16d2",
+   "End": "9bae08369b9242d786e60f81515a61bd",
+   "Id": "ab6c264a7ece4ccab8278636f4457fbc",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "b8b5e5d9d3fe4ccd9430b0dcd54381de",
+   "End": "faeac8b2498d46a0aedfd4c168002c6f",
+   "Id": "4d3ea8176c17461496a82c4d50c5aa47",
+   "IsHidden": "False"
+  }
+ ],
+ "Dependencies": [],
+ "NodeLibraryDependencies": [],
+ "EnableLegacyPolyCurveBehavior": false,
+ "Thumbnail": "",
+ "GraphDocumentationURL": "",
+ "ExtensionWorkspaceData": [],
+ "Author": "Abid Sarfraz Khan",
+ "Linting": {
+  "activeLinter": "None",
+  "warningCount": 0,
+  "errorCount": 0
+ },
+ "Bindings": [],
+ "View": {
+  "Dynamo": {
+   "ScaleFactor": 1,
+   "HasRunWithoutCrash": false,
+   "IsVisibleInDynamoLibrary": true,
+   "Version": "2.19.3.6394",
+   "RunType": "Manual",
+   "RunPeriod": "1000"
+  },
+  "Camera": {
+   "Name": "_Background Preview",
+   "EyeX": 0,
+   "EyeY": 0,
+   "EyeZ": 50,
+   "LookX": 0,
+   "LookY": 0,
+   "LookZ": 0,
+   "UpX": 0,
+   "UpY": 1,
+   "UpZ": 0
+  },
+  "ConnectorPins": [],
+  "NodeViews": [
+   {
+    "Id": "53b9df9bbf224e0ca47d1c792ffcd186",
+    "Name": "Code Block \u2014 values",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 300
+   },
+   {
+    "Id": "e273627c389144afa58b6fb87f3effb4",
+    "Name": "Python Script",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 520,
+    "Y": 180
+   },
+   {
+    "Id": "e9567d7713dd4029babaa34c5a2a6189",
+    "Name": "Watch \u2014 OUT",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1060,
+    "Y": 300
+   }
+  ],
+  "Annotations": [],
+  "X": 0,
+  "Y": 0,
+  "Zoom": 1
+ }
+}

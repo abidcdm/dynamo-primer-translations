@@ -1,0 +1,459 @@
+{
+ "Uuid": "ab4af077-fcee-428e-87e0-2fa6632c34aa",
+ "IsCustomNode": false,
+ "Description": "Lesson 08 - Geometry / Vector: Direction and Length. Urdu+English. Structure checked, not yet run in Dynamo/Revit.",
+ "Name": "Lesson-08-Vector",
+ "ElementResolver": {
+  "ResolutionMap": {}
+ },
+ "Inputs": [],
+ "Outputs": [],
+ "Nodes": [
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "dd4278d162734d2a8ceb21e8eeb9e477",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "38f4babc0639431e9c9bdd60937a08ac",
+     "Name": "x",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Name": "Code Block \u2014 x",
+   "Code": "x = 3000;"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "1e37d5fc85344f2e94e40a73b1f71183",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "24096c2fa6ec466fa1a5c0b0e1c24769",
+     "Name": "y",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Name": "Code Block \u2014 y",
+   "Code": "y = 4000;"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "ef710b5529e345a19ee29813e6782685",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "7742b7b702704d5392590141d2f6c72e",
+     "Name": "z",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Name": "Code Block \u2014 z",
+   "Code": "z = 0;"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "953c13d52a1d4c6f8392bd58fa1f16e7",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "c1180a9c40e14d158bd6600bb87d1567",
+     "Name": "x",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "1da643c5a76f47b5b20531a539b01738",
+     "Name": "y",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "8e29f0837ed14c0a88c7f1383fd27660",
+     "Name": "z",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "674f05ff2f554ffebcc36ead6288b466",
+     "Name": "Vector",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Vector.ByCoordinates",
+   "Name": "Vector.ByCoordinates",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Vector.ByCoordinates@double,double,double"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "1897dfa9ee8d4ccebaa3bfb6c02461d7",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "7f49e05d93d84222b5f829abac2ae7f8",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "3cc46cbe72f84ddf8c19226ffdd8553c",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 vector"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "e81b0bc872ff47d08b98f3408d346df8",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "bb38a78d9c874e8586dd24c744a5889a",
+     "Name": "vector",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "c96ba07496b44331b87739c87c173c27",
+     "Name": "double",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Vector.Length",
+   "Name": "Vector.Length",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Vector.Length"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "490c494cf2474d7f8ba544fcc1bbb690",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "fe0bbfa0705f484b9a64aefbeaa4058d",
+     "Name": "vector",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "c1168738a88749a99e327bef3f4cf7de",
+     "Name": "Vector",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Vector.Normalized",
+   "Name": "Vector.Normalized",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Vector.Normalized"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "6a5b7e928f624cd0b55b518ff3668d6a",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "f228db0231894adda5ef21d02aec2f2e",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "4413dc9908284be8b8ec04fc94d6cb1c",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 length"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "eaa35cbafa304d10b5532a082ad08a0b",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "f2af51b82279483bbd1ab552ee0368e7",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "52db07d4253e43b7b0773faa9adb8242",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 normalized"
+  }
+ ],
+ "Connectors": [
+  {
+   "Start": "38f4babc0639431e9c9bdd60937a08ac",
+   "End": "c1180a9c40e14d158bd6600bb87d1567",
+   "Id": "068a40d36238403da691fea6e708b0ca",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "24096c2fa6ec466fa1a5c0b0e1c24769",
+   "End": "1da643c5a76f47b5b20531a539b01738",
+   "Id": "4b8f843da0d34b498c05362d52673efa",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "7742b7b702704d5392590141d2f6c72e",
+   "End": "8e29f0837ed14c0a88c7f1383fd27660",
+   "Id": "88b1589aeda0442491593ec2dcf191c0",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "674f05ff2f554ffebcc36ead6288b466",
+   "End": "7f49e05d93d84222b5f829abac2ae7f8",
+   "Id": "4b00ea03e31148218e1cbe790b2db101",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "674f05ff2f554ffebcc36ead6288b466",
+   "End": "bb38a78d9c874e8586dd24c744a5889a",
+   "Id": "3451fb940bfc45b2ace51d514d8bf4c9",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "674f05ff2f554ffebcc36ead6288b466",
+   "End": "fe0bbfa0705f484b9a64aefbeaa4058d",
+   "Id": "c1a2da3ea3994c1b90638aaca625276f",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "c96ba07496b44331b87739c87c173c27",
+   "End": "f228db0231894adda5ef21d02aec2f2e",
+   "Id": "f3e27b7bdc914da2a82f61ab93e64b3d",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "c1168738a88749a99e327bef3f4cf7de",
+   "End": "f2af51b82279483bbd1ab552ee0368e7",
+   "Id": "d059fd687b244a799d9f886706bd2a7a",
+   "IsHidden": "False"
+  }
+ ],
+ "Dependencies": [],
+ "NodeLibraryDependencies": [],
+ "EnableLegacyPolyCurveBehavior": false,
+ "Thumbnail": "",
+ "GraphDocumentationURL": "",
+ "ExtensionWorkspaceData": [],
+ "Author": "Abid Sarfraz Khan",
+ "Linting": {
+  "activeLinter": "None",
+  "warningCount": 0,
+  "errorCount": 0
+ },
+ "Bindings": [],
+ "View": {
+  "Dynamo": {
+   "ScaleFactor": 1,
+   "HasRunWithoutCrash": false,
+   "IsVisibleInDynamoLibrary": true,
+   "Version": "2.19.3.6394",
+   "RunType": "Manual",
+   "RunPeriod": "1000"
+  },
+  "Camera": {
+   "Name": "_Background Preview",
+   "EyeX": 0,
+   "EyeY": 0,
+   "EyeZ": 50,
+   "LookX": 0,
+   "LookY": 0,
+   "LookZ": 0,
+   "UpX": 0,
+   "UpY": 1,
+   "UpZ": 0
+  },
+  "ConnectorPins": [],
+  "NodeViews": [
+   {
+    "Id": "dd4278d162734d2a8ceb21e8eeb9e477",
+    "Name": "Code Block \u2014 x",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 170
+   },
+   {
+    "Id": "1e37d5fc85344f2e94e40a73b1f71183",
+    "Name": "Code Block \u2014 y",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 430
+   },
+   {
+    "Id": "ef710b5529e345a19ee29813e6782685",
+    "Name": "Code Block \u2014 z",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 690
+   },
+   {
+    "Id": "953c13d52a1d4c6f8392bd58fa1f16e7",
+    "Name": "Vector.ByCoordinates",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 520,
+    "Y": 430
+   },
+   {
+    "Id": "1897dfa9ee8d4ccebaa3bfb6c02461d7",
+    "Name": "Watch \u2014 vector",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 960,
+    "Y": 170
+   },
+   {
+    "Id": "e81b0bc872ff47d08b98f3408d346df8",
+    "Name": "Vector.Length",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 960,
+    "Y": 430
+   },
+   {
+    "Id": "490c494cf2474d7f8ba544fcc1bbb690",
+    "Name": "Vector.Normalized",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 960,
+    "Y": 690
+   },
+   {
+    "Id": "6a5b7e928f624cd0b55b518ff3668d6a",
+    "Name": "Watch \u2014 length",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1340,
+    "Y": 430
+   },
+   {
+    "Id": "eaa35cbafa304d10b5532a082ad08a0b",
+    "Name": "Watch \u2014 normalized",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1340,
+    "Y": 690
+   }
+  ],
+  "Annotations": [],
+  "X": 0,
+  "Y": 0,
+  "Zoom": 1
+ }
+}

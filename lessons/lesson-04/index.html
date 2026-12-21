@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 04 — Math: Round, Floor, Ceiling and Units</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body>
+<img src="lesson-04-title.png" alt="Dynamo Lesson 04 title">
+<h1>Lesson 04 — Math: Round, Floor, Ceiling and Units</h1>
+<p><b>Date:</b> 25 December 2026</p>
+<p><b>Easy idea:</b> One decimal number, <code>value = 12.678</code>, goes to three Math nodes. <code>Math.Round</code> with <code>digits = 2</code> gives <b>12.68</b>. <code>Math.Floor</code> gives <b>12</b>. <code>Math.Ceiling</code> gives <b>13</b>.</p>
+<p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
+<img src="lesson-04-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. In this lesson <code>Math.Round</code> is the version with <b>two inputs</b>: <code>number</code> first, <code>digits</code> second. If your Dynamo search shows two <code>Math.Round</code> choices, pick the one that shows both <code>number</code> and <code>digits</code>. <code>Math.Floor</code> and <code>Math.Ceiling</code> have one input only: <code>number</code>.</p>
+<table>
+<tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
+<tr><td><code>Code Block</code><br>value = 12.678;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Our decimal number. It goes to <code>number</code> on all three Math nodes.</td></tr>
+<tr><td><code>Code Block</code><br>digits = 2;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>How many decimal places to keep. It goes to <code>digits</code> on <code>Math.Round</code> only.</td></tr>
+<tr><td><code>Math.Round</code></td><td><code>Math.Round</code></td><td>Math → Math.Round</td><td>Nearest value with 2 decimal places: 12.678 → <b>12.68</b>. The third decimal is 8, so the second decimal goes up from 7 to 8.</td></tr>
+<tr><td><code>Math.Floor</code></td><td><code>Math.Floor</code></td><td>Math → Math.Floor</td><td>Always down to the whole number below: 12.678 → <b>12</b>.</td></tr>
+<tr><td><code>Math.Ceiling</code></td><td><code>Math.Ceiling</code></td><td>Math → Math.Ceiling</td><td>Always up to the whole number above: 12.678 → <b>13</b>.</td></tr>
+<tr><td><code>Watch</code> x 3</td><td><code>watch</code></td><td>View → Watch</td><td>One Watch for each answer: <b>12.68, 12, 13</b>. Look first, then use the answer.</td></tr>
+</table>
+<h2>Three rules to remember</h2>
+<ol>
+<li><b><code>digits</code> means decimal places kept.</b> <code>digits = 2</code> keeps two places: 12.678 → 12.68. <code>digits = 0</code> keeps no decimal places: 12.678 → 13, the nearest whole number.</li>
+<li><b>Floor is always down, Ceiling is always up.</b> They do not look for the nearest number. Even 12.1 would give Floor = 12 and Ceiling = 13.</li>
+<li><b>Check the unit before you round.</b> Rounding does not convert units. 12.678 metres is 12678 millimetres, but 12.678 millimetres is a very small length. Rounding 12.678 to 12.68 means something completely different in metres and in millimetres. In real work, first ask: is this number in mm, m, or feet? Values coming from Revit are not always in the unit shown on your drawing, so check the source before rounding and before writing a value back.</li>
+</ol>
+<p><b>Where this is used in real work:</b> round a length to 2 decimal places for a report or a text parameter; use Ceiling when you must buy or provide whole items (12.2 panels still need 13 panels); use Floor when only whole items fit (12.9 spaces means 12 full spaces). Keep the full, unrounded value for the real geometry — round only for reporting, unless the design truly needs the rounded value.</p>
+<h2>Exercise — try yourself</h2>
+<ol><li>Change <code>digits</code> to 0. What does <code>Math.Round</code> show now? (Answer: 13)</li>
+<li>Change <code>value</code> to 7.234, keep <code>digits = 2</code>. What are the three answers?</li>
+<li>Change <code>value</code> to 12.1. Floor and Ceiling: which one changes from today, and which stays the same? Why?</li>
+<li>Think: your value is 12.678 and it is in <b>metres</b>. A friend rounds it to 12.68 and writes it into a parameter that expects <b>millimetres</b>. What went wrong?</li></ol>
+<div dir="rtl" lang="ur">
+<h2>اردو میں آسان بات</h2>
+<p>آج ہم ایک اعشاری نمبر <span dir="ltr">12.678</span> کو تین طریقوں سے بدل رہے ہیں۔ <span dir="ltr">Math.Round</span> میں <span dir="ltr">digits = 2</span> ہے، اس لیے جواب <span dir="ltr">12.68</span> ہے۔ <span dir="ltr">Math.Floor</span> ہمیشہ نیچے لے جاتا ہے، جواب <span dir="ltr">12</span>۔ <span dir="ltr">Math.Ceiling</span> ہمیشہ اوپر لے جاتا ہے، جواب <span dir="ltr">13</span>۔</p>
+<p>ایک اہم اصول: پہلے یونٹ دیکھیں، ملی میٹر ہے یا میٹر؟ راؤنڈ کرنے سے یونٹ نہیں بدلتا۔</p>
+<p>مشق: <span dir="ltr">digits</span> کو <span dir="ltr">0</span> کر کے جواب خود دیکھیں۔</p>
+</div>
+<div class="py"><p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
+<p><a href="python.html">The same work done in Python — line by line →</a></p></div>
+<p><a href="Lesson-04-Round-Floor-Ceiling.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-03/">← Lesson 03</a></td><td><a href="../lesson-05/">Lesson 05 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 04 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table>
+<p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-04%2F" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 04 — Math: Round, Floor, Ceiling and Units #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p>
+<p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2004%20%E2%80%94%20Math%3A%20Round%2C%20Floor%2C%20Ceiling%20and%20Units%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-04/%20%23abidcdm%20%23Dynamo%20%23Revit%20%23BIM%20%23ComputationalDesign" target="_blank">🟢 WhatsApp</a><br><small>#abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p></body></html>

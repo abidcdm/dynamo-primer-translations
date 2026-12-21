@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 14 — Revit Selection: Count All Walls</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}.warn{background:#fdecec;border:1px solid #e8a8a8;border-radius:12px;padding:14px 20px;margin:20px 0}</style></head><body>
+<img src="lesson-14-title.png" alt="Dynamo Lesson 14 title">
+<h1>Lesson 14 — Revit Selection: Count All Walls</h1>
+<p><b>Date:</b> 4 January 2027</p>
+
+<p><b>Easy idea:</b> Ask Revit for <b>all walls</b>, then <b>count</b> them. The Watch shows one number: how many walls are in <b>your</b> model. Every model gives a different number — that is correct.</p>
+<p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
+<div class="warn"><b>Before you run:</b> this is a <b>read-only</b> lesson — it only reads and counts, it changes nothing. Still, follow the safe habit every time: open a <b>copy / test model</b> first, set Dynamo run to <b>Manual</b>, check that <code>Categories</code> really says <b>Walls</b>, then press Run.</div>
+<img src="lesson-14-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. The first two nodes only exist in <b>Dynamo for Revit</b> (opened from inside Revit), not in Dynamo Sandbox alone.</p>
+<table><tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr><tr><td><code>Categories</code> — set to <b>Walls</b></td><td><code>Categories</code></td><td>Revit → Selection → Categories</td><td>Choose the category: Walls. A category is a <i>type of thing</i> in Revit — Walls, Doors, Floors. This node alone gives no walls; it only says <i>which kind</i> we want. In the .dyn file it is saved as <code>OST_Walls</code>; check the dropdown still says Walls before running.</td></tr><tr><td><code>All Elements of Category</code></td><td><code>All Elements of Category</code></td><td>Revit → Selection → All Elements of Category</td><td>Gets every wall <i>element</i> in the model, as a list. An element is one real wall you can select in Revit. Category = the kind; element = one actual item.</td></tr><tr><td><code>List.Count</code></td><td><code>List.Count</code></td><td>List → Inspect → Count</td><td>Counts the items in the list: how many walls. Input <code>list</code> gets the wall list.</td></tr><tr><td><code>Watch</code> — wall count</td><td><code>watch</code></td><td>View → Watch</td><td>Shows the count number. Look first, then trust.</td></tr><tr><td><code>Watch</code> — wall list</td><td><code>watch</code></td><td>View → Watch</td><td>Shows the wall list itself, so you can see <i>what</i> was counted, not only how many.</td></tr></table>
+<h2>Rules to remember</h2>
+<ol>
+<li><b>Category is not an element.</b> <code>Categories</code> = Walls (the kind). <code>All Elements of Category</code> = the actual walls in this model (the items). You need both nodes, in this order.</li>
+<li><b>The count depends on the model.</b> A small test model may show 4. A big project may show 2,000. An empty model shows 0 — that is a correct answer, not an error.</li>
+<li><b>Read-only means safe.</b> No node here writes to Revit. Running it ten times gives the same count and changes nothing. Later lessons that <i>write</i> need much more care.</li>
+<li><b>Check before Run, every time:</b> copy/test model, Manual run, Categories = Walls. Build the habit now while the script is safe.</li>
+</ol>
+<p><b>Where this is used in real work:</b> quick model checks — how many walls, doors, columns or piles are in the model today; comparing counts before and after a design change; the first step before any bigger script that works on those elements.</p>
+<h2>Exercise — try yourself</h2>
+<ol><li>Change <code>Categories</code> to <b>Doors</b>. Run again. What is the count now? Change it back to Walls after.</li>
+<li>Draw 2 new walls in your test model and run again. By how much did the count change?</li>
+<li>Delete 1 wall in the test model and run again. Did the count go down by exactly 1?</li>
+<li>Think: if Watch shows 0 but you can see walls in Revit, what would you check first? (Answer: is Categories really set to Walls, and are you in the right model?)</li></ol>
+<div dir="rtl" lang="ur">
+<h2>اردو میں آسان بات</h2>
+<p>آج ہم <span dir="ltr">Revit</span> سے تمام دیواریں لیں گے اور انہیں گنیں گے۔ <span dir="ltr">Categories</span> میں <span dir="ltr">Walls</span> منتخب کریں، پھر <span dir="ltr">All Elements of Category</span> تمام دیواریں دے گا، اور <span dir="ltr">List.Count</span> ان کی تعداد بتائے گا۔</p>
+<p>یاد رکھیں: <span dir="ltr">category</span> قسم کو کہتے ہیں اور <span dir="ltr">element</span> اصل چیز کو۔ تعداد ہر ماڈل میں مختلف ہوگی، یہ بالکل ٹھیک ہے۔ یہ اسکرپٹ صرف پڑھتا ہے، ماڈل میں کچھ تبدیل نہیں کرتا۔ پھر بھی پہلے کاپی یا ٹیسٹ ماڈل میں چلائیں اور <span dir="ltr">Manual</span> رن رکھیں۔</p>
+<p>مشق: <span dir="ltr">Categories</span> کو <span dir="ltr">Doors</span> کر کے دروازے گنیں۔</p>
+</div>
+<div class="py"><p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
+<p><a href="python.html">The same work done in Python — line by line →</a></p></div>
+<p><a href="Lesson-14-Count-Walls.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit. Check the nodes and selections yourself before running, and run it first in a copy / test model.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-13/">← Lesson 13</a></td><td><a href="../lesson-15/">Lesson 15 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 14 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table>
+<p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-14%2F" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 14 — Revit Selection: Count All Walls #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p>
+<p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2014%20%E2%80%94%20Revit%20Selection%3A%20Count%20All%20Walls%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-14/%20%23abidcdm%20%23Dynamo%20%23Revit%20%23BIM%20%23ComputationalDesign" target="_blank">🟢 WhatsApp</a></p></body></html>

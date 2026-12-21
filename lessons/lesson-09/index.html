@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 09 — Geometry / Curve: Line and Its Length</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body>
+<img src="lesson-09-title.png" alt="Dynamo Lesson 09 title">
+<h1>Lesson 09 — Geometry / Curve: Line and Its Length</h1>
+<p><b>Date:</b> 30 December 2026</p>
+<p><b>Easy idea:</b> Two points, one line. Start point <code>(0, 0, 0)</code>, end point <code>(3000, 4000, 0)</code>. <code>Line.ByStartPointEndPoint</code> joins them, and <code>Curve.Length</code> measures the line: <b>5000</b> — the same 3-4-5 triangle as yesterday's vector. A line is the simplest <b>curve</b> in Dynamo.</p>
+<p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
+<img src="lesson-09-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. One <code>zero = 0;</code> Code Block is reused four times: start x, start y, start z and end z are all zero, so one wire from it goes to each of those inputs. Only the end point needs new numbers: <code>endX = 3000</code> and <code>endY = 4000</code>.</p>
+<table>
+<tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
+<tr><td><code>Code Block</code><br>zero = 0;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Reused 4 times: start x, y, z and end z. One number, four wires — that is allowed.</td></tr>
+<tr><td><code>Code Block</code><br>endX = 3000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>End point distance along X.</td></tr>
+<tr><td><code>Code Block</code><br>endY = 4000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>End point distance along Y.</td></tr>
+<tr><td><code>Point.ByCoordinates</code> x 2</td><td><code>Point.ByCoordinates</code></td><td>Geometry → Point → Create → Point.ByCoordinates</td><td>Start point (0, 0, 0) and end point (3000, 4000, 0) — Lesson 07 again, twice.</td></tr>
+<tr><td><code>Line.ByStartPointEndPoint</code></td><td><code>Line.ByStartPointEndPoint</code></td><td>Geometry → Curve → Line → Create → Line.ByStartPointEndPoint</td><td>Joins start to end with a straight line. Inputs: <code>startPoint</code> first, <code>endPoint</code> second.</td></tr>
+<tr><td><code>Watch</code></td><td><code>watch</code></td><td>View → Watch</td><td>Shows the line, so we can check it was made.</td></tr>
+<tr><td><code>Curve.Length</code></td><td><code>Curve.Length</code></td><td>Geometry → Curve → Query → Curve.Length</td><td>Measures the line: <b>5000</b>. It is called <i>Curve</i>.Length because a line is one kind of curve — the same node later measures arcs and circles too.</td></tr>
+<tr><td><code>Watch</code></td><td><code>watch</code></td><td>View → Watch</td><td>Shows the length: <b>5000</b>.</td></tr>
+</table>
+<h2>Two rules to remember</h2>
+<ol>
+<li><b>Start and end are different jobs.</b> <code>startPoint</code> first, <code>endPoint</code> second. Swap them and the length stays 5000, but the line's direction reverses — later, when you divide a curve into points, point order follows start → end, so the swap will matter.</li>
+<li><b>Length is the straight distance here.</b> 3000 along and 4000 across gives 5000 straight — not 3000 + 4000 = 7000. Walking along X then along Y is longer than the direct line. That is the 3-4-5 triangle from Lesson 08, now drawn as a real line.</li>
+</ol>
+<p><b>Where this is used in real work:</b> lines are the backbone of scripts: wall centre lines, grid lines, pipe and duct routes, boundary lines, paths for placing families along. Make the line, check its length, then divide it or build on it — that pattern starts here.</p>
+<h2>Exercise — try yourself</h2>
+<ol><li>Change <code>endX</code> to 6000 and <code>endY</code> to 8000. What is <code>Curve.Length</code>? (Answer: 10000.)</li>
+<li>Set <code>endY = 0</code>, keep <code>endX = 3000</code>. What is the length, and which way does the line run?</li>
+<li>Swap the two point wires on the line node. Does the length change? What does change?</li>
+<li>Think: you need a line exactly 5000 long running only along X. What end point do you type?</li></ol>
+<div dir="rtl" lang="ur">
+<h2>اردو میں آسان بات</h2>
+<p>آج ہم دو پوائنٹ جوڑ کر <span dir="ltr">Line</span> بنا رہے ہیں۔ شروع کا پوائنٹ <span dir="ltr">(0, 0, 0)</span> ہے اور آخر کا پوائنٹ <span dir="ltr">(3000, 4000, 0)</span>۔ <span dir="ltr">Line.ByStartPointEndPoint</span> لائن بناتا ہے اور <span dir="ltr">Curve.Length</span> اس کی لمبائی بتاتا ہے: <span dir="ltr">5000</span>۔</p>
+<p>یاد رکھیں: سیدھی لمبائی 5000 ہے، 3000 جمع 4000 یعنی 7000 نہیں۔ یہ وہی 3-4-5 مثلث ہے جو کل ویکٹر میں تھی، آج وہ اصل لائن بن گئی ہے۔</p>
+<p>مشق: <span dir="ltr">endX = 6000</span> اور <span dir="ltr">endY = 8000</span> کر کے لمبائی خود دیکھیں۔</p>
+</div>
+<div class="py">
+<p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
+<p><a href="python.html">The same work done in Python — line by line →</a></p>
+</div>
+<p><a href="Lesson-09-Line.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-08/">← Lesson 08</a></td><td><a href="../lesson-10/">Lesson 10 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 09 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table><p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-09%2F" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 09 — Geometry / Curve: Line and Its Length #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p><p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2009%20%E2%80%94%20Geometry%20/%20Curve%3A%20Line%20and%20Its%20Length%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-09/%20%23abidcdm%20%23Dynamo%20%23Revit%20%23BIM%20%23ComputationalDesign" target="_blank">🟢 WhatsApp</a></p></body></html>

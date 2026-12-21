@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 12 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px} a{color:#0b6fa4;font-weight:bold}</style></head><body>
+<img src="lesson-12-title.png" alt="Dynamo Lesson 12 title">
+<h1>Lesson 12 — The same work done in Python</h1>
+<p><b>Date:</b> 2 January 2027 · <a href="index.html">← Back to Lesson 12 (nodes)</a></p>
+<p>This page is only for learners who want Python. The main lesson is with nodes. Here we do the <b>same work</b> in Python, one line at a time.</p>
+<h2>First: how to open the Python node</h2>
+<ol><li>In Dynamo, go to the Library on the left.</li><li>Search: type <code>Python</code>.</li><li>Choose <code>Python Script</code>.</li><li>Double-click the node to open the code window. Write code there, then press <b>Run</b> / Accept.</li><li>Inputs come in as <code>IN[0]</code>, <code>IN[1]</code>… The answer goes out through <code>OUT</code>. Today we need no wire in: all numbers are written inside the code, like the Code Blocks in the main lesson.</li></ol>
+<h2>What does "import" mean?</h2>
+<p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
+<p>For this lesson we need <b>no import at all</b> for the numbers: multiply and divide are basic tools, already in Python.</p><p><b>Note on real Dynamo geometry in Python:</b> this code mirrors the <i>numbers</i> only; it does not create a solid. To create real Dynamo geometry inside a Python node you must import the geometry library, like this (not needed today):</p><pre>import clr
+clr.AddReference('ProtoGeometry')
+from Autodesk.DesignScript.Geometry import Rectangle, Curve</pre><p>We will use that in a later lesson. Today, numbers first.</p>
+<h2>Copy this code</h2>
+<p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b></p>
+<pre id="copy-code">width = 6000
+length = 4000
+height = 3000
+volume_mm3 = width * length * height
+volume_m3 = volume_mm3 / 1000000000
+OUT = [volume_mm3, volume_m3]</pre>
+<p><b>How:</b> select all the code above → copy → open the Python node in Dynamo → paste → Run / Accept. The answer should be <code>[72000000000, 72.0]</code>.</p>
+<p>Count the zeros carefully: 1,000,000,000 has nine zeros. One zero less is the most common volume mistake.</p>
+<h2>Line by line — why we wrote it</h2>
+<table><tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr><tr><td><b>Line 1</b></td><td><code>width = 6000</code></td><td>Box width.</td><td><code>Code Block</code></td></tr><tr><td><b>Line 2</b></td><td><code>length = 4000</code></td><td>Box length.</td><td><code>Code Block</code></td></tr><tr><td><b>Line 3</b></td><td><code>height = 3000</code></td><td>Box height — the extrude distance.</td><td><code>Code Block</code></td></tr><tr><td><b>Line 4</b></td><td><code>volume_mm3 = width * length * height</code></td><td>Volume: 6000 x 4000 x 3000 = 72,000,000,000 mm³.</td><td><code>Solid.Volume</code></td></tr><tr><td><b>Line 5</b></td><td><code>volume_m3 = volume_mm3 / 1000000000</code></td><td>Convert mm³ to m³: divide by 1,000,000,000, giving 72.0.</td><td><code>(unit conversion)</code></td></tr><tr><td><b>Line 6</b></td><td><code>OUT = [volume_mm3, volume_m3]</code></td><td>Send both answers out together.</td><td><code>Watch</code></td></tr></table>
+<h2>Exercise</h2><ol><li>Change <code>height</code> to 1500. What is <code>OUT</code>? (Answer: <code>[36000000000, 36.0]</code>)</li><li>Add floor area to the code: <code>area_m2 = width * length / 1000000</code>, and send it out too.</li><li>Think: width, length, height all double. Volume becomes how many times bigger?</li></ol>
+<p><a href="index.html">← Back to Lesson 12 (nodes)</a></p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+</body></html>

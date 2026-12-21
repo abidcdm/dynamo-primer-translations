@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 05 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style></head><body>
+<img src="lesson-05-title.png" alt="Dynamo Lesson 05 title">
+<h1>Lesson 05 — The same work done in Python</h1>
+<p><b>Date:</b> 26 December 2026 · <a href="index.html">← Back to Lesson 05 (nodes)</a></p>
+<p>This page is only for learners who want Python. The main lesson is with nodes. Here we do the <b>same work</b> in Python, one line at a time.</p>
+<h2>First: how to open the Python node</h2><ol>
+<li>In Dynamo, go to the Library on the left.</li><li>Search: type <code>Python</code>.</li>
+<li>Choose <code>Python Script</code>.</li>
+<li>Double-click the node to open the code window. Write code there, then press <b>Run</b> / Accept.</li>
+<li>Inputs come in as <code>IN[0]</code>, <code>IN[1]</code>… The answer goes out through <code>OUT</code>. Today we need no wire in: the values are written inside the code, like the Code Blocks in the main lesson.</li></ol>
+<h2>What does "import" mean?</h2>
+<p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
+<p>For this lesson we need <b>no import at all</b>. Making a list with square brackets <code>[ ]</code>, counting with <code>len</code>, and making a range with <code>range</code> are all basic tools, already in Python. The code starts directly with our work.</p>
+<h2>Copy this code</h2>
+<p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b></p>
+<pre id="copy-code">created = [10, 20, 30]
+created_count = len(created)
+numbers = list(range(1, 11))
+numbers_count = len(numbers)
+OUT = [created, created_count, numbers, numbers_count]</pre>
+<p><b>How:</b> select all the code above → copy → open the Python node in Dynamo → paste → Run / Accept. The answer should be <code>[[10, 20, 30], 3, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 10]</code>. One big list holding our two lists and two counts — the same answers as the four Watch nodes.</p>
+<p><b>Careful, one difference:</b> in Dynamo, <code>1..10</code> includes 10. In Python, <code>range(1, 11)</code> stops <b>before</b> 11, so it gives 1 to 10. That is why the second number is 11, not 10.</p>
+<h2>Line by line — why we wrote it</h2>
+<table>
+<tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
+<tr><td><b>Line 1</b></td><td><code>created = [10, 20, 30]</code></td><td>Square brackets make a list. The three numbers go in, in order.</td><td><code>List.Create</code> + 3 Code Blocks</td></tr>
+<tr><td><b>Line 2</b></td><td><code>created_count = len(created)</code></td><td><code>len</code> means length: how many items? Answer: 3.</td><td><code>List.Count</code></td></tr>
+<tr><td><b>Line 3</b></td><td><code>numbers = list(range(1, 11))</code></td><td>Make the numbers 1 to 10. <code>range</code> stops before 11, and <code>list(...)</code> turns them into a real list.</td><td><code>Code Block</code> 1..10</td></tr>
+<tr><td><b>Line 4</b></td><td><code>numbers_count = len(numbers)</code></td><td>Count the range list. Answer: 10.</td><td><code>List.Count</code></td></tr>
+<tr><td><b>Line 5</b></td><td><code>OUT = [created, created_count, numbers, numbers_count]</code></td><td>Send both lists and both counts out together. This is our four Watch nodes in one line.</td><td><code>Watch</code> x 4</td></tr>
+</table>
+<h2>Exercise</h2>
+<ol><li>Add <code>40</code> to line 1, so it reads <code>created = [10, 20, 30, 40]</code>. What is <code>created_count</code> now? (Answer: 4)</li>
+<li>Change line 3 to make the numbers 1 to 5. What must the second number in <code>range</code> be?</li>
+<li>Change line 3 to <code>numbers = list(range(0, 11))</code>. Before you run, guess <code>numbers_count</code>. Then run and check.</li>
+<li>Think: what list does <code>list(range(1, 10))</code> make? Is 10 inside it?</li></ol>
+<p><a href="index.html">← Back to Lesson 05 (nodes)</a></p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+</body></html>

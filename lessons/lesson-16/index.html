@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 16 — Revit Parameters: Element.SetParameterByName</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code,pre{background:#eef4f8}code{padding:2px 6px;border-radius:4px}pre{padding:16px;border-radius:10px;overflow:auto;font-size:15px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}.warn{background:#fdecec;border:2px solid #c0392b;border-radius:12px;padding:16px 20px;margin:20px 0}a{color:#0b6fa4}</style></head><body>
+<img src="lesson-16-title.png" alt="Dynamo Lesson 16 title">
+<h1>Lesson 16 — Revit Parameters: Element.SetParameterByName</h1>
+<p><b>Date:</b> 6 January 2027</p>
+<p><b>Easy idea:</b> Yesterday we <i>read</i> a parameter. Today we <i>write</i> one: every wall in the model gets <code>Comments = "Test"</code>. One node does the writing — <code>Element.SetParameterByName</code> — with three inputs: <b>which elements, which parameter name, what value</b>.</p>
+<p><b>How to read this lesson:</b> 1) Safety box. 2) Nodes below. 3) Exercise. 4) Python page only if you want Python.</p>
+<div class="warn"><h2>⚠️ Safety first — this script WRITES to Revit</h2><ol>
+<li><b>Test model or a copy first.</b> Never learn a writing script on a live project. Make a small test file with 2–3 walls.</li>
+<li><b>Run = Manual.</b> Bottom-left in Dynamo, set <b>Manual</b>, not Automatic. Nothing should write until you press Run.</li>
+<li><b>Check the count BEFORE writing.</b> Right-click <code>Element.SetParameterByName</code> → <b>Freeze</b>. Press Run. The first Watch shows how many walls will be changed. If that number surprises you, stop — do not unfreeze. Only when the count is right: unfreeze and Run again.</li>
+<li><b>It overwrites.</b> Any old <code>Comments</code> text on those walls is replaced by <code>Test</code>. There is no "are you sure?" in Dynamo.</li>
+<li><b>Undo is possible:</b> one Run is normally one transaction in Revit, so <b>Ctrl+Z in Revit</b> undoes the batch — but only if you notice before saving/syncing and doing more work. Undo is a safety net, not a plan.</li></ol></div>
+<img src="lesson-16-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. Library groups can differ slightly between Dynamo versions; the search word always works.</p>
+<table><tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
+<tr><td><code>Categories</code><br>dropdown: <b>Walls</b></td><td><code>Categories</code></td><td>Revit → Selection → Categories</td><td>Choose the category: Walls. Verify it really shows <b>Walls</b> when you open the .dyn.</td></tr>
+<tr><td><code>All Elements of Category</code></td><td><code>All Elements of Category</code></td><td>Revit → Selection → All Elements of Category</td><td>Collect <b>every</b> wall instance in the whole model — not only the ones in your view. This is why the count check matters.</td></tr>
+<tr><td><code>List.Count</code> + <code>Watch</code></td><td><code>List.Count</code> / <code>watch</code></td><td>Core → List → List.Count<br>View → Watch</td><td><b>Check branch:</b> how many walls are about to be written? Look before you write.</td></tr>
+<tr><td><code>String</code> (input)<br><code>Comments</code></td><td><code>string</code></td><td>Input → String</td><td>The parameter <b>name</b>, exactly as Revit shows it. Marked as input, so Dynamo Player can ask for it.</td></tr>
+<tr><td><code>String</code> (input)<br><code>Test</code></td><td><code>string</code></td><td>Input → String</td><td>The new <b>value</b> to write. Text, because Comments is a text parameter.</td></tr>
+<tr><td><code>Element.SetParameterByName</code></td><td><code>SetParameterByName</code></td><td>Revit → Elements → Element → SetParameterByName</td><td>The writing node. <code>element</code> = the walls, <code>parameterName</code> = "Comments", <code>value</code> = "Test". One value is applied to every wall in the list.</td></tr>
+<tr><td><code>Watch</code></td><td><code>watch</code></td><td>View → Watch</td><td>Shows the elements that were written. Then select one wall in Revit and check Properties → Comments yourself.</td></tr></table>
+<h2>Instance parameter vs type parameter — the most important idea today</h2>
+<table><tr><th></th><th>Instance parameter</th><th>Type parameter</th></tr>
+<tr><td><b>Belongs to</b></td><td>One single element. Each wall has its own value.</td><td>The type. Every wall of that type shares one value.</td></tr>
+<tr><td><b>Where you see it in Revit</b></td><td>Select the wall → Properties palette.</td><td>Select the wall → <b>Edit Type</b>.</td></tr>
+<tr><td><b>Wall examples</b></td><td><code>Comments</code>, <code>Mark</code>, <code>Base Offset</code></td><td><code>Width</code> (from the wall structure), <code>Function</code></td></tr>
+<tr><td><b>How Dynamo writes it</b></td><td>Feed the <b>elements</b> (today's lesson).</td><td>Feed the <b>type element</b>, not the instances. One write changes every element of that type — extra care needed.</td></tr></table>
+<p><code>Comments</code> is an <b>instance</b> parameter: our script writes the same word on each wall one by one. If you feed a type parameter name into today's graph, it will not write on the walls — the parameter does not live on the instance. That failure is Dynamo telling you: wrong address.</p>
+<h2>Rules to remember</h2><ol>
+<li><b>Exact name, exact spelling, Revit's language.</b> <code>Comments</code> works; <code>comments</code>, <code>Comment</code> or a name from another language may not. Copy the name from the Properties palette.</li>
+<li><b>Read-only parameters fail.</b> Greyed-out values like wall <code>Area</code>, <code>Volume</code> and <code>Length</code> are calculated by Revit. You can read them (Lesson 15), you cannot set them. The node gives a warning and that value stays unchanged.</li>
+<li><b>Value type must match.</b> Text into a text parameter, number into a number parameter. Sending text to a number parameter fails.</li>
+<li><b>All means all.</b> <code>All Elements of Category</code> does not respect your current view, workset visibility or selection. Count first, every time.</li></ol>
+<p><b>Where this is used in real work:</b> filling Comments/Mark/status values on hundreds of elements at once, clearing a parameter before a handover, stamping a checked-by value after a QA pass.</p>
+<h2>Exercise — try yourself (test model only)</h2><ol>
+<li>Freeze <code>Element.SetParameterByName</code>, Run, and write down the wall count. Is it the number you expected?</li>
+<li>Unfreeze, Run, select one wall in Revit. What does Properties → Comments show?</li>
+<li>Change the value String from <code>Test</code> to your name. Freeze-check the count again, then Run. What changed, and what did you overwrite?</li>
+<li>Press <b>Ctrl+Z in Revit</b> once. What happens to the Comments values?</li>
+<li>Think, do not run on a real model: change the parameter name to <code>Area</code>. Why will this fail?</li></ol>
+<div dir="rtl" lang="ur"><h2>اردو میں آسان بات</h2>
+<p>آج ہم ریوٹ میں لکھنا سیکھ رہے ہیں۔ اسکرپٹ ماڈل کی تمام دیواروں پر <span dir="ltr">Comments = "Test"</span> لکھ دے گی۔ پہلے ٹیسٹ ماڈل یا کاپی پر آزمائیں، اصل پروجیکٹ پر نہیں۔</p>
+<p>سب سے اہم بات: پہلے گنتی دیکھیں۔ <span dir="ltr">SetParameterByName</span> نوڈ کو فریز کر کے رن کریں، دیواروں کی تعداد دیکھیں، اور جب تعداد درست لگے تب ہی ان فریز کر کے دوبارہ رن کریں۔ رن ہمیشہ <span dir="ltr">Manual</span> پر رکھیں۔ پرانی قدر مٹ کر نئی قدر لکھ دی جائے گی، اس لیے احتیاط ضروری ہے۔ غلطی ہو جائے تو ریوٹ میں <span dir="ltr">Ctrl+Z</span> سے واپس لیا جا سکتا ہے، مگر اس پر بھروسا کر کے کام نہ کریں۔</p>
+<p><span dir="ltr">Comments</span> ہر دیوار کی اپنی قدر ہے، اسے انسٹینس پیرامیٹر کہتے ہیں۔ جو قدر پوری ٹائپ کی ہوتی ہے وہ <span dir="ltr">Edit Type</span> میں نظر آتی ہے، اور اسے لکھنے کا طریقہ الگ ہے۔ جو قدر ریوٹ خود حساب کر کے دیتا ہے، جیسے رقبہ، وہ لکھی نہیں جا سکتی۔</p>
+<p>مشق: ٹیسٹ ماڈل میں پہلے گنتی دیکھیں، پھر قدر بدل کر دوبارہ آزمائیں۔</p></div>
+<div class="py"><p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p><p><a href="python.html">The same work done in Python — line by line →</a></p></div>
+<p><a href="Lesson-16-SetParameterByName.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit. On opening, first verify the dropdown/String values shown in the picture above, keep Run on <b>Manual</b>, and use a test model.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-15/">← Lesson 15</a></td><td><a href="../lesson-17/">Lesson 17 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 16 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table>
+<p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-16%2F" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 16 — Revit Parameters: Element.SetParameterByName #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p>
+<p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2016%20%E2%80%94%20Revit%20Parameters%3A%20Element.SetParameterByName%20https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-16%2F%20%23abidcdm%20%23Dynamo%20%23Revit%20%23BIM%20%23ComputationalDesign" target="_blank">🟢 WhatsApp</a></p></body></html>

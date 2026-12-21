@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 07 — Geometry / Point: Point.ByCoordinates</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body>
+<img src="lesson-07-title.png" alt="Dynamo Lesson 07 title">
+<h1>Lesson 07 — Geometry / Point: Point.ByCoordinates</h1>
+<p><b>Date:</b> 28 December 2026</p>
+<p><b>Easy idea:</b> A <b>point</b> is only a <b>location</b> — one place in space. Three numbers say where it is: <code>x = 3000</code>, <code>y = 2000</code>, <code>z = 0</code>. One node, <code>Point.ByCoordinates</code>, makes the point. Then <code>Point.X</code> and <code>Point.Y</code> read the numbers back: <b>3000</b> and <b>2000</b>.</p>
+<p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
+<img src="lesson-07-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. <code>Point.ByCoordinates</code> has three inputs: <code>x</code> first, <code>y</code> second, <code>z</code> third. Think of a room: <code>x</code> = how far along, <code>y</code> = how far across, <code>z</code> = how high up. Here <code>z = 0</code>, so the point sits on the ground plane.</p>
+<table>
+<tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
+<tr><td><code>Code Block</code><br>x = 3000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Distance along X. It goes to input <code>x</code>.</td></tr>
+<tr><td><code>Code Block</code><br>y = 2000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Distance along Y. It goes to input <code>y</code>.</td></tr>
+<tr><td><code>Code Block</code><br>z = 0;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Height. Zero means ground level. It goes to input <code>z</code>.</td></tr>
+<tr><td><code>Point.ByCoordinates</code></td><td><code>Point.ByCoordinates</code></td><td>Geometry → Point → Create → Point.ByCoordinates</td><td>Makes one point at (3000, 2000, 0). This is the main node of today.</td></tr>
+<tr><td><code>Watch</code></td><td><code>watch</code></td><td>View → Watch</td><td>Shows the point, so we can check it was made.</td></tr>
+<tr><td><code>Point.X</code></td><td><code>Point.X</code></td><td>Geometry → Point → Query → Point.X</td><td>Reads the X number back from the point: <b>3000</b>.</td></tr>
+<tr><td><code>Point.Y</code></td><td><code>Point.Y</code></td><td>Geometry → Point → Query → Point.Y</td><td>Reads the Y number back from the point: <b>2000</b>.</td></tr>
+<tr><td><code>Watch</code> x 2</td><td><code>watch</code></td><td>View → Watch</td><td>One Watch for X (3000), one Watch for Y (2000).</td></tr>
+</table>
+<h2>Two rules to remember</h2>
+<ol>
+<li><b>Check your units first.</b> We chose 3000 and 2000 thinking in <b>millimetres</b>: 3000 mm = 3 m along, 2000 mm = 2 m across — a normal building size. But Dynamo follows the Revit project length unit. If your project unit is metres, 3000 would mean 3000 metres — far away and wrong. Always check Project Units before typing big numbers.</li>
+<li><b>A point is a location, nothing more.</b> It has no length, no direction and no size. It only answers: "where?" Tomorrow (Lesson 08) a vector answers a different question: "which way, and how far?"</li>
+</ol>
+<p><b>Where this is used in real work:</b> almost everything starts from points — column positions, pile locations, family placement points, grid intersections. First you make the points, then you place things on them.</p>
+<h2>Exercise — try yourself</h2>
+<ol><li>Change <code>x</code> to 5000. What do <code>Point.X</code> and <code>Point.Y</code> show now? (Answer: 5000 and 2000)</li>
+<li>Change <code>z</code> to 3000. The point is now 3000 above the ground. Do X and Y change?</li>
+<li>Swap the wires: <code>y</code> number into input <code>x</code>, <code>x</code> number into input <code>y</code>. Where is the point now? (Answer: 2000 along, 3000 across — a different place.)</li>
+<li>Think: your Revit project unit is metres. What numbers would you type for the same point, 3 m along and 2 m across?</li></ol>
+<div dir="rtl" lang="ur">
+<h2>اردو میں آسان بات</h2>
+<p>آج ہم <span dir="ltr">Point</span> سیکھ رہے ہیں۔ پوائنٹ صرف ایک <b>جگہ</b> ہے، اس کی نہ لمبائی ہے نہ سائز۔ تین نمبر اس کی جگہ بتاتے ہیں: <span dir="ltr">x = 3000</span>، <span dir="ltr">y = 2000</span> اور <span dir="ltr">z = 0</span>۔</p>
+<p>ایک اصول ہمیشہ یاد رکھیں: پہلے اپنے <span dir="ltr">Revit</span> پروجیکٹ کی اکائی دیکھیں۔ اگر اکائی ملی میٹر ہے تو 3000 کا مطلب 3 میٹر ہے، لیکن اگر اکائی میٹر ہے تو 3000 بہت بڑا فاصلہ بن جائے گا۔</p>
+<p>مشق: <span dir="ltr">x</span> کو 5000 کر کے دیکھیں کہ <span dir="ltr">Point.X</span> کیا جواب دیتا ہے۔</p>
+</div>
+<div class="py">
+<p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
+<p><a href="python.html">The same work done in Python — line by line →</a></p>
+</div>
+<p><a href="Lesson-07-Point.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-06/">← Lesson 06</a></td><td><a href="../lesson-08/">Lesson 08 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 07 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table><p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-07%2F" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 07 — Geometry / Point: Point.ByCoordinates #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p><p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2007%20%E2%80%94%20Geometry%20/%20Point%3A%20Point.ByCoordinates%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-07/%20%23abidcdm%20%23Dynamo%20%23Revit%20%23BIM%20%23ComputationalDesign" target="_blank">🟢 WhatsApp</a></p></body></html>

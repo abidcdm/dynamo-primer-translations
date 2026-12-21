@@ -1,0 +1,441 @@
+{
+ "Uuid": "8c69375b-d10a-4e3c-abf8-4b807ae0bd4c",
+ "IsCustomNode": false,
+ "Description": "Lesson 10 - Geometry / Curve: Circle, Length, Point on Curve. Urdu+English. Structure checked, not yet run in Dynamo/Revit.",
+ "Name": "Lesson-10-Circle-Curve",
+ "ElementResolver": {
+  "ResolutionMap": {}
+ },
+ "Inputs": [],
+ "Outputs": [],
+ "Nodes": [
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "56c3caad08fd485fbde6d292fc729c62",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "b39b30989fba4f229de8aab4e722ea36",
+     "Name": "radius",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Name": "Code Block \u2014 radius",
+   "Code": "radius = 3000;"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "543b1d71afdd4dcea43743a10c1e9c21",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "3ba1ce430b3f45729e13b4876efa07ba",
+     "Name": "parameter",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Name": "Code Block \u2014 parameter",
+   "Code": "parameter = 0.25;"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "e54d49aa0ac443eeb359439cef611798",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "abeb531e0e144862928280ccf5dd4437",
+     "Name": "x",
+     "Description": "",
+     "UsingDefaultValue": true,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "448552700e6c4d6f917b1413e888a508",
+     "Name": "y",
+     "Description": "",
+     "UsingDefaultValue": true,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "dafafcbbd01a4e88b2f09a8a7d181950",
+     "Name": "z",
+     "Description": "",
+     "UsingDefaultValue": true,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "43c7689e278845d0be17d18829d0852e",
+     "Name": "Point",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Point.ByCoordinates",
+   "Name": "Point.ByCoordinates",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Point.ByCoordinates@double,double,double"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "658c09b780694686bfce3d213adc9474",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "f6f09ec9327a4ccb9ea6762e7e7304ff",
+     "Name": "centerPoint",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "c10f44fe33524af7b5c53bac4b787b44",
+     "Name": "radius",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "5b16a6bac0ff43999162240f706c986c",
+     "Name": "Circle",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Circle.ByCenterPointRadius",
+   "Name": "Circle.ByCenterPointRadius",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Circle.ByCenterPointRadius@Autodesk.DesignScript.Geometry.Point,double"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "1633fcfa2a7747b3b3c1f18bf7d9d42a",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "89857b6a74784b588ca5d56b2a085e6b",
+     "Name": "curve",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "db05725a6f9b4b519eecc8fcf07bff33",
+     "Name": "double",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Curve.Length",
+   "Name": "Curve.Length",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Curve.Length"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "4db6feb9c33e4c9dafd8517a786bf903",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "e38496982c2c483f83cbd299d99ea34a",
+     "Name": "curve",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "cd2f20b3714b4306926500efa9ce5a5e",
+     "Name": "param",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "dea83d23083d4a88a4ed3970a37ea252",
+     "Name": "Point",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Curve.PointAtParameter",
+   "Name": "Curve.PointAtParameter",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Curve.PointAtParameter@double"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "118be6b2b0b74c04836a19c7c6c8285d",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "a2e885740a5648c3aa9a2e8db6c4f5b2",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "2014c5205a214febaf05049a377ec24b",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 length"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "c7d4b776d8e746f98c129b9ef0ac0e50",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "64748cd0f3ac467ab5fe24b95e0730c1",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "ad15ca2fef584d28a78640ca3b4b1786",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 point"
+  }
+ ],
+ "Connectors": [
+  {
+   "Start": "43c7689e278845d0be17d18829d0852e",
+   "End": "f6f09ec9327a4ccb9ea6762e7e7304ff",
+   "Id": "c9c34c4adde14756bedf12644b1ef2c1",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "b39b30989fba4f229de8aab4e722ea36",
+   "End": "c10f44fe33524af7b5c53bac4b787b44",
+   "Id": "54430a630dfe46f2a047f8c950a2c078",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "5b16a6bac0ff43999162240f706c986c",
+   "End": "89857b6a74784b588ca5d56b2a085e6b",
+   "Id": "920e47d8d58448888018fee315fff242",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "5b16a6bac0ff43999162240f706c986c",
+   "End": "e38496982c2c483f83cbd299d99ea34a",
+   "Id": "b4bf862fcdad4c778c0fd022ca673452",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "3ba1ce430b3f45729e13b4876efa07ba",
+   "End": "cd2f20b3714b4306926500efa9ce5a5e",
+   "Id": "5fb5aa74e6e543c8a9759d8524a2e4d7",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "db05725a6f9b4b519eecc8fcf07bff33",
+   "End": "a2e885740a5648c3aa9a2e8db6c4f5b2",
+   "Id": "3b631e2a4d6a4791ba896a84e9f437af",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "dea83d23083d4a88a4ed3970a37ea252",
+   "End": "64748cd0f3ac467ab5fe24b95e0730c1",
+   "Id": "47c4d2e982784c10ba2f0735194053cd",
+   "IsHidden": "False"
+  }
+ ],
+ "Dependencies": [],
+ "NodeLibraryDependencies": [],
+ "EnableLegacyPolyCurveBehavior": false,
+ "Thumbnail": "",
+ "GraphDocumentationURL": "",
+ "ExtensionWorkspaceData": [],
+ "Author": "Abid Sarfraz Khan",
+ "Linting": {
+  "activeLinter": "None",
+  "warningCount": 0,
+  "errorCount": 0
+ },
+ "Bindings": [],
+ "View": {
+  "Dynamo": {
+   "ScaleFactor": 1,
+   "HasRunWithoutCrash": false,
+   "IsVisibleInDynamoLibrary": true,
+   "Version": "2.19.3.6394",
+   "RunType": "Manual",
+   "RunPeriod": "1000"
+  },
+  "Camera": {
+   "Name": "_Background Preview",
+   "EyeX": 0,
+   "EyeY": 0,
+   "EyeZ": 50,
+   "LookX": 0,
+   "LookY": 0,
+   "LookZ": 0,
+   "UpX": 0,
+   "UpY": 1,
+   "UpZ": 0
+  },
+  "ConnectorPins": [],
+  "NodeViews": [
+   {
+    "Id": "56c3caad08fd485fbde6d292fc729c62",
+    "Name": "Code Block \u2014 radius",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 80
+   },
+   {
+    "Id": "543b1d71afdd4dcea43743a10c1e9c21",
+    "Name": "Code Block \u2014 parameter",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 560
+   },
+   {
+    "Id": "e54d49aa0ac443eeb359439cef611798",
+    "Name": "Point.ByCoordinates",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 420,
+    "Y": 80
+   },
+   {
+    "Id": "658c09b780694686bfce3d213adc9474",
+    "Name": "Circle.ByCenterPointRadius",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 800,
+    "Y": 180
+   },
+   {
+    "Id": "1633fcfa2a7747b3b3c1f18bf7d9d42a",
+    "Name": "Curve.Length",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1220,
+    "Y": 80
+   },
+   {
+    "Id": "4db6feb9c33e4c9dafd8517a786bf903",
+    "Name": "Curve.PointAtParameter",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1220,
+    "Y": 420
+   },
+   {
+    "Id": "118be6b2b0b74c04836a19c7c6c8285d",
+    "Name": "Watch \u2014 length",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1600,
+    "Y": 80
+   },
+   {
+    "Id": "c7d4b776d8e746f98c129b9ef0ac0e50",
+    "Name": "Watch \u2014 point",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1600,
+    "Y": 420
+   }
+  ],
+  "Annotations": [],
+  "X": 0,
+  "Y": 0,
+  "Zoom": 1
+ }
+}

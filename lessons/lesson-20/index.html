@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 20 — Analyze: Compare, Filter, Report</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body>
+<img src="lesson-20-title.png" alt="Dynamo Lesson 20 title">
+<h1>Lesson 20 — Analyze: Compare, Filter, Report</h1>
+<p><b>Date:</b> 10 January 2027</p>
+<p><b>Easy idea:</b> Four wall lengths: <code>[2500, 3200, 2800, 4000]</code>. We ask one question — <i>which are longer than 3000?</i> The answer is a true/false list, the <b>mask</b>: <code>[false, true, false, true]</code>. <code>List.FilterByBoolMask</code> splits the lengths into <b>in = [3200, 4000]</b> and <b>out = [2500, 2800]</b>, and <code>List.Count</code> reports <b>2 and 2</b>.</p>
+<p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
+<img src="lesson-20-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Two wires leave the Code Block: <code>lengths</code> goes to the <code>list</code> input, <code>mask</code> goes to the <code>mask</code> input. Then the <code>in</code> output goes to a Count and a Watch, and the <code>out</code> output goes to its own Count and Watch — that is our small report.</p>
+<table>
+<tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
+<tr><td><code>Code Block</code><br>lengths = [2500, 3200, 2800, 4000];<br>mask = lengths &gt; 3000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Line 1 is the data. Line 2 asks the question for every item at once and gives the mask <code>[false, true, false, true]</code> — same order, same length as the data. In Dynamo 2.x lists use <code>[ ]</code>; <code>{ }</code> is a dictionary.</td></tr>
+<tr><td><code>List.FilterByBoolMask</code><br>list + mask → in / out</td><td><code>filterbyboolmask</code></td><td>List → List.FilterByBoolMask</td><td>The sieve. Where the mask is <code>true</code>, the item goes to <code>in</code>: [3200, 4000]. Where it is <code>false</code>, the item goes to <code>out</code>: [2500, 2800]. Nothing is lost — every item lands in one of the two lists.</td></tr>
+<tr><td><code>List.Count</code> x 2</td><td><code>list.count</code></td><td>List → List.Count</td><td>Counts each list for the report: in = <b>2</b>, out = <b>2</b>. 2 + 2 = 4, our original total — a good check.</td></tr>
+<tr><td><code>Watch</code> x 2</td><td><code>watch</code></td><td>View → Watch</td><td>Shows the two lists themselves: [3200, 4000] and [2500, 2800]. Count tells you how many; Watch tells you which ones.</td></tr>
+</table>
+<h2>Three rules to remember</h2>
+<ol>
+<li><b>The mask must be the same length as the list.</b> One true/false for every item, in the same order. Item 1 pairs with mask 1, item 2 with mask 2. If the mask comes from different data, the filter pairs wrong items silently.</li>
+<li><b>true = in, false = out.</b> Always. If your result looks reversed, check the question first — <code>&gt; 3000</code> keeps the long walls in <code>in</code>.</li>
+<li><b><code>&gt;</code> is strict.</b> A wall of exactly 3000 is not greater than 3000, so it goes to <code>out</code>. If 3000 should count as big, write <code>&gt;= 3000</code>.</li>
+</ol>
+<p><b>Where this is used in real work:</b> this is the daily QA pattern. Get all wall lengths from Revit, build a mask with your rule (longer than 3000, missing a parameter, wrong type), filter, and report the count. The same three steps — compare, filter, report — check doors, rooms, sheets, almost anything.</p>
+<h2>Exercise — try yourself</h2>
+<ol><li>Change the rule to <code>mask = lengths &gt; 2600;</code> What are <code>in</code>, <code>out</code> and the two counts? (Answer: in [3200, 2800, 4000] count 3; out [2500] count 1)</li>
+<li>Add a fifth length, <code>3000</code>, to the list. Which side does it go to, and why?</li>
+<li>Change the rule to <code>lengths &gt;= 3000</code> with that fifth length still there. What changes?</li>
+<li>Think: your counts are 2 and 2, total 4. Why is checking that total a good habit?</li></ol>
+<div dir="rtl" lang="ur">
+<h2>اردو میں آسان بات</h2>
+<p>آج ہم جانچ کا کام سیکھ رہے ہیں: موازنہ، چھانٹی اور رپورٹ۔ چار دیواروں کی لمبائیاں ہیں اور سوال یہ ہے کہ کون سی 3000 سے لمبی ہیں۔ جواب سچ اور جھوٹ کی فہرست ہے، اسے <span dir="ltr">mask</span> کہتے ہیں۔</p>
+<p>تین اصول یاد رکھیں۔ پہلا: <span dir="ltr">mask</span> کی لمبائی اصل فہرست جتنی ہی ہو، ہر چیز کے لیے ایک جواب۔ دوسرا: سچ والی چیزیں <span dir="ltr">in</span> میں اور جھوٹ والی <span dir="ltr">out</span> میں جاتی ہیں۔ تیسرا: ٹھیک 3000 والی دیوار <span dir="ltr">out</span> میں جائے گی کیونکہ وہ 3000 سے بڑی نہیں ہے۔</p>
+<p>مشق: اصول <span dir="ltr">&gt; 2600</span> کر کے دونوں فہرستیں اور گنتی خود دیکھیں۔</p>
+</div>
+<div class="py">
+<p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
+<p><a href="python.html">The same work done in Python — line by line →</a></p>
+</div>
+<p><a href="Lesson-20-Analyze-Filter-Report.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-19/">← Lesson 19</a></td><td><a href="../plan.html">All lessons / plan →</a><br><small>series complete</small></td></tr><tr><td colspan="2"><a href="python.html">Lesson 20 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table><p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-20%2F" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 20 — Analyze: Compare, Filter, Report #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p><p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2020%20https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-20%2F%20%23abidcdm%20%23Dynamo%20%23Revit%20%23BIM%20%23ComputationalDesign" target="_blank">🟢 WhatsApp</a></p></body></html>

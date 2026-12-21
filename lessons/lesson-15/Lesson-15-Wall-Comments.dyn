@@ -1,0 +1,274 @@
+{
+ "Uuid": "4b8a778d-f6ea-4fc8-83c4-568426ba15b2",
+ "IsCustomNode": false,
+ "Description": "Lesson 15 - Revit Parameters: read the Comments instance parameter of all walls. Read-only; changes nothing in the model. Categories set to Walls (OST_Walls), parameter name Comments. Structure checked, not yet run in Dynamo/Revit.",
+ "Name": "Lesson-15-Wall-Comments",
+ "ElementResolver": {
+  "ResolutionMap": {}
+ },
+ "Inputs": [],
+ "Outputs": [],
+ "Nodes": [
+  {
+   "Id": "5cae0023c4d744389a3318ced37a4138",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "4567236c8f81437ebdae300370edf50c",
+     "Name": "Category",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "All built-in categories.",
+   "Name": "Categories",
+   "ConcreteType": "DSRevitNodesUI.Categories, DSRevitNodesUI",
+   "NodeType": "ExtensionNode",
+   "SelectedIndex": 0,
+   "SelectedString": "OST_Walls"
+  },
+  {
+   "Id": "5b89d50d5d8e4a7cb50d615a1b63015f",
+   "Inputs": [
+    {
+     "Id": "deccb3d03ad947b9a677e472a3740e05",
+     "Name": "Category",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "d4086564b5204dbd82865fa539b1bad8",
+     "Name": "Elements",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Get all elements of the specified category from the model.",
+   "Name": "All Elements of Category",
+   "ConcreteType": "DSRevitNodesUI.ElementsOfCategory, DSRevitNodesUI",
+   "NodeType": "ExtensionNode"
+  },
+  {
+   "Id": "8b94765649414de7bc2468ed4bd776b4",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "10b7217fd42748649ec6e2c7fbeea183",
+     "Name": "String",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Creates a string",
+   "Name": "String \u2014 parameterName",
+   "ConcreteType": "CoreNodeModels.Input.StringInput, CoreNodeModels",
+   "NodeType": "StringInputNode",
+   "InputValue": "Comments"
+  },
+  {
+   "Id": "ccf71f0de3b8408fb1bec1b7038865b2",
+   "Inputs": [
+    {
+     "Id": "135693db5f0c49e3bda5f068ecdba785",
+     "Name": "element",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "598d68f06fd04aafb8993d670a419ac2",
+     "Name": "parameterName",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "a0b77166128a4a49a94c414b76774d14",
+     "Name": "value",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "",
+   "Name": "Element.GetParameterValueByName",
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "NodeType": "FunctionNode",
+   "FunctionSignature": "Revit.Elements.Element.GetParameterValueByName@string"
+  },
+  {
+   "Id": "a58ab5c919184ad9a3234533ec202a9d",
+   "Inputs": [
+    {
+     "Id": "8b05a22c67854593805c7be996d60022",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "b38f90dc39c04755b47eda77b9176b95",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 Comments values",
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "NodeType": "WatchNode"
+  }
+ ],
+ "Connectors": [
+  {
+   "Start": "4567236c8f81437ebdae300370edf50c",
+   "End": "deccb3d03ad947b9a677e472a3740e05",
+   "Id": "34f26fcbb41f40ccb5a455cb39de9619",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "d4086564b5204dbd82865fa539b1bad8",
+   "End": "135693db5f0c49e3bda5f068ecdba785",
+   "Id": "78f8f2ed831c4856a6f0fd5872862893",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "10b7217fd42748649ec6e2c7fbeea183",
+   "End": "598d68f06fd04aafb8993d670a419ac2",
+   "Id": "742193b660b744b893ab1e5cdb62b856",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "a0b77166128a4a49a94c414b76774d14",
+   "End": "8b05a22c67854593805c7be996d60022",
+   "Id": "259ac1883ca447eb99bf947e82d1300a",
+   "IsHidden": "False"
+  }
+ ],
+ "Dependencies": [],
+ "NodeLibraryDependencies": [],
+ "EnableLegacyPolyCurveBehavior": false,
+ "Thumbnail": "",
+ "GraphDocumentationURL": "",
+ "ExtensionWorkspaceData": [],
+ "Author": "Abid Sarfraz Khan",
+ "Linting": {
+  "activeLinter": "None",
+  "warningCount": 0,
+  "errorCount": 0
+ },
+ "Bindings": [],
+ "View": {
+  "Dynamo": {
+   "ScaleFactor": 1,
+   "HasRunWithoutCrash": false,
+   "IsVisibleInDynamoLibrary": true,
+   "Version": "2.19.3.6394",
+   "RunType": "Manual",
+   "RunPeriod": "1000"
+  },
+  "Camera": {
+   "Name": "_Background Preview",
+   "EyeX": 0,
+   "EyeY": 0,
+   "EyeZ": 50,
+   "LookX": 0,
+   "LookY": 0,
+   "LookZ": 0,
+   "UpX": 0,
+   "UpY": 1,
+   "UpZ": 0
+  },
+  "ConnectorPins": [],
+  "NodeViews": [
+   {
+    "Id": "5cae0023c4d744389a3318ced37a4138",
+    "Name": "Categories",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 60,
+    "Y": 220
+   },
+   {
+    "Id": "5b89d50d5d8e4a7cb50d615a1b63015f",
+    "Name": "All Elements of Category",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 560,
+    "Y": 220
+   },
+   {
+    "Id": "8b94765649414de7bc2468ed4bd776b4",
+    "Name": "String \u2014 parameterName",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 560,
+    "Y": 520
+   },
+   {
+    "Id": "ccf71f0de3b8408fb1bec1b7038865b2",
+    "Name": "Element.GetParameterValueByName",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1060,
+    "Y": 320
+   },
+   {
+    "Id": "a58ab5c919184ad9a3234533ec202a9d",
+    "Name": "Watch \u2014 Comments values",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1060,
+    "Y": 620
+   }
+  ],
+  "Annotations": [],
+  "X": 0,
+  "Y": 0,
+  "Zoom": 1
+ }
+}

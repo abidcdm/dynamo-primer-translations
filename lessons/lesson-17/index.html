@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 17 — Revit Family: FamilyInstance.ByPoint</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code,pre{background:#eef4f8}code{padding:2px 6px;border-radius:4px}pre{padding:16px;border-radius:10px;overflow:auto;font-size:15px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}.warn{background:#fdecec;border:2px solid #c0392b;border-radius:12px;padding:16px 20px;margin:20px 0}a{color:#0b6fa4}</style></head><body>
+<img src="lesson-17-title.png" alt="Dynamo Lesson 17 title">
+<h1>Lesson 17 — Revit Family: FamilyInstance.ByPoint</h1>
+<p><b>Date:</b> 7 January 2027</p>
+<p><b>Easy idea:</b> Two things go in — <b>which family type</b> and <b>where (a point)</b> — and Dynamo places <b>one real instance</b> in Revit at <code>(0, 0, 0)</code>. This is how hundreds of columns, fixtures or equipment items get placed by coordinates later; today we place exactly one, safely.</p>
+<p><b>How to read this lesson:</b> 1) Safety box. 2) Nodes below. 3) Exercise. 4) Python page only if you want Python.</p>
+<div class="warn"><h2>⚠️ Safety first — this script CREATES an element in Revit</h2><ol>
+<li><b>Test model or a copy first.</b> A new empty project with one simple family loaded is perfect for today.</li>
+<li><b>Select your own family type first.</b> The <code>Family Types</code> node in the .dyn is a <b>placeholder with nothing selected</b> — on purpose, because every model has different families. Choose a loaded, <b>point-based, non-hosted</b> family type from its dropdown before running. If you do not choose, there is nothing correct to place.</li>
+<li><b>Run = Manual.</b> Nothing should be created until you press Run.</li>
+<li><b>Check before creating:</b> right-click <code>FamilyInstance.ByPoint</code> → <b>Freeze</b>, Run once, and confirm the family type and point are what you expect. Then unfreeze and Run.</li>
+<li><b>Re-running can duplicate.</b> Dynamo sometimes updates the same instance (element binding), but after closing/reopening, copying the graph, or in the Python version, a second Run can create a <b>second instance at the same point</b> — invisible because it sits exactly on the first. Count instances, do not assume. <b>Ctrl+Z in Revit</b> undoes the last creation.</li>
+<li><b>(0,0,0) is the project origin.</b> It may be far from your building, inside a wall, or below your level. After running, find the instance (Watch shows it; in Revit use Zoom to Fit / select by Id) before you run anything again.</li></ol></div>
+<img src="lesson-17-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. Library groups can differ slightly between Dynamo versions; the search word always works.</p>
+<table><tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
+<tr><td><code>Family Types</code> (input)<br><b>select your own</b></td><td><code>Family Types</code></td><td>Revit → Selection → Family Types</td><td>Dropdown of every <b>loaded</b> family type in this model. The family must already be loaded into the project — Dynamo cannot place a family that is not there. System families (walls, floors) are not in this list; they are not placed this way.</td></tr>
+<tr><td><code>Point.ByCoordinates</code><br><code>x=0, y=0, z=0</code></td><td><code>Point.ByCoordinates</code></td><td>Geometry → Point → ByCoordinates</td><td>The insertion point. The three inputs use their default value 0, so the point is the origin. Coordinates use the project length units in Dynamo.</td></tr>
+<tr><td><code>FamilyInstance.ByPoint</code></td><td><code>FamilyInstance.ByPoint</code></td><td>Revit → Elements → FamilyInstance → ByPoint</td><td>The creating node: <code>familyType</code> + <code>point</code> → one placed <code>FamilyInstance</code> in Revit.</td></tr>
+<tr><td><code>Watch</code></td><td><code>watch</code></td><td>View → Watch</td><td>Shows the placed instance. Check it, then find the real element in Revit.</td></tr></table>
+<h2>Rules to remember</h2><ol>
+<li><b>Point-based only, for this node.</b> <code>FamilyInstance.ByPoint</code> suits families placed by a point. Hosted families (door/window in a wall, face-based, ceiling-based) need a host — this node gives them none, so they fail or place wrongly. Line-based and adaptive families have their own nodes.</li>
+<li><b>Level is not asked.</b> This node has no level input. Level-based families may end up associated with an unexpected level or elevation. When the level matters, use <code>FamilyInstance.ByPointAndLevel</code> instead — a later lesson.</li>
+<li><b>Loaded means loaded.</b> If your family is not in the dropdown, load it into the project first (Insert → Load Family), then reopen/refresh the dropdown.</li>
+<li><b>One point = one instance.</b> Later, a list of points places one instance per point — powerful, and exactly why we practise with one point in a test model first.</li></ol>
+<p><b>Where this is used in real work:</b> placing equipment, fixtures, columns or generic-model markers at coordinates from a grid, a spreadsheet or a calculation.</p>
+<h2>Exercise — try yourself (test model only)</h2><ol>
+<li>Load a simple point-based family, select its type, freeze-check, then Run. Find the instance in Revit. Where exactly is it?</li>
+<li>Run the graph a second time without changing anything. Do you now have one instance or two? How did you check?</li>
+<li>Undo in Revit (Ctrl+Z) until the placed instance is gone. How many undos did it take?</li>
+<li>Change the point: wire number inputs or edit the defaults so <code>x</code> is not 0 (remember project units). Predict where it will land, then Run once and check.</li>
+<li>Think, do not force it: why would a door family be a bad choice for this node?</li></ol>
+<div dir="rtl" lang="ur"><h2>اردو میں آسان بات</h2>
+<p>آج ہم ڈائنیمو سے ریوٹ میں ایک فیملی انسٹینس رکھنا سیکھ رہے ہیں۔ دو چیزیں چاہئیں: کون سی فیملی ٹائپ، اور کس جگہ یعنی کس پوائنٹ پر۔ آج پوائنٹ <span dir="ltr">(0, 0, 0)</span> ہے۔</p>
+<p>پہلے ٹیسٹ ماڈل استعمال کریں۔ <span dir="ltr">Family Types</span> نوڈ میں کوئی فیملی منتخب نہیں ہے، یہ جان بوجھ کر خالی رکھا گیا ہے؛ آپ اپنی لوڈ شدہ، پوائنٹ والی فیملی خود منتخب کریں۔ جو فیملی ماڈل میں لوڈ ہی نہ ہو، وہ رکھی نہیں جا سکتی۔ رن ہمیشہ <span dir="ltr">Manual</span> پر رکھیں، اور پہلے نوڈ فریز کر کے انتخاب چیک کریں۔</p>
+<p>ایک خطرہ یاد رکھیں: دوبارہ رن کرنے سے اسی جگہ دوسرا انسٹینس بھی بن سکتا ہے جو نظر بھی نہیں آئے گا کیونکہ وہ پہلے کے اوپر ہوگا۔ اس لیے گنتی چیک کریں، اندازہ نہ لگائیں۔ غلطی ہو تو ریوٹ میں <span dir="ltr">Ctrl+Z</span> سے واپس لیں۔ دیوار یا چھت پر لگنے والی فیملیاں اس نوڈ کے لیے نہیں ہیں، انہیں میزبان یعنی ہوسٹ چاہیے۔</p>
+<p>مشق: ٹیسٹ ماڈل میں ایک انسٹینس رکھیں، ریوٹ میں اسے تلاش کریں، پھر دوسری بار رن کر کے گنتی چیک کریں۔</p></div>
+<div class="py"><p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p><p><a href="python.html">The same work done in Python — line by line →</a></p></div>
+<p><a href="Lesson-17-FamilyInstance-ByPoint.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit. On opening, first verify the dropdown/String values shown in the picture above, keep Run on <b>Manual</b>, and use a test model.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-16/">← Lesson 16</a></td><td><a href="../lesson-18/">Lesson 18 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 17 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table>
+<p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-17%2F" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 17 — Revit Family: FamilyInstance.ByPoint #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p>
+<p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2017%20%E2%80%94%20Revit%20Family%3A%20FamilyInstance.ByPoint%20https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-17%2F%20%23abidcdm%20%23Dynamo%20%23Revit%20%23BIM%20%23ComputationalDesign" target="_blank">🟢 WhatsApp</a></p></body></html>

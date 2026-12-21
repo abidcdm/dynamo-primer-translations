@@ -1,0 +1,244 @@
+{
+ "Uuid": "3a17aa0c-a465-48f4-a56f-c5fafdeda0ae",
+ "IsCustomNode": false,
+ "Description": "Lesson 19 - Code Block DesignScript: lists, ranges and conditions. Urdu+English. Structure checked, not yet run in Dynamo/Revit.",
+ "Name": "Lesson-19-Code-Block-DesignScript",
+ "ElementResolver": {
+  "ResolutionMap": {}
+ },
+ "Inputs": [],
+ "Outputs": [],
+ "Nodes": [
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "cd09f035032940f5987294218556b9f4",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "484587c872ee4b9ca468c8fa2f16635f",
+     "Name": "numbers",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "49c661c3600743b9ac334146ef7d6abf",
+     "Name": "doubled",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "ebcdc3a768ff4ff899441cbc9a05f620",
+     "Name": "check",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Code": "numbers = 1..10;\ndoubled = numbers * 2;\ncheck = numbers > 5 ? \"big\" : \"small\";",
+   "Name": "Code Block \u2014 DesignScript"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "a3ff9763fa35417c9b7b31606a3609a6",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "9121a04bd7c34065b58267b0a7bc2eef",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "1c9d92d766e14182ae2c792946088655",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 numbers"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "3d5c7eb248ba49d3a9e5ea6214d8f721",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "6ba0605cd44648c3bace8f3f35ae191f",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "b0ed5d8f921640d08d28fef62d62ebd1",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 doubled"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "21fc425906ec4b5b8f24bb7245b44d14",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "ee132c8cc166466ba5679a93bd53ca69",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "940aba2bc9b642e98d4b915b162b5c8e",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 check"
+  }
+ ],
+ "Connectors": [
+  {
+   "Start": "484587c872ee4b9ca468c8fa2f16635f",
+   "End": "9121a04bd7c34065b58267b0a7bc2eef",
+   "Id": "bed5514206ab4132afee53176e0c4b6c",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "49c661c3600743b9ac334146ef7d6abf",
+   "End": "6ba0605cd44648c3bace8f3f35ae191f",
+   "Id": "4e31d2c4fbe24515a1cafcd5cd9dd937",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "ebcdc3a768ff4ff899441cbc9a05f620",
+   "End": "ee132c8cc166466ba5679a93bd53ca69",
+   "Id": "358e7dbece1a40c7a0d551778f04fe78",
+   "IsHidden": "False"
+  }
+ ],
+ "Dependencies": [],
+ "NodeLibraryDependencies": [],
+ "EnableLegacyPolyCurveBehavior": false,
+ "Thumbnail": "",
+ "GraphDocumentationURL": "",
+ "ExtensionWorkspaceData": [],
+ "Author": "Abid Sarfraz Khan",
+ "Linting": {
+  "activeLinter": "None",
+  "warningCount": 0,
+  "errorCount": 0
+ },
+ "Bindings": [],
+ "View": {
+  "Dynamo": {
+   "ScaleFactor": 1,
+   "HasRunWithoutCrash": false,
+   "IsVisibleInDynamoLibrary": true,
+   "Version": "2.19.3.6394",
+   "RunType": "Manual",
+   "RunPeriod": "1000"
+  },
+  "Camera": {
+   "Name": "_Background Preview",
+   "EyeX": 0,
+   "EyeY": 0,
+   "EyeZ": 50,
+   "LookX": 0,
+   "LookY": 0,
+   "LookZ": 0,
+   "UpX": 0,
+   "UpY": 1,
+   "UpZ": 0
+  },
+  "ConnectorPins": [],
+  "NodeViews": [
+   {
+    "Id": "cd09f035032940f5987294218556b9f4",
+    "Name": "Code Block \u2014 DesignScript",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 300
+   },
+   {
+    "Id": "a3ff9763fa35417c9b7b31606a3609a6",
+    "Name": "Watch \u2014 numbers",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 700,
+    "Y": 120
+   },
+   {
+    "Id": "3d5c7eb248ba49d3a9e5ea6214d8f721",
+    "Name": "Watch \u2014 doubled",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 700,
+    "Y": 340
+   },
+   {
+    "Id": "21fc425906ec4b5b8f24bb7245b44d14",
+    "Name": "Watch \u2014 check",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 700,
+    "Y": 560
+   }
+  ],
+  "Annotations": [],
+  "X": 0,
+  "Y": 0,
+  "Zoom": 1
+ }
+}

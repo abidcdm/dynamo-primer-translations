@@ -1,0 +1,330 @@
+{
+ "Uuid": "ca00b225-4284-4f79-b6b6-be5ea9af5bf4",
+ "IsCustomNode": false,
+ "Description": "Lesson 11 - Geometry / Surface: Rectangle, Patch, Area. Urdu+English. Structure checked, not yet run in Dynamo/Revit.",
+ "Name": "Lesson-11-Rectangle-Surface",
+ "ElementResolver": {
+  "ResolutionMap": {}
+ },
+ "Inputs": [],
+ "Outputs": [],
+ "Nodes": [
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "d4cbeaeb7acd4818ae6da46b557d0f42",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "5f4054606b994a16874c07511ef93346",
+     "Name": "width",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Name": "Code Block \u2014 width",
+   "Code": "width = 6000;"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "47ffd0bac51f4e06953c360872551718",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "8fe5da81b45a425a8c6f3899456e2274",
+     "Name": "length",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Name": "Code Block \u2014 length",
+   "Code": "length = 4000;"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "074186ce02034b3bab72a4fd415f54bc",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "86158110ce584d39af0df1f739360b67",
+     "Name": "coordinateSystem",
+     "Description": "",
+     "UsingDefaultValue": true,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "d01cab5d68ab4aaa88f8dddbd5ce541a",
+     "Name": "width",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "33172a9e09044eee84ca9bce6a22d5a7",
+     "Name": "length",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "ad0374e318794ed18dd452b68fc83bbf",
+     "Name": "Rectangle",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Rectangle.ByWidthLength",
+   "Name": "Rectangle.ByWidthLength",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Rectangle.ByWidthLength@Autodesk.DesignScript.Geometry.CoordinateSystem,double,double"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "f8026ad40d8440f5b9a988f8f5e5eca5",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "08636a6de068459fad085c4c860cfe47",
+     "Name": "curve",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "68eb27517ac54a7baefdb9195f549795",
+     "Name": "Surface",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Surface.ByPatch",
+   "Name": "Surface.ByPatch",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Surface.ByPatch@Autodesk.DesignScript.Geometry.Curve"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "8f169b5edfd74c758ca20fd4b0ee413c",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "a881baca613c4dc8a4ee8357abfe7749",
+     "Name": "surface",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "a27a55087f6b4f3283293d739cda632f",
+     "Name": "double",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Surface.Area",
+   "Name": "Surface.Area",
+   "FunctionSignature": "Autodesk.DesignScript.Geometry.Surface.Area"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "66d11b7455844d54a2224faf3a654c39",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "32bfe35d8d184691a872e6fe14d6e761",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "c18226d56c7f41b3a1f1b2be51956ed4",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 area"
+  }
+ ],
+ "Connectors": [
+  {
+   "Start": "5f4054606b994a16874c07511ef93346",
+   "End": "d01cab5d68ab4aaa88f8dddbd5ce541a",
+   "Id": "71f07e25b3324e9385dd13b9fc9cc6b2",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "8fe5da81b45a425a8c6f3899456e2274",
+   "End": "33172a9e09044eee84ca9bce6a22d5a7",
+   "Id": "64d6a5baf5074aefa68dafe1d48b8fc7",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "ad0374e318794ed18dd452b68fc83bbf",
+   "End": "08636a6de068459fad085c4c860cfe47",
+   "Id": "466102c2c2db4a069fc4712db814fea0",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "68eb27517ac54a7baefdb9195f549795",
+   "End": "a881baca613c4dc8a4ee8357abfe7749",
+   "Id": "6a02216d3c8e4b93bf3dbf2a6d016aee",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "a27a55087f6b4f3283293d739cda632f",
+   "End": "32bfe35d8d184691a872e6fe14d6e761",
+   "Id": "4bb4081064784793ae24148857c4477c",
+   "IsHidden": "False"
+  }
+ ],
+ "Dependencies": [],
+ "NodeLibraryDependencies": [],
+ "EnableLegacyPolyCurveBehavior": false,
+ "Thumbnail": "",
+ "GraphDocumentationURL": "",
+ "ExtensionWorkspaceData": [],
+ "Author": "Abid Sarfraz Khan",
+ "Linting": {
+  "activeLinter": "None",
+  "warningCount": 0,
+  "errorCount": 0
+ },
+ "Bindings": [],
+ "View": {
+  "Dynamo": {
+   "ScaleFactor": 1,
+   "HasRunWithoutCrash": false,
+   "IsVisibleInDynamoLibrary": true,
+   "Version": "2.19.3.6394",
+   "RunType": "Manual",
+   "RunPeriod": "1000"
+  },
+  "Camera": {
+   "Name": "_Background Preview",
+   "EyeX": 0,
+   "EyeY": 0,
+   "EyeZ": 50,
+   "LookX": 0,
+   "LookY": 0,
+   "LookZ": 0,
+   "UpX": 0,
+   "UpY": 1,
+   "UpZ": 0
+  },
+  "ConnectorPins": [],
+  "NodeViews": [
+   {
+    "Id": "d4cbeaeb7acd4818ae6da46b557d0f42",
+    "Name": "Code Block \u2014 width",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 80
+   },
+   {
+    "Id": "47ffd0bac51f4e06953c360872551718",
+    "Name": "Code Block \u2014 length",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 420
+   },
+   {
+    "Id": "074186ce02034b3bab72a4fd415f54bc",
+    "Name": "Rectangle.ByWidthLength",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 460,
+    "Y": 220
+   },
+   {
+    "Id": "f8026ad40d8440f5b9a988f8f5e5eca5",
+    "Name": "Surface.ByPatch",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 900,
+    "Y": 220
+   },
+   {
+    "Id": "8f169b5edfd74c758ca20fd4b0ee413c",
+    "Name": "Surface.Area",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1300,
+    "Y": 220
+   },
+   {
+    "Id": "66d11b7455844d54a2224faf3a654c39",
+    "Name": "Watch \u2014 area",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1660,
+    "Y": 220
+   }
+  ],
+  "Annotations": [],
+  "X": 0,
+  "Y": 0,
+  "Zoom": 1
+ }
+}

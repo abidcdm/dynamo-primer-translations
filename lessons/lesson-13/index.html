@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 13 — Display: Color Preview</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}.warn{background:#fdecec;border:1px solid #e8a8a8;border-radius:12px;padding:14px 20px;margin:20px 0}</style></head><body>
+<img src="lesson-13-title.png" alt="Dynamo Lesson 13 title">
+<h1>Lesson 13 — Display: Color Preview</h1>
+<p><b>Date:</b> 3 January 2027</p>
+
+<p><b>Easy idea:</b> Make a sphere, make a red color, then join them. Dynamo shows a <b>red sphere in the preview</b>. Nothing in Revit changes — this is only for looking and checking.</p>
+<p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
+<img src="lesson-13-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. Library paths can move a little between Dynamo versions, so search is the safe way.</p>
+<table><tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr><tr><td><code>Point.ByCoordinates</code></td><td><code>Point.ByCoordinates</code></td><td>Geometry → Point → ByCoordinates</td><td>Centre of the sphere. No wires in: <code>x</code>, <code>y</code>, <code>z</code> use their default value 0, so the point is at the origin (0, 0, 0).</td></tr><tr><td><code>Integer Slider</code> — radius</td><td><code>Integer Slider</code></td><td>Input → Basic → Integer Slider</td><td>Radius = 5. Slide it to make the sphere bigger or smaller.</td></tr><tr><td><code>Sphere.ByCenterPointRadius</code></td><td><code>Sphere.ByCenterPointRadius</code></td><td>Geometry → Sphere → ByCenterPointRadius</td><td>Makes the sphere: centre point in <code>centerPoint</code>, size in <code>radius</code>.</td></tr><tr><td><code>Integer Slider</code> x 4 — alpha, red, green, blue</td><td><code>Integer Slider</code></td><td>Input → Basic → Integer Slider</td><td>The four color numbers, each 0–255: alpha 255, red 255, green 0, blue 0.</td></tr><tr><td><code>Color.ByARGB</code></td><td><code>Color.ByARGB</code></td><td>Display → Color → ByARGB</td><td>Makes one color from four numbers, in this order: <code>alpha</code>, <code>red</code>, <code>green</code>, <code>blue</code>. 255, 255, 0, 0 = solid red.</td></tr><tr><td><code>GeometryColor.ByGeometryColor</code></td><td><code>ByGeometryColor</code></td><td>Display → GeometryColor → ByGeometryColor</td><td>Puts the color on the geometry for the preview: sphere into <code>geometry</code>, color into <code>color</code>.</td></tr></table>
+<div class="warn"><b>Node name note:</b> the exact node used here is <code>GeometryColor.ByGeometryColor</code>. In very old Dynamo it was called <code>Display.ByGeometryColor</code>. If search does not find one name in your version, try the other — same job, two inputs: geometry and color.</div>
+<h2>Rules to remember</h2>
+<ol>
+<li><b>Alpha is transparency.</b> Alpha 255 = fully solid. Alpha 0 = fully see-through (invisible). Alpha 128 = half see-through.</li>
+<li><b>Order is A-R-G-B.</b> Alpha first, then red, green, blue. If you mix the order, you get a different color — Dynamo will not warn you.</li>
+<li><b>Preview only.</b> This colors Dynamo geometry in the Dynamo preview. It does <b>not</b> change a Revit element's color, material, or view override. Closing Dynamo removes it. To color Revit elements in a view is a different, later lesson.</li>
+<li>If the plain sphere preview covers the red one, right-click the <code>Sphere.ByCenterPointRadius</code> node and turn its geometry preview off, leaving only the colored preview on.</li>
+</ol>
+<p><b>Where this is used in real work:</b> color-coding checks — for example show found clash points red, checked walls green, and problem elements yellow in the Dynamo preview, so your eyes find problems fast before you change anything in the model.</p>
+<h2>Exercise — try yourself</h2>
+<ol><li>Make it green: which two sliders change? (Answer: red 0, green 255; alpha stays 255, blue stays 0.)</li>
+<li>Make it yellow: red 255, green 255, blue 0. What do you see?</li>
+<li>Set alpha to 128. What happens to the sphere? Then set alpha to 0 — where did it go?</li>
+<li>Change radius to 10, then to 1. Does the color change, or only the size?</li></ol>
+<div dir="rtl" lang="ur">
+<h2>اردو میں آسان بات</h2>
+<p>آج ہم ایک گولہ بنائیں گے اور اسے سرخ رنگ دیں گے۔ رنگ چار نمبروں سے بنتا ہے: <span dir="ltr">alpha, red, green, blue</span>۔ ہر نمبر صفر سے 255 تک ہوتا ہے۔ <span dir="ltr">255, 255, 0, 0</span> کا مطلب ہے مکمل سرخ رنگ۔</p>
+<p>سب سے اہم بات: یہ رنگ صرف <span dir="ltr">Dynamo</span> کی جھلک یعنی <span dir="ltr">preview</span> میں نظر آتا ہے۔ <span dir="ltr">Revit</span> کے کسی عنصر کا رنگ یا مٹیریل تبدیل نہیں ہوتا۔</p>
+<p>مشق: سرخ کو صفر اور سبز کو 255 کر کے گولے کو سبز بنائیں۔</p>
+</div>
+<div class="py"><p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
+<p><a href="python.html">The same work done in Python — line by line →</a></p></div>
+<p><a href="Lesson-13-Color-Preview.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit. Check the nodes and selections yourself before running, and run it first in a copy / test model.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-12/">← Lesson 12</a></td><td><a href="../lesson-14/">Lesson 14 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 13 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table>
+<p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-13%2F" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 13 — Display: Color Preview #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p>
+<p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2013%20%E2%80%94%20Display%3A%20Color%20Preview%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-13/%20%23abidcdm%20%23Dynamo%20%23Revit%20%23BIM%20%23ComputationalDesign" target="_blank">🟢 WhatsApp</a></p></body></html>

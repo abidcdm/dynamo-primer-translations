@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 16 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code,pre{background:#eef4f8}code{padding:2px 6px;border-radius:4px}pre{padding:16px;border-radius:10px;overflow:auto;font-size:15px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}.warn{background:#fdecec;border:2px solid #c0392b;border-radius:12px;padding:16px 20px;margin:20px 0}a{color:#0b6fa4}</style></head><body>
+<img src="lesson-16-title.png" alt="Dynamo Lesson 16 title">
+<h1>Lesson 16 — The same work done in Python</h1>
+<p><b>Date:</b> 6 January 2027 · <a href="index.html">← Back to Lesson 16 (nodes)</a></p>
+<p>This page is only for learners who want Python. The main lesson is with nodes. Here we do the <b>same work</b> in Python, one line at a time.</p>
+<div class="warn"><h2>⚠️ This code WRITES to Revit</h2><p>Test model or a copy first, Manual run. This code overwrites <code>Comments</code> on <b>every wall in the model</b> with <code>Test</code>. It checks and counts before writing, and reports found / written / skipped in <code>OUT</code> — read that report after every run. Ctrl+Z in Revit undoes the batch.</p></div>
+<h2>First: how to open the Python node</h2><ol>
+<li>In Dynamo, go to the Library on the left.</li><li>Search: type <code>Python</code>.</li><li>Choose <code>Python Script</code>.</li>
+<li>Double-click the node to open the code window. Paste the code there, then press <b>Run</b> / Accept.</li>
+<li>Inputs wired into the node arrive as <code>IN[0]</code>, <code>IN[1]</code>… The answer goes out through <code>OUT</code>. Keep Dynamo on <b>Manual</b> run.</li></ol>
+<h2>What does "import" mean?</h2>
+<p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b> Writing to Revit needs Revit's toolboxes, so today the standard opening lines matter:</p>
+<table><tr><th>Line</th><th>Meaning</th></tr>
+<tr><td><code>import clr</code></td><td><code>clr</code> is the bridge between Python and Revit's .NET world. Without it, Python cannot load Revit libraries.</td></tr>
+<tr><td><code>clr.AddReference('RevitAPI')</code></td><td>"Load the Revit API toolbox" — the official Revit programming library.</td></tr>
+<tr><td><code>from Autodesk.Revit.DB import ...</code></td><td>Take only the named tools out of that toolbox: the category list, the element collector, and the parameter storage-type list.</td></tr>
+<tr><td><code>clr.AddReference('RevitServices')</code> + <code>import RevitServices</code></td><td>Load Dynamo's own Revit helper toolbox.</td></tr>
+<tr><td><code>from RevitServices.Persistence import DocumentManager</code></td><td>Gives us <code>doc</code> — the Revit document Dynamo is connected to.</td></tr>
+<tr><td><code>from RevitServices.Transactions import TransactionManager</code></td><td>Gives us safe writing: <code>EnsureInTransaction(doc)</code> starts the change, <code>TransactionTaskDone()</code> finishes/commits it. Revit refuses model changes outside a transaction.</td></tr></table>
+<h2>Copy this code</h2>
+<p><b>Copy the whole code below, paste it into your Python node, and run it — in a test model first.</b></p>
+<pre id="copy-code">import clr
+clr.AddReference(&#x27;RevitAPI&#x27;)
+from Autodesk.Revit.DB import BuiltInCategory, FilteredElementCollector, StorageType
+clr.AddReference(&#x27;RevitServices&#x27;)
+import RevitServices
+from RevitServices.Persistence import DocumentManager
+from RevitServices.Transactions import TransactionManager
+
+doc = DocumentManager.Instance.CurrentDBDocument
+
+# Collect every wall in the model (instances only, not wall types)
+walls = list(FilteredElementCollector(doc)
+             .OfCategory(BuiltInCategory.OST_Walls)
+             .WhereElementIsNotElementType()
+             .ToElements())
+
+parameter_name = &quot;Comments&quot;
+value = &quot;Test&quot;
+
+# Check first, before any transaction: count, parameter exists,
+# not read-only, and text (String) storage type
+to_write = []
+skipped = 0
+for wall in walls:
+    param = wall.LookupParameter(parameter_name)
+    if param is None or param.IsReadOnly or param.StorageType != StorageType.String:
+        skipped += 1
+    else:
+        to_write.append(param)
+
+# Only now write, inside one transaction
+TransactionManager.Instance.EnsureInTransaction(doc)
+for param in to_write:
+    param.Set(value)
+TransactionManager.Instance.TransactionTaskDone()
+
+OUT = [&quot;walls found: &quot; + str(len(walls)),
+       &quot;written: &quot; + str(len(to_write)),
+       &quot;skipped: &quot; + str(skipped)]</pre>
+
+<h2>Line by line — why we wrote it</h2>
+<table><tr><th>Part</th><th>Why we wrote it (easy)</th></tr><tr><td><b>Opening lines</b></td><td>Load RevitAPI + RevitServices and get <code>doc</code>, as explained above. This code needs no wired input: like the nodes, it collects the walls itself.</td></tr><tr><td><b><code>FilteredElementCollector(doc).OfCategory(OST_Walls).WhereElementIsNotElementType()</code></b></td><td>The Python twin of <code>Categories (Walls)</code> + <code>All Elements of Category</code>. <code>WhereElementIsNotElementType()</code> keeps wall <b>instances</b> only, not wall types — instance parameter, instance elements.</td></tr><tr><td><b><code>parameter_name</code> / <code>value</code></b></td><td>The two String nodes from the graph: <code>"Comments"</code> and <code>"Test"</code>. Exact name, Revit's language.</td></tr><tr><td><b><code>wall.LookupParameter(parameter_name)</code></b></td><td>Find that parameter on one wall. Returns <code>None</code> if the wall has no such parameter.</td></tr><tr><td><b>The check loop</b></td><td><b>Before writing anything</b>, every wall is checked: parameter exists, <code>IsReadOnly</code> is false, and <code>StorageType</code> is <code>String</code> (text). Failures are counted as <code>skipped</code>, not forced. This is the count-first safety step, inside the code.</td></tr><tr><td><b><code>EnsureInTransaction(doc)</code> … <code>param.Set(value)</code> … <code>TransactionTaskDone()</code></b></td><td>Open one transaction, write <code>Test</code> on each checked parameter, then finish. One transaction = one Ctrl+Z in Revit undoes the batch.</td></tr><tr><td><b><code>OUT = [...]</code></b></td><td>Report three numbers: walls found, written, skipped. If written is not what you expected, stop and investigate — do not just run again.</td></tr></table>
+<h2>Exercise</h2><ol><li>In a test model with 3 walls, run the code. What should <code>OUT</code> say?</li>
+<li>Change <code>value</code> to your name and run again. What did you overwrite?</li>
+<li>Change <code>parameter_name</code> to <code>"Area"</code> in the test model. Predict <code>written</code> and <code>skipped</code> before running — why? (Area is read-only and not text.)</li>
+<li>Think: a type parameter lives on <code>doc.GetElement(wall.GetTypeId())</code>, not on the wall. Why would writing it affect every wall of that type?</li></ol>
+<p><a href="index.html">← Back to Lesson 16 (nodes)</a></p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p></body></html>

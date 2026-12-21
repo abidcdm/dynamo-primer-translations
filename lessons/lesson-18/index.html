@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 18 — Script / Python: IN, OUT and a Simple Loop</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body>
+<img src="lesson-18-title.png" alt="Dynamo Lesson 18 title">
+<h1>Lesson 18 — Script / Python: IN, OUT and a Simple Loop</h1>
+<p><b>Date:</b> 8 January 2027</p>
+<p><b>Easy idea:</b> One list goes in: <code>[1000, 2000, 3000]</code>. A <code>Python Script</code> node doubles every value with a simple loop. <code>Watch</code> shows <b>[2000, 4000, 6000]</b>.</p>
+<p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python — today the main lesson itself is the Python node, so the Python page explains the same code line by line.</p>
+<img src="lesson-18-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Only three nodes. The wire from the Code Block goes into the first input of the Python node. Inside the code, that input is called <code>IN[0]</code> — the <b>whole list</b>, not one number. The answer leaves through <code>OUT</code>.</p>
+<table>
+<tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
+<tr><td><code>Code Block</code><br>values = [1000, 2000, 3000];</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Our input list. In Dynamo 2.x a list is written with square brackets <code>[ ]</code>. Curly brackets <code>{ }</code> make a dictionary, not a list — do not use them here.</td></tr>
+<tr><td><code>Python Script</code><br>IN[0] → loop → OUT</td><td><code>python</code></td><td>Script → Python Script</td><td>Double-click it to see the code. It takes the list in, doubles each value one by one, and sends the new list out.</td></tr>
+<tr><td><code>Watch</code></td><td><code>watch</code></td><td>View → Watch</td><td>Shows the answer: <b>[2000, 4000, 6000]</b>. Look first, then use the answer.</td></tr>
+</table>
+<h2>The code inside the Python node</h2>
+<pre>values = IN[0]
+result = []
+for v in values:
+    result.append(v * 2)
+OUT = result</pre>
+<ul>
+<li><code>IN[0]</code> is the <b>whole list</b> <code>[1000, 2000, 3000]</code> that came in on the first wire. <code>[0]</code> means "first input" — counting starts at 0.</li>
+<li><code>result = []</code> makes an empty list, ready to collect answers.</li>
+<li><code>for v in values:</code> is the loop: take each value one by one. First <code>v = 1000</code>, then <code>2000</code>, then <code>3000</code>. The indented line under it runs every time.</li>
+<li><code>result.append(v * 2)</code> doubles the value and adds it to the end of <code>result</code>.</li>
+<li><code>OUT = result</code> sends <code>[2000, 4000, 6000]</code> out of the node to Watch.</li>
+</ul>
+<h2>Two rules to remember</h2>
+<ol>
+<li><b>IN is a list of inputs.</b> <code>IN[0]</code> is the first wire, <code>IN[1]</code> would be the second. Here one wire carries a whole list, so <code>IN[0]</code> is that list. If nothing is wired in, the code has nothing to work on and will error.</li>
+<li><b>The indent is part of the code.</b> The <code>append</code> line must stay indented under <code>for</code> — that is how Python knows it belongs to the loop. And always finish with <code>OUT = ...</code>, or nothing comes out.</li>
+</ol>
+<p><b>Where this is used in real work:</b> the same loop pattern processes many Revit items at once — every wall length, every room area, every sheet number. Change <code>v * 2</code> to your real rule and the loop does it for the whole list, however long it is.</p>
+<h2>Exercise — try yourself</h2>
+<ol><li>Change <code>v * 2</code> to <code>v * 3</code>. What does Watch show? (Answer: [3000, 6000, 9000])</li>
+<li>Add <code>4000</code> to the Code Block list. What is the new OUT?</li>
+<li>Change the loop line to <code>result.append(v + 500)</code>. What are the three answers?</li>
+<li>Think, do not run: what happens if you delete the <code>OUT = result</code> line?</li></ol>
+<div dir="rtl" lang="ur">
+<h2>اردو میں آسان بات</h2>
+<p>آج ہم پہلی بار <span dir="ltr">Python</span> نوڈ استعمال کر رہے ہیں۔ ایک فہرست اندر جاتی ہے: <span dir="ltr">[1000, 2000, 3000]</span> اور جواب آتا ہے: <span dir="ltr">[2000, 4000, 6000]</span>، یعنی ہر نمبر دگنا۔</p>
+<p>تین باتیں یاد رکھیں۔ پہلی: <span dir="ltr">IN[0]</span> پوری فہرست ہے جو پہلی تار سے اندر آئی۔ دوسری: <span dir="ltr">for</span> والا چکر ہر نمبر کو ایک ایک کر کے لیتا ہے۔ تیسری: جواب ہمیشہ <span dir="ltr">OUT</span> سے باہر بھیجیں، ورنہ کچھ باہر نہیں آئے گا۔</p>
+<p>مشق: <span dir="ltr">v * 2</span> کو <span dir="ltr">v * 3</span> کر کے جواب خود دیکھیں۔</p>
+</div>
+<div class="py">
+<p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
+<p><a href="python.html">The same work done in Python — line by line →</a></p>
+</div>
+<p><a href="Lesson-18-Python-IN-OUT-Loop.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-17/">← Lesson 17</a></td><td><a href="../lesson-19/">Lesson 19 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 18 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table><p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-18%2F" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 18 — Script / Python: IN, OUT and a Simple Loop #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p><p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2018%20https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-18%2F%20%23abidcdm%20%23Dynamo%20%23Revit%20%23BIM%20%23ComputationalDesign" target="_blank">🟢 WhatsApp</a></p></body></html>

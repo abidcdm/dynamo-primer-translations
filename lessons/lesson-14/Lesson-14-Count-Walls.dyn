@@ -1,0 +1,274 @@
+{
+ "Uuid": "c75833f6-c208-49dc-ac4f-1811d71e5b20",
+ "IsCustomNode": false,
+ "Description": "Lesson 14 - Revit Selection: count all walls. Read-only; changes nothing in the model. Categories set to Walls (OST_Walls). Structure checked, not yet run in Dynamo/Revit.",
+ "Name": "Lesson-14-Count-Walls",
+ "ElementResolver": {
+  "ResolutionMap": {}
+ },
+ "Inputs": [],
+ "Outputs": [],
+ "Nodes": [
+  {
+   "Id": "6382311198ca4deab72b71701eda42e5",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "026a447eef9c49ccba1cec547449ed4f",
+     "Name": "Category",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "All built-in categories.",
+   "Name": "Categories",
+   "ConcreteType": "DSRevitNodesUI.Categories, DSRevitNodesUI",
+   "NodeType": "ExtensionNode",
+   "SelectedIndex": 0,
+   "SelectedString": "OST_Walls"
+  },
+  {
+   "Id": "d8390999df4a403c88c88df7d87c6c58",
+   "Inputs": [
+    {
+     "Id": "d0316ed87ade41e889b033a5eaf87882",
+     "Name": "Category",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "7548713bea5849d68cbcb3b2e732281c",
+     "Name": "Elements",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Get all elements of the specified category from the model.",
+   "Name": "All Elements of Category",
+   "ConcreteType": "DSRevitNodesUI.ElementsOfCategory, DSRevitNodesUI",
+   "NodeType": "ExtensionNode"
+  },
+  {
+   "Id": "777438fdada7474486be005a60cd0d96",
+   "Inputs": [
+    {
+     "Id": "51d4739e7c594eaba8b70546e82ed5b5",
+     "Name": "list",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "6d85b1f861974fb58037c5cc18a4df69",
+     "Name": "int",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "",
+   "Name": "List.Count",
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "NodeType": "FunctionNode",
+   "FunctionSignature": "DSCore.List.Count@var[]..[]"
+  },
+  {
+   "Id": "be10e0d65812414f96a689445f620bae",
+   "Inputs": [
+    {
+     "Id": "80193808c45546e4aaed3b2f41bdc587",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "340cbb65e9cf422caf298a1c3911b29b",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 wall count",
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "NodeType": "WatchNode"
+  },
+  {
+   "Id": "10d336b4c76744a093f67830ebf73fa8",
+   "Inputs": [
+    {
+     "Id": "5e315122e080464c89990adb344f7506",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "b95542a84e654f31855595343c98aaaf",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 wall list",
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "NodeType": "WatchNode"
+  }
+ ],
+ "Connectors": [
+  {
+   "Start": "026a447eef9c49ccba1cec547449ed4f",
+   "End": "d0316ed87ade41e889b033a5eaf87882",
+   "Id": "06b7b518a2d547219d38c2e540829c03",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "7548713bea5849d68cbcb3b2e732281c",
+   "End": "51d4739e7c594eaba8b70546e82ed5b5",
+   "Id": "a9fa08eaf04a4bfa8ac0c4b96267bf18",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "6d85b1f861974fb58037c5cc18a4df69",
+   "End": "80193808c45546e4aaed3b2f41bdc587",
+   "Id": "bde5c5dd502b4bb2b2b33eaa3aae1ac4",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "7548713bea5849d68cbcb3b2e732281c",
+   "End": "5e315122e080464c89990adb344f7506",
+   "Id": "2c44da480ffc4c10b4196d918f9aafca",
+   "IsHidden": "False"
+  }
+ ],
+ "Dependencies": [],
+ "NodeLibraryDependencies": [],
+ "EnableLegacyPolyCurveBehavior": false,
+ "Thumbnail": "",
+ "GraphDocumentationURL": "",
+ "ExtensionWorkspaceData": [],
+ "Author": "Abid Sarfraz Khan",
+ "Linting": {
+  "activeLinter": "None",
+  "warningCount": 0,
+  "errorCount": 0
+ },
+ "Bindings": [],
+ "View": {
+  "Dynamo": {
+   "ScaleFactor": 1,
+   "HasRunWithoutCrash": false,
+   "IsVisibleInDynamoLibrary": true,
+   "Version": "2.19.3.6394",
+   "RunType": "Manual",
+   "RunPeriod": "1000"
+  },
+  "Camera": {
+   "Name": "_Background Preview",
+   "EyeX": 0,
+   "EyeY": 0,
+   "EyeZ": 50,
+   "LookX": 0,
+   "LookY": 0,
+   "LookZ": 0,
+   "UpX": 0,
+   "UpY": 1,
+   "UpZ": 0
+  },
+  "ConnectorPins": [],
+  "NodeViews": [
+   {
+    "Id": "6382311198ca4deab72b71701eda42e5",
+    "Name": "Categories",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 60,
+    "Y": 300
+   },
+   {
+    "Id": "d8390999df4a403c88c88df7d87c6c58",
+    "Name": "All Elements of Category",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 560,
+    "Y": 300
+   },
+   {
+    "Id": "777438fdada7474486be005a60cd0d96",
+    "Name": "List.Count",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1060,
+    "Y": 180
+   },
+   {
+    "Id": "be10e0d65812414f96a689445f620bae",
+    "Name": "Watch \u2014 wall count",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 1060,
+    "Y": 420
+   },
+   {
+    "Id": "10d336b4c76744a093f67830ebf73fa8",
+    "Name": "Watch \u2014 wall list",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 560,
+    "Y": 620
+   }
+  ],
+  "Annotations": [],
+  "X": 0,
+  "Y": 0,
+  "Zoom": 1
+ }
+}

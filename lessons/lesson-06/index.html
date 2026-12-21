@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 06 — Core / List: Get an Item by Index, Count, First and Last</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body>
+<img src="lesson-06-title.png" alt="Dynamo Lesson 06 title">
+<h1>Lesson 06 — Core / List: Get an Item by Index, Count, First and Last</h1>
+<p><b>Date:</b> 27 December 2026</p>
+<p><b>Easy idea:</b> Our list is <code>[10, 20, 30, 40]</code>. Every item has a position number called its <b>index</b>, and the index starts at <b>0</b>, not 1. So index 0 = 10, index 1 = 20, index 2 = <b>30</b>, index 3 = 40. Today <code>List.GetItemAtIndex</code> with <code>index = 2</code> gives <b>30</b>, <code>List.Count</code> gives <b>4</b>, <code>List.FirstItem</code> gives <b>10</b>, and <code>List.LastItem</code> gives <b>40</b>.</p>
+<p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
+<img src="lesson-06-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. All four List nodes take the same <code>list</code> input, so the one Code Block wire goes to all four. Only <code>List.GetItemAtIndex</code> needs a second input: <code>index</code>.</p>
+<table>
+<tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
+<tr><td><code>Code Block</code><br>values = [10, 20, 30, 40];</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Our list, written with square brackets <code>[ ]</code> in current Dynamo. It goes to <code>list</code> on all four List nodes. Note: very old Dynamo examples write lists with curly braces <code>{ }</code>; in current Dynamo <code>{ }</code> makes something else (a dictionary), so always use <code>[ ]</code> for a list.</td></tr>
+<tr><td><code>Code Block</code><br>index = 2;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>The position we want. It goes to <code>index</code> on <code>List.GetItemAtIndex</code> only.</td></tr>
+<tr><td><code>List.GetItemAtIndex</code></td><td><code>List.GetItemAtIndex</code></td><td>Core → List → List.GetItemAtIndex</td><td>Take one item out by its index. Index 2 is the <b>third</b> item: <b>30</b>.</td></tr>
+<tr><td><code>List.Count</code></td><td><code>List.Count</code></td><td>Core → List → List.Count</td><td>How many items? <b>4</b>. So the last index is 4 − 1 = 3.</td></tr>
+<tr><td><code>List.FirstItem</code></td><td><code>List.FirstItem</code></td><td>Core → List → List.FirstItem</td><td>The first item, index 0: <b>10</b>. No index input needed.</td></tr>
+<tr><td><code>List.LastItem</code></td><td><code>List.LastItem</code></td><td>Core → List → List.LastItem</td><td>The last item, index 3 here: <b>40</b>. No index input needed, so it stays correct even if the list grows.</td></tr>
+<tr><td><code>Watch</code> x 4</td><td><code>watch</code></td><td>View → Watch</td><td>One Watch for each answer: <b>30, 4, 10, 40</b>.</td></tr>
+</table>
+<h2>Three rules to remember</h2>
+<ol>
+<li><b>Index starts at 0.</b> First item = index 0, second = index 1, third = index 2. If you ask for index 1 expecting the first item, you will get the second item — a very common beginner mistake.</li>
+<li><b>Last index = Count − 1.</b> Count is 4, so indexes are 0, 1, 2, 3. There is no item at index 4 in this list. Check <code>List.Count</code> before you pick an index.</li>
+<li><b>Use FirstItem / LastItem when you mean first or last.</b> Do not hard-code the last index if the list can change size; <code>List.LastItem</code> finds the end for you.</li>
+</ol>
+<p><b>Where this is used in real work:</b> take the first level, the last grid, one column from a report, or the first element from a selection. Counting first tells you whether your selection found anything at all — count 0 means stop and check, before the script changes the wrong thing.</p>
+<h2>Exercise — try yourself</h2>
+<ol><li>Change <code>index</code> to 0. What does <code>List.GetItemAtIndex</code> show? (Answer: 10, the first item)</li>
+<li>Change <code>index</code> to 3. What do you get, and which other node gives the same answer?</li>
+<li>Change <code>index</code> to 1. A friend says "index 1 means the first item". What answer proves him wrong?</li>
+<li>Think, do not run yet: the count is 4. Is there an item at index 4? What is the biggest safe index?</li></ol>
+<div dir="rtl" lang="ur">
+<h2>اردو میں آسان بات</h2>
+<p>ہماری لسٹ <span dir="ltr">[10, 20, 30, 40]</span> ہے۔ ہر چیز کی ایک جگہ ہے، اس کو انڈیکس کہتے ہیں، اور انڈیکس <span dir="ltr">0</span> سے شروع ہوتا ہے، <span dir="ltr">1</span> سے نہیں۔ اس لیے انڈیکس <span dir="ltr">2</span> پر تیسری چیز ہے، یعنی <span dir="ltr">30</span>۔</p>
+<p><span dir="ltr">List.Count</span> بتاتا ہے کہ لسٹ میں <span dir="ltr">4</span> چیزیں ہیں۔ <span dir="ltr">List.FirstItem</span> پہلی چیز <span dir="ltr">10</span> اور <span dir="ltr">List.LastItem</span> آخری چیز <span dir="ltr">40</span> دیتا ہے۔</p>
+<p>مشق: انڈیکس کو <span dir="ltr">0</span> کر کے جواب خود دیکھیں۔</p>
+</div>
+<div class="py"><p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
+<p><a href="python.html">The same work done in Python — line by line →</a></p></div>
+<p><a href="Lesson-06-Get-Item-At-Index.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-05/">← Lesson 05</a></td><td><a href="../lesson-07/">Lesson 07 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 06 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table>
+<p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fabidcdm.github.io%2Fdynamo-primer-translations%2Flessons%2Flesson-06%2F" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 06 — Core / List: Get an Item by Index, Count, First and Last #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p>
+<p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2006%20%E2%80%94%20Core%20/%20List%3A%20Get%20an%20Item%20by%20Index%2C%20Count%2C%20First%20and%20Last%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-06/%20%23abidcdm%20%23Dynamo%20%23Revit%20%23BIM%20%23ComputationalDesign" target="_blank">🟢 WhatsApp</a><br><small>#abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p></body></html>
