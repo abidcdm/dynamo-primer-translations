@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 02 — Watch, Sliders &amp; Safe Changes</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style></head><body>
+<img src="lesson-02-title.png" alt="Dynamo Lesson 02 title">
+<h1>Lesson 02 — Watch, Sliders and Changing Values Safely</h1>
+<p><b>Date:</b> 23 December 2026</p>
+<p><b>Easy idea:</b> A slider changes a number slowly and safely. <code>Watch</code> shows the answer. We look first, then we run. That is the safe habit.</p>
+<p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
+<img src="lesson-02-graph.png" alt="Script graph — actual nodes">
+<h2>Nodes in this script — real names</h2>
+<p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side.</p>
+<table>
+<tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
+<tr><td><code>Integer Slider</code><br>length = 3000<br>Min 1000, Max 6000, Step 250</td><td><code>integer slider</code> or <code>slider</code></td><td>Input → Integer Slider</td><td>Change length slowly. Min/Max stop a wrong big value. Step 250 means it moves 250 at a time: 3000, 3250, 3500…</td></tr>
+<tr><td><code>Code Block</code><br>width = 2000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Second number. It stays fixed today.</td></tr>
+<tr><td><code>+</code></td><td><code>+</code></td><td>Math → +</td><td>Add: 3000 + 2000 = <b>5000</b>.</td></tr>
+<tr><td><code>Watch</code> (length)</td><td><code>watch</code></td><td>View → Watch</td><td>See the slider value clearly: <b>3000</b>.</td></tr>
+<tr><td><code>Watch</code> (total)</td><td><code>watch</code></td><td>View → Watch</td><td>See the final answer before using it anywhere: <b>5000</b>.</td></tr>
+</table>
+<p><b>Also in the library, same family:</b> <code>Number Slider</code> (search <code>number slider</code>, Input → Number Slider) — same idea, but with decimal values like 3.5. Use <code>Integer Slider</code> for whole numbers.</p>
+<h2>Change values safely — 4 rules</h2>
+<ol>
+<li><b>Set Min and Max first.</b> The slider cannot go outside them.</li>
+<li><b>Move slowly, one step at a time.</b> Look at <code>Watch</code> after each move.</li>
+<li><b>Run = Manual.</b> At the bottom of Dynamo, keep Run on Manual. Nothing changes in Revit until you press <b>Run</b>. Automatic is for later, when you are sure.</li>
+<li><b>Watch first, use later.</b> If Watch shows a wrong number, do not connect it to Revit yet. Fix the value first.</li>
+</ol>
+<h2>Exercise — try yourself</h2>
+<ol><li>Move the slider to 3500. What does Watch (total) show? (Answer: 5500)</li>
+<li>Move the slider to 1000, then to 6000. What are the two totals?</li>
+<li>Change the slider Step to 100. Now move it once. How much did length change?</li></ol>
+<div dir="rtl" lang="ur">
+<h2>اردو میں آسان بات</h2>
+<p>سلائیڈر نمبر کو آہستہ اور محفوظ طریقے سے بدلتا ہے۔ <span dir="ltr"><code>Watch</code></span> جواب دکھاتا ہے۔ پہلے دیکھیں، پھر چلائیں۔ یہی محفوظ عادت ہے۔</p>
+<p>چار اصول: پہلے کم سے کم اور زیادہ سے زیادہ حد رکھیں۔ سلائیڈر آہستہ چلائیں۔ <span dir="ltr">Run</span> کو <span dir="ltr">Manual</span> پر رکھیں تاکہ <span dir="ltr">Run</span> دبائے بغیر کچھ نہ بدلے۔ اور جواب پہلے <span dir="ltr">Watch</span> میں دیکھیں، پھر آگے استعمال کریں۔</p>
+<p>مشق: سلائیڈر کو 3500 پر لے جائیں اور جواب خود دیکھیں۔</p>
+</div>
+<div class="py">
+<p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
+<p><a href="python.html">The same work done in Python — line by line →</a></p>
+</div>
+<p><a href="Lesson-02-Watch-Sliders.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit.</p>
+<p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
+<table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-01/">← Lesson 01</a></td><td><b>Lesson 03 →</b><br><small>coming soon</small></td></tr><tr><td colspan="2"><a href="python.html">Lesson 02 — Python</a></td></tr></table>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table><p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-02/" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 02 — Watch and Sliders #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p><p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2002%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-02/%20%23abidcdm" target="_blank">🟢 WhatsApp</a></p></body></html>

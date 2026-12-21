@@ -1,0 +1,551 @@
+{
+ "Uuid": "ef2c8d29-7e48-4506-a516-4df127e54e05",
+ "IsCustomNode": false,
+ "Description": "Lesson 03 - Math: add, subtract, multiply, divide. Urdu+English. Structure checked, not yet run in Dynamo/Revit.",
+ "Name": "Lesson-03-Math",
+ "ElementResolver": {
+  "ResolutionMap": {}
+ },
+ "Inputs": [],
+ "Outputs": [],
+ "Nodes": [
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "7141fb1cf1274c7c93c92176d5a5caed",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "036e05dec1cf421f989d775441c43c5d",
+     "Name": "a",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Code": "a = 12;",
+   "Name": "Code Block \u2014 a"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+   "Id": "c91ca7e276104a9a9e67b9cd4c3a63b1",
+   "NodeType": "CodeBlockNode",
+   "Inputs": [],
+   "Outputs": [
+    {
+     "Id": "1fae5d9fa4904c37be5bffb11de54770",
+     "Name": "b",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Code Block",
+   "Code": "b = 4;",
+   "Name": "Code Block \u2014 b"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "e8a24e408c914130a300b659c26f7068",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "c1d011f9e8604759bd91bdbcbf556a36",
+     "Name": "x",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "39685fb72d2945d985bdcd9db212ba34",
+     "Name": "y",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "dca46d3a964d4f1595167a150cefbe93",
+     "Name": "result",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "+",
+   "FunctionSignature": "DSCore.Math.Sum@double[]",
+   "Name": "+ (add)"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "86965e0b86ed40189d3b4e28094592bb",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "505bd75c6ee4449996b58aa1073c65fc",
+     "Name": "x",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "51bd4cfbf47949fdb5e718586d3a6556",
+     "Name": "y",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "057a7b5bc34b46bd8ff590e4fe5b3f6d",
+     "Name": "result",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "-",
+   "FunctionSignature": "DSCore.Math.Subtract@double,double",
+   "Name": "- (subtract)"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "07c148912bf14e5f9788e2837b1dbac5",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "93cdb5ddfb7842c8b3f1b7af98cc812c",
+     "Name": "x",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "09fef1b85db246378d4ddb75eced4c74",
+     "Name": "y",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "2c47c3d3f8224cd88299df5624f624c6",
+     "Name": "result",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "*",
+   "FunctionSignature": "DSCore.Math.Multiply@double,double",
+   "Name": "* (multiply)"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+   "Id": "dc4ba041ec9d4a1489aba4beb5b27402",
+   "NodeType": "FunctionNode",
+   "Inputs": [
+    {
+     "Id": "7e0f18d00104435d8a89c17f32a35790",
+     "Name": "x",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    },
+    {
+     "Id": "db042025a0bf446bb8413375f4a9dadc",
+     "Name": "y",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "adc644bb9ee2482b980ea6ca2c1c084d",
+     "Name": "result",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "/",
+   "FunctionSignature": "DSCore.Math.Divide@double,double",
+   "Name": "/ (divide)"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "25cdac68fe4e4ae7a73a7f215be9806a",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "6f4b630d66364e59a565a7720a81633a",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "7c46ecb8c85b4543a8ffc7e95b47a9e2",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 add"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "42fb6ee52d9b45a395bdd5580a891e44",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "4dcf7d8afdc14ac9855d26341e30d1ae",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "0c8eaa6c540847948ee7ea8a2ce8705d",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 subtract"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "217e571c572b4c1eb14a5382fd0bdc1e",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "dc8b85c4d51c43feaa46613346c94f3a",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "cd5a763327ce46ff819229c825a4e6a3",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 multiply"
+  },
+  {
+   "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+   "Id": "8474b0f594ed41f1b47e1247c48e239c",
+   "NodeType": "WatchNode",
+   "Inputs": [
+    {
+     "Id": "b9a7a5a5edd64f518a59d88f79219bc3",
+     "Name": "input",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Outputs": [
+    {
+     "Id": "0607225ea5a94d16964a6855bef12d76",
+     "Name": "output",
+     "Description": "",
+     "UsingDefaultValue": false,
+     "Level": 2,
+     "UseLevels": false,
+     "KeepListStructure": false
+    }
+   ],
+   "Replication": "Disabled",
+   "Description": "Watch",
+   "Name": "Watch \u2014 divide"
+  }
+ ],
+ "Connectors": [
+  {
+   "Start": "036e05dec1cf421f989d775441c43c5d",
+   "End": "c1d011f9e8604759bd91bdbcbf556a36",
+   "Id": "34ef1a2e885d485ab166f8e7d79be6aa",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "1fae5d9fa4904c37be5bffb11de54770",
+   "End": "39685fb72d2945d985bdcd9db212ba34",
+   "Id": "d9bc76550388402da40f353bfdd5a32b",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "dca46d3a964d4f1595167a150cefbe93",
+   "End": "6f4b630d66364e59a565a7720a81633a",
+   "Id": "2c5b3ac3d870470fbda0cd8769e3d2c1",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "036e05dec1cf421f989d775441c43c5d",
+   "End": "505bd75c6ee4449996b58aa1073c65fc",
+   "Id": "4d9ba8aa2ebd45678f68f4959564f7d5",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "1fae5d9fa4904c37be5bffb11de54770",
+   "End": "51bd4cfbf47949fdb5e718586d3a6556",
+   "Id": "2f129fdee95d4cca9dc76d55356adc67",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "057a7b5bc34b46bd8ff590e4fe5b3f6d",
+   "End": "4dcf7d8afdc14ac9855d26341e30d1ae",
+   "Id": "f362328c9a7b4dafa3de720378264786",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "036e05dec1cf421f989d775441c43c5d",
+   "End": "93cdb5ddfb7842c8b3f1b7af98cc812c",
+   "Id": "21ab9623d0ae4ec08f84d5d6427197f6",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "1fae5d9fa4904c37be5bffb11de54770",
+   "End": "09fef1b85db246378d4ddb75eced4c74",
+   "Id": "e0621255ddbb4d7d89d2ff90b7e9fb1d",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "2c47c3d3f8224cd88299df5624f624c6",
+   "End": "dc8b85c4d51c43feaa46613346c94f3a",
+   "Id": "afbefa2499bd4ac083f50d3d96d88abb",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "036e05dec1cf421f989d775441c43c5d",
+   "End": "7e0f18d00104435d8a89c17f32a35790",
+   "Id": "4207ecf7ed094726b2de30904f6350d4",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "1fae5d9fa4904c37be5bffb11de54770",
+   "End": "db042025a0bf446bb8413375f4a9dadc",
+   "Id": "110931553c9a492baf82e79fc56cf3b8",
+   "IsHidden": "False"
+  },
+  {
+   "Start": "adc644bb9ee2482b980ea6ca2c1c084d",
+   "End": "b9a7a5a5edd64f518a59d88f79219bc3",
+   "Id": "aa5203b35db143fd9cef4242eebab067",
+   "IsHidden": "False"
+  }
+ ],
+ "Dependencies": [],
+ "NodeLibraryDependencies": [],
+ "EnableLegacyPolyCurveBehavior": false,
+ "Thumbnail": "",
+ "GraphDocumentationURL": "",
+ "ExtensionWorkspaceData": [],
+ "Author": "Abid Sarfraz Khan",
+ "Linting": {
+  "activeLinter": "None",
+  "warningCount": 0,
+  "errorCount": 0
+ },
+ "Bindings": [],
+ "View": {
+  "Dynamo": {
+   "ScaleFactor": 1,
+   "HasRunWithoutCrash": false,
+   "IsVisibleInDynamoLibrary": true,
+   "Version": "2.19.3.6394",
+   "RunType": "Manual",
+   "RunPeriod": "1000"
+  },
+  "Camera": {
+   "Name": "_Background Preview",
+   "EyeX": 0,
+   "EyeY": 0,
+   "EyeZ": 50,
+   "LookX": 0,
+   "LookY": 0,
+   "LookZ": 0,
+   "UpX": 0,
+   "UpY": 1,
+   "UpZ": 0
+  },
+  "ConnectorPins": [],
+  "NodeViews": [
+   {
+    "Id": "7141fb1cf1274c7c93c92176d5a5caed",
+    "Name": "Code Block \u2014 a",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 180
+   },
+   {
+    "Id": "c91ca7e276104a9a9e67b9cd4c3a63b1",
+    "Name": "Code Block \u2014 b",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 80,
+    "Y": 520
+   },
+   {
+    "Id": "e8a24e408c914130a300b659c26f7068",
+    "Name": "+ (add)",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 520,
+    "Y": 60
+   },
+   {
+    "Id": "86965e0b86ed40189d3b4e28094592bb",
+    "Name": "- (subtract)",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 520,
+    "Y": 300
+   },
+   {
+    "Id": "07c148912bf14e5f9788e2837b1dbac5",
+    "Name": "* (multiply)",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 520,
+    "Y": 540
+   },
+   {
+    "Id": "dc4ba041ec9d4a1489aba4beb5b27402",
+    "Name": "/ (divide)",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 520,
+    "Y": 780
+   },
+   {
+    "Id": "25cdac68fe4e4ae7a73a7f215be9806a",
+    "Name": "Watch \u2014 add",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 920,
+    "Y": 60
+   },
+   {
+    "Id": "42fb6ee52d9b45a395bdd5580a891e44",
+    "Name": "Watch \u2014 subtract",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 920,
+    "Y": 300
+   },
+   {
+    "Id": "217e571c572b4c1eb14a5382fd0bdc1e",
+    "Name": "Watch \u2014 multiply",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 920,
+    "Y": 540
+   },
+   {
+    "Id": "8474b0f594ed41f1b47e1247c48e239c",
+    "Name": "Watch \u2014 divide",
+    "IsSetAsInput": false,
+    "IsSetAsOutput": false,
+    "Excluded": false,
+    "ShowGeometry": true,
+    "X": 920,
+    "Y": 780
+   }
+  ],
+  "Annotations": [],
+  "X": 0,
+  "Y": 0,
+  "Zoom": 1
+ }
+}

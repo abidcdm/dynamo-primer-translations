@@ -1,0 +1,276 @@
+{
+  "Uuid": "7bd600d8-2c7e-4f7a-be84-5a435d6cb721",
+  "IsCustomNode": false,
+  "Description": "Lesson 02 - Watch, sliders and changing values safely. Urdu+English. Structure checked, not yet run in Dynamo/Revit.",
+  "Name": "Lesson-02-Watch-Sliders",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.IntegerSlider, DynamoCore",
+      "Id": "bec63544656e42f9a502cfad02867ca4",
+      "NodeType": "IntegerSliderNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "b12c6e5dc19a43dbaaa129ef4edd6340",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Integer Slider",
+      "Min": 1000,
+      "Max": 6000,
+      "Step": 250,
+      "Value": 3000,
+      "Name": "Integer Slider \u2014 length"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
+      "Id": "0605cd8176b24a1f88358f8d8ddf3732",
+      "NodeType": "CodeBlockNode",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "2997e5ea676c4bee9ed71e24940c48f0",
+          "Name": "width",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Code Block",
+      "Code": "width = 2000;",
+      "Name": "Code Block \u2014 width"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "731b99fcd90e4ada81fcad286154975a",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "7e7457b191d44492a51d42d8bcaf8ad9",
+          "Name": "x",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "9bcc6b5b14294f98b585460cc10e8c27",
+          "Name": "y",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "92ba548af71f47eb9b508d7e3b6f4988",
+          "Name": "result",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "+",
+      "FunctionSignature": "DSCore.Math.Sum@double[]",
+      "Name": "+ (add)"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+      "Id": "cb7e8e14dd86455a99fd330f3887f39a",
+      "NodeType": "WatchNode",
+      "Inputs": [
+        {
+          "Id": "fa2bdac062564618a9c8d22ae4204fa9",
+          "Name": "input",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "c46ec18cbecd430d9da2935c964ca7c6",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Watch",
+      "Name": "Watch \u2014 total"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+      "Id": "484f333e88e54f4798440a39939f9f5c",
+      "NodeType": "WatchNode",
+      "Inputs": [
+        {
+          "Id": "4547fcaf851c4d99aec68bfbf3e4b6fd",
+          "Name": "input",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "ddd7b331448943b88b8f83b17cde723f",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Watch",
+      "Name": "Watch \u2014 length"
+    }
+  ],
+  "Connectors": [
+    {
+      "Start": "b12c6e5dc19a43dbaaa129ef4edd6340",
+      "End": "7e7457b191d44492a51d42d8bcaf8ad9",
+      "Id": "cdf7d9ea8d1e445abbfb26d5596afe61",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "2997e5ea676c4bee9ed71e24940c48f0",
+      "End": "9bcc6b5b14294f98b585460cc10e8c27",
+      "Id": "3409f9d49208460d9228415cb2e3c436",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "92ba548af71f47eb9b508d7e3b6f4988",
+      "End": "fa2bdac062564618a9c8d22ae4204fa9",
+      "Id": "059176e24f91483c8666ca25d485792f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "b12c6e5dc19a43dbaaa129ef4edd6340",
+      "End": "4547fcaf851c4d99aec68bfbf3e4b6fd",
+      "Id": "26f8af5d602e46d9835b39ac9164a37c",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "EnableLegacyPolyCurveBehavior": false,
+  "Thumbnail": "",
+  "GraphDocumentationURL": "",
+  "ExtensionWorkspaceData": [],
+  "Author": "Abid Sarfraz Khan",
+  "Linting": {
+    "activeLinter": "None",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1,
+      "HasRunWithoutCrash": false,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.19.3.6394",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": 0,
+      "EyeY": 0,
+      "EyeZ": 50,
+      "LookX": 0,
+      "LookY": 0,
+      "LookZ": 0,
+      "UpX": 0,
+      "UpY": 1,
+      "UpZ": 0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "bec63544656e42f9a502cfad02867ca4",
+        "Name": "Integer Slider \u2014 length",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 80,
+        "Y": 120
+      },
+      {
+        "Id": "0605cd8176b24a1f88358f8d8ddf3732",
+        "Name": "Code Block \u2014 width",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 80,
+        "Y": 360
+      },
+      {
+        "Id": "731b99fcd90e4ada81fcad286154975a",
+        "Name": "+ (add)",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 520,
+        "Y": 230
+      },
+      {
+        "Id": "cb7e8e14dd86455a99fd330f3887f39a",
+        "Name": "Watch \u2014 total",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 920,
+        "Y": 230
+      },
+      {
+        "Id": "484f333e88e54f4798440a39939f9f5c",
+        "Name": "Watch \u2014 length",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 920,
+        "Y": 60
+      }
+    ],
+    "Annotations": [],
+    "X": 0,
+    "Y": 0,
+    "Zoom": 1
+  }
+}
