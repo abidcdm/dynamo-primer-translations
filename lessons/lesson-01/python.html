@@ -33,17 +33,8 @@ doc = DocumentManager.Instance.CurrentDBDocument
 <tr><td><code># ---- our actual work starts below ----</code></td><td>Lines starting with <code>#</code> are notes for humans. Python ignores them. Everything above is standard setup; our own work starts after it.</td></tr>
 </table>
 <p><b>Remember:</b> setup lines are almost the same in every Revit Python script. Do not memorise them now — copy them, and focus on the work below them. In this lesson we use no Revit, so we skip the setup completely.</p>
-
-<div dir="rtl" lang="ur">
-<h2>شروع میں آسان بات — امپورٹ کیا ہے؟</h2>
-<p>Python نوڈ کھولنے کے لیے بائیں طرف لائبریری میں <span dir="ltr"><code>Python</code></span> لکھ کر تلاش کریں، پھر نوڈ پر دو بار کلک کریں۔ کوڈ وہیں لکھا جاتا ہے۔</p>
-<p><span dir="ltr"><code>import</code></span> کا مطلب ہے: ”وہ اوزاروں والا ڈبہ یہاں لے آؤ، مجھے اس کی ضرورت ہے۔“ اس پہلے آسان سبق میں صرف نمبر اور لفظ ہیں، اس لیے کسی امپورٹ کی ضرورت نہیں۔</p>
-<p>جب ہم Revit کے ساتھ کام کریں گے تو شروع کی معیاری لائنیں لکھیں گے، جن سے Revit کی فائل ملتی ہے۔ وہ لائنیں تقریباً ہر اسکرپٹ میں ایک جیسی ہوتی ہیں — ابھی یاد نہ کریں، صرف نقل کریں۔ اصل کام ان لائنوں کے نیچے سے شروع ہوتا ہے۔</p>
-</div>
-
 <h2>Copy this code</h2>
 <p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b> It will work.</p>
-<div dir="rtl" lang="ur"><p>اگر کوئی غلطی آ جائے تو فکر نہ کریں۔ <b>نیچے والا پورا کوڈ نقل (copy) کریں، اپنے Python نوڈ میں چسپاں (paste) کریں اور چلائیں۔</b> یہ چل جائے گا۔</p></div>
 <pre id="copy-code">length = 3000
 width = 2000
 name = "Wall"
@@ -65,26 +56,10 @@ OUT = [total, letters]</pre>
 <tr><td><b>Line 6</b></td><td><code>letters = len(name)</code></td><td><code>len()</code> counts letters. "Wall" = 4.</td><td><code>String.Length</code></td></tr>
 <tr><td><b>Line 7</b></td><td><code>OUT = [total, letters]</code></td><td>Send the answer out of the Python node. <code>OUT</code> is the door.</td><td>Node output</td></tr>
 </table>
-<div dir="rtl" lang="ur">
-<h3>لائن بہ لائن — اردو میں</h3>
-<p><b>لائن 1:</b> <span dir="ltr"><code>length</code></span> نام کا ڈبہ بنایا اور اس میں 3000 رکھا۔<br>
-<b>لائن 2:</b> دوسرا ڈبہ، دوسرا نمبر۔<br>
-<b>لائن 3:</b> لفظ ہمیشہ کوٹیشن میں لکھتے ہیں۔<br>
-<b>لائن 4:</b> ہاں کے لیے <span dir="ltr"><code>True</code></span> بڑے حرف سے۔<br>
-<b>لائن 5:</b> دونوں نمبر جمع کیے، جواب 5000۔<br>
-<b>لائن 6:</b> <span dir="ltr"><code>len()</code></span> حروف گنتا ہے، "Wall" کے 4 حروف۔<br>
-<b>لائن 7:</b> جواب <span dir="ltr"><code>OUT</code></span> سے باہر بھیجا۔</p>
-</div>
-
 <h2>Exercise</h2>
 <ol><li>Change <code>length</code> to 4500. What is <code>total</code>?</li>
 <li>Change <code>name</code> to "Column". What is <code>letters</code>?</li>
 <li>Write <code>is_visible = False</code>.</li></ol>
-<div dir="rtl" lang="ur">
-<h2>اردو میں آسان بات</h2>
-<p>یہ صفحہ صرف ان کے لیے ہے جو Python سیکھنا چاہتے ہیں۔ اصل سبق نوڈز کے ساتھ ہے۔ یہاں وہی کام Python میں لائن بہ لائن سمجھایا گیا ہے: ہر لائن کیوں لکھی، اور اس کے برابر کون سا نوڈ ہے۔</p>
-<p>یاد رکھیں: Python میں ہاں کے لیے <span dir="ltr"><code>True</code></span> بڑے حرف سے لکھتے ہیں، اور جواب باہر بھیجنے کے لیے <span dir="ltr"><code>OUT</code></span> استعمال ہوتا ہے۔</p>
-</div>
 <p><a href="index.html">← Back to Lesson 01 (nodes)</a></p>
 <p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
 </body></html>
