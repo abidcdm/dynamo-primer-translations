@@ -15,7 +15,7 @@
 <p>Think of a toolbox. Python starts with only basic tools. <code>import</code> means: <b>"bring that toolbox here, I need it."</b></p>
 <p>For this simple lesson (numbers only), we need <b>no import at all</b>. The complete code below starts with two comment lines saying no import is needed, and then goes straight to our work. Later, with Revit, we will bring the Revit toolbox first — those standard lines were explained in Lesson 01 Python, and they are not part of this lesson's code.</p>
 <h2>Copy this code</h2>
-<p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b> Connect the Integer Slider (3000) to the Python node first.</p>
+<p>If something goes wrong, do not worry. <b>Copy the whole code below, paste it into your Python node, and run it.</b> Connect the Integer Slider (1000) to the Python node first.</p>
 <p><b>This is the complete code, from the first line to <code>OUT</code>.</b> Copy every line, including the comment lines at the top. There is nothing to add before it and nothing after it.</p>
 <pre id="copy-code"># Complete code - copy every line from here to OUT.
 # No import is needed in this lesson.
@@ -23,21 +23,21 @@ length = IN[0]
 width = 2000
 total = length + width
 OUT = [length, total]</pre>
-<p><b>How:</b> select all the code above → copy → open the Python node in Dynamo → paste → Run / Accept. With the slider at 3000, the answer should be <code>[3000, 5000]</code>. Move the slider to 3500, press Run again: <code>[3500, 5500]</code>.</p>
+<p><b>How:</b> select all the code above → copy → open the Python node in Dynamo → paste → Run / Accept. With the slider at 1000, the answer should be <code>[1000, 3000]</code>. Move the slider to 3500, press Run again: <code>[3500, 5500]</code>.</p>
 <h2>Line by line — why we wrote it</h2>
 <table>
 <tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
 <tr><td><b>Line 1</b></td><td><code># Complete code - copy every line from here to OUT.</code></td><td>A note for humans. Python ignores lines starting with <code>#</code>. It tells you this block is the whole code: nothing is missing before it or after it.</td><td>— (note only)</td></tr>
 <tr><td><b>Line 2</b></td><td><code># No import is needed in this lesson.</code></td><td>Another note. This lesson uses only basic Python tools, so there is no <code>import</code> line and no Revit <code>clr</code> lines to copy.</td><td>— (note only)</td></tr>
-<tr><td><b>Line 3</b></td><td><code>length = IN[0]</code></td><td>Take the value coming in on the wire (the slider) and put it in a box named <code>length</code>.</td><td><code>Integer Slider</code></td></tr>
+<tr><td><b>Line 3</b></td><td><code>length = IN[0]</code></td><td>Take the value coming in on the wire (the slider, 1000 today) and put it in a box named <code>length</code>.</td><td><code>Integer Slider</code></td></tr>
 <tr><td><b>Line 4</b></td><td><code>width = 2000</code></td><td>Second number, fixed.</td><td><code>Code Block</code></td></tr>
-<tr><td><b>Line 5</b></td><td><code>total = length + width</code></td><td>Add the two numbers.</td><td><code>+</code></td></tr>
-<tr><td><b>Line 6</b></td><td><code>OUT = [length, total]</code></td><td>Send both answers out. This is our Watch: we see length and total together.</td><td><code>Watch</code></td></tr>
+<tr><td><b>Line 5</b></td><td><code>total = length + width</code></td><td>Add the two numbers: 1000 + 2000 = 3000 today.</td><td><code>+</code></td></tr>
+<tr><td><b>Line 6</b></td><td><code>OUT = [length, total]</code></td><td>Send both answers out: <code>[1000, 3000]</code> today. This is our Watch: we see length and total together.</td><td><code>Watch</code></td></tr>
 </table>
 <p><b>Safe habit in Python too:</b> keep Run on Manual, move the slider one step, press Run, look at the answer. Only then use it in Revit.</p>
 <h2>Exercise</h2>
 <ol><li>Move the slider to 4500. What is <code>OUT</code>?</li>
-<li>Change <code>width</code> to 2500 in the code. Slider at 3000 — what is the total?</li>
+<li>Change <code>width</code> to 2500 in the code. Slider at 1000 — what is the total?</li>
 <li>Try slider at its Min (1000) and Max (6000). Write both answers.</li></ol>
 <p><a href="index.html">← Back to Lesson 02 (nodes)</a></p>
 <p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
