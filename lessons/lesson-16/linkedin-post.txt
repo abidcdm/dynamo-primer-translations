@@ -1,0 +1,16 @@
+🚀 Dynamo Lesson 16 — Revit Parameters: Element.SetParameterByName
+
+Free Urdu + English lesson, step by step from the Dynamo library.
+
+In this lesson:
+✅ Real node names — search term and library path
+✅ Why each node is used
+✅ Exercise to try yourself
+✅ Same work in Python, complete code
+
+👉 Lesson 16: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-16/
+
+Try it, then share your opinion / mistake / suggestion in the form on the lesson page. Your feedback will improve the next lessons.
+
+@Abid Sarfraz Khan
+#abidcdm #Dynamo #Revit #BIM #ComputationalDesign

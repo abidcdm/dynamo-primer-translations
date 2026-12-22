@@ -1,0 +1,16 @@
+🚀 Dynamo Lesson 09 — Geometry / Curve: Line and Its Length
+
+Free Urdu + English lesson, step by step from the Dynamo library.
+
+In this lesson:
+✅ Real node names — search term and library path
+✅ Why each node is used
+✅ Exercise to try yourself
+✅ Same work in Python, complete code
+
+👉 Lesson 09: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-09/
+
+Try it, then share your opinion / mistake / suggestion in the form on the lesson page. Your feedback will improve the next lessons.
+
+@Abid Sarfraz Khan
+#abidcdm #Dynamo #Revit #BIM #ComputationalDesign
