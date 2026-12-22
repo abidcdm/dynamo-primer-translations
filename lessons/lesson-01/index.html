@@ -3,23 +3,26 @@
 <h1>Lesson 01 — Library Top: Input Nodes</h1>
 <p><b>Date:</b> 22 December 2026</p>
 <p><b>Easy idea:</b> Dynamo needs values first. We give a number, a word, and true/false. Then Dynamo uses them. That is all for today.</p>
-<img src="lesson-01-graph.png" alt="Script graph — actual nodes">
+<img src="lesson-01-graph.png" alt="Real Dynamo picture tested by Abid — Watch 5000, 4, true">
 <h2>Nodes in this script — real names</h2>
 <p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side.</p>
 <table>
 <tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
-<tr><td><code>Code Block</code><br>length = 3000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Store a number with a clear name.</td></tr>
-<tr><td><code>Code Block</code><br>width = 2000;</td><td>double-click canvas</td><td>—</td><td>Second number, easy to change.</td></tr>
-<tr><td><code>Code Block</code><br>name = "Wall";</td><td>double-click canvas</td><td>—</td><td>Store text. Text is called a <b>String</b>.</td></tr>
-<tr><td><code>Code Block</code><br>isVisible = true;</td><td>double-click canvas</td><td>—</td><td>Yes/no value. This is called a <b>Boolean</b>.</td></tr>
+<tr><td><code>Code Block</code><br>3000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Give the first number.</td></tr>
+<tr><td><code>Code Block</code><br>2000;</td><td>double-click canvas</td><td>—</td><td>Second number, easy to change.</td></tr>
+<tr><td><code>Code Block</code><br>"Wall";</td><td>double-click canvas</td><td>—</td><td>Store text. Text is called a <b>String</b>.</td></tr>
+<tr><td><code>Code Block</code><br>true;</td><td>double-click canvas</td><td>—</td><td>Yes/no value. This is called a <b>Boolean</b>.</td></tr>
+<tr><td><code>List.Create</code></td><td><code>List.Create</code></td><td>List → List.Create</td><td>Put 3000 and 2000 into one list, because Math.Sum needs a list.</td></tr>
 <tr><td><code>Math.Sum</code></td><td><code>sum</code> or <code>Math.Sum</code></td><td>Math → Math.Sum</td><td>Add numbers: 3000 + 2000 = <b>5000</b>.</td></tr>
 <tr><td><code>String.Length</code></td><td><code>String.Length</code> or <code>length</code></td><td>String → String.Length</td><td>Count letters: "Wall" = <b>4</b>.</td></tr>
+<tr><td><code>Watch</code> × 3</td><td><code>watch</code></td><td>Core → Watch</td><td>Show the result: <b>5000</b>, <b>4</b>, <b>true</b>.</td></tr>
 </table>
+<p><b>Real picture above:</b> tested by Abid in Dynamo, 22 December 2026.</p>
 <p><b>Also in the library, same family:</b> <code>Number</code> (search <code>number</code>, Input → Number), <code>String</code> (search <code>string</code>, Input → String), <code>Boolean</code> (search <code>boolean</code>, Input → Boolean). These do the same job as a Code Block, one value at a time.</p>
 <h2>Exercise — try yourself</h2>
-<ol><li>Change <code>length</code> to 4500. What is the sum now?</li>
-<li>Change <code>name</code> to "Column". What does <code>String.Length</code> give?</li>
-<li>Make <code>isVisible = false;</code></li></ol>
+<ol><li>Change <code>3000;</code> to <code>4500;</code> What is the sum now?</li>
+<li>Change <code>"Wall";</code> to <code>"Column";</code> What does <code>String.Length</code> give?</li>
+<li>Make <code>false;</code></li></ol>
 <div dir="rtl" lang="ur">
 <h2>اردو میں مکمل سبق</h2>
 <h3>سبق 01 — لائبریری کا اوپر والا حصہ: ان پٹ نوڈ</h3>
@@ -30,12 +33,14 @@
 <p><span dir="ltr">Dynamo</span> کی تلاش میں <b>تلاش والا لفظ</b> استعمال کریں۔ یا بائیں طرف <b>لائبریری کا راستہ</b> کھولیں۔</p>
 <table>
 <tr><th>نوڈ کا اصل نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
-<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">length = 3000;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>— (<span dir="ltr">double-click empty canvas</span> — خالی کینوس پر دو بار کلک کریں)</td><td>ایک نمبر صاف نام کے ساتھ رکھیں۔</td></tr>
-<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">width = 2000;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>—</td><td>دوسرا نمبر ہے۔ اسے بدلنا آسان ہے۔</td></tr>
-<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">name = "Wall";</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>—</td><td>متن رکھیں۔ متن کو <b><span dir="ltr">String</span></b> کہتے ہیں۔</td></tr>
-<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">isVisible = true;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>—</td><td>ہاں یا نہ والی قیمت ہے۔ اسے <b><span dir="ltr">Boolean</span></b> کہتے ہیں۔</td></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">3000;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>— (<span dir="ltr">double-click empty canvas</span> — خالی کینوس پر دو بار کلک کریں)</td><td>پہلا نمبر دیں۔</td></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">2000;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>—</td><td>دوسرا نمبر ہے۔ اسے بدلنا آسان ہے۔</td></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">"Wall";</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>—</td><td>متن رکھیں۔ متن کو <b><span dir="ltr">String</span></b> کہتے ہیں۔</td></tr>
+<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">true;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>—</td><td>ہاں یا نہ والی قیمت ہے۔ اسے <b><span dir="ltr">Boolean</span></b> کہتے ہیں۔</td></tr>
+<tr><td><span dir="ltr"><code>List.Create</code></span></td><td><span dir="ltr"><code>List.Create</code></span></td><td><span dir="ltr">List → List.Create</span></td><td>3000 اور 2000 کو ایک فہرست میں رکھیں، کیونکہ <span dir="ltr">Math.Sum</span> کو فہرست چاہیے۔</td></tr>
 <tr><td><span dir="ltr"><code>Math.Sum</code></span></td><td><span dir="ltr"><code>sum</code></span> یا <span dir="ltr"><code>Math.Sum</code></span></td><td><span dir="ltr">Math → Math.Sum</span></td><td>نمبر جمع کریں: <span dir="ltr">3000 + 2000 =</span> <b>5000</b>۔</td></tr>
 <tr><td><span dir="ltr"><code>String.Length</code></span></td><td><span dir="ltr"><code>String.Length</code></span> یا <span dir="ltr"><code>length</code></span></td><td><span dir="ltr">String → String.Length</span></td><td>حروف گنیں: <span dir="ltr">"Wall" =</span> <b>4</b>۔</td></tr>
+<tr><td><span dir="ltr"><code>Watch</code></span> × 3</td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr">Core → Watch</span></td><td>نتیجہ دکھائیں: <b>5000</b>، <b>4</b>، <b>true</b>۔ اوپر والی اصل تصویر عابد نے 22 دسمبر 2026 کو Dynamo میں آزمائی۔</td></tr>
 </table>
 <p><b>لائبریری میں اسی خاندان کے اور نوڈ بھی ہیں:</b> <span dir="ltr"><code>Number</code></span> (تلاش <span dir="ltr"><code>number</code></span>، <span dir="ltr">Input → Number</span>)، <span dir="ltr"><code>String</code></span> (تلاش <span dir="ltr"><code>string</code></span>، <span dir="ltr">Input → String</span>) اور <span dir="ltr"><code>Boolean</code></span> (تلاش <span dir="ltr"><code>boolean</code></span>، <span dir="ltr">Input → Boolean</span>)۔ یہ بھی وہی کام کرتے ہیں جو <span dir="ltr"><code>Code Block</code></span> کرتا ہے۔ فرق صرف یہ ہے کہ یہ ایک وقت میں ایک قیمت دیتے ہیں۔</p>
 <h3>مشق — خود کر کے دیکھیں</h3>
@@ -47,6 +52,6 @@
 <p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
 <p><a href="python.html">The same work done in Python — line by line →</a></p>
 </div>
-<p><a href="Lesson-01-Library-Input.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit.</p>
+<p><a href="Lesson-01-Library-Input.dyn">Download .dyn script</a> — tested by Abid in Dynamo on 22 December 2026 — Watch shows 5000, 4 and true.</p>
 <p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
-<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">About 1 hour 30 minutes of discussion and revision — Abid input = 60%, AI input = 40%, total = 100%. #AbidCDM</div><table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../plan.html">← Lesson 01</a></td><td><a href="../lesson-02/">Lesson 02 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 01 — Python</a></td></tr></table><table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table><p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-01/" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 01 — Input Nodes #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p><p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2001%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-01/%20%23abidcdm" target="_blank">🟢 WhatsApp</a></p><a id="end"></a><p style="text-align:center"><a href="#top">↑ Start</a></p><a id="end"></a></body></html>
+<div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">About 1 hour 30 minutes of discussion and revision — Abid input = 60%, AI input = 40%, total = 100%. #AbidCDM</div><table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../plan.html">← Lesson 01</a></td><td><a href="../lesson-02/">Lesson 02 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 01 — Python</a></td></tr></table><table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✓</td></tr></table><p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-01/" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 01 — Input Nodes #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p><p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2001%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-01/%20%23abidcdm" target="_blank">🟢 WhatsApp</a></p><a id="end"></a><p style="text-align:center"><a href="#top">↑ Start</a></p><a id="end"></a></body></html>

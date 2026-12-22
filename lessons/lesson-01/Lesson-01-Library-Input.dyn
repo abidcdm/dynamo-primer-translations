@@ -1,7 +1,7 @@
 {
   "Uuid": "c53ae2ef-b874-4c06-8611-ca7d467ac023",
   "IsCustomNode": false,
-  "Description": "Lesson 01 - Top of Dynamo library: Input nodes. Urdu+English. Not tested in Dynamo yet.",
+  "Description": "Lesson 01 - Library Top: Input Nodes. Tested by Abid in Dynamo 22 December 2026: Watch 5000, 4, true.",
   "Name": "Lesson-01-Library-Input",
   "ElementResolver": {
     "ResolutionMap": {}
@@ -16,8 +16,8 @@
       "Inputs": [],
       "Outputs": [
         {
-          "Id": "c663752e24f645e2a9ede772995e106c",
-          "Name": "startX",
+          "Id": "0c1a08be1cf64118ac0c34f83376d920",
+          "Name": "",
           "Description": "",
           "UsingDefaultValue": false,
           "Level": 2,
@@ -27,8 +27,8 @@
       ],
       "Replication": "Disabled",
       "Description": "Code Block",
-      "Code": "length = 3000;",
-      "Name": "Input: number"
+      "Code": "3000;",
+      "Name": "Code Block"
     },
     {
       "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
@@ -37,8 +37,8 @@
       "Inputs": [],
       "Outputs": [
         {
-          "Id": "9b33240ea895474583927b451882832d",
-          "Name": "startX",
+          "Id": "c745e5045f0f40bdbce5b27d689dcb02",
+          "Name": "",
           "Description": "",
           "UsingDefaultValue": false,
           "Level": 2,
@@ -48,8 +48,8 @@
       ],
       "Replication": "Disabled",
       "Description": "Code Block",
-      "Code": "width = 2000;",
-      "Name": "Input: number"
+      "Code": "2000;",
+      "Name": "Code Block"
     },
     {
       "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
@@ -58,8 +58,8 @@
       "Inputs": [],
       "Outputs": [
         {
-          "Id": "38de5ac3b4654c238814de8ba041f8b2",
-          "Name": "startX",
+          "Id": "697391fb93124e41a63caafbcf04c68e",
+          "Name": "",
           "Description": "",
           "UsingDefaultValue": false,
           "Level": 2,
@@ -69,8 +69,8 @@
       ],
       "Replication": "Disabled",
       "Description": "Code Block",
-      "Code": "name = \"Wall\";",
-      "Name": "Input: string"
+      "Code": "\"Wall\";",
+      "Name": "Code Block"
     },
     {
       "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
@@ -79,8 +79,8 @@
       "Inputs": [],
       "Outputs": [
         {
-          "Id": "193a0079af1741af92376d515c19afb5",
-          "Name": "startX",
+          "Id": "4417272544194293a43988d741ae0019",
+          "Name": "",
           "Description": "",
           "UsingDefaultValue": false,
           "Level": 2,
@@ -90,17 +90,17 @@
       ],
       "Replication": "Disabled",
       "Description": "Code Block",
-      "Code": "isVisible = true;",
-      "Name": "Input: boolean"
+      "Code": "true;",
+      "Name": "Code Block"
     },
     {
       "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
-      "Id": "51808770b5314150a018592769664d18",
+      "Id": "c775d839c2a742d6987e218874f7c8d7",
       "NodeType": "FunctionNode",
       "Inputs": [
         {
-          "Id": "0f662b5f71344dbbbdc345922fcac060",
-          "Name": "x",
+          "Id": "1c20b41aa21d4c358ffdfa36aaa5020c",
+          "Name": "item0",
           "Description": "",
           "UsingDefaultValue": false,
           "Level": 2,
@@ -108,17 +108,8 @@
           "KeepListStructure": false
         },
         {
-          "Id": "b66d65ac9eed4284b05a470af8c9bf62",
-          "Name": "y",
-          "Description": "",
-          "UsingDefaultValue": false,
-          "Level": 2,
-          "UseLevels": false,
-          "KeepListStructure": false
-        },
-        {
-          "Id": "b3000dd2379343f7bf95c9d880ce8e95",
-          "Name": "z",
+          "Id": "9fcf2199099b405380da30a0056f7e3f",
+          "Name": "item1",
           "Description": "",
           "UsingDefaultValue": false,
           "Level": 2,
@@ -128,8 +119,8 @@
       ],
       "Outputs": [
         {
-          "Id": "4e73e509c5214d079efb6d90337b44e5",
-          "Name": "Point",
+          "Id": "614bd6a6d7ba4c0595b1214442805757",
+          "Name": "list",
           "Description": "",
           "UsingDefaultValue": false,
           "Level": 2,
@@ -138,36 +129,18 @@
         }
       ],
       "Replication": "Disabled",
-      "Description": "Point.ByCoordinates",
-      "FunctionSignature": "Autodesk.DesignScript.Geometry.Point.ByCoordinates@double,double,double",
-      "Name": "Add numbers"
+      "Description": "List.Create",
+      "FunctionSignature": "DSCore.List.Create@var[]..[]",
+      "Name": "List.Create"
     },
     {
       "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
-      "Id": "5b4f4c72c6f34040bd33aa861b585b9f",
+      "Id": "feb0f9a8da8342b482418e004479890f",
       "NodeType": "FunctionNode",
       "Inputs": [
         {
-          "Id": "e2c427cdcf434c128ec250fc1f3b43a6",
-          "Name": "x",
-          "Description": "",
-          "UsingDefaultValue": false,
-          "Level": 2,
-          "UseLevels": false,
-          "KeepListStructure": false
-        },
-        {
-          "Id": "94644f5440114075af81b761f55bab0f",
-          "Name": "y",
-          "Description": "",
-          "UsingDefaultValue": false,
-          "Level": 2,
-          "UseLevels": false,
-          "KeepListStructure": false
-        },
-        {
-          "Id": "a1e3221d01504ac1b4e6a0d94f2529e1",
-          "Name": "z",
+          "Id": "f328926e6d834dcfb16c4ae2089d1bd6",
+          "Name": "values",
           "Description": "",
           "UsingDefaultValue": false,
           "Level": 2,
@@ -177,8 +150,8 @@
       ],
       "Outputs": [
         {
-          "Id": "e361926da83743189e1d353095b5a977",
-          "Name": "Point",
+          "Id": "1898bd4be0054fd29d3630012703b13b",
+          "Name": "double",
           "Description": "",
           "UsingDefaultValue": false,
           "Level": 2,
@@ -187,28 +160,173 @@
         }
       ],
       "Replication": "Disabled",
-      "Description": "Point.ByCoordinates",
-      "FunctionSignature": "Autodesk.DesignScript.Geometry.Point.ByCoordinates@double,double,double",
-      "Name": "Count letters"
+      "Description": "Math.Sum",
+      "FunctionSignature": "DSCore.Math.Sum@double[]",
+      "Name": "Math.Sum"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "Id": "769e3efd7577401b96f3784fab8e4e40",
+      "NodeType": "FunctionNode",
+      "Inputs": [
+        {
+          "Id": "c8fe766a6a4b4f4aa0b4c83e34bde509",
+          "Name": "string",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "bbc8c448d1cc4cf7900422e625b9bce0",
+          "Name": "int",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "String.Length",
+      "FunctionSignature": "DSCore.String.Length@string",
+      "Name": "String.Length"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+      "Id": "a19f8dedd0154425b3482f1a382cb3ac",
+      "NodeType": "WatchNode",
+      "Inputs": [
+        {
+          "Id": "78b6ff8e1208486b9fb7183d7250b389",
+          "Name": "input",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "8c270b3670b6405a8dbdc65767caf274",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Watch",
+      "Name": "Watch"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+      "Id": "3cee6b65476d43b19ad698e92d125465",
+      "NodeType": "WatchNode",
+      "Inputs": [
+        {
+          "Id": "5fd96b74146843c5b2c79d4d375747b3",
+          "Name": "input",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "75a02885932642d49a0a4af444bcb920",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Watch",
+      "Name": "Watch"
+    },
+    {
+      "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
+      "Id": "993cb3f7efc7472faf0296c306174548",
+      "NodeType": "WatchNode",
+      "Inputs": [
+        {
+          "Id": "8bae8696fa2d4284a415d2d85ec54307",
+          "Name": "input",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "e0b7a226eb36422591d50f4d973c4d67",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Watch",
+      "Name": "Watch"
     }
   ],
   "Connectors": [
     {
-      "Start": "c663752e24f645e2a9ede772995e106c",
-      "End": "0f662b5f71344dbbbdc345922fcac060",
-      "Id": "c7add16eb0b74904a3311216f228edf7",
+      "Start": "0c1a08be1cf64118ac0c34f83376d920",
+      "End": "1c20b41aa21d4c358ffdfa36aaa5020c",
+      "Id": "4993d8a1164d4e7685deaf4059f0048a",
       "IsHidden": "False"
     },
     {
-      "Start": "9b33240ea895474583927b451882832d",
-      "End": "b66d65ac9eed4284b05a470af8c9bf62",
-      "Id": "3267b923752d4e3b8c4fa7060d4c5018",
+      "Start": "c745e5045f0f40bdbce5b27d689dcb02",
+      "End": "9fcf2199099b405380da30a0056f7e3f",
+      "Id": "b235251b5a8a444fb4fff02bbb154438",
       "IsHidden": "False"
     },
     {
-      "Start": "38de5ac3b4654c238814de8ba041f8b2",
-      "End": "e2c427cdcf434c128ec250fc1f3b43a6",
-      "Id": "65a863c2b8fd4b528c497bbb9acaded5",
+      "Start": "614bd6a6d7ba4c0595b1214442805757",
+      "End": "f328926e6d834dcfb16c4ae2089d1bd6",
+      "Id": "7667d5dff5264c3ab53182490f4c469e",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "1898bd4be0054fd29d3630012703b13b",
+      "End": "78b6ff8e1208486b9fb7183d7250b389",
+      "Id": "4d93e8d78ca14d3fbe6d37ecee3f0ac6",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "697391fb93124e41a63caafbcf04c68e",
+      "End": "c8fe766a6a4b4f4aa0b4c83e34bde509",
+      "Id": "88f42ae088b4497b8431eb4c5dfb5d52",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "bbc8c448d1cc4cf7900422e625b9bce0",
+      "End": "5fd96b74146843c5b2c79d4d375747b3",
+      "Id": "54ce6eefef8243219f12f79a89d9c16f",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "4417272544194293a43988d741ae0019",
+      "End": "8bae8696fa2d4284a415d2d85ec54307",
+      "Id": "49fd5496d5bf4fdab658c474bd95e7f0",
       "IsHidden": "False"
     }
   ],
@@ -250,63 +368,103 @@
     "NodeViews": [
       {
         "Id": "92c166e0197f4f1da81929f419110a0d",
-        "Name": "startX",
+        "Name": "Code Block",
         "IsSetAsInput": false,
         "IsSetAsOutput": false,
         "Excluded": false,
         "ShowGeometry": true,
-        "X": 100,
-        "Y": 100
+        "X": 40,
+        "Y": 40
       },
       {
         "Id": "850704fbbccd44a291c603278242d948",
-        "Name": "startY",
+        "Name": "Code Block",
         "IsSetAsInput": false,
         "IsSetAsOutput": false,
         "Excluded": false,
         "ShowGeometry": true,
-        "X": 420,
-        "Y": 100
+        "X": 40,
+        "Y": 220
       },
       {
         "Id": "4c30c093911848d9974ac5e4061a2980",
-        "Name": "startZ",
+        "Name": "Code Block",
         "IsSetAsInput": false,
         "IsSetAsOutput": false,
         "Excluded": false,
         "ShowGeometry": true,
-        "X": 740,
-        "Y": 100
+        "X": 40,
+        "Y": 430
       },
       {
         "Id": "9bd1b045ede44e8b9494356d28386189",
-        "Name": "dx",
+        "Name": "Code Block",
         "IsSetAsInput": false,
         "IsSetAsOutput": false,
         "Excluded": false,
         "ShowGeometry": true,
-        "X": 100,
-        "Y": 320
+        "X": 40,
+        "Y": 640
       },
       {
-        "Id": "51808770b5314150a018592769664d18",
-        "Name": "dy",
+        "Id": "c775d839c2a742d6987e218874f7c8d7",
+        "Name": "List.Create",
         "IsSetAsInput": false,
         "IsSetAsOutput": false,
         "Excluded": false,
         "ShowGeometry": true,
-        "X": 420,
-        "Y": 320
+        "X": 340,
+        "Y": 110
       },
       {
-        "Id": "5b4f4c72c6f34040bd33aa861b585b9f",
-        "Name": "dz",
+        "Id": "feb0f9a8da8342b482418e004479890f",
+        "Name": "Math.Sum",
         "IsSetAsInput": false,
         "IsSetAsOutput": false,
         "Excluded": false,
         "ShowGeometry": true,
-        "X": 740,
-        "Y": 320
+        "X": 660,
+        "Y": 110
+      },
+      {
+        "Id": "769e3efd7577401b96f3784fab8e4e40",
+        "Name": "String.Length",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 660,
+        "Y": 430
+      },
+      {
+        "Id": "a19f8dedd0154425b3482f1a382cb3ac",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 980,
+        "Y": 110
+      },
+      {
+        "Id": "3cee6b65476d43b19ad698e92d125465",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 980,
+        "Y": 430
+      },
+      {
+        "Id": "993cb3f7efc7472faf0296c306174548",
+        "Name": "Watch",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 980,
+        "Y": 640
       }
     ],
     "Annotations": [],
