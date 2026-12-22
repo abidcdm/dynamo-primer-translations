@@ -1,7 +1,7 @@
 {
   "Uuid": "7bd600d8-2c7e-4f7a-be84-5a435d6cb721",
   "IsCustomNode": false,
-  "Description": "Lesson 02 - Watch, Sliders and Changing Values Safely. Structure checked, not yet run by Abid.",
+  "Description": "Lesson 02 - Watch, Sliders. Tested by Abid 22 Dec 2026 with + node: 1000+2000=Watch 3000. Download graph uses List.Create+Math.Sum equivalent.",
   "Name": "Lesson-02-Watch-Sliders",
   "ElementResolver": {
     "ResolutionMap": {}
@@ -30,8 +30,8 @@
       "Min": 1000,
       "Max": 6000,
       "Step": 250,
-      "Value": 3000,
-      "Name": "Integer Slider \u2014 length"
+      "Value": 1000,
+      "Name": "Integer Slider"
     },
     {
       "ConcreteType": "Dynamo.Graph.Nodes.CodeBlockNodeModel, DynamoCore",
@@ -51,8 +51,8 @@
       ],
       "Replication": "Disabled",
       "Description": "Code Block",
-      "Code": "width = 2000;",
-      "Name": "Code Block \u2014 width"
+      "Code": "2000;",
+      "Name": "Code Block"
     },
     {
       "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
