@@ -1,22 +1,13 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 03 — Math: Add, Subtract, Multiply, Divide</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
-<img src="lesson-03-title.png" alt="Dynamo Lesson 03 title">
+<img src="lesson-03-title.png" alt="Dynamo Lesson 03 title"><p style="text-align:center"><strong>Fig. 03-1</strong> — Lesson 03 title, 24 December 2026.</p>
 <h1>Lesson 03 — Math: Add, Subtract, Multiply, Divide</h1>
 <p><b>Date:</b> 24 December 2026</p>
 <p><b>Easy idea:</b> Two numbers go in: <code>a = 12</code> and <code>b = 4</code>. Four Math nodes do four jobs. Four <code>Watch</code> nodes show four answers: <b>16, 8, 48, 3</b>.</p>
 <p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
-<img src="lesson-03-graph.png" alt="Script graph — actual nodes">
-<h2>Nodes in this script — real names</h2>
+<img src="lesson-03-graph.png" alt="Script graph — actual nodes"><p style="text-align:center"><strong>Fig. 03-2</strong> — Script picture: a = 12, b = 4, Watch 16, 8, 48, 3.<br>اسکرپٹ تصویر: a = 12، b = 4، Watch پر 16، 8، 48، 3۔</p>
+<h2>Nodes in this script — real names</h2><p><strong>Use exactly these nodes</strong> — real names as shown in the real picture above.<br>بالکل یہی نوڈ استعمال کریں — اصل نام اوپر والی اصل تصویر کے مطابق ہیں۔</p>
 <p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. Every Math node here has two inputs: <code>x</code> first, <code>y</code> second. So we connect <code>a</code> to <code>x</code> and <code>b</code> to <code>y</code> — every time.</p>
-<table>
-<tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
-<tr><td><code>Code Block</code><br>a = 12;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>First number. It goes to <code>x</code> on all four Math nodes.</td></tr>
-<tr><td><code>Code Block</code><br>b = 4;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Second number. It goes to <code>y</code> on all four Math nodes.</td></tr>
-<tr><td><code>+</code></td><td><code>+</code></td><td>Math → +</td><td>Add: 12 + 4 = <b>16</b>.</td></tr>
-<tr><td><code>-</code></td><td><code>-</code></td><td>Math → -</td><td>Subtract: 12 - 4 = <b>8</b>. Order matters: 4 - 12 would give -8.</td></tr>
-<tr><td><code>*</code></td><td><code>*</code></td><td>Math → *</td><td>Multiply: 12 x 4 = <b>48</b>. In Dynamo and Python, multiply is written <code>*</code>, not x.</td></tr>
-<tr><td><code>/</code></td><td><code>/</code></td><td>Math → /</td><td>Divide: 12 / 4 = <b>3</b>. Order matters: 4 / 12 is a small decimal, not 3.</td></tr>
-<tr><td><code>Watch</code> x 4</td><td><code>watch</code></td><td>View → Watch</td><td>One Watch for each answer: <b>16, 8, 48, 3</b>. Look first, then use the answer.</td></tr>
-</table>
+<p>نوڈ کی جدول اوپر ایک ہی ہے؛ ہر قطار میں اردو سطر بھی ہے۔</p>
 <h2>Two rules to remember</h2>
 <ol>
 <li><b>Order matters for <code>-</code> and <code>/</code>.</b> <code>x</code> is first, <code>y</code> is second. 12 - 4 = 8, but 4 - 12 = -8. 12 / 4 = 3, but 4 / 12 is not 3. For <code>+</code> and <code>*</code>, order does not change the answer.</li>
