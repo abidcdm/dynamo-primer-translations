@@ -1,502 +1,502 @@
 {
- "Uuid": "0bdb97d3-a039-4488-9406-934982f3fd67",
- "IsCustomNode": false,
- "Description": "Lesson 13 - Display: color preview. Red sphere preview only; does not change any Revit element. Structure checked, not yet run in Dynamo/Revit.",
- "Name": "Lesson-13-Color-Preview",
- "ElementResolver": {
-  "ResolutionMap": {}
- },
- "Inputs": [],
- "Outputs": [],
- "Nodes": [
-  {
-   "Id": "0b2935beeb904e108c9fbc96a178d256",
-   "Inputs": [
+  "Uuid": "0bdb97d3-a039-4488-9406-934982f3fd67",
+  "IsCustomNode": false,
+  "Description": "Lesson 13 - Display: color preview. Red sphere preview only; does not change any Revit element. Structure checked, not yet run in Dynamo/Revit.",
+  "Name": "Lesson-13-Color-Preview",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
     {
-     "Id": "30c76aa6dafc47b3878b518e688d3eac",
-     "Name": "x",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
+      "Id": "0b2935beeb904e108c9fbc96a178d256",
+      "Inputs": [
+        {
+          "Id": "30c76aa6dafc47b3878b518e688d3eac",
+          "Name": "x",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "8fce198b638445c8b5cf903424e00fe3",
+          "Name": "y",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "e74652fd51c14374a38fc1534422cb77",
+          "Name": "z",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "00250342ecbf45d089f8ec3535c2004b",
+          "Name": "Point",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "",
+      "Name": "Point.ByCoordinates",
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Autodesk.DesignScript.Geometry.Point.ByCoordinates@double,double,double"
     },
     {
-     "Id": "8fce198b638445c8b5cf903424e00fe3",
-     "Name": "y",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
+      "Id": "7d7b44fdcdc74f1aa4cebb137cdc5803",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "b8cb14bd7dee4642a472165aa80222a5",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Integer Slider",
+      "Name": "Integer Slider — radius",
+      "ConcreteType": "Dynamo.Graph.Nodes.IntegerSlider, DynamoCore",
+      "NodeType": "IntegerSliderNode",
+      "Min": 1,
+      "Max": 10,
+      "Step": 1,
+      "Value": 5
     },
     {
-     "Id": "e74652fd51c14374a38fc1534422cb77",
-     "Name": "z",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
-    }
-   ],
-   "Outputs": [
-    {
-     "Id": "00250342ecbf45d089f8ec3535c2004b",
-     "Name": "Point",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
-    }
-   ],
-   "Replication": "Disabled",
-   "Description": "",
-   "Name": "Point.ByCoordinates",
-   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
-   "NodeType": "FunctionNode",
-   "FunctionSignature": "Autodesk.DesignScript.Geometry.Point.ByCoordinates@double,double,double"
-  },
-  {
-   "Id": "7d7b44fdcdc74f1aa4cebb137cdc5803",
-   "Inputs": [],
-   "Outputs": [
-    {
-     "Id": "b8cb14bd7dee4642a472165aa80222a5",
-     "Name": "output",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
-    }
-   ],
-   "Replication": "Disabled",
-   "Description": "Integer Slider",
-   "Name": "Integer Slider \u2014 radius",
-   "ConcreteType": "Dynamo.Graph.Nodes.IntegerSlider, DynamoCore",
-   "NodeType": "IntegerSliderNode",
-   "Min": 1,
-   "Max": 10,
-   "Step": 1,
-   "Value": 5
-  },
-  {
-   "Id": "4b6ba6064e9a40ea9754c53a8386637a",
-   "Inputs": [
-    {
-     "Id": "d948dbca5702445d970ebb9945230fd1",
-     "Name": "centerPoint",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
+      "Id": "4b6ba6064e9a40ea9754c53a8386637a",
+      "Inputs": [
+        {
+          "Id": "d948dbca5702445d970ebb9945230fd1",
+          "Name": "centerPoint",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "a6f49b158f06451281e2257397a428a3",
+          "Name": "radius",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "929784488ca145d6ab5c8bed72023e7f",
+          "Name": "Sphere",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "",
+      "Name": "Sphere.ByCenterPointRadius",
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Autodesk.DesignScript.Geometry.Sphere.ByCenterPointRadius@Autodesk.DesignScript.Geometry.Point,double"
     },
     {
-     "Id": "a6f49b158f06451281e2257397a428a3",
-     "Name": "radius",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
-    }
-   ],
-   "Outputs": [
-    {
-     "Id": "929784488ca145d6ab5c8bed72023e7f",
-     "Name": "Sphere",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
-    }
-   ],
-   "Replication": "Disabled",
-   "Description": "",
-   "Name": "Sphere.ByCenterPointRadius",
-   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
-   "NodeType": "FunctionNode",
-   "FunctionSignature": "Autodesk.DesignScript.Geometry.Sphere.ByCenterPointRadius@Autodesk.DesignScript.Geometry.Point,double"
-  },
-  {
-   "Id": "90190048b58649c98770141e79f3b438",
-   "Inputs": [],
-   "Outputs": [
-    {
-     "Id": "b86968a533b748f1b71577b2e487cd4f",
-     "Name": "output",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
-    }
-   ],
-   "Replication": "Disabled",
-   "Description": "Integer Slider",
-   "Name": "Integer Slider \u2014 alpha",
-   "ConcreteType": "Dynamo.Graph.Nodes.IntegerSlider, DynamoCore",
-   "NodeType": "IntegerSliderNode",
-   "Min": 0,
-   "Max": 255,
-   "Step": 5,
-   "Value": 255
-  },
-  {
-   "Id": "a1626af05e5a4db591c52b1df8079e50",
-   "Inputs": [],
-   "Outputs": [
-    {
-     "Id": "823b608849ff4e669f7a1fa7b8a52714",
-     "Name": "output",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
-    }
-   ],
-   "Replication": "Disabled",
-   "Description": "Integer Slider",
-   "Name": "Integer Slider \u2014 red",
-   "ConcreteType": "Dynamo.Graph.Nodes.IntegerSlider, DynamoCore",
-   "NodeType": "IntegerSliderNode",
-   "Min": 0,
-   "Max": 255,
-   "Step": 5,
-   "Value": 255
-  },
-  {
-   "Id": "64250fc12de94d25970e1b2f8772d56f",
-   "Inputs": [],
-   "Outputs": [
-    {
-     "Id": "caf35565359b4947acaa552324999ad7",
-     "Name": "output",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
-    }
-   ],
-   "Replication": "Disabled",
-   "Description": "Integer Slider",
-   "Name": "Integer Slider \u2014 green",
-   "ConcreteType": "Dynamo.Graph.Nodes.IntegerSlider, DynamoCore",
-   "NodeType": "IntegerSliderNode",
-   "Min": 0,
-   "Max": 255,
-   "Step": 5,
-   "Value": 0
-  },
-  {
-   "Id": "054fd3d6af114fb1a1b35b0cd05378a2",
-   "Inputs": [],
-   "Outputs": [
-    {
-     "Id": "c84a330e5702449d93cf62e139e7b912",
-     "Name": "output",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
-    }
-   ],
-   "Replication": "Disabled",
-   "Description": "Integer Slider",
-   "Name": "Integer Slider \u2014 blue",
-   "ConcreteType": "Dynamo.Graph.Nodes.IntegerSlider, DynamoCore",
-   "NodeType": "IntegerSliderNode",
-   "Min": 0,
-   "Max": 255,
-   "Step": 5,
-   "Value": 0
-  },
-  {
-   "Id": "0de5d2c61f654ee98e44c13615be606a",
-   "Inputs": [
-    {
-     "Id": "4de220adfa164e2d8b22e64efaeb1bda",
-     "Name": "alpha",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
+      "Id": "90190048b58649c98770141e79f3b438",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "b86968a533b748f1b71577b2e487cd4f",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Integer Slider",
+      "Name": "Integer Slider — alpha",
+      "ConcreteType": "Dynamo.Graph.Nodes.IntegerSlider, DynamoCore",
+      "NodeType": "IntegerSliderNode",
+      "Min": 0,
+      "Max": 255,
+      "Step": 5,
+      "Value": 255
     },
     {
-     "Id": "7c245088694b4c1d8232a4af60b75091",
-     "Name": "red",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
+      "Id": "a1626af05e5a4db591c52b1df8079e50",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "823b608849ff4e669f7a1fa7b8a52714",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Integer Slider",
+      "Name": "Integer Slider — red",
+      "ConcreteType": "Dynamo.Graph.Nodes.IntegerSlider, DynamoCore",
+      "NodeType": "IntegerSliderNode",
+      "Min": 0,
+      "Max": 255,
+      "Step": 5,
+      "Value": 255
     },
     {
-     "Id": "b8b27991ca194bd1bb28344e2625d5f1",
-     "Name": "green",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
+      "Id": "64250fc12de94d25970e1b2f8772d56f",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "caf35565359b4947acaa552324999ad7",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Integer Slider",
+      "Name": "Integer Slider — green",
+      "ConcreteType": "Dynamo.Graph.Nodes.IntegerSlider, DynamoCore",
+      "NodeType": "IntegerSliderNode",
+      "Min": 0,
+      "Max": 255,
+      "Step": 5,
+      "Value": 0
     },
     {
-     "Id": "cabcbabcd0154fc3a9ce3f2813d13091",
-     "Name": "blue",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
-    }
-   ],
-   "Outputs": [
-    {
-     "Id": "c6d6c1644b8f404db36051b8c0d8c058",
-     "Name": "Color",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
-    }
-   ],
-   "Replication": "Disabled",
-   "Description": "",
-   "Name": "Color.ByARGB",
-   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
-   "NodeType": "FunctionNode",
-   "FunctionSignature": "DSCore.Color.ByARGB@int,int,int,int"
-  },
-  {
-   "Id": "9c454ee22f864cbd85e7b89ce77f5a16",
-   "Inputs": [
-    {
-     "Id": "af1a42e477374523b1596c1596978dcf",
-     "Name": "geometry",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
+      "Id": "054fd3d6af114fb1a1b35b0cd05378a2",
+      "Inputs": [],
+      "Outputs": [
+        {
+          "Id": "c84a330e5702449d93cf62e139e7b912",
+          "Name": "output",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Integer Slider",
+      "Name": "Integer Slider — blue",
+      "ConcreteType": "Dynamo.Graph.Nodes.IntegerSlider, DynamoCore",
+      "NodeType": "IntegerSliderNode",
+      "Min": 0,
+      "Max": 255,
+      "Step": 5,
+      "Value": 0
     },
     {
-     "Id": "c8e219eb73d646a59e30406e3de761be",
-     "Name": "color",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
-    }
-   ],
-   "Outputs": [
+      "Id": "0de5d2c61f654ee98e44c13615be606a",
+      "Inputs": [
+        {
+          "Id": "4de220adfa164e2d8b22e64efaeb1bda",
+          "Name": "alpha",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "7c245088694b4c1d8232a4af60b75091",
+          "Name": "red",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "b8b27991ca194bd1bb28344e2625d5f1",
+          "Name": "green",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "cabcbabcd0154fc3a9ce3f2813d13091",
+          "Name": "blue",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "c6d6c1644b8f404db36051b8c0d8c058",
+          "Name": "Color",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "",
+      "Name": "Color.ByARGB",
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "DSCore.Color.ByARGB@int,int,int,int"
+    },
     {
-     "Id": "0c3b5afbeb2340339be06231480e3bfb",
-     "Name": "geometry",
-     "Description": "",
-     "UsingDefaultValue": false,
-     "Level": 2,
-     "UseLevels": false,
-     "KeepListStructure": false
+      "Id": "9c454ee22f864cbd85e7b89ce77f5a16",
+      "Inputs": [
+        {
+          "Id": "af1a42e477374523b1596c1596978dcf",
+          "Name": "geometry",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        },
+        {
+          "Id": "c8e219eb73d646a59e30406e3de761be",
+          "Name": "color",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "0c3b5afbeb2340339be06231480e3bfb",
+          "Name": "geometry",
+          "Description": "",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "",
+      "Name": "GeometryColor.ByGeometryColor",
+      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
+      "NodeType": "FunctionNode",
+      "FunctionSignature": "Modifiers.GeometryColor.ByGeometryColor@Autodesk.DesignScript.Geometry.Geometry,DSCore.Color"
     }
-   ],
-   "Replication": "Disabled",
-   "Description": "",
-   "Name": "GeometryColor.ByGeometryColor",
-   "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
-   "NodeType": "FunctionNode",
-   "FunctionSignature": "DSCore.GeometryColor.ByGeometryColor@Autodesk.DesignScript.Geometry.Geometry,DSCore.Color"
-  }
- ],
- "Connectors": [
-  {
-   "Start": "00250342ecbf45d089f8ec3535c2004b",
-   "End": "d948dbca5702445d970ebb9945230fd1",
-   "Id": "43736d1a407243b9b206b24f1cef948e",
-   "IsHidden": "False"
-  },
-  {
-   "Start": "b8cb14bd7dee4642a472165aa80222a5",
-   "End": "a6f49b158f06451281e2257397a428a3",
-   "Id": "809b67a0403348be82c5741cbb7d8e2b",
-   "IsHidden": "False"
-  },
-  {
-   "Start": "b86968a533b748f1b71577b2e487cd4f",
-   "End": "4de220adfa164e2d8b22e64efaeb1bda",
-   "Id": "e1aa0f20f62447599017452421508625",
-   "IsHidden": "False"
-  },
-  {
-   "Start": "823b608849ff4e669f7a1fa7b8a52714",
-   "End": "7c245088694b4c1d8232a4af60b75091",
-   "Id": "01fc35f568144170ad9b35da2b6e0d5b",
-   "IsHidden": "False"
-  },
-  {
-   "Start": "caf35565359b4947acaa552324999ad7",
-   "End": "b8b27991ca194bd1bb28344e2625d5f1",
-   "Id": "361ccafbb43a4d63842951eb0d62972a",
-   "IsHidden": "False"
-  },
-  {
-   "Start": "c84a330e5702449d93cf62e139e7b912",
-   "End": "cabcbabcd0154fc3a9ce3f2813d13091",
-   "Id": "0b0a50a6976445928df751cfdd4c0fb0",
-   "IsHidden": "False"
-  },
-  {
-   "Start": "929784488ca145d6ab5c8bed72023e7f",
-   "End": "af1a42e477374523b1596c1596978dcf",
-   "Id": "e64a8ce8304446c18c8e53a92272a909",
-   "IsHidden": "False"
-  },
-  {
-   "Start": "c6d6c1644b8f404db36051b8c0d8c058",
-   "End": "c8e219eb73d646a59e30406e3de761be",
-   "Id": "c672644df5604aa8aa085a2e888dbfa3",
-   "IsHidden": "False"
-  }
- ],
- "Dependencies": [],
- "NodeLibraryDependencies": [],
- "EnableLegacyPolyCurveBehavior": false,
- "Thumbnail": "",
- "GraphDocumentationURL": "",
- "ExtensionWorkspaceData": [],
- "Author": "Abid Sarfraz Khan",
- "Linting": {
-  "activeLinter": "None",
-  "warningCount": 0,
-  "errorCount": 0
- },
- "Bindings": [],
- "View": {
-  "Dynamo": {
-   "ScaleFactor": 1,
-   "HasRunWithoutCrash": false,
-   "IsVisibleInDynamoLibrary": true,
-   "Version": "2.19.3.6394",
-   "RunType": "Manual",
-   "RunPeriod": "1000"
-  },
-  "Camera": {
-   "Name": "_Background Preview",
-   "EyeX": 0,
-   "EyeY": 0,
-   "EyeZ": 50,
-   "LookX": 0,
-   "LookY": 0,
-   "LookZ": 0,
-   "UpX": 0,
-   "UpY": 1,
-   "UpZ": 0
-  },
-  "ConnectorPins": [],
-  "NodeViews": [
-   {
-    "Id": "0b2935beeb904e108c9fbc96a178d256",
-    "Name": "Point.ByCoordinates",
-    "IsSetAsInput": false,
-    "IsSetAsOutput": false,
-    "Excluded": false,
-    "ShowGeometry": true,
-    "X": 60,
-    "Y": 150
-   },
-   {
-    "Id": "7d7b44fdcdc74f1aa4cebb137cdc5803",
-    "Name": "Integer Slider \u2014 radius",
-    "IsSetAsInput": false,
-    "IsSetAsOutput": false,
-    "Excluded": false,
-    "ShowGeometry": true,
-    "X": 60,
-    "Y": 330
-   },
-   {
-    "Id": "4b6ba6064e9a40ea9754c53a8386637a",
-    "Name": "Sphere.ByCenterPointRadius",
-    "IsSetAsInput": false,
-    "IsSetAsOutput": false,
-    "Excluded": false,
-    "ShowGeometry": true,
-    "X": 560,
-    "Y": 220
-   },
-   {
-    "Id": "90190048b58649c98770141e79f3b438",
-    "Name": "Integer Slider \u2014 alpha",
-    "IsSetAsInput": false,
-    "IsSetAsOutput": false,
-    "Excluded": false,
-    "ShowGeometry": true,
-    "X": 60,
-    "Y": 520
-   },
-   {
-    "Id": "a1626af05e5a4db591c52b1df8079e50",
-    "Name": "Integer Slider \u2014 red",
-    "IsSetAsInput": false,
-    "IsSetAsOutput": false,
-    "Excluded": false,
-    "ShowGeometry": true,
-    "X": 60,
-    "Y": 660
-   },
-   {
-    "Id": "64250fc12de94d25970e1b2f8772d56f",
-    "Name": "Integer Slider \u2014 green",
-    "IsSetAsInput": false,
-    "IsSetAsOutput": false,
-    "Excluded": false,
-    "ShowGeometry": true,
-    "X": 60,
-    "Y": 800
-   },
-   {
-    "Id": "054fd3d6af114fb1a1b35b0cd05378a2",
-    "Name": "Integer Slider \u2014 blue",
-    "IsSetAsInput": false,
-    "IsSetAsOutput": false,
-    "Excluded": false,
-    "ShowGeometry": true,
-    "X": 60,
-    "Y": 940
-   },
-   {
-    "Id": "0de5d2c61f654ee98e44c13615be606a",
-    "Name": "Color.ByARGB",
-    "IsSetAsInput": false,
-    "IsSetAsOutput": false,
-    "Excluded": false,
-    "ShowGeometry": true,
-    "X": 560,
-    "Y": 700
-   },
-   {
-    "Id": "9c454ee22f864cbd85e7b89ce77f5a16",
-    "Name": "GeometryColor.ByGeometryColor",
-    "IsSetAsInput": false,
-    "IsSetAsOutput": false,
-    "Excluded": false,
-    "ShowGeometry": true,
-    "X": 1080,
-    "Y": 430
-   }
   ],
-  "Annotations": [],
-  "X": 0,
-  "Y": 0,
-  "Zoom": 1
- }
+  "Connectors": [
+    {
+      "Start": "00250342ecbf45d089f8ec3535c2004b",
+      "End": "d948dbca5702445d970ebb9945230fd1",
+      "Id": "43736d1a407243b9b206b24f1cef948e",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "b8cb14bd7dee4642a472165aa80222a5",
+      "End": "a6f49b158f06451281e2257397a428a3",
+      "Id": "809b67a0403348be82c5741cbb7d8e2b",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "b86968a533b748f1b71577b2e487cd4f",
+      "End": "4de220adfa164e2d8b22e64efaeb1bda",
+      "Id": "e1aa0f20f62447599017452421508625",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "823b608849ff4e669f7a1fa7b8a52714",
+      "End": "7c245088694b4c1d8232a4af60b75091",
+      "Id": "01fc35f568144170ad9b35da2b6e0d5b",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "caf35565359b4947acaa552324999ad7",
+      "End": "b8b27991ca194bd1bb28344e2625d5f1",
+      "Id": "361ccafbb43a4d63842951eb0d62972a",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c84a330e5702449d93cf62e139e7b912",
+      "End": "cabcbabcd0154fc3a9ce3f2813d13091",
+      "Id": "0b0a50a6976445928df751cfdd4c0fb0",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "929784488ca145d6ab5c8bed72023e7f",
+      "End": "af1a42e477374523b1596c1596978dcf",
+      "Id": "e64a8ce8304446c18c8e53a92272a909",
+      "IsHidden": "False"
+    },
+    {
+      "Start": "c6d6c1644b8f404db36051b8c0d8c058",
+      "End": "c8e219eb73d646a59e30406e3de761be",
+      "Id": "c672644df5604aa8aa085a2e888dbfa3",
+      "IsHidden": "False"
+    }
+  ],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "EnableLegacyPolyCurveBehavior": false,
+  "Thumbnail": "",
+  "GraphDocumentationURL": "",
+  "ExtensionWorkspaceData": [],
+  "Author": "Abid Sarfraz Khan",
+  "Linting": {
+    "activeLinter": "None",
+    "warningCount": 0,
+    "errorCount": 0
+  },
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1,
+      "HasRunWithoutCrash": false,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "2.19.3.6394",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": 0,
+      "EyeY": 0,
+      "EyeZ": 50,
+      "LookX": 0,
+      "LookY": 0,
+      "LookZ": 0,
+      "UpX": 0,
+      "UpY": 1,
+      "UpZ": 0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "0b2935beeb904e108c9fbc96a178d256",
+        "Name": "Point.ByCoordinates",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 60,
+        "Y": 150
+      },
+      {
+        "Id": "7d7b44fdcdc74f1aa4cebb137cdc5803",
+        "Name": "Integer Slider — radius",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 60,
+        "Y": 330
+      },
+      {
+        "Id": "4b6ba6064e9a40ea9754c53a8386637a",
+        "Name": "Sphere.ByCenterPointRadius",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 560,
+        "Y": 220
+      },
+      {
+        "Id": "90190048b58649c98770141e79f3b438",
+        "Name": "Integer Slider — alpha",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 60,
+        "Y": 520
+      },
+      {
+        "Id": "a1626af05e5a4db591c52b1df8079e50",
+        "Name": "Integer Slider — red",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 60,
+        "Y": 660
+      },
+      {
+        "Id": "64250fc12de94d25970e1b2f8772d56f",
+        "Name": "Integer Slider — green",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 60,
+        "Y": 800
+      },
+      {
+        "Id": "054fd3d6af114fb1a1b35b0cd05378a2",
+        "Name": "Integer Slider — blue",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 60,
+        "Y": 940
+      },
+      {
+        "Id": "0de5d2c61f654ee98e44c13615be606a",
+        "Name": "Color.ByARGB",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 560,
+        "Y": 700
+      },
+      {
+        "Id": "9c454ee22f864cbd85e7b89ce77f5a16",
+        "Name": "GeometryColor.ByGeometryColor",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 1080,
+        "Y": 430
+      }
+    ],
+    "Annotations": [],
+    "X": 0,
+    "Y": 0,
+    "Zoom": 1
+  }
 }

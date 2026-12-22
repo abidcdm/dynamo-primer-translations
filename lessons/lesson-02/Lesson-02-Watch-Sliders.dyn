@@ -1,7 +1,7 @@
 {
   "Uuid": "7bd600d8-2c7e-4f7a-be84-5a435d6cb721",
   "IsCustomNode": false,
-  "Description": "Lesson 02 - Watch, Sliders. Tested by Abid 22 Dec 2026 with + node: 1000+2000=Watch 3000. Download graph uses List.Create+Math.Sum equivalent.",
+  "Description": "Lesson 02 - Watch, Sliders. Integer Slider 1000 (Min 1000, Max 6000, Step 250) + Code Block 2000; -> + -> Watch 3000, matching the graph Abid tested in Dynamo on 22 Dec 2026. This rebuilt download file is AI structure-checked; the rebuilt file itself has not been re-run in Dynamo.",
   "Name": "Lesson-02-Watch-Sliders",
   "ElementResolver": {
     "ResolutionMap": {}
@@ -56,13 +56,13 @@
     },
     {
       "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
-      "Id": "3d6872a262134afdbaa5aa2c6d13d607",
+      "Id": "8b320e977a5d49cfb81eeb282e33e2ea",
       "NodeType": "FunctionNode",
       "Inputs": [
         {
           "Id": "3bbcd6a0b51c4d019f9812228484a2e9",
-          "Name": "item0",
-          "Description": "",
+          "Name": "x",
+          "Description": "Integer value, double value or string\n\nvar[]..[]",
           "UsingDefaultValue": false,
           "Level": 2,
           "UseLevels": false,
@@ -70,39 +70,8 @@
         },
         {
           "Id": "a8da9c83f013429e80b704bb4fc43cf2",
-          "Name": "item1",
-          "Description": "",
-          "UsingDefaultValue": false,
-          "Level": 2,
-          "UseLevels": false,
-          "KeepListStructure": false
-        }
-      ],
-      "Outputs": [
-        {
-          "Id": "a605fa7d6ac3489f8d90e692c81ddd72",
-          "Name": "list",
-          "Description": "",
-          "UsingDefaultValue": false,
-          "Level": 2,
-          "UseLevels": false,
-          "KeepListStructure": false
-        }
-      ],
-      "Replication": "Disabled",
-      "Description": "List.Create",
-      "FunctionSignature": "DSCore.List.Create@var[]..[]",
-      "Name": "List.Create"
-    },
-    {
-      "ConcreteType": "Dynamo.Graph.Nodes.ZeroTouch.DSFunction, DynamoCore",
-      "Id": "8b320e977a5d49cfb81eeb282e33e2ea",
-      "NodeType": "FunctionNode",
-      "Inputs": [
-        {
-          "Id": "c8f56b73d38240ff831ead199ea3bb31",
-          "Name": "values",
-          "Description": "",
+          "Name": "y",
+          "Description": "Integer value, double value or string\n\nvar[]..[]",
           "UsingDefaultValue": false,
           "Level": 2,
           "UseLevels": false,
@@ -112,18 +81,18 @@
       "Outputs": [
         {
           "Id": "c915f82e94a5471da2b84f14a9154fa5",
-          "Name": "double",
-          "Description": "",
+          "Name": "var",
+          "Description": "The sum of two input numbers, or the concatenation of two strings",
           "UsingDefaultValue": false,
           "Level": 2,
           "UseLevels": false,
           "KeepListStructure": false
         }
       ],
-      "Replication": "Disabled",
-      "Description": "Math.Sum",
-      "FunctionSignature": "DSCore.Math.Sum@double[]",
-      "Name": "Math.Sum"
+      "Replication": "Auto",
+      "Description": "Returns addition of x and y\n\n+ (x: var[]..[], y: var[]..[]): var[]..[]",
+      "FunctionSignature": "+@var[]..[],var[]..[]",
+      "Name": "+"
     },
     {
       "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
@@ -153,68 +122,26 @@
       ],
       "Replication": "Disabled",
       "Description": "Watch",
-      "Name": "Watch \u2014 total"
-    },
-    {
-      "ConcreteType": "Dynamo.Graph.Nodes.Watch, DynamoCore",
-      "Id": "484f333e88e54f4798440a39939f9f5c",
-      "NodeType": "WatchNode",
-      "Inputs": [
-        {
-          "Id": "4547fcaf851c4d99aec68bfbf3e4b6fd",
-          "Name": "input",
-          "Description": "",
-          "UsingDefaultValue": false,
-          "Level": 2,
-          "UseLevels": false,
-          "KeepListStructure": false
-        }
-      ],
-      "Outputs": [
-        {
-          "Id": "ddd7b331448943b88b8f83b17cde723f",
-          "Name": "output",
-          "Description": "",
-          "UsingDefaultValue": false,
-          "Level": 2,
-          "UseLevels": false,
-          "KeepListStructure": false
-        }
-      ],
-      "Replication": "Disabled",
-      "Description": "Watch",
-      "Name": "Watch \u2014 length"
+      "Name": "Watch — total"
     }
   ],
   "Connectors": [
     {
       "Start": "b12c6e5dc19a43dbaaa129ef4edd6340",
       "End": "3bbcd6a0b51c4d019f9812228484a2e9",
-      "Id": "b33a5c30815749a5b8c81631b8669d45",
+      "Id": "28a2f43ade434381b55c7810c2f11ee6",
       "IsHidden": "False"
     },
     {
       "Start": "2997e5ea676c4bee9ed71e24940c48f0",
       "End": "a8da9c83f013429e80b704bb4fc43cf2",
-      "Id": "f157b2f6278c433ba82316c50d95d82e",
-      "IsHidden": "False"
-    },
-    {
-      "Start": "a605fa7d6ac3489f8d90e692c81ddd72",
-      "End": "c8f56b73d38240ff831ead199ea3bb31",
-      "Id": "31ec689e556b4585818c6b9a0094578f",
+      "Id": "f16b3fb1a7ec4c4b9f15dd75d381d902",
       "IsHidden": "False"
     },
     {
       "Start": "c915f82e94a5471da2b84f14a9154fa5",
       "End": "fa2bdac062564618a9c8d22ae4204fa9",
-      "Id": "239070f4d592445c9e05ef84bf2f31ea",
-      "IsHidden": "False"
-    },
-    {
-      "Start": "b12c6e5dc19a43dbaaa129ef4edd6340",
-      "End": "4547fcaf851c4d99aec68bfbf3e4b6fd",
-      "Id": "4a725ae5cd414efba2744332f8bdf667",
+      "Id": "a2341895bea24876a15c06b69a7ff015",
       "IsHidden": "False"
     }
   ],
@@ -256,7 +183,7 @@
     "NodeViews": [
       {
         "Id": "bec63544656e42f9a502cfad02867ca4",
-        "Name": "Integer Slider \u2014 length",
+        "Name": "Integer Slider — length",
         "IsSetAsInput": false,
         "IsSetAsOutput": false,
         "Excluded": false,
@@ -266,7 +193,7 @@
       },
       {
         "Id": "0605cd8176b24a1f88358f8d8ddf3732",
-        "Name": "Code Block \u2014 width",
+        "Name": "Code Block — width",
         "IsSetAsInput": false,
         "IsSetAsOutput": false,
         "Excluded": false,
@@ -275,44 +202,24 @@
         "Y": 260
       },
       {
-        "Id": "3d6872a262134afdbaa5aa2c6d13d607",
-        "Name": "List.Create",
-        "IsSetAsInput": false,
-        "IsSetAsOutput": false,
-        "Excluded": false,
-        "ShowGeometry": true,
-        "X": 360,
-        "Y": 140
-      },
-      {
         "Id": "8b320e977a5d49cfb81eeb282e33e2ea",
-        "Name": "Math.Sum",
+        "Name": "+",
         "IsSetAsInput": false,
         "IsSetAsOutput": false,
         "Excluded": false,
         "ShowGeometry": true,
-        "X": 680,
+        "X": 520,
         "Y": 140
       },
       {
         "Id": "cb7e8e14dd86455a99fd330f3887f39a",
-        "Name": "Watch \u2014 total",
+        "Name": "Watch — total",
         "IsSetAsInput": false,
         "IsSetAsOutput": false,
         "Excluded": false,
         "ShowGeometry": true,
-        "X": 1000,
+        "X": 860,
         "Y": 140
-      },
-      {
-        "Id": "484f333e88e54f4798440a39939f9f5c",
-        "Name": "Watch \u2014 length",
-        "IsSetAsInput": false,
-        "IsSetAsOutput": false,
-        "Excluded": false,
-        "ShowGeometry": true,
-        "X": 1000,
-        "Y": 40
       }
     ],
     "Annotations": [],
