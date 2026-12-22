@@ -1,20 +1,22 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 02 — Watch, Sliders &amp; Safe Changes</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
 <img src="lesson-02-title.png" alt="Dynamo Lesson 02 title">
+<p style="text-align:center"><b>Fig. 02-1</b> — Lesson 02 title, 23 December 2026.</p>
 <h1>Lesson 02 — Watch, Sliders and Changing Values Safely</h1>
 <p><b>Date:</b> 23 December 2026</p>
 <p><b>Easy idea:</b> A slider changes a number slowly and safely. <code>Watch</code> shows the answer. We look first, then we run. That is the safe habit.</p>
 <p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
 <img src="lesson-02-graph.png" alt="Script graph — actual nodes">
+<p style="text-align:center"><b>Fig. 02-2</b> — Dynamo script picture. Watch: 3000, 5000.<br><span dir="rtl" lang="ur">Dynamo اسکرپٹ تصویر۔</span></p>
 <h2>Nodes in this script — real names</h2>
+<p><b>Use exactly these nodes</b> — real names as shown in the picture above.<br><span dir="rtl" lang="ur">بالکل یہی نوڈ استعمال کریں — اصل نام اوپر والی تصویر کے مطابق ہیں۔</span></p>
 <p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side.</p>
 <table>
 <tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
-<tr><td><code>Integer Slider</code><br>length = 3000<br>Min 1000, Max 6000, Step 250</td><td><code>integer slider</code> or <code>slider</code></td><td>Input → Integer Slider</td><td>Change length slowly. Min/Max stop a wrong big value. Step 250 means it moves 250 at a time: 3000, 3250, 3500…</td></tr>
-<tr><td><code>Code Block</code><br>width = 2000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Second number. It stays fixed today.</td></tr>
-<tr><td><code>List.Create</code></td><td><code>List.Create</code></td><td>List → List.Create</td><td>Put slider and width into one list, because Math.Sum needs a list.</td></tr>
-<tr><td><code>Math.Sum</code></td><td><code>Math.Sum</code></td><td>Math → Math.Sum</td><td>Add: 3000 + 2000 = <b>5000</b>.</td></tr>
-<tr><td><code>Watch</code> (length)</td><td><code>watch</code></td><td>View → Watch</td><td>See the slider value clearly: <b>3000</b>.</td></tr>
-<tr><td><code>Watch</code> (total)</td><td><code>watch</code></td><td>View → Watch</td><td>See the final answer before using it anywhere: <b>5000</b>.</td></tr>
+<tr><td><code>Integer Slider</code><br>length = 3000<br>Min 1000, Max 6000, Step 250</td><td><code>integer slider</code> or <code>slider</code></td><td>Input → Integer Slider</td><td>Change length slowly. Min/Max stop a wrong big value. Step 250 means it moves 250 at a time: 3000, 3250, 3500…<br><span dir="rtl" lang="ur">لمبائی آہستہ بدلیں۔ Min/Max غلط بڑی قیمت کو روکتے ہیں۔</span></td></tr>
+<tr><td><code>Code Block</code><br>width = 2000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Second number. It stays fixed today.<br><span dir="rtl" lang="ur">دوسرا نمبر ہے۔ آج یہ ویسا ہی رہے گا۔</span></td></tr>
+<tr><td><code>List.Create</code></td><td><code>List.Create</code></td><td>List → List.Create</td><td>Put slider and width into one list, because Math.Sum needs a list.<br><span dir="rtl" lang="ur">سلائیڈر اور چوڑائی کو ایک فہرست میں رکھیں، کیونکہ Math.Sum کو فہرست چاہیے۔</span></td></tr>
+<tr><td><code>Math.Sum</code></td><td><code>Math.Sum</code></td><td>Math → Math.Sum</td><td>Add: 3000 + 2000 = <b>5000</b>.<br><span dir="rtl" lang="ur">جمع کریں: 3000 + 2000 = 5000۔</span></td></tr>
+<tr><td><code>Watch</code> × 2</td><td><code>watch</code></td><td>View → Watch</td><td>See the slider value <b>3000</b> and the final answer <b>5000</b> before using it anywhere.<br><span dir="rtl" lang="ur">سلائیڈر کی قیمت 3000 اور آخری جواب 5000 دیکھیں۔</span></td></tr>
 </table>
 <p><b>Also in the library, same family:</b> <code>Number Slider</code> (search <code>number slider</code>, Input → Number Slider) — same idea, but with decimal values like 3.5. Use <code>Integer Slider</code> for whole numbers.</p>
 <h2>Change values safely — 4 rules</h2>
@@ -35,17 +37,6 @@
 <h3>آسان خیال</h3>
 <p>سلائیڈر نمبر کو آہستہ بدلتا ہے۔ سلائیڈر نمبر کو محفوظ طریقے سے بدلتا ہے۔ <span dir="ltr"><code>Watch</code></span> جواب دکھاتا ہے۔ ہم پہلے دیکھتے ہیں۔ پھر ہم چلاتے ہیں۔ یہی محفوظ عادت ہے۔</p>
 <p><b>یہ سبق کیسے پڑھیں:</b> 1) نیچے دیے گئے نوڈ پڑھیں۔ 2) مشق کریں۔ 3) <span dir="ltr">Python</span> والا صفحہ صرف اس وقت کھولیں جب آپ <span dir="ltr">Python</span> چاہتے ہوں۔</p>
-<h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
-<p><span dir="ltr">Dynamo</span> کی تلاش میں <b>تلاش والا لفظ</b> استعمال کریں۔ یا بائیں طرف <b>لائبریری کا راستہ</b> کھولیں۔</p>
-<table>
-<tr><th>نوڈ کا اصل نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
-<tr><td><span dir="ltr"><code>Integer Slider</code></span><br><span dir="ltr">length = 3000</span><br><span dir="ltr">Min 1000, Max 6000, Step 250</span></td><td><span dir="ltr"><code>integer slider</code></span> یا <span dir="ltr"><code>slider</code></span></td><td><span dir="ltr">Input → Integer Slider</span></td><td>لمبائی آہستہ بدلیں۔ <span dir="ltr">Min/Max</span> غلط بڑی قیمت کو روکتے ہیں۔ <span dir="ltr">Step 250</span> کا مطلب ہے کہ یہ ایک بار میں 250 آگے بڑھتا ہے: <span dir="ltr">3000, 3250, 3500…</span></td></tr>
-<tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">width = 2000;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>— (<span dir="ltr">double-click empty canvas</span> — خالی کینوس پر دو بار کلک کریں)</td><td>دوسرا نمبر ہے۔ آج یہ ویسا ہی رہے گا۔ یہ نہیں بدلے گا۔</td></tr>
-<tr><td><span dir="ltr"><code>List.Create</code></span></td><td><span dir="ltr"><code>List.Create</code></span></td><td><span dir="ltr">List → List.Create</span></td><td>سلائیڈر اور چوڑائی کو ایک فہرست میں رکھیں، کیونکہ <span dir="ltr">Math.Sum</span> کو فہرست چاہیے۔</td></tr>
-<tr><td><span dir="ltr"><code>Math.Sum</code></span></td><td><span dir="ltr"><code>Math.Sum</code></span></td><td><span dir="ltr">Math → Math.Sum</span></td><td>جمع کریں: 3000 + 2000 = <b>5000</b>۔</td></tr>
-<tr><td><span dir="ltr"><code>Watch</code></span> (<span dir="ltr">length</span>)</td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr">View → Watch</span></td><td>سلائیڈر کی قیمت صاف دیکھیں: <b>3000</b>۔</td></tr>
-<tr><td><span dir="ltr"><code>Watch</code></span> (<span dir="ltr">total</span>)</td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr">View → Watch</span></td><td>آخری جواب دیکھیں۔ اسے کہیں استعمال کرنے سے پہلے دیکھیں: <b>5000</b>۔</td></tr>
-</table>
 <p><b>لائبریری میں اسی خاندان کا اور نوڈ بھی ہے:</b> <span dir="ltr"><code>Number Slider</code></span> (تلاش <span dir="ltr"><code>number slider</code></span>، <span dir="ltr">Input → Number Slider</span>)۔ خیال وہی ہے۔ فرق یہ ہے کہ اس میں اعشاری قیمتیں بھی آتی ہیں، جیسے 3.5۔ پورے نمبروں کے لیے <span dir="ltr"><code>Integer Slider</code></span> استعمال کریں۔</p>
 <h3>قیمتیں محفوظ طریقے سے بدلیں — 4 اصول</h3>
 <ol>
