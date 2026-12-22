@@ -1,16 +1,21 @@
 🚀 Dynamo Lesson 03 — Math: Add, Subtract, Multiply, Divide
 
-Free Urdu + English lesson, step by step from the Dynamo library.
+Free Urdu and English lesson, step-by-step from the Dynamo library.
 
 In this lesson:
-✅ Real node names — search term and library path
+
+✅ Real node names — search terms and library paths
+
 ✅ Why each node is used
-✅ Exercise to try yourself
-✅ Same work in Python, complete code
+
+✅ Practical exercise to try yourself
+
+✅ The same workflow in Python with complete code
 
 👉 Lesson 03: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-03/
 
-Try it, then share your opinion / mistake / suggestion in the form on the lesson page. Your feedback will improve the next lessons.
+Try it, then share your opinion, mistakes, or suggestions using the feedback form on the lesson page. Your feedback will help improve upcoming lessons.
 
 @Abid Sarfraz Khan
-#abidcdm #Dynamo #Revit #BIM #ComputationalDesign
+
+#Dynamo #DynamoForRevit #Revit #BIM #BIMAutomation #VisualProgramming #PythonForBIM #AECIndustry #BIMLearning #UrduTutorials #LearnDynamo #abidcdm
