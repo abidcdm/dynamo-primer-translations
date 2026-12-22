@@ -38,7 +38,7 @@ name = "Wall"
 is_visible = True
 total = length + width
 letters = len(name)
-OUT = [total, letters]</pre>
+OUT = [total, letters, is_visible]</pre>
 <p><b>How:</b> select all the code above → copy → open the Python node in Dynamo → paste → Run / Accept. Answer should be <code>[5000, 4]</code>.</p>
 
 <h2>Line by line — why we wrote it</h2>
@@ -53,7 +53,7 @@ OUT = [total, letters]</pre>
 <tr><td><b>Line 6</b></td><td><code>is_visible = True</code></td><td>Yes/no value. In Python: <code>True</code> / <code>False</code>, capital letter.</td><td><code>Code Block</code></td></tr>
 <tr><td><b>Line 7</b></td><td><code>total = length + width</code></td><td>Add the two numbers. Answer: 5000.</td><td><code>Math.Sum</code></td></tr>
 <tr><td><b>Line 8</b></td><td><code>letters = len(name)</code></td><td><code>len()</code> counts letters. "Wall" = 4.</td><td><code>String.Length</code></td></tr>
-<tr><td><b>Line 9</b></td><td><code>OUT = [total, letters]</code></td><td>Send the answer out of the Python node. <code>OUT</code> is the door.</td><td>Node output</td></tr>
+<tr><td><b>Line 9</b></td><td><code>OUT = [total, letters, is_visible]</code></td><td>Send all three answers out: 5000, 4, True. <code>OUT</code> is the door.</td><td>Node output</td></tr>
 </table>
 <h2>Exercise</h2>
 <ol><li>Change <code>length</code> to 4500. What is <code>total</code>?</li>
