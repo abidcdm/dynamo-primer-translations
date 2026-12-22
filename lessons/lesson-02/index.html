@@ -6,7 +6,7 @@
 <p><b>Easy idea:</b> A slider changes a number slowly and safely. <code>Watch</code> shows the answer. We look first, then we run. That is the safe habit.</p>
 <p><b>How to read this lesson:</b> 1) Nodes below. 2) Exercise. 3) Python page only if you want Python.</p>
 <img src="lesson-02-graph.png" alt="Script graph — actual nodes">
-<p style="text-align:center"><b>Fig. 02-2</b> — Dynamo script picture. Watch: 3000, 5000.<br><span dir="rtl" lang="ur">Dynamo اسکرپٹ تصویر۔</span></p>
+<p style="text-align:center"><b>Fig. 02-2</b> — Dynamo script picture. Real Dynamo script picture, tested by Abid. Integer Slider 1000 + 2000 = Watch 3000.<br><span dir="rtl" lang="ur">Dynamo اسکرپٹ تصویر۔</span></p>
 <h2>Nodes in this script — real names</h2>
 <p><b>Use exactly these nodes</b> — real names as shown in the picture above.<br><span dir="rtl" lang="ur">بالکل یہی نوڈ استعمال کریں — اصل نام اوپر والی تصویر کے مطابق ہیں۔</span></p>
 <p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side.</p>
@@ -14,8 +14,7 @@
 <tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
 <tr><td><code>Integer Slider</code><br>length = 3000<br>Min 1000, Max 6000, Step 250</td><td><code>integer slider</code> or <code>slider</code></td><td>Input → Integer Slider</td><td>Change length slowly. Min/Max stop a wrong big value. Step 250 means it moves 250 at a time: 3000, 3250, 3500…<br><span dir="rtl" lang="ur">لمبائی آہستہ بدلیں۔ Min/Max غلط بڑی قیمت کو روکتے ہیں۔</span></td></tr>
 <tr><td><code>Code Block</code><br>width = 2000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Second number. It stays fixed today.<br><span dir="rtl" lang="ur">دوسرا نمبر ہے۔ آج یہ ویسا ہی رہے گا۔</span></td></tr>
-<tr><td><code>List.Create</code></td><td><code>List.Create</code></td><td>List → List.Create</td><td>Put slider and width into one list, because Math.Sum needs a list.<br><span dir="rtl" lang="ur">سلائیڈر اور چوڑائی کو ایک فہرست میں رکھیں، کیونکہ Math.Sum کو فہرست چاہیے۔</span></td></tr>
-<tr><td><code>Math.Sum</code></td><td><code>Math.Sum</code></td><td>Math → Math.Sum</td><td>Add: 3000 + 2000 = <b>5000</b>.<br><span dir="rtl" lang="ur">جمع کریں: 3000 + 2000 = 5000۔</span></td></tr>
+<tr><td><code>+</code></td><td><code>+</code></td><td>Math → +</td><td>Add slider + width: 1000 + 2000 = <b>3000</b> in real picture. Move slider to 3000 → <b>5000</b>.<br><span dir="rtl" lang="ur">سلائیڈر + چوڑائی جمع کریں: اصل تصویر میں 1000 + 2000 = 3000۔</span></td></tr>
 <tr><td><code>Watch</code> × 2</td><td><code>watch</code></td><td>View → Watch</td><td>See the slider value <b>3000</b> and the final answer <b>5000</b> before using it anywhere.<br><span dir="rtl" lang="ur">سلائیڈر کی قیمت 3000 اور آخری جواب 5000 دیکھیں۔</span></td></tr>
 </table>
 <p><b>Also in the library, same family:</b> <code>Number Slider</code> (search <code>number slider</code>, Input → Number Slider) — same idea, but with decimal values like 3.5. Use <code>Integer Slider</code> for whole numbers.</p>
@@ -54,8 +53,8 @@
 <p>🐍 <b>Learning Python?</b> The same work in Python is on a separate page, explained line by line:</p>
 <p><a href="python.html">The same work done in Python — line by line →</a></p>
 </div>
-<p><a href="Lesson-02-Watch-Sliders.dyn">Download .dyn script</a> — structure checked, not yet run in Dynamo/Revit.</p>
+<p><a href="Lesson-02-Watch-Sliders.dyn">Download .dyn script</a> — tested by Abid in Dynamo on 22 December 2026 — Watch 3000 (1000 + 2000).</p>
 <p>Abid Sarfraz Khan #AbidCDM — prepared with AI help</p>
 <div style="background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin:20px 0">Time and input to be filled after discussion — Abid input = __%, AI input = __%, total = 100%. #AbidCDM</div>
 <table style="width:100%;text-align:center;margin:24px 0;border-collapse:collapse"><tr><td><a href="../lesson-01/">← Lesson 01</a></td><td><a href="../lesson-03/">Lesson 03 →</a></td></tr><tr><td colspan="2"><a href="python.html">Lesson 02 — Python</a></td></tr></table>
-<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✗</td></tr></table><p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-02/" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 02 — Watch and Sliders #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p><p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2002%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-02/%20%23abidcdm" target="_blank">🟢 WhatsApp</a></p><a id="end"></a><p style="text-align:center"><a href="#top">↑ Start</a></p><a id="end"></a></body></html>
+<table style="width:100%;text-align:center;border-collapse:collapse;margin:16px 0"><tr><th colspan="2">Checked / Verified</th></tr><tr><td>AI ✓</td><td>Abid ✓</td></tr></table><p style="text-align:center"><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-02/" target="_blank">🔗 Share &nbsp; <span style="background:#0a66c2;color:#fff;padding:2px 6px;border-radius:4px">in</span> LinkedIn</a><br><small>Dynamo Lesson 02 — Watch and Sliders #abidcdm #Dynamo #Revit #BIM #ComputationalDesign</small></p><p style="text-align:center"><a href="https://wa.me/?text=Dynamo%20Lesson%2002%20https%3A//abidcdm.github.io/dynamo-primer-translations/lessons/lesson-02/%20%23abidcdm" target="_blank">🟢 WhatsApp</a></p><a id="end"></a><p style="text-align:center"><a href="#top">↑ Start</a></p><a id="end"></a></body></html>
