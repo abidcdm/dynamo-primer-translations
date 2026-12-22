@@ -1,4 +1,4 @@
-🚀 Dynamo Lesson 19 — Script / Code Block: DesignScript Lists, Ranges and Conditions
+🚀 𝐃𝐲𝐧𝐚𝐦𝐨 𝐋𝐞𝐬𝐬𝐨𝐧 𝟏𝟗 — 𝐒𝐜𝐫𝐢𝐩𝐭 / 𝐂𝐨𝐝𝐞 𝐁𝐥𝐨𝐜𝐤: 𝐃𝐞𝐬𝐢𝐠𝐧𝐒𝐜𝐫𝐢𝐩𝐭 𝐋𝐢𝐬𝐭𝐬, 𝐑𝐚𝐧𝐠𝐞𝐬 𝐚𝐧𝐝 𝐂𝐨𝐧𝐝𝐢𝐭𝐢𝐨𝐧𝐬
 
 Free Urdu and English lesson, step-by-step from the Dynamo library.
 
@@ -12,10 +12,10 @@ In this lesson:
 
 ✅ The same workflow in Python with complete code
 
-👉 Lesson 19: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-19/
+👉 𝐋𝐞𝐬𝐬𝐨𝐧 𝟏𝟗: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-19/
 
 Try it, then share your opinion, mistakes, or suggestions using the feedback form on the lesson page. Your feedback will help improve upcoming lessons.
 
-@Abid Sarfraz Khan
+@𝐀𝐛𝐢𝐝 𝐒𝐚𝐫𝐟𝐫𝐚𝐳 𝐊𝐡𝐚𝐧
 
 #Dynamo #DynamoForRevit #Revit #BIM #BIMAutomation #VisualProgramming #PythonForBIM #AECIndustry #BIMLearning #UrduTutorials #LearnDynamo #abidcdm

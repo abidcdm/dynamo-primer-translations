@@ -1,4 +1,4 @@
-🚀 Dynamo Lesson 12 — Geometry / Solid: Extrude a Rectangle, Volume
+🚀 𝐃𝐲𝐧𝐚𝐦𝐨 𝐋𝐞𝐬𝐬𝐨𝐧 𝟏𝟐 — 𝐆𝐞𝐨𝐦𝐞𝐭𝐫𝐲 / 𝐒𝐨𝐥𝐢𝐝: 𝐄𝐱𝐭𝐫𝐮𝐝𝐞 𝐚 𝐑𝐞𝐜𝐭𝐚𝐧𝐠𝐥𝐞, 𝐕𝐨𝐥𝐮𝐦𝐞
 
 Free Urdu and English lesson, step-by-step from the Dynamo library.
 
@@ -12,10 +12,10 @@ In this lesson:
 
 ✅ The same workflow in Python with complete code
 
-👉 Lesson 12: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-12/
+👉 𝐋𝐞𝐬𝐬𝐨𝐧 𝟏𝟐: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-12/
 
 Try it, then share your opinion, mistakes, or suggestions using the feedback form on the lesson page. Your feedback will help improve upcoming lessons.
 
-@Abid Sarfraz Khan
+@𝐀𝐛𝐢𝐝 𝐒𝐚𝐫𝐟𝐫𝐚𝐳 𝐊𝐡𝐚𝐧
 
 #Dynamo #DynamoForRevit #Revit #BIM #BIMAutomation #VisualProgramming #PythonForBIM #AECIndustry #BIMLearning #UrduTutorials #LearnDynamo #abidcdm

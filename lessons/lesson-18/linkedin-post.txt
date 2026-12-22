@@ -1,4 +1,4 @@
-🚀 Dynamo Lesson 18 — Script / Python: IN, OUT and a Simple Loop
+🚀 𝐃𝐲𝐧𝐚𝐦𝐨 𝐋𝐞𝐬𝐬𝐨𝐧 𝟏𝟖 — 𝐒𝐜𝐫𝐢𝐩𝐭 / 𝐏𝐲𝐭𝐡𝐨𝐧: 𝐈𝐍, 𝐎𝐔𝐓 𝐚𝐧𝐝 𝐚 𝐒𝐢𝐦𝐩𝐥𝐞 𝐋𝐨𝐨𝐩
 
 Free Urdu and English lesson, step-by-step from the Dynamo library.
 
@@ -12,10 +12,10 @@ In this lesson:
 
 ✅ The same workflow in Python with complete code
 
-👉 Lesson 18: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-18/
+👉 𝐋𝐞𝐬𝐬𝐨𝐧 𝟏𝟖: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-18/
 
 Try it, then share your opinion, mistakes, or suggestions using the feedback form on the lesson page. Your feedback will help improve upcoming lessons.
 
-@Abid Sarfraz Khan
+@𝐀𝐛𝐢𝐝 𝐒𝐚𝐫𝐟𝐫𝐚𝐳 𝐊𝐡𝐚𝐧
 
 #Dynamo #DynamoForRevit #Revit #BIM #BIMAutomation #VisualProgramming #PythonForBIM #AECIndustry #BIMLearning #UrduTutorials #LearnDynamo #abidcdm

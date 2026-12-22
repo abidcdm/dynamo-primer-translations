@@ -1,4 +1,4 @@
-🚀 Dynamo Lesson 09 — Geometry / Curve: Line and Its Length
+🚀 𝐃𝐲𝐧𝐚𝐦𝐨 𝐋𝐞𝐬𝐬𝐨𝐧 𝟎𝟗 — 𝐆𝐞𝐨𝐦𝐞𝐭𝐫𝐲 / 𝐂𝐮𝐫𝐯𝐞: 𝐋𝐢𝐧𝐞 𝐚𝐧𝐝 𝐈𝐭𝐬 𝐋𝐞𝐧𝐠𝐭𝐡
 
 Free Urdu and English lesson, step-by-step from the Dynamo library.
 
@@ -12,10 +12,10 @@ In this lesson:
 
 ✅ The same workflow in Python with complete code
 
-👉 Lesson 09: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-09/
+👉 𝐋𝐞𝐬𝐬𝐨𝐧 𝟎𝟗: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-09/
 
 Try it, then share your opinion, mistakes, or suggestions using the feedback form on the lesson page. Your feedback will help improve upcoming lessons.
 
-@Abid Sarfraz Khan
+@𝐀𝐛𝐢𝐝 𝐒𝐚𝐫𝐟𝐫𝐚𝐳 𝐊𝐡𝐚𝐧
 
 #Dynamo #DynamoForRevit #Revit #BIM #BIMAutomation #VisualProgramming #PythonForBIM #AECIndustry #BIMLearning #UrduTutorials #LearnDynamo #abidcdm

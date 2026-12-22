@@ -1,4 +1,4 @@
-🚀 Dynamo Lesson 20 — Analyze: Compare, Filter, Report
+🚀 𝐃𝐲𝐧𝐚𝐦𝐨 𝐋𝐞𝐬𝐬𝐨𝐧 𝟐𝟎 — 𝐀𝐧𝐚𝐥𝐲𝐳𝐞: 𝐂𝐨𝐦𝐩𝐚𝐫𝐞, 𝐅𝐢𝐥𝐭𝐞𝐫, 𝐑𝐞𝐩𝐨𝐫𝐭
 
 Free Urdu and English lesson, step-by-step from the Dynamo library.
 
@@ -12,10 +12,10 @@ In this lesson:
 
 ✅ The same workflow in Python with complete code
 
-👉 Lesson 20: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-20/
+👉 𝐋𝐞𝐬𝐬𝐨𝐧 𝟐𝟎: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-20/
 
 Try it, then share your opinion, mistakes, or suggestions using the feedback form on the lesson page. Your feedback will help improve upcoming lessons.
 
-@Abid Sarfraz Khan
+@𝐀𝐛𝐢𝐝 𝐒𝐚𝐫𝐟𝐫𝐚𝐳 𝐊𝐡𝐚𝐧
 
 #Dynamo #DynamoForRevit #Revit #BIM #BIMAutomation #VisualProgramming #PythonForBIM #AECIndustry #BIMLearning #UrduTutorials #LearnDynamo #abidcdm

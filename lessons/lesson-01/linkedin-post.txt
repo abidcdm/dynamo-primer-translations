@@ -1,4 +1,4 @@
-🚀 Dynamo Lesson 01 — Input Nodes
+🚀 𝐃𝐲𝐧𝐚𝐦𝐨 𝐋𝐞𝐬𝐬𝐨𝐧 𝟎𝟏 — 𝐈𝐧𝐩𝐮𝐭 𝐍𝐨𝐝𝐞𝐬
 
 Free Urdu and English lesson, step-by-step from the Dynamo library.
 
@@ -12,10 +12,10 @@ In this lesson:
 
 ✅ The same workflow in Python with complete code
 
-👉 Lesson 01: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-01/
+👉 𝐋𝐞𝐬𝐬𝐨𝐧 𝟎𝟏: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-01/
 
 Try it, then share your opinion, mistakes, or suggestions using the feedback form on the lesson page. Your feedback will help improve upcoming lessons.
 
-@Abid Sarfraz Khan
+@𝐀𝐛𝐢𝐝 𝐒𝐚𝐫𝐟𝐫𝐚𝐳 𝐊𝐡𝐚𝐧
 
 #Dynamo #DynamoForRevit #Revit #BIM #BIMAutomation #VisualProgramming #PythonForBIM #AECIndustry #BIMLearning #UrduTutorials #LearnDynamo #abidcdm

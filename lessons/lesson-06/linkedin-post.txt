@@ -1,4 +1,4 @@
-🚀 Dynamo Lesson 06 — Core / List: Get an Item by Index, Count, First and Last
+🚀 𝐃𝐲𝐧𝐚𝐦𝐨 𝐋𝐞𝐬𝐬𝐨𝐧 𝟎𝟔 — 𝐂𝐨𝐫𝐞 / 𝐋𝐢𝐬𝐭: 𝐆𝐞𝐭 𝐚𝐧 𝐈𝐭𝐞𝐦 𝐛𝐲 𝐈𝐧𝐝𝐞𝐱, 𝐂𝐨𝐮𝐧𝐭, 𝐅𝐢𝐫𝐬𝐭 𝐚𝐧𝐝 𝐋𝐚𝐬𝐭
 
 Free Urdu and English lesson, step-by-step from the Dynamo library.
 
@@ -12,10 +12,10 @@ In this lesson:
 
 ✅ The same workflow in Python with complete code
 
-👉 Lesson 06: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-06/
+👉 𝐋𝐞𝐬𝐬𝐨𝐧 𝟎𝟔: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-06/
 
 Try it, then share your opinion, mistakes, or suggestions using the feedback form on the lesson page. Your feedback will help improve upcoming lessons.
 
-@Abid Sarfraz Khan
+@𝐀𝐛𝐢𝐝 𝐒𝐚𝐫𝐟𝐫𝐚𝐳 𝐊𝐡𝐚𝐧
 
 #Dynamo #DynamoForRevit #Revit #BIM #BIMAutomation #VisualProgramming #PythonForBIM #AECIndustry #BIMLearning #UrduTutorials #LearnDynamo #abidcdm

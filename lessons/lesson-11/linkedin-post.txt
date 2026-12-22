@@ -1,4 +1,4 @@
-🚀 Dynamo Lesson 11 — Geometry / Surface: Rectangle, Patch, Area
+🚀 𝐃𝐲𝐧𝐚𝐦𝐨 𝐋𝐞𝐬𝐬𝐨𝐧 𝟏𝟏 — 𝐆𝐞𝐨𝐦𝐞𝐭𝐫𝐲 / 𝐒𝐮𝐫𝐟𝐚𝐜𝐞: 𝐑𝐞𝐜𝐭𝐚𝐧𝐠𝐥𝐞, 𝐏𝐚𝐭𝐜𝐡, 𝐀𝐫𝐞𝐚
 
 Free Urdu and English lesson, step-by-step from the Dynamo library.
 
@@ -12,10 +12,10 @@ In this lesson:
 
 ✅ The same workflow in Python with complete code
 
-👉 Lesson 11: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-11/
+👉 𝐋𝐞𝐬𝐬𝐨𝐧 𝟏𝟏: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-11/
 
 Try it, then share your opinion, mistakes, or suggestions using the feedback form on the lesson page. Your feedback will help improve upcoming lessons.
 
-@Abid Sarfraz Khan
+@𝐀𝐛𝐢𝐝 𝐒𝐚𝐫𝐟𝐫𝐚𝐳 𝐊𝐡𝐚𝐧
 
 #Dynamo #DynamoForRevit #Revit #BIM #BIMAutomation #VisualProgramming #PythonForBIM #AECIndustry #BIMLearning #UrduTutorials #LearnDynamo #abidcdm

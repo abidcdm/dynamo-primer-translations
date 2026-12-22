@@ -1,4 +1,4 @@
-🚀 Dynamo Lesson 05 — Core / List: Make a List — List.Create and Range 1..10
+🚀 𝐃𝐲𝐧𝐚𝐦𝐨 𝐋𝐞𝐬𝐬𝐨𝐧 𝟎𝟓 — 𝐂𝐨𝐫𝐞 / 𝐋𝐢𝐬𝐭: 𝐌𝐚𝐤𝐞 𝐚 𝐋𝐢𝐬𝐭 — 𝐋𝐢𝐬𝐭.𝐂𝐫𝐞𝐚𝐭𝐞 𝐚𝐧𝐝 𝐑𝐚𝐧𝐠𝐞 𝟏..𝟏𝟎
 
 Free Urdu and English lesson, step-by-step from the Dynamo library.
 
@@ -12,10 +12,10 @@ In this lesson:
 
 ✅ The same workflow in Python with complete code
 
-👉 Lesson 05: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-05/
+👉 𝐋𝐞𝐬𝐬𝐨𝐧 𝟎𝟓: https://abidcdm.github.io/dynamo-primer-translations/lessons/lesson-05/
 
 Try it, then share your opinion, mistakes, or suggestions using the feedback form on the lesson page. Your feedback will help improve upcoming lessons.
 
-@Abid Sarfraz Khan
+@𝐀𝐛𝐢𝐝 𝐒𝐚𝐫𝐟𝐫𝐚𝐳 𝐊𝐡𝐚𝐧
 
 #Dynamo #DynamoForRevit #Revit #BIM #BIMAutomation #VisualProgramming #PythonForBIM #AECIndustry #BIMLearning #UrduTutorials #LearnDynamo #abidcdm
