@@ -1,4 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 08 — Geometry / Vector: Direction and Length</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 08 — Geometry / Vector: Direction and Length</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style><style>
+*{box-sizing:border-box}
+body{max-width:980px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.table-wrap table{width:100%;min-width:940px;table-layout:fixed;margin:0}
+.table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:180px}
+.table-wrap th:nth-child(2),.table-wrap td:nth-child(2){width:190px}
+.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:210px}
+.table-wrap th:nth-child(4),.table-wrap td:nth-child(4){width:360px}
+.table-wrap td,.table-wrap th{overflow-wrap:break-word;word-break:normal}
+.table-wrap code{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:700px){body{padding:12px}.table-wrap table{min-width:860px}}
+</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
 <img src="lesson-08-title.png" alt="Dynamo Lesson 08 title">
 <h1>Lesson 08 — Geometry / Vector: Direction and Length</h1>
 <p><b>Date:</b> 29 December 2026</p>
@@ -7,7 +19,7 @@
 <img src="lesson-08-graph.png" alt="Script graph — actual nodes">
 <h2>Nodes in this script — real names</h2>
 <p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. <code>Vector.ByCoordinates</code> takes the same three inputs as yesterday's point — <code>x</code>, <code>y</code>, <code>z</code> — but the meaning is different: not a place, a <b>move</b>: 3000 along X and 4000 along Y.</p>
-<table>
+<div class="table-wrap node-table"><table>
 <tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
 <tr><td><code>Code Block</code><br>x = 3000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Move along X. It goes to input <code>x</code>.</td></tr>
 <tr><td><code>Code Block</code><br>y = 4000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Move along Y. It goes to input <code>y</code>.</td></tr>
@@ -17,7 +29,7 @@
 <tr><td><code>Vector.Length</code></td><td><code>Vector.Length</code></td><td>Geometry → Vector → Query → Vector.Length</td><td>How long is the move? 3-4-5 triangle: <b>5000</b>. (3000² + 4000² = 5000².)</td></tr>
 <tr><td><code>Vector.Normalized</code></td><td><code>Vector.Normalized</code></td><td>Geometry → Vector → Action → Vector.Normalized</td><td>Same direction, length made exactly 1: <b>(0.6, 0.8, 0)</b>. 3000/5000 = 0.6 and 4000/5000 = 0.8.</td></tr>
 <tr><td><code>Watch</code> x 2</td><td><code>watch</code></td><td>View → Watch</td><td>One Watch for length (5000), one for the normalized vector (0.6, 0.8, 0).</td></tr>
-</table>
+</table></div>
 <h2>Two rules to remember</h2>
 <ol>
 <li><b>Point is a place, vector is a move.</b> Point (3000, 4000, 0) is one fixed location. Vector (3000, 4000, 0) is an instruction: go 3000 along and 4000 across — it can start anywhere. Same three numbers, different meaning. Do not mix them.</li>
@@ -38,7 +50,7 @@
 <p><b>یہ سبق کیسے پڑھیں:</b> 1) پہلے نیچے دیے گئے نوڈ دیکھیں۔ 2) پھر مشق کریں۔ 3) پائتھن والا صفحہ صرف اس وقت دیکھیں جب آپ پائتھن سیکھنا چاہیں۔</p>
 <h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
 <p>ڈائنامو میں تلاش کے لیے <b>تلاش والا لفظ</b> لکھیں۔ یا بائیں طرف سے <b>لائبریری کا راستہ</b> کھولیں۔ <span dir="ltr"><code>Vector.ByCoordinates</code></span> کے وہی تین اِن پٹ ہیں جو کل پوائنٹ کے تھے: <span dir="ltr"><code>x</code></span>، <span dir="ltr"><code>y</code></span> اور <span dir="ltr"><code>z</code></span>۔ لیکن مطلب الگ ہے۔ یہ جگہ نہیں ہے۔ یہ ایک <b>حرکت</b> ہے: <span dir="ltr"><code>X</code></span> پر 3000 اور <span dir="ltr"><code>Y</code></span> پر 4000۔</p>
-<table>
+<div class="table-wrap node-table"><table>
 <tr><th>نوڈ کا اصل نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>x = 3000;</code></span></td><td>کینوس پر ڈبل کلک کریں (<span dir="ltr"><code>double-click canvas</code></span>)</td><td>— (خالی کینوس پر ڈبل کلک کریں) (<span dir="ltr"><code>double-click empty canvas</code></span>)</td><td>یہ <span dir="ltr"><code>X</code></span> پر حرکت ہے۔ یہ اِن پٹ <span dir="ltr"><code>x</code></span> میں جاتا ہے۔</td></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>y = 4000;</code></span></td><td>کینوس پر ڈبل کلک کریں (<span dir="ltr"><code>double-click canvas</code></span>)</td><td>— (خالی کینوس پر ڈبل کلک کریں) (<span dir="ltr"><code>double-click empty canvas</code></span>)</td><td>یہ <span dir="ltr"><code>Y</code></span> پر حرکت ہے۔ یہ اِن پٹ <span dir="ltr"><code>y</code></span> میں جاتا ہے۔</td></tr>
@@ -48,7 +60,7 @@
 <tr><td><span dir="ltr"><code>Vector.Length</code></span></td><td><span dir="ltr"><code>Vector.Length</code></span></td><td><span dir="ltr"><code>Geometry → Vector → Query → Vector.Length</code></span></td><td>حرکت کتنی لمبی ہے؟ 3-4-5 مثلث کے مطابق: <b>5000</b>۔ (<span dir="ltr"><code>3000² + 4000² = 5000²</code></span>)</td></tr>
 <tr><td><span dir="ltr"><code>Vector.Normalized</code></span></td><td><span dir="ltr"><code>Vector.Normalized</code></span></td><td><span dir="ltr"><code>Geometry → Vector → Action → Vector.Normalized</code></span></td><td>سمت وہی رہتی ہے۔ لمبائی بالکل 1 ہو جاتی ہے: <b><span dir="ltr"><code>(0.6, 0.8, 0)</code></span></b>۔ 3000/5000 = 0.6 ہے۔ 4000/5000 = 0.8 ہے۔</td></tr>
 <tr><td><span dir="ltr"><code>Watch</code></span> x 2</td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr"><code>View → Watch</code></span></td><td>ایک <span dir="ltr"><code>Watch</code></span> لمبائی کے لیے ہے (5000)۔ ایک نارملائزڈ ویکٹر کے لیے ہے <span dir="ltr"><code>(0.6, 0.8, 0)</code></span>۔</td></tr>
-</table>
+</table></div>
 <h3>یاد رکھنے کے دو اصول</h3>
 <ol>
 <li><b>پوائنٹ ایک جگہ ہے، ویکٹر ایک حرکت ہے۔</b> پوائنٹ <span dir="ltr"><code>(3000, 4000, 0)</code></span> ایک پکی جگہ ہے۔ ویکٹر <span dir="ltr"><code>(3000, 4000, 0)</code></span> ایک ہدایت ہے: 3000 لمبائی میں جاؤ اور 4000 چوڑائی میں جاؤ۔ یہ حرکت کہیں سے بھی شروع ہو سکتی ہے۔ تینوں نمبر وہی ہیں۔ لیکن مطلب الگ ہے۔ ان دونوں کو آپس میں نہ ملائیں۔</li>

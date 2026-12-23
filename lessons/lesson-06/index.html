@@ -1,4 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 06 — Core / List: Get an Item by Index, Count, First and Last</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 06 — Core / List: Get an Item by Index, Count, First and Last</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style><style>
+*{box-sizing:border-box}
+body{max-width:980px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.table-wrap table{width:100%;min-width:940px;table-layout:fixed;margin:0}
+.table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:180px}
+.table-wrap th:nth-child(2),.table-wrap td:nth-child(2){width:190px}
+.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:210px}
+.table-wrap th:nth-child(4),.table-wrap td:nth-child(4){width:360px}
+.table-wrap td,.table-wrap th{overflow-wrap:break-word;word-break:normal}
+.table-wrap code{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:700px){body{padding:12px}.table-wrap table{min-width:860px}}
+</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
 <img src="lesson-06-title.png" alt="Dynamo Lesson 06 title">
 <h1>Lesson 06 — Core / List: Get an Item by Index, Count, First and Last</h1>
 <p><b>Date:</b> 27 December 2026</p>
@@ -7,7 +19,7 @@
 <img src="lesson-06-graph.png" alt="Script graph — actual nodes">
 <h2>Nodes in this script — real names</h2>
 <p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. All four List nodes take the same <code>list</code> input, so the one Code Block wire goes to all four. Only <code>List.GetItemAtIndex</code> needs a second input: <code>index</code>.</p>
-<table>
+<div class="table-wrap node-table"><table>
 <tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
 <tr><td><code>Code Block</code><br>values = [10, 20, 30, 40];</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Our list, written with square brackets <code>[ ]</code> in current Dynamo. It goes to <code>list</code> on all four List nodes. Note: very old Dynamo examples write lists with curly braces <code>{ }</code>; in current Dynamo <code>{ }</code> makes something else (a dictionary), so always use <code>[ ]</code> for a list.</td></tr>
 <tr><td><code>Code Block</code><br>index = 2;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>The position we want. It goes to <code>index</code> on <code>List.GetItemAtIndex</code> only.</td></tr>
@@ -16,7 +28,7 @@
 <tr><td><code>List.FirstItem</code></td><td><code>List.FirstItem</code></td><td>Core → List → List.FirstItem</td><td>The first item, index 0: <b>10</b>. No index input needed.</td></tr>
 <tr><td><code>List.LastItem</code></td><td><code>List.LastItem</code></td><td>Core → List → List.LastItem</td><td>The last item, index 3 here: <b>40</b>. No index input needed, so it stays correct even if the list grows.</td></tr>
 <tr><td><code>Watch</code> x 4</td><td><code>watch</code></td><td>View → Watch</td><td>One Watch for each answer: <b>30, 4, 10, 40</b>.</td></tr>
-</table>
+</table></div>
 <h2>Three rules to remember</h2>
 <ol>
 <li><b>Index starts at 0.</b> First item = index 0, second = index 1, third = index 2. If you ask for index 1 expecting the first item, you will get the second item — a very common beginner mistake.</li>
@@ -38,7 +50,7 @@
 <p><b>یہ سبق کیسے پڑھیں:</b> 1) پہلے نیچے دیے گئے نوڈ دیکھیں۔ 2) پھر مشق کریں۔ 3) پائتھن والا صفحہ صرف اس وقت دیکھیں جب آپ پائتھن سیکھنا چاہیں۔</p>
 <h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
 <p>ڈائنامو میں تلاش کے لیے <b>تلاش والا لفظ</b> لکھیں۔ یا بائیں طرف سے <b>لائبریری کا راستہ</b> کھولیں۔ چاروں لسٹ نوڈ میں ایک ہی <span dir="ltr"><code>list</code></span> اِن پٹ ہے۔ اس لیے کوڈ بلاک کی ایک ہی تار چاروں نوڈ میں جاتی ہے۔ صرف <span dir="ltr"><code>List.GetItemAtIndex</code></span> کو دوسرا اِن پٹ بھی چاہیے۔ وہ اِن پٹ <span dir="ltr"><code>index</code></span> ہے۔</p>
-<table>
+<div class="table-wrap node-table"><table>
 <tr><th>نوڈ کا اصل نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>values = [10, 20, 30, 40];</code></span></td><td>کینوس پر ڈبل کلک کریں (<span dir="ltr"><code>double-click canvas</code></span>)</td><td>— (خالی کینوس پر ڈبل کلک کریں) (<span dir="ltr"><code>double-click empty canvas</code></span>)</td><td>یہ ہماری لسٹ ہے۔ آج کے ڈائنامو میں یہ چوکور بریکٹ <span dir="ltr"><code>[ ]</code></span> سے لکھی جاتی ہے۔ یہ چاروں لسٹ نوڈ کے <span dir="ltr"><code>list</code></span> اِن پٹ میں جاتی ہے۔ نوٹ: بہت پرانی ڈائنامو مثالوں میں لسٹ گھنگریالے بریکٹ <span dir="ltr"><code>{ }</code></span> سے لکھی جاتی تھی۔ آج کے ڈائنامو میں <span dir="ltr"><code>{ }</code></span> سے کوئی اور چیز بنتی ہے، یعنی ڈکشنری۔ اس لیے لسٹ کے لیے ہمیشہ <span dir="ltr"><code>[ ]</code></span> استعمال کریں۔</td></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>index = 2;</code></span></td><td>کینوس پر ڈبل کلک کریں (<span dir="ltr"><code>double-click canvas</code></span>)</td><td>— (خالی کینوس پر ڈبل کلک کریں) (<span dir="ltr"><code>double-click empty canvas</code></span>)</td><td>یہ وہ جگہ ہے جو ہم چاہتے ہیں۔ یہ صرف <span dir="ltr"><code>List.GetItemAtIndex</code></span> کے <span dir="ltr"><code>index</code></span> اِن پٹ میں جاتا ہے۔</td></tr>
@@ -47,7 +59,7 @@
 <tr><td><span dir="ltr"><code>List.FirstItem</code></span></td><td><span dir="ltr"><code>List.FirstItem</code></span></td><td><span dir="ltr"><code>Core → List → List.FirstItem</code></span></td><td>یہ پہلی چیز دیتا ہے۔ پہلی چیز کا انڈیکس 0 ہے: <b>10</b>۔ اس کے لیے انڈیکس اِن پٹ نہیں چاہیے۔</td></tr>
 <tr><td><span dir="ltr"><code>List.LastItem</code></span></td><td><span dir="ltr"><code>List.LastItem</code></span></td><td><span dir="ltr"><code>Core → List → List.LastItem</code></span></td><td>یہ آخری چیز دیتا ہے۔ یہاں آخری چیز کا انڈیکس 3 ہے: <b>40</b>۔ اس کے لیے انڈیکس اِن پٹ نہیں چاہیے۔ اس لیے لسٹ بڑی ہو جائے تب بھی جواب درست رہتا ہے۔</td></tr>
 <tr><td><span dir="ltr"><code>Watch</code></span> x 4</td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr"><code>View → Watch</code></span></td><td>ہر جواب کے لیے ایک <span dir="ltr"><code>Watch</code></span> ہے: <b>30، 4، 10، 40</b>۔</td></tr>
-</table>
+</table></div>
 <h3>یاد رکھنے کے تین اصول</h3>
 <ol>
 <li><b>انڈیکس 0 سے شروع ہوتا ہے۔</b> پہلی چیز کا انڈیکس 0 ہے۔ دوسری کا 1 ہے۔ تیسری کا 2 ہے۔ اگر آپ پہلی چیز سمجھ کر انڈیکس 1 مانگیں گے تو دوسری چیز ملے گی۔ یہ نئے سیکھنے والوں کی بہت عام غلطی ہے۔</li>

@@ -1,4 +1,23 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 09 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere}code{word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 09 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere}code{word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style><style>
+*{box-sizing:border-box}
+body{max-width:980px;padding:20px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.table-wrap table{width:100%;min-width:840px;table-layout:fixed;margin:0}
+.table-wrap.tw4 th:nth-child(1),.table-wrap.tw4 td:nth-child(1){width:90px;white-space:nowrap}
+.table-wrap.tw4 th:nth-child(2),.table-wrap.tw4 td:nth-child(2){width:260px}
+.table-wrap.tw4 th:nth-child(3),.table-wrap.tw4 td:nth-child(3){width:350px}
+.table-wrap.tw4 th:nth-child(4),.table-wrap.tw4 td:nth-child(4){width:140px}
+.table-wrap.tw3 table{min-width:840px}
+.table-wrap.tw3 th:nth-child(1),.table-wrap.tw3 td:nth-child(1){width:90px;white-space:nowrap}
+.table-wrap.tw3 th:nth-child(2),.table-wrap.tw3 td:nth-child(2){width:340px}
+.table-wrap.tw3 th:nth-child(3),.table-wrap.tw3 td:nth-child(3){width:410px}
+.table-wrap.tw2 table{min-width:700px}
+.table-wrap.tw2 th:nth-child(1),.table-wrap.tw2 td:nth-child(1){width:180px}
+.table-wrap.tw2 th:nth-child(2),.table-wrap.tw2 td:nth-child(2){width:520px}
+.table-wrap td,.table-wrap th{overflow-wrap:break-word;word-break:normal}
+.table-wrap code{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:700px){body{padding:12px}.table-wrap table{min-width:780px}.table-wrap.tw2 table{min-width:640px}}
+</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
 <img src="lesson-09-title.png" alt="Dynamo Lesson 09 title">
 <h1>Lesson 09 — The same work done in Python</h1>
 <p><b>Date:</b> 30 December 2026 · <a href="index.html">← Back to Lesson 09 (nodes)</a></p>
@@ -28,7 +47,7 @@ length = math.sqrt(dx*dx + dy*dy + dz*dz)
 OUT = [start, end, length]</pre>
 <p><b>How:</b> select all the code above → copy → open the Python node in Dynamo → paste → Run / Accept. The answer should be <code>[(0, 0, 0), (3000, 4000, 0), 5000.0]</code> — start, end, and the length. Same length as the <code>Curve.Length</code> Watch: 5000. <code>5000.0</code> with a decimal is normal in Python.</p>
 <h2>Line by line — why we wrote it</h2>
-<table>
+<div class="table-wrap tw4"><table>
 <tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
 <tr><td><b>Line 1</b></td><td><code># Complete code: copy from this first line to OUT. Only import math is needed; no clr/Revit import is needed.</code></td><td>A comment (starts with <code>#</code>). Python ignores it. It tells you this block is complete: only <code>import math</code> on the next line is needed, no clr/Revit import.</td><td>—</td></tr>
 <tr><td><b>Line 2</b></td><td><code>import math</code></td><td>Bring the maths toolbox. We need its square-root tool for the length.</td><td>—</td></tr>
@@ -39,7 +58,7 @@ OUT = [start, end, length]</pre>
 <tr><td><b>Line 7</b></td><td><code>dz = end[2] - start[2]</code></td><td>Difference up: 0 - 0 = 0. Flat line.</td><td>— (thinking step)</td></tr>
 <tr><td><b>Line 8</b></td><td><code>length = math.sqrt(dx*dx + dy*dy + dz*dz)</code></td><td>The 3-4-5 rule on the differences: length = 5000.0. In the node lesson, <code>Curve.Length</code> does this measuring for us.</td><td><code>Curve.Length</code></td></tr>
 <tr><td><b>Line 9</b></td><td><code>OUT = [start, end, length]</code></td><td>Send start, end and length out together. There is no line object here — Python numbers only, mirroring the node answers.</td><td><code>Watch</code> x 2</td></tr>
-</table>
+</table></div>
 <h2>Exercise</h2>
 <ol><li>Change <code>end</code> to <code>(6000, 8000, 0)</code>. What is <code>OUT</code>? (Answer: <code>[(0, 0, 0), (6000, 8000, 0), 10000.0]</code>)</li>
 <li>Move the start: <code>start = (1000, 0, 0)</code>, keep the end. What is the length now? Work it out before running.</li>

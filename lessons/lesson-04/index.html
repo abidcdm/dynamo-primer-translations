@@ -1,4 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 04 — Math: Round, Floor, Ceiling and Units</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 04 — Math: Round, Floor, Ceiling and Units</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style><style>
+*{box-sizing:border-box}
+body{max-width:980px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.table-wrap table{width:100%;min-width:940px;table-layout:fixed;margin:0}
+.table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:180px}
+.table-wrap th:nth-child(2),.table-wrap td:nth-child(2){width:190px}
+.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:210px}
+.table-wrap th:nth-child(4),.table-wrap td:nth-child(4){width:360px}
+.table-wrap td,.table-wrap th{overflow-wrap:break-word;word-break:normal}
+.table-wrap code{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:700px){body{padding:12px}.table-wrap table{min-width:860px}}
+</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
 <img src="lesson-04-title.png" alt="Dynamo Lesson 04 title">
 <h1>Lesson 04 — Math: Round, Floor, Ceiling and Units</h1>
 <p><b>Date:</b> 25 December 2026</p>
@@ -7,7 +19,7 @@
 <img src="lesson-04-graph.png" alt="Script graph — actual nodes">
 <h2>Nodes in this script — real names</h2>
 <p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. In this lesson <code>Math.Round</code> is the version with <b>two inputs</b>: <code>number</code> first, <code>digits</code> second. If your Dynamo search shows two <code>Math.Round</code> choices, pick the one that shows both <code>number</code> and <code>digits</code>. <code>Math.Floor</code> and <code>Math.Ceiling</code> have one input only: <code>number</code>.</p>
-<table>
+<div class="table-wrap node-table"><table>
 <tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
 <tr><td><code>Code Block</code><br>value = 12.678;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Our decimal number. It goes to <code>number</code> on all three Math nodes.</td></tr>
 <tr><td><code>Code Block</code><br>digits = 2;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>How many decimal places to keep. It goes to <code>digits</code> on <code>Math.Round</code> only.</td></tr>
@@ -15,7 +27,7 @@
 <tr><td><code>Math.Floor</code></td><td><code>Math.Floor</code></td><td>Math → Math.Floor</td><td>Always down to the whole number below: 12.678 → <b>12</b>.</td></tr>
 <tr><td><code>Math.Ceiling</code></td><td><code>Math.Ceiling</code></td><td>Math → Math.Ceiling</td><td>Always up to the whole number above: 12.678 → <b>13</b>.</td></tr>
 <tr><td><code>Watch</code> x 3</td><td><code>watch</code></td><td>View → Watch</td><td>One Watch for each answer: <b>12.68, 12, 13</b>. Look first, then use the answer.</td></tr>
-</table>
+</table></div>
 <h2>Three rules to remember</h2>
 <ol>
 <li><b><code>digits</code> means decimal places kept.</b> <code>digits = 2</code> keeps two places: 12.678 → 12.68. <code>digits = 0</code> keeps no decimal places: 12.678 → 13, the nearest whole number.</li>
@@ -37,7 +49,7 @@
 <p><b>یہ سبق کیسے پڑھیں:</b> 1) نیچے دیے گئے نوڈ پڑھیں۔ 2) مشق کریں۔ 3) <span dir="ltr">Python</span> والا صفحہ صرف اس وقت کھولیں جب آپ <span dir="ltr">Python</span> چاہتے ہوں۔</p>
 <h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
 <p><span dir="ltr">Dynamo</span> کی تلاش میں <b>تلاش والا لفظ</b> استعمال کریں۔ یا بائیں طرف <b>لائبریری کا راستہ</b> کھولیں۔ اس سبق میں <span dir="ltr"><code>Math.Round</code></span> وہ والا ہے جس کے <b>دو ان پٹ</b> ہیں۔ <span dir="ltr"><code>number</code></span> پہلا ہے۔ <span dir="ltr"><code>digits</code></span> دوسرا ہے۔ اگر آپ کی <span dir="ltr">Dynamo</span> تلاش میں <span dir="ltr"><code>Math.Round</code></span> کے دو انتخاب آئیں تو وہ والا چنیں جس میں <span dir="ltr"><code>number</code></span> اور <span dir="ltr"><code>digits</code></span> دونوں نظر آئیں۔ <span dir="ltr"><code>Math.Floor</code></span> اور <span dir="ltr"><code>Math.Ceiling</code></span> کا صرف ایک ان پٹ ہے: <span dir="ltr"><code>number</code></span>۔</p>
-<table>
+<div class="table-wrap node-table"><table>
 <tr><th>نوڈ کا اصل نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">value = 12.678;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>— (<span dir="ltr">double-click empty canvas</span> — خالی کینوس پر دو بار کلک کریں)</td><td>یہ ہمارا اعشاری نمبر ہے۔ یہ تینوں <span dir="ltr">Math</span> نوڈ پر <span dir="ltr"><code>number</code></span> کو جاتا ہے۔</td></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">digits = 2;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>— (<span dir="ltr">double-click empty canvas</span> — خالی کینوس پر دو بار کلک کریں)</td><td>اعشاریہ کے بعد کتنے ہندسے رکھنے ہیں، یہ اس سے معلوم ہوتا ہے۔ یہ صرف <span dir="ltr"><code>Math.Round</code></span> پر <span dir="ltr"><code>digits</code></span> کو جاتا ہے۔</td></tr>
@@ -45,7 +57,7 @@
 <tr><td><span dir="ltr"><code>Math.Floor</code></span></td><td><span dir="ltr"><code>Math.Floor</code></span></td><td><span dir="ltr">Math → Math.Floor</span></td><td>ہمیشہ نیچے والے پورے نمبر تک لے جاتا ہے: <span dir="ltr">12.678 →</span> <b>12</b>۔</td></tr>
 <tr><td><span dir="ltr"><code>Math.Ceiling</code></span></td><td><span dir="ltr"><code>Math.Ceiling</code></span></td><td><span dir="ltr">Math → Math.Ceiling</span></td><td>ہمیشہ اوپر والے پورے نمبر تک لے جاتا ہے: <span dir="ltr">12.678 →</span> <b>13</b>۔</td></tr>
 <tr><td><span dir="ltr"><code>Watch</code></span> <span dir="ltr">x 3</span></td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr">View → Watch</span></td><td>ہر جواب کے لیے ایک <span dir="ltr">Watch</span> ہے: <b><span dir="ltr">12.68, 12, 13</span></b>۔ پہلے دیکھیں۔ پھر جواب استعمال کریں۔</td></tr>
-</table>
+</table></div>
 <h3>یاد رکھنے کے تین اصول</h3>
 <ol>
 <li><b><span dir="ltr"><code>digits</code></span> کا مطلب ہے: اعشاریہ کے بعد کتنے ہندسے رکھنے ہیں۔</b> <span dir="ltr"><code>digits = 2</code></span> دو ہندسے رکھتا ہے: <span dir="ltr">12.678 → 12.68</span>۔ <span dir="ltr"><code>digits = 0</code></span> اعشاریہ کے بعد کوئی ہندسہ نہیں رکھتا: <span dir="ltr">12.678 → 13</span>۔ یہ سب سے قریبی پورا نمبر ہے۔</li>

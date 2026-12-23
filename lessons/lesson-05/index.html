@@ -1,4 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 05 — Core / List: Make a List — List.Create and Range 1..10</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 05 — Core / List: Make a List — List.Create and Range 1..10</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style><style>
+*{box-sizing:border-box}
+body{max-width:980px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.table-wrap table{width:100%;min-width:940px;table-layout:fixed;margin:0}
+.table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:180px}
+.table-wrap th:nth-child(2),.table-wrap td:nth-child(2){width:190px}
+.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:210px}
+.table-wrap th:nth-child(4),.table-wrap td:nth-child(4){width:360px}
+.table-wrap td,.table-wrap th{overflow-wrap:break-word;word-break:normal}
+.table-wrap code{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:700px){body{padding:12px}.table-wrap table{min-width:860px}}
+</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
 <img src="lesson-05-title.png" alt="Dynamo Lesson 05 title">
 <h1>Lesson 05 — Core / List: Make a List — List.Create and Range 1..10</h1>
 <p><b>Date:</b> 26 December 2026</p>
@@ -7,14 +19,14 @@
 <img src="lesson-05-graph.png" alt="Script graph — actual nodes">
 <h2>Nodes in this script — real names</h2>
 <p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. <code>List.Create</code> starts with inputs <code>item0</code>, <code>item1</code>, <code>item2</code>. Use the <b>+</b> button on the node if you need more items, and the <b>−</b> button for fewer. The order of the wires is the order of the list.</p>
-<table>
+<div class="table-wrap node-table"><table>
 <tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
 <tr><td><code>Code Block</code><br>a = 10; &nbsp; b = 20; &nbsp; c = 30;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Three single numbers, in three Code Blocks. Each one goes to one <code>item</code> input.</td></tr>
 <tr><td><code>List.Create</code></td><td><code>List.Create</code></td><td>Core → List → List.Create</td><td>Gathers the three numbers into one list, in wire order: <b>[10, 20, 30]</b>.</td></tr>
 <tr><td><code>Code Block</code><br>numbers = 1..10;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>A range. Two dots <code>..</code> means "from … to …". It makes the list <b>1, 2, 3, 4, 5, 6, 7, 8, 9, 10</b> in one line. Both ends are included.</td></tr>
 <tr><td><code>List.Count</code> x 2</td><td><code>List.Count</code></td><td>Core → List → List.Count</td><td>How many items are in the list? For [10, 20, 30] the answer is <b>3</b>. For 1..10 the answer is <b>10</b>.</td></tr>
 <tr><td><code>Watch</code> x 4</td><td><code>watch</code></td><td>View → Watch</td><td>See each list and each count. In Watch, a list shows its items one under another, each with a small index number on the left, starting at 0. We use that index in the next lesson.</td></tr>
-</table>
+</table></div>
 <h2>Three rules to remember</h2>
 <ol>
 <li><b>Order matters in a list.</b> [10, 20, 30] is not the same as [30, 20, 10]. The first wire into <code>List.Create</code> becomes the first item.</li>
@@ -36,14 +48,14 @@
 <p><b>یہ سبق کیسے پڑھیں:</b> 1) پہلے نیچے دیے گئے نوڈ دیکھیں۔ 2) پھر مشق کریں۔ 3) پائتھن والا صفحہ صرف اس وقت دیکھیں جب آپ پائتھن سیکھنا چاہیں۔</p>
 <h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
 <p>ڈائنامو میں تلاش کے لیے <b>تلاش والا لفظ</b> لکھیں۔ یا بائیں طرف سے <b>لائبریری کا راستہ</b> کھولیں۔ <span dir="ltr"><code>List.Create</code></span> میں شروع میں تین اِن پٹ ہوتے ہیں: <span dir="ltr"><code>item0</code></span>، <span dir="ltr"><code>item1</code></span> اور <span dir="ltr"><code>item2</code></span>۔ اگر زیادہ چیزیں چاہیے ہوں تو نوڈ پر <b>+</b> والا بٹن استعمال کریں۔ اگر کم چیزیں چاہیے ہوں تو <b>−</b> والا بٹن استعمال کریں۔ تاروں کی ترتیب ہی لسٹ کی ترتیب ہوتی ہے۔</p>
-<table>
+<div class="table-wrap node-table"><table>
 <tr><th>نوڈ کا اصل نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>a = 10;  b = 20;  c = 30;</code></span></td><td>کینوس پر ڈبل کلک کریں (<span dir="ltr"><code>double-click canvas</code></span>)</td><td>— (خالی کینوس پر ڈبل کلک کریں) (<span dir="ltr"><code>double-click empty canvas</code></span>)</td><td>تین الگ الگ نمبر ہیں۔ یہ تین کوڈ بلاک میں لکھے ہیں۔ ہر نمبر ایک <span dir="ltr"><code>item</code></span> اِن پٹ میں جاتا ہے۔</td></tr>
 <tr><td><span dir="ltr"><code>List.Create</code></span></td><td><span dir="ltr"><code>List.Create</code></span></td><td><span dir="ltr"><code>Core → List → List.Create</code></span></td><td>یہ تینوں نمبروں کو ایک لسٹ میں جمع کرتا ہے۔ ترتیب تاروں والی ہوتی ہے: <b><span dir="ltr"><code>[10, 20, 30]</code></span></b>۔</td></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>numbers = 1..10;</code></span></td><td>کینوس پر ڈبل کلک کریں (<span dir="ltr"><code>double-click canvas</code></span>)</td><td>— (خالی کینوس پر ڈبل کلک کریں) (<span dir="ltr"><code>double-click empty canvas</code></span>)</td><td>یہ ایک رینج ہے۔ دو نقطے <span dir="ltr"><code>..</code></span> کا مطلب ہے ”یہاں سے … وہاں تک“۔ یہ ایک ہی لائن میں لسٹ <b><span dir="ltr"><code>1, 2, 3, 4, 5, 6, 7, 8, 9, 10</code></span></b> بناتی ہے۔ دونوں سرے شامل ہوتے ہیں۔</td></tr>
 <tr><td><span dir="ltr"><code>List.Count</code></span> x 2</td><td><span dir="ltr"><code>List.Count</code></span></td><td><span dir="ltr"><code>Core → List → List.Count</code></span></td><td>لسٹ میں کتنی چیزیں ہیں؟ <span dir="ltr"><code>[10, 20, 30]</code></span> کا جواب <b>3</b> ہے۔ <span dir="ltr"><code>1..10</code></span> کا جواب <b>10</b> ہے۔</td></tr>
 <tr><td><span dir="ltr"><code>Watch</code></span> x 4</td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr"><code>View → Watch</code></span></td><td>ہر لسٹ اور ہر تعداد دیکھیں۔ <span dir="ltr"><code>Watch</code></span> میں لسٹ کی چیزیں ایک کے نیچے ایک نظر آتی ہیں۔ ہر چیز کے بائیں طرف ایک چھوٹا انڈیکس نمبر ہوتا ہے۔ انڈیکس 0 سے شروع ہوتا ہے۔ اگلے سبق میں ہم یہی انڈیکس استعمال کریں گے۔</td></tr>
-</table>
+</table></div>
 <h3>یاد رکھنے کے تین اصول</h3>
 <ol>
 <li><b>لسٹ میں ترتیب اہم ہوتی ہے۔</b> <span dir="ltr"><code>[10, 20, 30]</code></span> اور <span dir="ltr"><code>[30, 20, 10]</code></span> ایک جیسی نہیں ہیں۔ جو تار <span dir="ltr"><code>List.Create</code></span> میں سب سے پہلے جاتی ہے، وہی پہلی چیز بنتی ہے۔</li>

@@ -1,4 +1,23 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 18 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 18 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style><style>
+*{box-sizing:border-box}
+body{max-width:980px;padding:20px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.table-wrap table{width:100%;min-width:840px;table-layout:fixed;margin:0}
+.table-wrap.tw4 th:nth-child(1),.table-wrap.tw4 td:nth-child(1){width:90px;white-space:nowrap}
+.table-wrap.tw4 th:nth-child(2),.table-wrap.tw4 td:nth-child(2){width:260px}
+.table-wrap.tw4 th:nth-child(3),.table-wrap.tw4 td:nth-child(3){width:350px}
+.table-wrap.tw4 th:nth-child(4),.table-wrap.tw4 td:nth-child(4){width:140px}
+.table-wrap.tw3 table{min-width:840px}
+.table-wrap.tw3 th:nth-child(1),.table-wrap.tw3 td:nth-child(1){width:90px;white-space:nowrap}
+.table-wrap.tw3 th:nth-child(2),.table-wrap.tw3 td:nth-child(2){width:340px}
+.table-wrap.tw3 th:nth-child(3),.table-wrap.tw3 td:nth-child(3){width:410px}
+.table-wrap.tw2 table{min-width:700px}
+.table-wrap.tw2 th:nth-child(1),.table-wrap.tw2 td:nth-child(1){width:180px}
+.table-wrap.tw2 th:nth-child(2),.table-wrap.tw2 td:nth-child(2){width:520px}
+.table-wrap td,.table-wrap th{overflow-wrap:break-word;word-break:normal}
+.table-wrap code{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:700px){body{padding:12px}.table-wrap table{min-width:780px}.table-wrap.tw2 table{min-width:640px}}
+</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
 <img src="lesson-18-title.png" alt="Dynamo Lesson 18 title">
 <h1>Lesson 18 — The same work done in Python</h1>
 <p><b>Date:</b> 8 January 2027 · <a href="index.html">← Back to Lesson 18 (nodes)</a></p>
@@ -21,11 +40,11 @@ for v in values:
 OUT = result</pre>
 <p><b>How:</b> select all the code above → copy → open the Python node in Dynamo (with the Code Block list wired into <code>IN[0]</code>) → paste → Run / Accept. Watch should show <code>[2000, 4000, 6000]</code>.</p>
 <h2>Line by line — why we wrote it</h2>
-<table>
+<div class="table-wrap tw4"><table>
 <tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
 <tr><td><b>Line 1</b></td><td><code># Complete code - no import needed for this lesson (numbers and lists only)</code></td><td>A comment (starts with <code>#</code>): Python ignores it. It tells you this block is the complete code and that no <code>import</code> is needed for this lesson - numbers and lists are basic tools, already in Python. Copy it with the rest of the block.</td><td>— (note only)</td></tr>
 <tr><td><b>Line 2</b></td><td><code>values = IN[0]</code></td><td>Take the list that came in on the first wire and give it a friendly name: <code>values</code>. Now <code>values</code> is <code>[1000, 2000, 3000]</code>.</td><td>Code Block wire in</td></tr><tr><td><b>Line 3</b></td><td><code>result = []</code></td><td>Make an empty list. This is our basket — answers will be collected here, one by one.</td><td>— (new empty list)</td></tr><tr><td><b>Line 4</b></td><td><code>for v in values:</code></td><td>Start the loop: take each value from the list, one at a time, and call it <code>v</code>. The colon <code>:</code> means "the indented line below belongs to this loop". The loop runs 3 times: v = 1000, then 2000, then 3000.</td><td>— (the loop)</td></tr><tr><td><b>Line 5</b></td><td><code>    result.append(v * 2)</code></td><td>Double the current value and add it to the end of <code>result</code>. <code>append</code> means "add to the end". After the loop, result is <code>[2000, 4000, 6000]</code>. Keep the indent — it is part of the code.</td><td><code>*</code> node, 3 times</td></tr><tr><td><b>Line 6</b></td><td><code>OUT = result</code></td><td>Send the finished list out of the node. Whatever you put in <code>OUT</code> is what Watch shows.</td><td>Watch</td></tr>
-</table>
+</table></div>
 <h2>Exercise</h2>
 <ol><li>Change <code>v * 2</code> to <code>v * 3</code>. What is <code>OUT</code>? (Answer: <code>[3000, 6000, 9000]</code>)</li><li>Add <code>4000</code> to the input list in the Code Block. What is the new OUT?</li><li>Change line 5 to <code>result.append(v + 500)</code>. What are the three answers?</li><li>Think, do not run: what happens if the <code>OUT = result</code> line is deleted?</li></ol>
 <p><a href="index.html">← Back to Lesson 18 (nodes)</a></p>

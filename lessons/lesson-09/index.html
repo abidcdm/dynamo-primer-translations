@@ -1,4 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 09 — Geometry / Curve: Line and Its Length</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere}code{word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 09 — Geometry / Curve: Line and Its Length</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere}code{word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style><style>
+*{box-sizing:border-box}
+body{max-width:980px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.table-wrap table{width:100%;min-width:940px;table-layout:fixed;margin:0}
+.table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:180px}
+.table-wrap th:nth-child(2),.table-wrap td:nth-child(2){width:190px}
+.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:210px}
+.table-wrap th:nth-child(4),.table-wrap td:nth-child(4){width:360px}
+.table-wrap td,.table-wrap th{overflow-wrap:break-word;word-break:normal}
+.table-wrap code{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:700px){body{padding:12px}.table-wrap table{min-width:860px}}
+</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
 <img src="lesson-09-title.png" alt="Dynamo Lesson 09 title">
 <h1>Lesson 09 — Geometry / Curve: Line and Its Length</h1>
 <p><b>Date:</b> 30 December 2026</p>
@@ -7,7 +19,7 @@
 <img src="lesson-09-graph.png" alt="Script graph — actual nodes">
 <h2>Nodes in this script — real names</h2>
 <p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side. One <code>zero = 0;</code> Code Block is reused four times: start x, start y, start z and end z are all zero, so one wire from it goes to each of those inputs. Only the end point needs new numbers: <code>endX = 3000</code> and <code>endY = 4000</code>.</p>
-<table>
+<div class="table-wrap node-table"><table>
 <tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
 <tr><td><code>Code Block</code><br>zero = 0;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Reused 4 times: start x, y, z and end z. One number, four wires — that is allowed.</td></tr>
 <tr><td><code>Code Block</code><br>endX = 3000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>End point distance along X.</td></tr>
@@ -17,7 +29,7 @@
 <tr><td><code>Watch</code></td><td><code>watch</code></td><td>View → Watch</td><td>Shows the line, so we can check it was made.</td></tr>
 <tr><td><code>Curve.Length</code></td><td><code>Curve.Length</code></td><td>Geometry → Curve → Query → Curve.Length</td><td>Measures the line: <b>5000</b>. It is called <i>Curve</i>.Length because a line is one kind of curve — the same node later measures arcs and circles too.</td></tr>
 <tr><td><code>Watch</code></td><td><code>watch</code></td><td>View → Watch</td><td>Shows the length: <b>5000</b>.</td></tr>
-</table>
+</table></div>
 <h2>Two rules to remember</h2>
 <ol>
 <li><b>Start and end are different jobs.</b> <code>startPoint</code> first, <code>endPoint</code> second. Swap them and the length stays 5000, but the line's direction reverses — later, when you divide a curve into points, point order follows start → end, so the swap will matter.</li>
@@ -38,7 +50,7 @@
 <p><b>یہ سبق کیسے پڑھیں:</b> 1) نیچے نوڈ دیکھیں۔ 2) مشق کریں۔ 3) پائتھن والا صفحہ صرف تب کھولیں جب آپ پائتھن چاہتے ہوں۔</p>
 <h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
 <p>ڈائنامو کی تلاش میں <b>تلاش والا لفظ</b> استعمال کریں۔ یا بائیں طرف <b>لائبریری کا راستہ</b> کھولیں۔ ایک <span dir="ltr"><code>zero = 0;</code></span> کوڈ بلاک چار بار استعمال ہوا ہے۔ شروع کا ایکس صفر ہے۔ شروع کا وائی صفر ہے۔ شروع کا زیڈ صفر ہے۔ آخر کا زیڈ بھی صفر ہے۔ اس لیے اس ایک کوڈ بلاک سے ایک تار ان چاروں ان پٹ تک جاتی ہے۔ صرف آخر کے پوائنٹ کو نئے نمبر چاہییں۔ وہ نمبر <span dir="ltr"><code>endX = 3000</code></span> اور <span dir="ltr"><code>endY = 4000</code></span> ہیں۔</p>
-<table>
+<div class="table-wrap node-table"><table>
 <tr><th>نوڈ کا اصل نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>zero = 0;</code></span></td><td><span dir="ltr"><code>double-click canvas</code></span></td><td>— <span dir="ltr"><code>(double-click empty canvas)</code></span></td><td>یہ چار بار استعمال ہوا ہے۔ شروع کا ایکس، وائی، زیڈ اور آخر کا زیڈ۔ ایک نمبر ہے۔ چار تاریں ہیں۔ یہ جائز ہے۔</td></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>endX = 3000;</code></span></td><td><span dir="ltr"><code>double-click canvas</code></span></td><td>— <span dir="ltr"><code>(double-click empty canvas)</code></span></td><td>آخر کے پوائنٹ کا ایکس کی طرف فاصلہ۔</td></tr>
@@ -48,7 +60,7 @@
 <tr><td><span dir="ltr"><code>Watch</code></span></td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr"><code>View → Watch</code></span></td><td>یہ لائن دکھاتا ہے۔ اس سے ہم جانچ سکتے ہیں کہ لائن بن گئی ہے۔</td></tr>
 <tr><td><span dir="ltr"><code>Curve.Length</code></span></td><td><span dir="ltr"><code>Curve.Length</code></span></td><td><span dir="ltr"><code>Geometry → Curve → Query → Curve.Length</code></span></td><td>یہ لائن کو ناپتا ہے۔ جواب <b>5000</b> ہے۔ اس کا نام <span dir="ltr"><code>Curve.Length</code></span> ہے۔ وجہ یہ ہے کہ لائن خم دار لکیر کی ایک قسم ہے۔ یہی نوڈ بعد میں کمان اور دائرے کو بھی ناپے گا۔</td></tr>
 <tr><td><span dir="ltr"><code>Watch</code></span></td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr"><code>View → Watch</code></span></td><td>یہ لمبائی دکھاتا ہے۔ لمبائی <b>5000</b> ہے۔</td></tr>
-</table>
+</table></div>
 
 <h3>دو اصول یاد رکھیں</h3>
 <ol>

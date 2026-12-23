@@ -1,4 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 02 — Watch, Sliders &amp; Safe Changes</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 02 — Watch, Sliders &amp; Safe Changes</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style><style>
+*{box-sizing:border-box}
+body{max-width:980px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.table-wrap table{width:100%;min-width:940px;table-layout:fixed;margin:0}
+.table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:180px}
+.table-wrap th:nth-child(2),.table-wrap td:nth-child(2){width:190px}
+.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:210px}
+.table-wrap th:nth-child(4),.table-wrap td:nth-child(4){width:360px}
+.table-wrap td,.table-wrap th{overflow-wrap:break-word;word-break:normal}
+.table-wrap code{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:700px){body{padding:12px}.table-wrap table{min-width:860px}}
+</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
 <img src="lesson-02-title.png" alt="Dynamo Lesson 02 title">
 <p style="text-align:center"><b>Fig. 02-1</b> — Lesson 02 title, 23 December 2026.</p>
 <h1>Lesson 02 — Watch, Sliders and Changing Values Safely</h1>
@@ -10,13 +22,13 @@
 <h2>Nodes in this script — real names</h2>
 <p><b>Use exactly these nodes</b> — real names as shown in the picture above.<br><span dir="rtl" lang="ur">بالکل یہی نوڈ استعمال کریں — اصل نام اوپر والی تصویر کے مطابق ہیں۔</span></p>
 <p>Use the <b>search word</b> in Dynamo search, or open the <b>library path</b> on the left side.</p>
-<table>
+<div class="table-wrap node-table"><table>
 <tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
 <tr><td><code>Integer Slider</code><br>1000<br>Min 1000, Max 6000, Step 250</td><td><code>integer slider</code> or <code>slider</code></td><td>Input → Integer Slider</td><td>Change length slowly. Min/Max stop a wrong big value. Step 250 means it moves 250 at a time: 1000, 1250, 1500…<br><span dir="rtl" lang="ur">لمبائی آہستہ بدلیں۔ Min/Max غلط بڑی قیمت کو روکتے ہیں۔</span></td></tr>
 <tr><td><code>Code Block</code><br>2000;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td>Second number. It stays fixed today.<br><span dir="rtl" lang="ur">دوسرا نمبر ہے۔ آج یہ ویسا ہی رہے گا۔</span></td></tr>
 <tr><td><code>+</code></td><td><code>+</code></td><td>Math → +</td><td>Add slider + width: 1000 + 2000 = <b>3000</b> in real picture. Move slider to 3000 → <b>5000</b>.<br><span dir="rtl" lang="ur">سلائیڈر + چوڑائی جمع کریں: اصل تصویر میں 1000 + 2000 = 3000۔</span></td></tr>
 <tr><td><code>Watch</code></td><td><code>watch</code></td><td>View → Watch</td><td>See the final answer <b>3000</b> (1000 + 2000) before using it anywhere.<br><span dir="rtl" lang="ur">استعمال سے پہلے آخری جواب <span dir="ltr">3000</span> دیکھیں۔</span></td></tr>
-</table>
+</table></div>
 <p><b>Also in the library, same family:</b> <code>Number Slider</code> (search <code>number slider</code>, Input → Number Slider) — same idea, but with decimal values like 3.5. Use <code>Integer Slider</code> for whole numbers.</p>
 <h2>Change values safely — 4 rules</h2>
 <ol>

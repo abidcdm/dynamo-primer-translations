@@ -1,4 +1,23 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 05 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 05 — The same work done in Python</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style><style>
+*{box-sizing:border-box}
+body{max-width:980px;padding:20px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.table-wrap table{width:100%;min-width:840px;table-layout:fixed;margin:0}
+.table-wrap.tw4 th:nth-child(1),.table-wrap.tw4 td:nth-child(1){width:90px;white-space:nowrap}
+.table-wrap.tw4 th:nth-child(2),.table-wrap.tw4 td:nth-child(2){width:260px}
+.table-wrap.tw4 th:nth-child(3),.table-wrap.tw4 td:nth-child(3){width:350px}
+.table-wrap.tw4 th:nth-child(4),.table-wrap.tw4 td:nth-child(4){width:140px}
+.table-wrap.tw3 table{min-width:840px}
+.table-wrap.tw3 th:nth-child(1),.table-wrap.tw3 td:nth-child(1){width:90px;white-space:nowrap}
+.table-wrap.tw3 th:nth-child(2),.table-wrap.tw3 td:nth-child(2){width:340px}
+.table-wrap.tw3 th:nth-child(3),.table-wrap.tw3 td:nth-child(3){width:410px}
+.table-wrap.tw2 table{min-width:700px}
+.table-wrap.tw2 th:nth-child(1),.table-wrap.tw2 td:nth-child(1){width:180px}
+.table-wrap.tw2 th:nth-child(2),.table-wrap.tw2 td:nth-child(2){width:520px}
+.table-wrap td,.table-wrap th{overflow-wrap:break-word;word-break:normal}
+.table-wrap code{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:700px){body{padding:12px}.table-wrap table{min-width:780px}.table-wrap.tw2 table{min-width:640px}}
+</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
 <img src="lesson-05-title.png" alt="Dynamo Lesson 05 title">
 <h1>Lesson 05 — The same work done in Python</h1>
 <p><b>Date:</b> 26 December 2026 · <a href="index.html">← Back to Lesson 05 (nodes)</a></p>
@@ -24,7 +43,7 @@ OUT = [created, created_count, numbers, numbers_count]</pre>
 <p><b>How:</b> select all the code above → copy → open the Python node in Dynamo → paste → Run / Accept. The answer should be <code>[[10, 20, 30], 3, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 10]</code>. One big list holding our two lists and two counts — the same answers as the four Watch nodes.</p>
 <p><b>Careful, one difference:</b> in Dynamo, <code>1..10</code> includes 10. In Python, <code>range(1, 11)</code> stops <b>before</b> 11, so it gives 1 to 10. That is why the second number is 11, not 10.</p>
 <h2>Line by line — why we wrote it</h2>
-<table>
+<div class="table-wrap tw4"><table>
 <tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
 <tr><td><b>Line 1</b></td><td><code># Complete code - copy every line from here to OUT.</code></td><td>A note for humans. Python ignores lines starting with <code>#</code>. It tells you this block is the whole code: nothing is missing before it or after it.</td><td>— (note only)</td></tr>
 <tr><td><b>Line 2</b></td><td><code># No import is needed in this lesson.</code></td><td>Another note. This lesson uses only basic Python tools, so there is no <code>import</code> line and no Revit <code>clr</code> lines to copy.</td><td>— (note only)</td></tr>
@@ -33,7 +52,7 @@ OUT = [created, created_count, numbers, numbers_count]</pre>
 <tr><td><b>Line 5</b></td><td><code>numbers = list(range(1, 11))</code></td><td>Make the numbers 1 to 10. <code>range</code> stops before 11, and <code>list(...)</code> turns them into a real list.</td><td><code>Code Block</code> 1..10</td></tr>
 <tr><td><b>Line 6</b></td><td><code>numbers_count = len(numbers)</code></td><td>Count the range list. Answer: 10.</td><td><code>List.Count</code></td></tr>
 <tr><td><b>Line 7</b></td><td><code>OUT = [created, created_count, numbers, numbers_count]</code></td><td>Send both lists and both counts out together. This is our four Watch nodes in one line.</td><td><code>Watch</code> x 4</td></tr>
-</table>
+</table></div>
 <h2>Exercise</h2>
 <ol><li>Add <code>40</code> to line 3, so it reads <code>created = [10, 20, 30, 40]</code>. What is <code>created_count</code> now? (Answer: 4)</li>
 <li>Change line 5 to make the numbers 1 to 5. What must the second number in <code>range</code> be?</li>

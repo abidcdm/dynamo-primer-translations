@@ -1,4 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 19 — Script / Code Block: DesignScript Lists, Ranges and Conditions</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 19 — Script / Code Block: DesignScript Lists, Ranges and Conditions</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}pre{background:#eef4f8;padding:16px;border-radius:10px;overflow:auto;font-size:17px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style><style>
+*{box-sizing:border-box}
+body{max-width:980px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.table-wrap table{width:100%;min-width:940px;table-layout:fixed;margin:0}
+.table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:180px}
+.table-wrap th:nth-child(2),.table-wrap td:nth-child(2){width:190px}
+.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:210px}
+.table-wrap th:nth-child(4),.table-wrap td:nth-child(4){width:360px}
+.table-wrap td,.table-wrap th{overflow-wrap:break-word;word-break:normal}
+.table-wrap code{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:700px){body{padding:12px}.table-wrap table{min-width:860px}}
+</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
 <img src="lesson-19-title.png" alt="Dynamo Lesson 19 title">
 <h1>Lesson 19 — Script / Code Block: DesignScript Lists, Ranges and Conditions</h1>
 <p><b>Date:</b> 9 January 2027</p>
@@ -7,13 +19,13 @@
 <img src="lesson-19-graph.png" alt="Script graph — actual nodes">
 <h2>Nodes in this script — real names</h2>
 <p>DesignScript is the language inside a Code Block. Each line you write becomes one output port on the right side of the block, in order: <code>numbers</code>, <code>doubled</code>, <code>check</code>. Wire each port to its own Watch.</p>
-<table>
+<div class="table-wrap node-table"><table>
 <tr><th>Real node name</th><th>Search: type this</th><th>Library path (left side)</th><th>Why we use it</th></tr>
 <tr><td><code>Code Block</code><br>numbers = 1..10;</td><td>double-click canvas</td><td>— (double-click empty canvas)</td><td><code>1..10</code> is a <b>range</b>: Dynamo makes the whole list 1, 2, 3 … 10 for you. Both ends are included.</td></tr>
 <tr><td><code>Code Block</code> (same block)<br>doubled = numbers * 2;</td><td>— same block, line 2</td><td>—</td><td>One number times a list: Dynamo repeats the job for every item. This is called <b>replication</b> — no loop needed. Answer: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.</td></tr>
 <tr><td><code>Code Block</code> (same block)<br>check = numbers &gt; 5 ? "big" : "small";</td><td>— same block, line 3</td><td>—</td><td>A condition in one line. Read it as: <i>is the number &gt; 5? If yes "big", if no "small"</i>. It also repeats for every item: five "small" (1–5), then five "big" (6–10).</td></tr>
 <tr><td><code>Watch</code> x 3</td><td><code>watch</code></td><td>View → Watch</td><td>One Watch for each output port, so you see all three lists.</td></tr>
-</table>
+</table></div>
 <h2>Three rules to remember</h2>
 <ol>
 <li><b>Every line ends with a semicolon <code>;</code></b> It tells Dynamo "this line is finished". Forget it and the block shows an error. This is DesignScript — Python does not use semicolons.</li>
@@ -34,11 +46,11 @@
 <p><b>یہ سبق کیسے پڑھیں:</b> 1) نیچے دیے گئے نوڈ دیکھیں۔ 2) مشق کریں۔ 3) پائتھن والا صفحہ صرف اس وقت کھولیں جب آپ پائتھن چاہتے ہوں۔</p>
 <h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
 <p>ڈیزائن اسکرپٹ <span dir="ltr"><code>Code Block</code></span> کے اندر کی زبان ہے۔ آپ جو ہر لائن لکھتے ہیں، وہ بلاک کی دائیں طرف ایک آؤٹ پٹ پورٹ بن جاتی ہے۔ ان کی ترتیب یہ ہے: <span dir="ltr"><code>numbers</code></span>، <span dir="ltr"><code>doubled</code></span>، <span dir="ltr"><code>check</code></span>۔ ہر پورٹ کو اس کے اپنے <span dir="ltr"><code>Watch</code></span> سے جوڑیں۔</p>
-<table><tr><th>اصل نوڈ کا نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
+<div class="table-wrap node-table"><table><tr><th>اصل نوڈ کا نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr"><code>numbers = 1..10;</code></span></td><td>کینوس پر دو بار کلک کریں</td><td>— (خالی کینوس پر دو بار کلک کریں)</td><td><span dir="ltr"><code>1..10</code></span> ایک <b>رینج</b> ہے۔ ڈائنیمو آپ کے لیے پوری فہرست <span dir="ltr"><code>1, 2, 3 … 10</code></span> بنا دیتا ہے۔ دونوں سرے شامل ہوتے ہیں۔</td></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span> (وہی بلاک)<br><span dir="ltr"><code>doubled = numbers * 2;</code></span></td><td>— وہی بلاک، دوسری لائن</td><td>—</td><td>ایک نمبر کو فہرست سے ضرب دیا گیا ہے۔ ڈائنیمو یہ کام ہر چیز کے لیے دہراتا ہے۔ اسے <b>ریپلیکیشن</b> کہتے ہیں۔ چکر کی ضرورت نہیں۔ جواب یہ ہے: <span dir="ltr"><code>2, 4, 6, 8, 10, 12, 14, 16, 18, 20</code></span>۔</td></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span> (وہی بلاک)<br><span dir="ltr"><code>check = numbers &gt; 5 ? "big" : "small";</code></span></td><td>— وہی بلاک، تیسری لائن</td><td>—</td><td>یہ ایک لائن میں شرط ہے۔ اسے اس طرح پڑھیں: <i>کیا نمبر 5 سے بڑا ہے؟ اگر ہاں تو <span dir="ltr"><code>"big"</code></span>، اگر نہیں تو <span dir="ltr"><code>"small"</code></span></i>۔ یہ بھی ہر چیز کے لیے دہرایا جاتا ہے۔ پانچ <span dir="ltr"><code>"small"</code></span> آتے ہیں، یعنی 1 سے 5 تک۔ پھر پانچ <span dir="ltr"><code>"big"</code></span> آتے ہیں، یعنی 6 سے 10 تک۔</td></tr>
-<tr><td><span dir="ltr"><code>Watch</code></span> × 3</td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr"><code>View → Watch</code></span></td><td>ہر آؤٹ پٹ پورٹ کے لیے ایک <span dir="ltr"><code>Watch</code></span> ہے۔ اس طرح آپ تینوں فہرستیں دیکھ سکتے ہیں۔</td></tr></table>
+<tr><td><span dir="ltr"><code>Watch</code></span> × 3</td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr"><code>View → Watch</code></span></td><td>ہر آؤٹ پٹ پورٹ کے لیے ایک <span dir="ltr"><code>Watch</code></span> ہے۔ اس طرح آپ تینوں فہرستیں دیکھ سکتے ہیں۔</td></tr></table></div>
 <h3>یاد رکھنے کے تین اصول</h3><ol>
 <li><b>ہر لائن کے آخر میں سیمی کولن <span dir="ltr"><code>;</code></span> لگتا ہے۔</b> یہ ڈائنیمو کو بتاتا ہے کہ ”یہ لائن ختم ہو گئی ہے“۔ اگر آپ اسے بھول جائیں تو بلاک غلطی دکھائے گا۔ یہ ڈیزائن اسکرپٹ ہے۔ پائتھن میں سیمی کولن استعمال نہیں ہوتے۔</li>
 <li><b>شرط اس طرح پڑھی جاتی ہے: <span dir="ltr"><code>test ? value-if-true : value-if-false</code></span>۔</b> <span dir="ltr"><code>?</code></span> سوال پوچھتا ہے۔ <span dir="ltr"><code>:</code></span> دو جوابوں کو الگ کرتا ہے۔ یاد رکھیں کہ خود 5 بھی <span dir="ltr"><code>"small"</code></span> ہے۔ کیونکہ 5، 5 سے <i>بڑا</i> نہیں ہے۔</li>

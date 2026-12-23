@@ -1,4 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 03 — Math: Add, Subtract, Multiply, Divide</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo Lesson 03 — Math: Add, Subtract, Multiply, Divide</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code{background:#eef4f8;padding:2px 6px;border-radius:4px}.py{background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:16px 20px;margin:24px 0}.py a{font-weight:bold;font-size:19px;color:#0b6fa4}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style><style>
+*{box-sizing:border-box}
+body{max-width:980px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.table-wrap table{width:100%;min-width:940px;table-layout:fixed;margin:0}
+.table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:180px}
+.table-wrap th:nth-child(2),.table-wrap td:nth-child(2){width:190px}
+.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:210px}
+.table-wrap th:nth-child(4),.table-wrap td:nth-child(4){width:360px}
+.table-wrap td,.table-wrap th{overflow-wrap:break-word;word-break:normal}
+.table-wrap code{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:700px){body{padding:12px}.table-wrap table{min-width:860px}}
+</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
 <img src="lesson-03-title.png" alt="Dynamo Lesson 03 title"><p style="text-align:center"><strong>Fig. 03-1</strong> — Lesson 03 title, 24 December 2026.</p>
 <h1>Lesson 03 — Math: Add, Subtract, Multiply, Divide</h1>
 <p><b>Date:</b> 24 December 2026</p>
@@ -28,7 +40,7 @@
 <p><b>یہ سبق کیسے پڑھیں:</b> 1) نیچے دیے گئے نوڈ پڑھیں۔ 2) مشق کریں۔ 3) <span dir="ltr">Python</span> والا صفحہ صرف اس وقت کھولیں جب آپ <span dir="ltr">Python</span> چاہتے ہوں۔</p>
 <h3>اس اسکرپٹ کے نوڈ — اصل نام</h3>
 <p><span dir="ltr">Dynamo</span> کی تلاش میں <b>تلاش والا لفظ</b> استعمال کریں۔ یا بائیں طرف <b>لائبریری کا راستہ</b> کھولیں۔ یہاں ہر <span dir="ltr">Math</span> نوڈ کے دو ان پٹ ہیں۔ <span dir="ltr"><code>x</code></span> پہلا ہے۔ <span dir="ltr"><code>y</code></span> دوسرا ہے۔ اس لیے ہم <span dir="ltr"><code>a</code></span> کو <span dir="ltr"><code>x</code></span> سے جوڑتے ہیں۔ ہم <span dir="ltr"><code>b</code></span> کو <span dir="ltr"><code>y</code></span> سے جوڑتے ہیں۔ ہر بار ایسا ہی کریں۔</p>
-<table>
+<div class="table-wrap node-table"><table>
 <tr><th>نوڈ کا اصل نام</th><th>تلاش: یہ لکھیں</th><th>لائبریری کا راستہ (بائیں طرف)</th><th>ہم اسے کیوں استعمال کرتے ہیں</th></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">a = 12;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>— (<span dir="ltr">double-click empty canvas</span> — خالی کینوس پر دو بار کلک کریں)</td><td>پہلا نمبر ہے۔ یہ چاروں <span dir="ltr">Math</span> نوڈ پر <span dir="ltr"><code>x</code></span> کو جاتا ہے۔</td></tr>
 <tr><td><span dir="ltr"><code>Code Block</code></span><br><span dir="ltr">b = 4;</span></td><td><span dir="ltr">double-click canvas</span> (کینوس پر دو بار کلک کریں)</td><td>— (<span dir="ltr">double-click empty canvas</span> — خالی کینوس پر دو بار کلک کریں)</td><td>دوسرا نمبر ہے۔ یہ چاروں <span dir="ltr">Math</span> نوڈ پر <span dir="ltr"><code>y</code></span> کو جاتا ہے۔</td></tr>
@@ -37,7 +49,7 @@
 <tr><td><span dir="ltr"><code>*</code></span></td><td><span dir="ltr"><code>*</code></span></td><td><span dir="ltr">Math → *</span></td><td>ضرب کریں: <span dir="ltr">12 x 4 =</span> <b>48</b>۔ <span dir="ltr">Dynamo</span> اور <span dir="ltr">Python</span> میں ضرب <span dir="ltr"><code>*</code></span> لکھا جاتا ہے۔ ضرب کو <span dir="ltr">x</span> نہیں لکھتے۔</td></tr>
 <tr><td><span dir="ltr"><code>/</code></span></td><td><span dir="ltr"><code>/</code></span></td><td><span dir="ltr">Math → /</span></td><td>تقسیم کریں: <span dir="ltr">12 / 4 =</span> <b>3</b>۔ ترتیب اہم ہے۔ <span dir="ltr">4 / 12</span> ایک چھوٹا اعشاری نمبر ہے۔ یہ 3 نہیں ہے۔</td></tr>
 <tr><td><span dir="ltr"><code>Watch</code></span> <span dir="ltr">x 4</span></td><td><span dir="ltr"><code>watch</code></span></td><td><span dir="ltr">View → Watch</span></td><td>ہر جواب کے لیے ایک <span dir="ltr">Watch</span> ہے: <b><span dir="ltr">16, 8, 48, 3</span></b>۔ پہلے دیکھیں۔ پھر جواب استعمال کریں۔</td></tr>
-</table>
+</table></div>
 <h3>یاد رکھنے کے دو اصول</h3>
 <ol>
 <li><b><span dir="ltr"><code>-</code></span> اور <span dir="ltr"><code>/</code></span> میں ترتیب اہم ہے۔</b> <span dir="ltr"><code>x</code></span> پہلا ہے۔ <span dir="ltr"><code>y</code></span> دوسرا ہے۔ <span dir="ltr">12 - 4 = 8</span> ہے۔ لیکن <span dir="ltr">4 - 12 = -8</span> ہے۔ <span dir="ltr">12 / 4 = 3</span> ہے۔ لیکن <span dir="ltr">4 / 12</span>، 3 نہیں ہے۔ <span dir="ltr"><code>+</code></span> اور <span dir="ltr"><code>*</code></span> میں ترتیب بدلنے سے جواب نہیں بدلتا۔</li>
