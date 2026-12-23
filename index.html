@@ -27,11 +27,30 @@ footer{margin-top:32px;font-size:15px;color:#444;border-top:1px solid #ccc;paddi
 .hours th{background:#ffedb8;color:#5c3d00}
 .hours tfoot td{font-weight:bold;background:#fff3d6}
 .hours .question{margin:14px 0 0;font-weight:bold;color:#8a5a00}
+
+/* Noon-style layout, same navy/gold theme — approved by Abid 23 Dec 2026 */
+body{max-width:1180px;padding:0 18px 40px;background:#f4fafd}
+.topbar{background:#073b5c;margin:0 -18px;padding:16px 22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{color:#fff;font-size:30px;font-weight:bold;line-height:1.1}.brand small{display:block;color:#f2c94c;font-size:16px;margin-top:4px}
+.search{flex:1;min-width:240px;display:flex}.search input{width:100%;border:0;border-radius:14px;padding:14px 18px;font-size:17px}
+.top-links{display:flex;align-items:center;gap:18px}.top-links a{color:#fff}.top-links a.gold{color:#f2c94c}
+.topbar img.profile{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.catnav{display:flex;gap:10px;overflow-x:auto;padding:16px 2px;white-space:nowrap}.catnav a{background:#eef4f8;color:#073b5c;border-radius:12px;padding:8px 14px;font-size:16px}.catnav a.main{background:#073b5c;color:#fff}
+header{margin:0;border-radius:24px;padding:30px 34px 34px;background:linear-gradient(180deg,#0b2a4a,#0b4f6c)}
+header img.profile{display:none}
+.lang-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}.lang-buttons a{background:#fff;color:#073b5c;border-radius:16px;padding:18px 20px;font-size:24px}.lang-buttons a:first-child{background:#f2c94c}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.card{margin:0}
+.quick-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:22px 0}.quick-cards .card{min-height:150px}
+@media(max-width:800px){.lang-buttons{grid-template-columns:repeat(2,1fr)}.cards,.quick-cards{grid-template-columns:1fr}.brand{font-size:26px}header{padding:24px 20px}}
 </style>
 </head>
 <body>
-<header><img class="profile" src="abid-profile.jpg" alt="Abid Sarfraz Khan"><h1>Dynamo Primer — Translations</h1>
-<p><strong>Complete Urdu, Arabic, Hindi and Bengali translations</strong> — as of December 2026, to the best of the public record, the first complete Urdu and Arabic translations.</p><p><a href="master.html" style="color:#d4af37">🗂️ Master Plan — All Translations & Lessons</a></p></header>
+<div class="topbar"><div class="brand">Dynamo Primer<small>Translations &amp; Lessons</small></div><form class="search" onsubmit="return siteSearch(event)"><input id="site-search" list="search-options" placeholder="Search lessons, nodes, topics..." aria-label="Search lessons, nodes and topics"><datalist id="search-options"><option value="Urdu translation"><option value="Arabic translation"><option value="Hindi translation"><option value="Bengali translation"><option value="Daily Dynamo Lessons"><option value="Lesson 01"><option value="Python"><option value="Master Plan"></datalist></form><div class="top-links"><a class="gold" href="master.html">Master Plan</a><a href="lessons/plan.html">Lessons</a><img class="profile" src="abid-profile.jpg" alt="Abid Sarfraz Khan"></div></div>
+<nav class="catnav" aria-label="Main categories"><a class="main" href="#translations">Translations</a><a class="main" href="lessons/plan.html">Daily Lessons</a><a href="urdu/index.html">Urdu</a><a href="arabic/index.html">Arabic</a><a href="hindi/index.html">Hindi</a><a href="bengali/index.html">Bengali</a><a href="lessons/lesson-18/python.html">Python</a><a href="lessons/lesson-14/">Revit</a><a href="lessons/plan.html">Dynamo Nodes</a><a href="master.html">Master Plan</a></nav>
+<header><h1>Dynamo Primer — Translations</h1>
+<p><strong>Complete Urdu, Arabic, Hindi and Bengali translations</strong> — as of December 2026, to the best of the public record, the first complete Urdu and Arabic translations.</p>
+<div class="lang-buttons"><a href="urdu/index.html">Urdu — اردو</a><a href="arabic/index.html">Arabic — العربية</a><a href="hindi/index.html">Hindi — हिन्दी</a><a href="bengali/index.html">Bengali — বাংলা</a></div></header>
+<div class="quick-cards"><div class="card"><h2>Disclaimer &amp; Copyright</h2><p>Original Work © Autodesk, Inc.<br>Apache License 2.0</p></div><div class="card"><h2>Daily Dynamo Lessons</h2><p>Lessons 01–20<br>Urdu + English + Python</p><p><a href="lessons/plan.html">All Lessons Plan</a></p></div><div class="card"><h2>String Lessons 21–28</h2><p>Planned after Lesson 20<br>Same format</p></div><div class="card"><h2>Master Plan</h2><p>All translations and lessons</p><p><a href="master.html">Open Master Plan</a></p></div></div>
 <div class="card" style="border-left:6px solid #d4af37">
 <h2>Disclaimer &amp; Copyright</h2>
 <p style="color:#c0392b"><strong>Original Work:</strong> <em>The Dynamo Primer</em> © Autodesk, Inc. The original work is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
@@ -60,7 +79,7 @@ footer{margin-top:32px;font-size:15px;color:#444;border-top:1px solid #ccc;paddi
 </div>
 <p>Complete translations of the <strong>Dynamo Primer</strong> (About + Chapters 1–15 + Appendix, with the original pictures), prepared so that engineers who read Urdu, Arabic, Hindi or Bengali can learn Dynamo in their own language.</p>
 
-<div class="cards">
+<div class="cards" id="translations">
   <div class="card">
     <h2>Urdu — اردو</h2>
     <p class="big"><a href="urdu/index.html">Dynamo Primer — اردو ترجمہ</a></p>
@@ -102,5 +121,5 @@ footer{margin-top:32px;font-size:15px;color:#444;border-top:1px solid #ccc;paddi
 
 
 
-<script data-goatcounter="https://abidcdm.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+<script>function siteSearch(e){e.preventDefault();var q=document.getElementById('site-search').value.toLowerCase();var map=[['urdu','urdu/index.html'],['arabic','arabic/index.html'],['hindi','hindi/index.html'],['bengali','bengali/index.html'],['python','lessons/lesson-18/python.html'],['master','master.html'],['lesson 01','lessons/lesson-01/'],['lesson','lessons/plan.html']];for(var i=0;i<map.length;i++){if(q.indexOf(map[i][0])>-1){location.href=map[i][1];return false;}}location.href='lessons/plan.html';return false;}</script><script data-goatcounter="https://abidcdm.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
 </html>
