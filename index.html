@@ -38,7 +38,7 @@ body{max-width:1180px;padding:0 18px 40px;background:#f4fafd}
 .catnav{display:flex;gap:10px;overflow-x:auto;padding:16px 2px;white-space:nowrap}.catnav a{background:#eef4f8;color:#073b5c;border-radius:12px;padding:8px 14px;font-size:16px}.catnav a.main{background:#073b5c;color:#fff}
 header{margin:0;border-radius:24px;padding:30px 34px 34px;background:linear-gradient(180deg,#0b2a4a,#0b4f6c)}
 header img.profile{display:none}
-.lang-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}.lang-buttons a{background:#fff;color:#073b5c;border-radius:16px;padding:18px 20px;font-size:24px}.lang-buttons a:first-child{background:#f2c94c}
+.lang-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}.lang-buttons a{background:#fff;color:#073b5c;border-radius:16px;padding:18px 20px;font-size:24px}.lang-buttons a:first-child{background:#f2c94c}.arabic-font{font-family:'Noto Naskh Arabic','Traditional Arabic',serif}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.card{margin:0}
 .quick-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:22px 0}.quick-cards .card{min-height:150px}
 @media(max-width:800px){.lang-buttons{grid-template-columns:repeat(2,1fr)}.cards,.quick-cards{grid-template-columns:1fr}.brand{font-size:26px}header{padding:24px 20px}}
@@ -49,7 +49,7 @@ header img.profile{display:none}
 <nav class="catnav" aria-label="Main categories"><a class="main" href="#translations">Translations</a><a class="main" href="lessons/plan.html">Daily Lessons</a><a href="urdu/index.html">Urdu</a><a href="arabic/index.html">Arabic</a><a href="hindi/index.html">Hindi</a><a href="bengali/index.html">Bengali</a><a href="lessons/lesson-18/python.html">Python</a><a href="lessons/lesson-14/">Revit</a><a href="lessons/plan.html">Dynamo Nodes</a><a href="master.html">Master Plan</a></nav>
 <header><h1>Dynamo Primer — Translations</h1>
 <p><strong>Complete Urdu, Arabic, Hindi and Bengali translations</strong> — as of December 2026, to the best of the public record, the first complete Urdu and Arabic translations.</p>
-<div class="lang-buttons"><a href="urdu/index.html">Urdu — اردو</a><a href="arabic/index.html">Arabic — العربية</a><a href="hindi/index.html">Hindi — हिन्दी</a><a href="bengali/index.html">Bengali — বাংলা</a></div></header>
+<div class="lang-buttons"><a href="urdu/index.html">Urdu — اردو</a><a href="arabic/index.html">Arabic — <span class="arabic-font" lang="ar" dir="rtl">العربية</span></a><a href="hindi/index.html">Hindi — हिन्दी</a><a href="bengali/index.html">Bengali — বাংলা</a></div></header>
 <div class="quick-cards"><div class="card"><h2>Disclaimer &amp; Copyright</h2><p>Original Work © Autodesk, Inc.<br>Apache License 2.0</p></div><div class="card"><h2>Daily Dynamo Lessons</h2><p>Lessons 01–20<br>Urdu + English + Python</p><p><a href="lessons/plan.html">All Lessons Plan</a></p></div><div class="card"><h2>String Lessons 21–28</h2><p>Planned after Lesson 20<br>Same format</p></div><div class="card"><h2>Master Plan</h2><p>All translations and lessons</p><p><a href="master.html">Open Master Plan</a></p></div></div>
 <div class="card" style="border-left:6px solid #d4af37">
 <h2>Disclaimer &amp; Copyright</h2>
@@ -86,7 +86,7 @@ header img.profile{display:none}
     <p>مکمل اردو ترجمہ — تمام ابواب اور تصاویر کے ساتھ۔</p>
   </div>
   <div class="card">
-    <h2>Arabic — العربية</h2>
+    <h2>Arabic — <span class="arabic-font" lang="ar" dir="rtl">العربية</span></h2>
     <p class="big"><a href="arabic/index.html">Dynamo Primer — الترجمة العربية</a></p>
     <p>الترجمة العربية الكاملة — جميع الفصول مع الصور الأصلية.</p>
   </div>
