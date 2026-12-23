@@ -1,4 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 01 — Python, line by line</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code,pre{background:#eef4f8}code{padding:2px 6px;border-radius:4px}pre{padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 01 — Python, line by line</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;line-height:1.7;color:#1a1a1a}img{width:100%;border-radius:14px}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #bcd9e8;padding:9px;text-align:left;vertical-align:top}th{background:#0b4f6c;color:#fff}code,pre{background:#eef4f8}code{padding:2px 6px;border-radius:4px}pre{padding:16px;border-radius:10px;overflow:auto;font-size:17px}a{color:#0b6fa4;font-weight:bold}</style><style>pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;box-sizing:border-box}code{overflow-wrap:anywhere;word-break:break-word}td,th{overflow-wrap:anywhere;word-break:break-word}[dir="rtl"] td,[dir="rtl"] th{text-align:right}</style><style>
+*{box-sizing:border-box}
+body{max-width:980px;padding:20px}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.table-wrap table{width:100%;min-width:840px;table-layout:fixed;margin:0}
+.table-wrap th:nth-child(1),.table-wrap td:nth-child(1){width:90px;white-space:nowrap}
+.table-wrap th:nth-child(2),.table-wrap td:nth-child(2){width:260px}
+.table-wrap th:nth-child(3),.table-wrap td:nth-child(3){width:350px}
+.table-wrap th:nth-child(4),.table-wrap td:nth-child(4){width:140px}
+.table-wrap td,.table-wrap th{overflow-wrap:break-word;word-break:normal}
+.table-wrap code{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:700px){body{padding:12px}.table-wrap table{min-width:780px}}
+</style></head><body id="top"><p style="text-align:center"><a href="../plan.html">🏠 Home</a> &nbsp; <a href="#end">↓ End</a></p>
 <img src="lesson-01-title.png" alt="Dynamo Lesson 01 title">
 <p style="text-align:center"><b>Fig. 01-1</b> — Lesson 01 title.</p>
 <img src="lesson-01-python-graph.png" alt="Real Python Script From String tested by Abid, OUT 5000 4 true" style="width:100%">
@@ -20,7 +32,7 @@
 <p>For this first simple lesson (numbers and text only), we need <b>no import at all</b>. That is why the complete code below starts with two comment lines saying no import is needed, and then goes straight to our work.</p>
 <p>Later, when we work with Revit (walls, sheets, elements), we first bring the Revit toolbox with standard starting lines. Those future lines are explained in the table below so you recognise them later.</p>
 <p><b>Do not copy those Revit lines in this lesson.</b> They are <b>not</b> part of this lesson's code. This lesson's complete code is the single block under "Copy this code" below, and it needs no import at all.</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Line</th><th>Why we wrote it (easy)</th></tr>
 <tr><td><code>import clr</code></td><td>Bring the bridge that lets Python talk to Revit / .NET. Without it, Revit libraries will not load.</td></tr>
 <tr><td><code>clr.AddReference('RevitServices')</code></td><td>Tell Dynamo: load the RevitServices toolbox.</td></tr>
@@ -42,11 +54,11 @@ is_visible = True
 total = length + width
 letters = len(name)
 OUT = [total, letters, is_visible]</pre>
-<p><b>How:</b> select all the code above → copy → open the Python node in Dynamo → paste → Run / Accept. Answer should be <code>[5000, 4]</code>.</p>
+<p><b>How:</b> select all the code above → copy → open the Python node in Dynamo → paste → Run / Accept. Answer should be <code>[5000, 4, True]</code>.</p>
 
 <h2>Line by line — why we wrote it</h2>
 <p>Now we learn to write it ourselves, one line at a time.</p>
-<table>
+<div class="table-wrap"><table>
 <tr><th>Line</th><th>Code</th><th>Why we wrote it (easy)</th><th>Same as node</th></tr>
 <tr><td><b>Line 1</b></td><td><code># Complete code - copy every line from here to OUT.</code></td><td>A note for humans. Python ignores lines starting with <code>#</code>. It tells you this block is the whole code: nothing is missing before it or after it.</td><td>— (note only)</td></tr>
 <tr><td><b>Line 2</b></td><td><code># No import is needed in this lesson.</code></td><td>Another note. This lesson uses only basic Python tools, so there is no <code>import</code> line and no Revit <code>clr</code> lines to copy.</td><td>— (note only)</td></tr>
@@ -57,7 +69,7 @@ OUT = [total, letters, is_visible]</pre>
 <tr><td><b>Line 7</b></td><td><code>total = length + width</code></td><td>Add the two numbers. Answer: 5000.</td><td><code>Math.Sum</code></td></tr>
 <tr><td><b>Line 8</b></td><td><code>letters = len(name)</code></td><td><code>len()</code> counts letters. "Wall" = 4.</td><td><code>String.Length</code></td></tr>
 <tr><td><b>Line 9</b></td><td><code>OUT = [total, letters, is_visible]</code></td><td>Send all three answers out: 5000, 4, True. <code>OUT</code> is the door.</td><td>Node output</td></tr>
-</table>
+</table></div>
 <h2>Exercise</h2>
 <ol><li>Change <code>length</code> to 4500. What is <code>total</code>?</li>
 <li>Change <code>name</code> to "Column". What is <code>letters</code>?</li>
