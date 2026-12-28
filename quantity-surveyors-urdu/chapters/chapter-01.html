@@ -8,9 +8,11 @@
 <p>• Excel میں صاف جدول جاتا ہے جہاں نرخ اور رقم QS خود لگاتا ہے — فیصلہ انسان کا، گنتی مشین کی۔</p>
 <h3>1.3 پہلا اصول: ماڈل جتنا درست، مقدار اتنی درست</h3>
 <p>Dynamo ماڈل میں جو ہے وہی ناپتا ہے۔ دیوار ماڈل میں نہیں تو مقدار میں بھی نہیں۔ اس لیے ہر باب میں جانچ (QA) شامل ہے: Schedule سے ملان، صفر مقدار والے Elements کی نشاندہی، اکائی کی تصدیق۔</p>
-<h3>1.4 اس کتاب کا طریقہ</h3>
+<h3>1.4 5D BIM اور اس کی حد (IntechOpen باب سے تصدیق شدہ)</h3>
+<p>5D BIM کا مطلب ہے 3D ماڈل + وقت/شیڈول (4D) + لاگت (5D)۔ تحقیق بتاتی ہے کہ عام 5D سافٹ ویئر اکثر تخمینی مقدار دیتا ہے، درست تفصیلی مقدار نہیں، کیونکہ ماڈل کا Level of Development (LOD) کم ہوتا ہے، ماڈل اصل میں quantity takeoff کے لیے بنایا ہی نہیں جاتا، اور بہت سی تفصیل ماڈل کے بجائے drawings میں ہوتی ہے۔ Dynamo تفصیلی مقدار کے لیے بہتر ہے، مگر وہ بھی صرف وہی ناپ سکتا ہے جو ماڈل میں موجود اور درست ہو۔ نظاموں کے درمیان data کی منتقلی (interoperability) بھی غلطی کا ذریعہ بن سکتی ہے، اس لیے Excel میں جانے کے بعد بھی ملان ضروری ہے۔</p>
+<h3>1.5 اس کتاب کا طریقہ</h3>
 <p>ہر باب: مقصد → نوڈ جدول (اصل نوڈ نام، ہر قطار کے نیچے اردو سطر) → قدم بہ قدم → متوقع نتیجہ → عام غلطیاں → مشق۔ نوڈ نام English میں اصل جیسے رکھے گئے ہیں تاکہ Dynamo میں تلاش آسان ہو؛ وضاحت اردو میں ہے۔</p>
-<h3>1.5 مثال کا جھلک — کمرے کا رقبہ Excel میں</h3>
+<h3>1.6 مثال کا جھلک — کمرے کا رقبہ Excel میں</h3>
 <p>Categories (Rooms) → All Elements of Category → Element.GetParameterValueByName ×3 (<code>&quot;Number&quot;</code>, <code>&quot;Name&quot;</code>, <code>&quot;Area&quot;</code>) → List.Create → List.Transpose → List.AddItemToFront (header) → Data.ExportExcel۔ مکمل تفصیل QS Lesson 01 میں تیار ہے؛ کتاب کے باب 05 میں یہی مثال تفصیل سے آئے گی۔</p>
 <h3>مشق</h3>
 <p>اپنے کسی چھوٹے ماڈل میں Rooms کی گنتی اور کل رقبہ Dynamo سے نکالیں اور Revit Room Schedule سے ملائیں۔ فرق آئے تو وجہ لکھیں — یہی عادت آگے ہر باب میں کام آئے گی۔</p><nav><a href="../index.html">فہرست</a><a href="../index.html">فہرستِ مضامین</a><a href="chapter-02.html">اگلا باب →</a></nav></main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، کسی ادا شدہ کتاب کا ترجمہ یا نقل نہیں، Autodesk کی سرکاری اشاعت نہیں۔</footer></body></html>

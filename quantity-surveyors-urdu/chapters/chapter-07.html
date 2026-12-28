@@ -9,7 +9,7 @@
 <h3>قدم بہ قدم</h3>
 <p>1. Wall Type کی تہیں Edit Type میں دیکھیں: ہر تہہ کا Material اور موٹائی لکھیں۔</p>
 <p>2. Material Takeoff Schedule بنائیں: Material Name، Material Area، Material Volume۔</p>
-<p>3. Dynamo میں دیواروں کا Area Type وار جمع کریں؛ پلاسٹر جیسی تہہ کا رقبہ دیوار کے رقبے کے قریب ہونا چاہیے — بڑا فرق ہو تو وجہ تلاش کریں۔</p>
+<p>3. Dynamo میں دیواروں کا Area Type وار جمع کریں، مگر یہ فرض نہ کریں کہ ہر تہہ کا رقبہ دیوار کے رقبے کے برابر ہوگا۔ IntechOpen کی multilayer wall مثال میں ایک تہہ 14.89 m² اور دوسری تہیں 15.74 m² تھیں — جنکشن پر ملنے والی دوسری دیوار ایک تہہ کو کم کر دیتی ہے۔ صرف "Area" parameter پڑھنا تہہ دار مقدار کے لیے کافی نہیں؛ Material Takeoff Schedule یا material quantities (Element.GetMaterialArea / GetMaterialVolume جیسے API طریقے، عموماً Python/package سے) استعمال کریں اور دونوں کا ملان کریں۔</p>
 <p>4. تہہ کا حجم چاہیے تو رقبہ × موٹائی کا حساب واضح لکھیں، اور Schedule کے Material Volume سے ملائیں۔</p>
 <h3>متوقع نتیجہ</h3>
 <p>ہر Material کی مقدار Schedule اور Dynamo دونوں سے ایک جیسی، یا فرق کی لکھی ہوئی وجہ۔</p>
