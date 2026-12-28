@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 01 — Digital Twin کیا ہے؟ | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a></div><header class="hero"><div class="hero-inner"><div class="hero-badge">ASK once, build smarter forever.</div><div class="hero-kicker">Digital Twin — اردو گائیڈ</div><h1>باب 01 — Digital Twin کیا ہے؟ BIM سے فرق</h1><p class="hero-sub">ماڈل صرف شکل نہیں، عمارت کی زندہ حالت بھی بتائے</p><div class="hero-meta"><span>عابد سرفراز خان (Abid Sarfraz Khan)</span><span class="tag">#abidcdm</span><span>Driven by Sharing — Let's Learn Together ❤️</span></div></div></header>
+<main>
+<p>فرض کریں ایک کمرے کا Revit ماڈل آپ کے پاس ہے: دیواریں، دروازہ، کھڑکی، AC unit — سب کچھ درست جگہ پر۔ یہ BIM ماڈل ہے۔ اب اگر اسی کمرے میں لگا درجہ حرارت کا sensor ہر پانچ منٹ بعد بتائے کہ کمرہ 24°C ہے، AC کتنی بجلی لے رہا ہے، اور آخری maintenance کب ہوئی تھی — اور یہ سب اسی ماڈل کے اندر نظر آئے — تو یہ ماڈل اب صرف نقشہ نہیں رہا، یہ اس کمرے کا <strong>Digital Twin</strong> بن گیا: اصل چیز کا جڑواں، جو اس کی موجودہ حالت بتاتا ہے۔</p>
+<h2>اہم اصطلاحات</h2>
+<table><tr><th>اصطلاح</th><th>اردو وضاحت</th></tr>
+<tr><td dir="ltr">Digital Twin</td><td>اصل عمارت/مشین کی ڈیجیٹل نمائندگی جو اصل data سے تازہ ہوتی رہے</td></tr>
+<tr><td dir="ltr">Asset</td><td>اصل چیز: کمرہ، پمپ، پل کا حصہ، AC unit</td></tr>
+<tr><td dir="ltr">Sensor / IoT</td><td>درجہ حرارت، نمی، کمپن یا توانائی ناپ کر بھیجنے والا آلہ</td></tr>
+<tr><td dir="ltr">Telemetry</td><td>sensor سے آنے والی وقت کے ساتھ بدلتی اقدار</td></tr>
+<tr><td dir="ltr">Dashboard</td><td>وہ اسکرین جہاں حالت، alarm اور تاریخ نظر آئے</td></tr>
+<tr><td dir="ltr">BIM Model</td><td>شکل اور معلومات والا ماڈل — twin کی مضبوط بنیاد، مگر خود twin نہیں</td></tr></table>
+<h2>BIM اور Digital Twin میں فرق</h2>
+<table><tr><th>پہلو</th><th>BIM ماڈل</th><th>Digital Twin</th></tr>
+<tr><td>حالت</td><td>زیادہ تر static — ڈیزائن/تعمیر کی حالت</td><td>زندہ — اصل data سے تازہ</td></tr>
+<tr><td>Data</td><td>geometry + parameters</td><td>geometry + parameters + sensor/maintenance data</td></tr>
+<tr><td>سوال</td><td>یہ کیسا بنے گا؟</td><td>ابھی کیسا ہے؟ آگے کیا ہوگا؟</td></tr>
+<tr><td>استعمال</td><td>ڈیزائن، مقدار، coordination</td><td>operation، maintenance، توانائی، پیش گوئی</td></tr></table>
+<h2>قدم بہ قدم مثال — ایک کمرے کا چھوٹا Twin</h2>
+<ol>
+<li>Revit میں کمرے اور AC unit کا ماڈل منتخب کریں؛ ہر asset کو مستقل ID دیں (مثلاً Mark یا اپنی Asset ID)۔</li>
+<li>کمرے میں درجہ حرارت/نمی کا sensor لگائیں اور اس کی ID اسی کمرے کی ID سے جوڑیں۔</li>
+<li>Sensor کی اقدار ایک سادہ فائل یا database میں وقت (timestamp) کے ساتھ محفوظ کریں۔</li>
+<li>Dynamo یا Excel سے تازہ قدر پڑھ کر Revit parameter میں لکھیں — مثلاً <span dir="ltr">Room Temperature (Live)</span>۔</li>
+<li>Schedule یا رنگ والی view سے دیکھیں: کون سا کمرہ حد سے گرم ہے؟</li>
+<li>حد مقرر کریں (مثلاً 27°C سے اوپر alarm) اور فیصلہ لکھیں: AC چیک کریں، filter صاف کریں۔</li>
+</ol>
+<p><strong>متوقع نتیجہ:</strong> ماڈل کھولتے ہی ہر کمرے کی موجودہ حالت نظر آئے، اور خرابی شکایت سے پہلے پکڑی جائے۔ یہی چھوٹا نظام بڑا ہو کر پوری عمارت، پھر پل یا شہر تک جا سکتا ہے۔</p>
+<h2>عام غلطیاں</h2>
+<ul>
+<li>صرف 3D ماڈل کو Digital Twin کہہ دینا — data کے بغیر یہ twin نہیں۔</li>
+<li>Asset ID کا مستقل نہ ہونا — ماڈل بدلتے ہی sensor کا رشتہ ٹوٹ جاتا ہے۔</li>
+<li>Timestamp اور اکائی (unit) نہ لکھنا — پرانی قدر نئی لگنے لگتی ہے۔</li>
+<li>ہر چیز ناپنا شروع کر دینا — پہلے وہ ناپیں جس پر فیصلہ ہوتا ہے۔</li>
+<li>Sensor کی calibration بھول جانا — غلط data پر درست فیصلہ نہیں ہوتا۔</li>
+</ul>
+<h2>مشق</h2>
+<p>اپنی عمارت یا دفتر کا ایک کمرہ منتخب کریں۔ کاغذ پر لکھیں: asset کیا ہے، کون سی تین اقدار ناپیں گے، حد کیا ہوگی، اور حد پار ہونے پر فیصلہ کیا ہوگا۔ یہی ایک صفحہ آپ کے پہلے Digital Twin کا منصوبہ ہے۔</p>
+<h2>جانچ فہرست</h2>
+<ul><li>ہر asset کی مستقل ID ہے؟</li><li>ہر قدر کے ساتھ وقت اور اکائی ہے؟</li><li>Alarm کی حد اور ذمہ دار شخص طے ہے؟</li><li>Data پرانا ہو تو dashboard واضح بتاتا ہے؟</li></ul>
+<p><a href="../">← Digital Twin گائیڈ کے مرکزی صفحے پر واپس</a></p>
+</main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ (sample)، کسی ادا شدہ کتاب کا ترجمہ یا نقل نہیں، کسی کمپنی کی سرکاری اشاعت نہیں۔</footer></body></html>
