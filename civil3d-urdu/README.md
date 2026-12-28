@@ -5,4 +5,3 @@ Open `index.html`. All 21 chapters + 4 appendices draft ready (25 pages).
 Rebuild: `python3 ../build_site.py`
 
 Abid Sarfraz Khan • #abidcdm • ASK once, build smarter forever.
-AI ✓ | عابد کی جانچ ✗

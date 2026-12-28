@@ -12,3 +12,5 @@ table{border-collapse:collapse;width:100%} td,th{border:1px solid #ccc;padding:4
 blockquote{border-right:4px solid #0b4f6c;margin-right:0;padding-right:14px;background:#f2f7f9}
 footer{text-align:center;padding:2rem;color:#555;border-top:2px solid #c9a227}
 nav{display:flex;justify-content:space-between;margin-top:2rem}
+
+.topnav{background:#0b2340;padding:.5rem 1rem;text-align:center;line-height:2}.topnav a{color:#e8c766;text-decoration:none;margin:0 .6rem;font-size:.95rem}.topnav a:hover{text-decoration:underline}

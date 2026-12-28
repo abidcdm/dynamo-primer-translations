@@ -1,80 +1,346 @@
-<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 18: Packages شائع کرنا — اپنا کام دوسروں تک پہنچانا | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 18: Packages شائع کرنا — اپنا کام دوسروں تک پہنچانا</h2>
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 18 — Packages شائع کرنا: اپنا کام دوسروں تک پہنچانا | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 18 — Packages شائع کرنا: اپنا کام دوسروں تک پہنچانا</h2>
 <h3>18.1 Package کیا ہے؟</h3>
-<p>Package دراصل ایک منظم folder ہے جس میں آپ کے nodes اور ان سے متعلق فائلیں ایک طے شدہ ڈھانچے میں رکھی ہوتی ہیں، تاکہ Dynamo انہیں خود پہچان کر library میں شامل کر لے۔ ایک package میں یہ چیزیں ہو سکتی ہیں:</p>
-<li><strong>Zero Touch DLLs</strong> — آپ کی C# لائبریری (باب 17)۔</li>
-<li><strong>Custom Nodes (.dyf)</strong> — nodes جوڑ کر بنائے گئے اپنے nodes۔</li>
-<li><strong>اضافی فائلیں</strong> — نمونہ graphs، دستاویزات، تصاویر یا data فائلیں۔</li>
-<li><strong>Package کی شناختی فائل (<code dir="ltr">pkg.json</code>)</strong> — نام، version، مصنف اور تفصیل، جس سے Dynamo اور Package Manager اسے پہچانتے ہیں۔</li>
-<p>Package بنانے کا فائدہ یہ ہے کہ آپ کا کام ایک اکائی بن جاتا ہے: ایک بار نصب کریں، سارے nodes حاضر؛ نیا version آئے تو پوری اکائی تازہ ہو جاتی ہے۔ الگ الگ DLLs اور .dyf فائلیں ادھر ادھر بکھیرنے سے ہمیشہ یہ الجھن رہتی ہے کہ کس کے پاس کون سا version ہے۔</p>
-<p><strong>Fig. 18.1</strong> — ایک package کا folder ڈھانچہ: <code dir="ltr">bin</code>، <code dir="ltr">dyf</code>، <code dir="ltr">extra</code> اور <code dir="ltr">pkg.json</code>۔</p>
-<h3>18.2 مقامی (Local) Package بنانا — Step by Step</h3>
-<p>سب سے پہلے package اپنے کمپیوٹر پر بنائیں اور آزمائیں۔ Dynamo خود اس کام میں مدد کرتا ہے:</p>
-<p><strong>Step 1</strong> — Dynamo میں <strong>Packages → Publish New Package</strong> کھولیں (بعض versions میں یہ <strong>Publish Package</strong> کے نام سے ہوتا ہے)۔</p>
-<p><strong>Step 2</strong> — Package کا نام، تفصیل اور version لکھیں۔ نام چھوٹا، واضح اور منفرد رکھیں؛ یہی نام library اور Package Manager میں نظر آئے گا۔</p>
-<p><strong>Step 3</strong> — وہ nodes منتخب کریں جو package میں شامل کرنے ہیں: آپ کے Custom Nodes اور Zero Touch DLLs۔</p>
-<p><strong>Step 4</strong> — Keywords شامل کریں تاکہ لوگ تلاش کر سکیں، مثلاً <code dir="ltr">civil3d</code>، <code dir="ltr">alignment</code>، <code dir="ltr">survey</code>۔</p>
-<p><strong>Step 5</strong> — <strong>Publish Locally</strong> منتخب کریں۔ Dynamo آپ کے Dynamo packages والے folder میں package بنا دے گا اور اس کے nodes فوراً library میں آ جائیں گے۔</p>
-<p><strong>Step 6</strong> — Dynamo بند کر کے دوبارہ کھولیں اور جانچیں کہ nodes درست آ رہے ہیں اور ایک نمونہ graph چل رہا ہے۔</p>
-<p>مقامی package کا ڈھانچہ عام طور پر ایسا ہوتا ہے:</p>
-<pre dir="ltr"><code>MyPackage/
-├── pkg.json          ← شناخت: نام، version، مصنف، تفصیل
-├── bin/              ← Zero Touch DLLs
-├── dyf/              ← Custom Nodes (.dyf)
-└── extra/            ← نمونے، دستاویزات، اضافی فائلیں</code></pre>
-<p>اس ڈھانچے کو ہاتھ سے بھی بنایا جا سکتا ہے، مگر پہلی بار Dynamo کے اپنے طریقے سے بنانا بہتر ہے تاکہ <code dir="ltr">pkg.json</code> درست صورت میں بنے۔ بعد میں آپ فائلیں اسی ڈھانچے میں رکھ کر تازہ کر سکتے ہیں۔</p>
+<p>Package ایک منظم فولڈر ہے جس میں آپ کے نوڈز اور ان سے متعلق فائلیں طے شدہ ڈھانچے میں رکھی ہوتی ہیں، تاکہ Dynamo انہیں پہچان کر لائبریری میں شامل کر لے۔ ایک Package میں یہ چیزیں ہو سکتی ہیں:</p>
+<li><strong>Zero Touch DLLs</strong> — باب 17 میں بنائی گئی C# لائبریری۔</li>
+<li><strong>Custom Nodes (<code dir="ltr">.dyf</code>)</strong> — باب 14 میں بنائے گئے نوڈز۔</li>
+<li><strong>نمونہ گراف (<code dir="ltr">.dyn</code>)</strong> — صارف کو استعمال سکھانے کے لیے۔</li>
+<li><strong>دستاویزات</strong> — رہنما، نوڈ کی وضاحت، تصاویر اور changelog۔</li>
+<li><strong>شناختی فائل (<code dir="ltr">pkg.json</code>)</strong> — نام، ورژن، مصنف، تفصیل اور دیگر معلومات۔</li>
+<p>Package کا فائدہ یہ ہے کہ آپ کا کام ایک اکائی بن جاتا ہے۔ ایک بار نصب کریں تو سارے نوڈز حاضر؛ نیا ورژن آئے تو پوری اکائی تازہ ہو جاتی ہے۔ الگ الگ DLLs اور <code dir="ltr">.dyf</code> فائلیں ادھر ادھر بکھیرنے سے ہمیشہ یہ الجھن رہتی ہے کہ کس کے پاس کون سا ورژن ہے۔</p>
+<p>Package بنانا صرف فائلیں جمع کرنا نہیں ہے۔ اس کے ساتھ نام، تفصیل، ورژن، لائسنس، انحصار، جانچ اور تبدیلیوں کا ریکارڈ بھی آتا ہے۔ یہی چیزیں ”میرے کمپیوٹر پر چلتا ہے“ اور ”ٹیم کے پاس قابلِ اعتماد طریقے سے چلتا ہے“ کے درمیان فرق پیدا کرتی ہیں۔</p>
+<h3>18.2 Package کا ڈھانچہ</h3>
+<p>عام ڈھانچہ اس طرح ہوتا ہے:</p>
+<pre dir="ltr"><code>RoadTools/
+├── pkg.json
+├── bin/
+│  └── RoadTools.dll
+├── dyf/
+│  ├── StationLabel.dyf
+│  └── CleanName.dyf
+├── extra/
+│  ├── examples/
+│  │  └── RoadTools_Example.dyn
+│  ├── docs/
+│  │  └── README.md
+│  └── CHANGELOG.md
+└── doc/
+  └── node-help-files</code></pre>
+<p>ہر حصے کا کام:</p>
 <table>
-<tr><th>Folder / فائل</th><th>اس میں کیا رکھیں</th></tr>
-<tr><td><code dir="ltr">pkg.json</code></td><td>نام، version، مصنف، تفصیل، keywords</td></tr>
-<tr><td><code dir="ltr">bin/</code></td><td>آپ کی DLLs (صرف اپنی، Civil 3D کی نہیں)</td></tr>
-<tr><td><code dir="ltr">dyf/</code></td><td>Custom Node فائلیں</td></tr>
-<tr><td><code dir="ltr">extra/</code></td><td>نمونہ graphs، رہنما دستاویز، تصاویر</td></tr>
+<tr><th>فولڈر / فائل</th><th>اس میں کیا رکھیں</th><th>احتیاط</th></tr>
+<tr><td><code dir="ltr">pkg.json</code></td><td>نام، ورژن، مصنف، تفصیل، keywords، انحصار</td><td>پہلی بار Dynamo سے بنوائیں؛ ہاتھ سے بدلتے وقت نقل رکھیں۔</td></tr>
+<tr><td><code dir="ltr">bin/</code></td><td>آپ کی اپنی Zero Touch DLLs</td><td>Civil 3D، AutoCAD یا Dynamo کی DLLs نہ رکھیں۔</td></tr>
+<tr><td><code dir="ltr">dyf/</code></td><td>Custom Node فائلیں</td><td>ہر <code dir="ltr">.dyf</code> کے انحصار جانچیں۔</td></tr>
+<tr><td><code dir="ltr">extra/</code></td><td>نمونہ گراف، دستاویزات، تصاویر، changelog</td><td>ذاتی راستے اور اصل منصوبے کا حساس data نہ رکھیں۔</td></tr>
+<tr><td><code dir="ltr">doc/</code></td><td>نوڈ کی مدد کی فائلیں، اگر آپ کے ورژن میں استعمال ہوں</td><td>نام اور صورت اپنے Dynamo ورژن سے تصدیق کریں۔</td></tr>
 </table>
-<p>*اوپر کی جدول: package کا معیاری ڈھانچہ اور ہر حصے کا کام۔*</p>
-<p><strong>اہم احتیاط:</strong> <code dir="ltr">bin</code> میں صرف اپنی DLL رکھیں۔ Civil 3D یا Dynamo کی اپنی DLLs (جن کا آپ نے reference دیا تھا) package میں نہ ڈالیں — وہ ہر صارف کے کمپیوٹر پر پہلے سے موجود ہوتی ہیں، اور ان کی نقل version کے ٹکراؤ پیدا کرتی ہے (باب 17، حصہ 17.3 یاد کریں)۔</p>
-<h3>18.3 Package Manager پر شائع کرنا</h3>
-<p>جب package مقامی طور پر ٹھیک چلنے لگے اور آپ اسے دنیا کے ساتھ بانٹنا چاہیں تو اسے Dynamo کے <strong>Package Manager</strong> پر شائع کیا جا سکتا ہے، جہاں سے کوئی بھی اسے Dynamo کے اندر سے تلاش کر کے نصب کر سکتا ہے۔</p>
-<p><strong>Step 1</strong> — Dynamo میں اپنے Autodesk account سے sign in کریں۔ Package آپ کے اسی account کے نام سے شائع ہوگا، اس لیے وہی account استعمال کریں جسے آپ مستقل رکھنا چاہتے ہیں۔</p>
-<p><strong>Step 2</strong> — <strong>Publish New Package</strong> میں وہی تفصیلات بھریں جو مقامی package کے لیے بھری تھیں: نام، تفصیل، version، keywords۔</p>
-<p><strong>Step 3</strong> — اس بار <strong>Publish Online</strong> (Package Manager پر اشاعت) منتخب کریں اور تصدیق کریں۔</p>
-<p><strong>Step 4</strong> — اشاعت کے بعد Package Manager میں اپنا package تلاش کر کے دیکھیں کہ نام، تفصیل اور version درست نظر آ رہے ہیں۔ کسی دوسرے کمپیوٹر یا صاف profile پر اسے نصب کر کے بھی آزمائیں — یہی اصل جانچ ہے۔</p>
-<p>اشاعت سے پہلے یہ باتیں سوچ لیں:</p>
-<li><strong>نام مستقل رکھیں۔</strong> بعد میں نام بدلنا صارفین کے لیے الجھن بنتا ہے؛ پہلی بار ہی سوچ کر رکھیں۔</li>
-<li><strong>تفصیل صاف لکھیں۔</strong> بتائیں کہ package کیا کرتا ہے، کس Civil 3D/Dynamo version کے لیے ہے، اور استعمال کی کوئی خاص شرط ہے تو وہ بھی۔</li>
-<li><strong>License واضح کریں۔</strong> اگر آپ چاہتے ہیں کہ لوگ اسے آزادانہ استعمال کریں تو کوئی معروف مفت license منتخب کر کے اس کا ذکر تفصیل میں کریں۔ بغیر license کے دوسرے لوگ قانونی طور پر الجھن میں رہتے ہیں کہ استعمال جائز ہے یا نہیں۔</li>
-<li><strong>دوسروں کا کام شامل نہ کریں</strong> جب تک اس کی اجازت نہ ہو۔ صرف اپنا لکھا ہوا code اور اپنے بنائے nodes شائع کریں۔</li>
-<p><strong>Fig. 18.2</strong> — Package Manager میں تلاش اور تنصیب کا منظر۔</p>
-<h3>18.4 Folder کے ذریعے تقسیم</h3>
-<p>ہر package کو عوامی طور پر شائع کرنا ضروری نہیں۔ ٹیم کے اندر تقسیم کے لیے folder والا طریقہ سادہ اور مؤثر ہے:</p>
-<li>Package کا folder کسی مشترکہ جگہ پر رکھیں — کمپنی کے server یا منظور شدہ مشترکہ drive پر۔</li>
-<li>ہر صارف Dynamo میں <strong>Settings → Manage Node and Package Paths</strong> میں جا کر اس folder کا راستہ شامل کر دے۔</li>
-<li>Dynamo دوبارہ شروع کرنے پر package کے nodes library میں آ جائیں گے۔</li>
-<p>اس طریقے میں تنصیب نام کی کوئی چیز نہیں؛ Dynamo براہِ راست اسی folder سے پڑھتا ہے۔ فائدہ یہ ہے کہ آپ folder میں نئی DLL رکھیں تو اگلی بار Dynamo کھلنے پر سب کو نیا version مل جاتا ہے۔ نقصان یہ ہے کہ اگر کوئی صارف راستہ شامل کرنا بھول جائے یا folder کی جگہ بدل جائے تو nodes غائب ہو جاتے ہیں اور graph میں &quot;node نہیں ملا&quot; کی warnings آتی ہیں۔ اس لیے راستہ مستقل رکھیں اور ٹیم کو ایک صفحے کی سادہ ہدایت لکھ کر دیں۔</p>
-<h3>18.5 دوبارہ شائع کرنا (Republish) اور Version سنبھالنا</h3>
-<p>Package ایک بار بنا کر ختم نہیں ہوتا؛ غلطیاں نکلتی ہیں، نئے nodes شامل ہوتے ہیں۔ اس عمل کو منظم رکھیں:</p>
-<li><strong>Version نمبر بڑھائیں۔</strong> ہر اشاعت پر version آگے بڑھائیں، مثلاً <code dir="ltr">1.0.0</code> سے <code dir="ltr">1.0.1</code> (چھوٹی اصلاح) یا <code dir="ltr">1.1.0</code> (نئی سہولت)۔ ایک ہی version نمبر کے نیچے خاموشی سے فائلیں بدل دینا سب سے بڑی الجھن پیدا کرتا ہے، کیونکہ پھر کسی کو معلوم نہیں رہتا کہ کس کے پاس کیا ہے۔</li>
-<li><strong>تبدیلیوں کی فہرست رکھیں۔</strong> ایک سادہ text فائل میں لکھتے جائیں کہ کس version میں کیا بدلا۔ صارف کو بھی فائدہ ہوگا اور چھ ماہ بعد آپ کو بھی۔</li>
-<li><strong>پرانے graphs کا خیال رکھیں۔</strong> اگر کسی node کا نام یا اس کے inputs بدل دیں تو پرانے graphs ٹوٹ جائیں گے۔ جہاں ممکن ہو پرانا node برقرار رکھیں اور نیا الگ نام سے شامل کریں، یا تبدیلی کی اطلاع واضح طور پر دیں۔</li>
-<li><strong>Republish سے پہلے صاف ماحول میں آزمائیں۔</strong> اپنے کمپیوٹر پر سب کچھ پہلے سے موجود ہوتا ہے، اس لیے کمی وہاں نظر نہیں آتی۔ کسی دوسرے کمپیوٹر یا نئے profile پر نصب کر کے نمونہ graph چلائیں۔</li>
-<li>Package Manager پر نیا version شائع کرنے کے لیے وہی <strong>Publish</strong> والا راستہ استعمال کریں اور موجودہ package کو منتخب کر کے نیا version دیں، تاکہ صارفین کو update کی صورت میں ملے، الگ package کی صورت میں نہیں۔</li>
-<p><strong>Fig. 18.3</strong> — Version کا سلسلہ: 1.0.0 → 1.0.1 (اصلاح) → 1.1.0 (نئی سہولت)، ہر ایک کے ساتھ تبدیلیوں کی فہرست۔</p>
-<h3>18.6 کمپنی میں تعیناتی (Company Deployment)</h3>
-<p>جب package پوری کمپنی میں استعمال ہونے لگے تو چند انتظامات ضروری ہو جاتے ہیں:</p>
-<li><strong>ایک ذمہ دار شخص یا ٹیم مقرر کریں</strong> جو package کی دیکھ بھال کرے۔ &quot;سب کا package&quot; عموماً &quot;کسی کا نہیں&quot; بن جاتا ہے۔</li>
-<li><strong>مشترکہ folder کو صرف پڑھنے (read-only) کی اجازت دیں</strong> عام صارفین کے لیے، تاکہ کوئی غلطی سے فائلیں نہ بدل دے۔ تبدیلی صرف ذمہ دار ٹیم کرے۔</li>
-<li><strong>Version کی جانچ کا طریقہ رکھیں۔</strong> Package کے اندر ایک چھوٹا سا node یا <code dir="ltr">extra</code> میں ایک فائل رکھیں جس سے معلوم ہو سکے کہ نصب شدہ version کون سا ہے۔ مسئلہ آنے پر سب سے پہلا سوال یہی ہوتا ہے۔</li>
-<li><strong>نئے version کی اطلاع دیں۔</strong> ٹیم کو مختصر پیغام بھیجیں: کیا بدلا، کیا فائدہ ہے، اور اگر کوئی پرانا node ہٹایا گیا ہے تو اس کا متبادل کیا ہے۔</li>
-<li><strong>نمونہ graphs اور رہنما دستاویز package کے ساتھ رکھیں</strong> (<code dir="ltr">extra</code> folder میں)، تاکہ نیا صارف خود سیکھ سکے اور آپ سے بار بار نہ پوچھے۔</li>
-<li><strong>Backup رکھیں۔</strong> ہر شائع شدہ version کی ایک نقل محفوظ جگہ پر رکھیں، تاکہ نیا version مسئلہ کرے تو فوراً پرانے پر واپس جایا جا سکے۔</li>
-<p>یہ انتظامات سننے میں رسمی لگتے ہیں، مگر یہی وہ فرق ہے جو &quot;میرے کمپیوٹر پر چلتا ہے&quot; اور &quot;پوری ٹیم کے پاس قابلِ اعتماد طریقے سے چلتا ہے&quot; کے درمیان ہوتا ہے۔</p>
-<h3>18.7 مشق اور جانچ فہرست</h3>
-<p><strong>مشق 18.1</strong> — باب 17 کی <code dir="ltr">RoadTools</code> DLL سے مقامی package بنائیں، Dynamo دوبارہ شروع کریں اور جانچیں کہ <code dir="ltr">Chainage.Format</code> library میں آ رہا ہے۔</p>
-<p><strong>مشق 18.2</strong> — Package میں ایک نمونہ graph <code dir="ltr">extra</code> folder میں رکھیں جو <code dir="ltr">Format</code> اور <code dir="ltr">Survey.ByCoordinates</code> دونوں استعمال کرے۔</p>
-<p><strong>مشق 18.3</strong> — ایک چھوٹی اصلاح کر کے version <code dir="ltr">1.0.1</code> کے طور پر دوبارہ شائع کریں اور تبدیلیوں کی فہرست میں اسے لکھیں۔</p>
-<p><strong>جانچ فہرست — باب 18</strong></p>
-<li>[ ] Package کا نام، تفصیل، keywords اور version سوچ کر رکھے ہیں۔</li>
-<li>[ ] <code dir="ltr">bin</code> میں صرف اپنی DLL ہے؛ Civil 3D/Dynamo کی DLLs شامل نہیں۔</li>
-<li>[ ] مقامی طور پر آزمایا، پھر صاف profile یا دوسرے کمپیوٹر پر بھی آزمایا۔</li>
-<li>[ ] License اور مصنف کا نام واضح ہے؛ دوسروں کا کام بغیر اجازت شامل نہیں۔</li>
-<li>[ ] ہر تبدیلی پر version بڑھتا ہے اور تبدیلیوں کی فہرست تازہ ہوتی ہے۔</li>
-<li>[ ] کمپنی میں تقسیم کے لیے مشترکہ راستہ، read-only اجازت اور ذمہ دار شخص طے ہے۔</li>
-<hr><nav><a href="chapter-17.html">پچھلا باب</a> <a href="chapter-19.html">اگلا باب</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، AI کی مدد سے، Autodesk کی سرکاری اشاعت نہیں۔ AI ✓ | عابد کی جانچ ✗</footer></body></html>
+<p><code dir="ltr">doc</code> فولڈر کی درست صورت اور فائل ناموں کا اصول ورژن کے مطابق ہو سکتا ہے۔ اگر آپ node help فائلیں شامل کرنا چاہتے ہیں تو پہلے اپنے Dynamo ورژن کی دستاویزات یا ایک چھوٹے آزمائشی Package سے تصدیق کریں۔ اندازے سے فائلیں رکھ دینے سے وہ نظر نہیں آئیں گی۔</p>
+<h4>سب سے اہم احتیاط: <code dir="ltr">bin</code> میں صرف اپنی DLL</h4>
+<p>باب 17 میں جن DLLs کا reference دیا گیا تھا، مثلاً <code dir="ltr">AcMgd.dll</code>، <code dir="ltr">AcDbMgd.dll</code>، <code dir="ltr">AeccDbMgd.dll</code>، <code dir="ltr">ProtoGeometry.dll</code> اور <code dir="ltr">DynamoServices.dll</code>، وہ عام طور پر Package میں نہیں ڈالی جاتیں۔ وہ صارف کے کمپیوٹر پر Civil 3D اور Dynamo کے ساتھ پہلے سے موجود ہوتی ہیں۔ ان کی نقل شامل کرنے سے ورژن کا ٹکراؤ پیدا ہو سکتا ہے۔</p>
+<p>Build کے بعد <code dir="ltr">bin</code> فولڈر کھول کر ہر فائل دیکھیں۔ اگر host کی DLL ساتھ آ گئی ہے تو Visual Studio میں اس reference کا <strong>Copy Local</strong> بند کریں اور دوبارہ build کریں۔</p>
+<h3>18.3 اشاعت سے پہلے کی تیاری</h3>
+<p>Package شائع کرنے سے پہلے یہ چیزیں طے کریں:</p>
+<li><strong>نام:</strong> چھوٹا، واضح اور منفرد۔ نام بعد میں بدلنا صارفین کے لیے الجھن بنتا ہے۔</li>
+<li><strong>مقصد:</strong> ایک جملے میں بتائیں کہ Package کیا کرتا ہے۔</li>
+<li><strong>ہدف صارف:</strong> سڑک، سروے، drainage، عمومی Civil یا کمپنی کی اندرونی ٹیم؟</li>
+<li><strong>مطابقت:</strong> کس Civil 3D اور Dynamo ورژن میں آزمایا گیا ہے؟</li>
+<li><strong>انحصار:</strong> کون سے دوسرے Packages، Python لائبریریاں یا Custom Nodes درکار ہیں؟</li>
+<li><strong>لائسنس:</strong> دوسرے لوگ اسے کن شرائط پر استعمال کر سکتے ہیں؟</li>
+<li><strong>مصنف اور رابطہ:</strong> نام واضح ہو، مگر ذاتی معلومات سوچ کر دیں۔</li>
+<li><strong>نمونہ:</strong> کم از کم ایک چھوٹا گراف جو اہم نوڈز استعمال کرے۔</li>
+<li><strong>جانچ:</strong> صاف profile یا دوسرے کمپیوٹر پر تنصیب اور نمونہ گراف۔</li>
+<li><strong>Changelog:</strong> پہلے ورژن میں کیا شامل ہے؟</li>
+<p>نام میں کمپنی یا مصنف کا سابقہ رکھنا مفید ہو سکتا ہے، مگر دوسری کمپنی یا Autodesk کے نام سے ایسا تاثر نہ دیں کہ یہ سرکاری Package ہے، جب تک واقعی ایسا نہ ہو۔</p>
+<h3>18.4 مقامی Package بنانا (Publish Locally)</h3>
+<p>سب سے پہلے Package اپنے کمپیوٹر پر بنائیں اور آزمائیں۔ Dynamo خود اس کام میں مدد کرتا ہے۔ مینو کے الفاظ ورژن کے مطابق تھوڑے مختلف ہو سکتے ہیں۔</p>
+<h4>قدم بہ قدم</h4>
+<li>Dynamo میں <strong>Packages → Publish New Package</strong> کھولیں۔ بعض ورژن میں یہ <strong>Publish Package</strong> کے نام سے ہو سکتا ہے۔</li>
+<li>Package کا نام لکھیں، مثلاً <code dir="ltr">RoadTools</code>۔</li>
+<li>تفصیل لکھیں: مقصد، اہم نوڈز، مطابقت اور انحصار۔</li>
+<li>ورژن لکھیں، مثلاً <code dir="ltr">1.0.0</code>۔</li>
+<li>وہ Custom Nodes اور DLLs منتخب کریں جو شامل کرنے ہیں۔</li>
+<li>Keywords شامل کریں، مثلاً <code dir="ltr">civil3d</code>، <code dir="ltr">road</code>، <code dir="ltr">chainage</code>، <code dir="ltr">survey</code>، <code dir="ltr">station</code>۔</li>
+<li>مصنف اور لائسنس کی معلومات بھریں، اگر خانے موجود ہوں۔</li>
+<li><strong>Publish Locally</strong> منتخب کریں۔</li>
+<li>Dynamo Package بنا دے گا اور نوڈز لائبریری میں آنے چاہئیں۔</li>
+<li>Dynamo بند کر کے دوبارہ کھولیں۔</li>
+<li>لائبریری میں نوڈز تلاش کریں، نمونہ گراف چلائیں اور نتیجہ ملائیں۔</li>
+<li>Package فولڈر کھول کر <code dir="ltr">pkg.json</code>، <code dir="ltr">bin</code>، <code dir="ltr">dyf</code> اور <code dir="ltr">extra</code> جانچیں۔</li>
+<p>پہلی بار ڈھانچہ ہاتھ سے بنانے کے بجائے Dynamo کے طریقے سے بنانا بہتر ہے، تاکہ <code dir="ltr">pkg.json</code> درست صورت میں بنے۔ بعد میں آپ اسی ڈھانچے میں فائلیں تازہ کر سکتے ہیں، مگر ہر تبدیلی کے بعد جانچ ضروری ہے۔</p>
+<h3>18.5 <code dir="ltr">pkg.json</code> کو سمجھنا</h3>
+<p><code dir="ltr">pkg.json</code> Package کی شناختی فائل ہے۔ اس کی درست صورت Dynamo اور Package Manager کے ورژن کے مطابق ہو سکتی ہے، اس لیے نیچے دی گئی مثال کو سمجھنے کے لیے استعمال کریں، آنکھ بند کر کے نقل نہ کریں۔ اصل فائل Dynamo سے بنوائیں اور اسی میں احتیاط سے تبدیلی کریں۔</p>
+<pre dir="ltr"><code>{
+ &quot;license&quot;: &quot;MIT&quot;,
+ &quot;file_hash&quot;: null,
+ &quot;name&quot;: &quot;RoadTools&quot;,
+ &quot;version&quot;: &quot;1.0.0&quot;,
+ &quot;description&quot;: &quot;Road chainage, survey point and label tools for Dynamo for Civil 3D.&quot;,
+ &quot;group&quot;: &quot;&quot;,
+ &quot;keywords&quot;: [
+  &quot;civil3d&quot;,
+  &quot;road&quot;,
+  &quot;chainage&quot;,
+  &quot;survey&quot;
+ ],
+ &quot;dependencies&quot;: [],
+ &quot;contents&quot;: &quot;&quot;,
+ &quot;engine_version&quot;: &quot;یہاں اپنے آزمائے ہوئے Dynamo ورژن کے مطابق قدر رکھیں&quot;,
+ &quot;engine&quot;: &quot;dynamo&quot;,
+ &quot;engine_metadata&quot;: &quot;&quot;,
+ &quot;site_url&quot;: &quot;&quot;,
+ &quot;repository_url&quot;: &quot;&quot;,
+ &quot;contains_binaries&quot;: true,
+ &quot;node_libraries&quot;: [
+  &quot;RoadTools.dll&quot;
+ ]
+}</code></pre>
+<p>اہم خانے:</p>
+<li><code dir="ltr">name</code> — Package کا نام۔</li>
+<li><code dir="ltr">version</code> — ورژن نمبر۔</li>
+<li><code dir="ltr">description</code> — تفصیل۔</li>
+<li><code dir="ltr">keywords</code> — تلاش کے الفاظ۔</li>
+<li><code dir="ltr">dependencies</code> — دوسرے Packages پر انحصار۔</li>
+<li><code dir="ltr">engine_version</code> — Dynamo ورژن سے مطابقت کی معلومات۔</li>
+<li><code dir="ltr">contains_binaries</code> — Package میں DLL شامل ہے یا نہیں۔</li>
+<li><code dir="ltr">node_libraries</code> — نوڈ دینے والی DLLs کی فہرست۔</li>
+<p><code dir="ltr">file_hash</code> جیسے خانے خود اندازے سے نہ بھریں۔ جو فائل Dynamo بنائے، اسی کو بنیاد رکھیں۔ ہاتھ سے تبدیلی کرنی ہو تو پہلے نقل رکھیں، ایک وقت میں ایک تبدیلی کریں اور Dynamo دوبارہ چلا کر جانچیں۔</p>
+<p>JSON میں ایک کاما یا واوین رہ جائے تو پوری فائل پڑھی نہیں جائے گی اور Package غائب ہو سکتا ہے۔ تبدیلی کے بعد JSON کی درستگی جانچنا اچھی عادت ہے۔</p>
+<h3>18.6 تفصیل، Keywords اور پہلی پہچان</h3>
+<p>Package Manager یا لائبریری میں صارف سب سے پہلے نام اور تفصیل دیکھتا ہے۔ تفصیل میں یہ باتیں شامل کریں:</p>
+<li>Package کیا کرتا ہے؟</li>
+<li>اہم نوڈز کون سے ہیں؟</li>
+<li>کس کام کے لیے ہے اور کس کے لیے نہیں؟</li>
+<li>کس Civil 3D/Dynamo ورژن میں آزمایا گیا ہے؟</li>
+<li>کوئی انحصار ہے تو کون سا؟</li>
+<li>ڈرائنگ میں تبدیلی کرنے والے نوڈز کون سے ہیں؟</li>
+<li>نمونہ گراف کہاں ہے؟</li>
+<p>مثال:</p>
+<pre dir="ltr"><code>RoadTools provides chainage formatting, survey point helpers and
+station label nodes for Dynamo for Civil 3D.
+
+Tested with: یہاں اپنا آزمایا ہوا Civil 3D اور Dynamo ورژن لکھیں
+Dependencies: کوئی نہیں / یہاں نام اور ورژن لکھیں
+Note: Layers.Rename changes the drawing. Test on a copy first.</code></pre>
+<p>Keywords وہ الفاظ رکھیں جو صارف واقعی تلاش کرے گا: <code dir="ltr">chainage</code>، <code dir="ltr">station</code>، <code dir="ltr">survey</code>، <code dir="ltr">alignment</code>، <code dir="ltr">civil3d</code>۔ غیر متعلقہ مشہور الفاظ بھرنے سے تلاش خراب ہوتی ہے اور صارف کا اعتماد کم ہوتا ہے۔</p>
+<h3>18.7 Package Manager پر شائع کرنا (Publish Online)</h3>
+<p>جب Package مقامی طور پر ٹھیک چلنے لگے اور آپ اسے عوامی طور پر بانٹنا چاہیں تو اسے Dynamo کے <strong>Package Manager</strong> پر شائع کیا جا سکتا ہے۔ وہاں سے صارف Dynamo کے اندر تلاش کر کے Package نصب کر سکتا ہے۔</p>
+<h4>قدم بہ قدم</h4>
+<li>پہلے مقامی Package مکمل طور پر آزمائیں۔</li>
+<li>Dynamo میں اپنے Autodesk account سے sign in کریں۔ Package اسی account کے نام سے جڑے گا، اس لیے وہی account استعمال کریں جسے مستقل رکھنا چاہتے ہیں۔</li>
+<li><strong>Publish New Package</strong> کھولیں۔</li>
+<li>نام، تفصیل، ورژن، keywords، لائسنس اور شامل فائلیں دوبارہ جانچیں۔</li>
+<li><strong>Publish Online</strong> یا Package Manager پر اشاعت کا اختیار منتخب کریں۔</li>
+<li>تصدیق سے پہلے آخری بار دیکھیں کہ کوئی ذاتی فائل، اصل منصوبے کا data، پاس ورڈ یا دوسرے کا کوڈ شامل نہیں۔</li>
+<li>اشاعت کے بعد Package Manager میں اپنا Package تلاش کریں۔</li>
+<li>نام، تفصیل اور ورژن درست نظر آنے کی تصدیق کریں۔</li>
+<li>کسی دوسرے کمپیوٹر یا صاف profile پر Package نصب کر کے نمونہ گراف چلائیں۔</li>
+<p>آخری قدم سب سے اہم ہے۔ اپنے کمپیوٹر پر سب کچھ پہلے سے موجود ہوتا ہے، اس لیے کمی وہاں نظر نہیں آتی۔ صاف ماحول کی جانچ ہی اصل جانچ ہے۔</p>
+<h4>اشاعت سے پہلے قانونی اور اخلاقی جانچ</h4>
+<li>صرف اپنا لکھا ہوا کوڈ اور اپنے بنائے نوڈز شائع کریں۔</li>
+<li>دوسرے کے Package، کوڈ، تصاویر یا دستاویزات بغیر اجازت شامل نہ کریں۔</li>
+<li>اگر کسی مفت لائسنس والا کام استعمال کیا ہے تو اس کی شرائط پوری کریں اور حوالہ دیں۔</li>
+<li>کمپنی کا اندرونی کام عوامی طور پر شائع کرنے سے پہلے اجازت لیں۔</li>
+<li>Package کے نام سے سرکاری ہونے کا غلط تاثر نہ دیں۔</li>
+<li>لائسنس واضح لکھیں تاکہ صارف کو معلوم ہو کہ استعمال، نقل اور تبدیلی کی اجازت ہے یا نہیں۔</li>
+<p>لائسنس کا انتخاب قانونی معاملہ ہے۔ اگر آپ چاہتے ہیں کہ لوگ آزادانہ استعمال کریں تو کوئی معروف مفت لائسنس منتخب کر کے اس کا متن یا حوالہ شامل کریں۔ اگر یہ کمپنی کا اندرونی Package ہے تو اسے عوامی جگہ پر نہ رکھیں۔</p>
+<h3>18.8 Folder کے ذریعے تقسیم</h3>
+<p>ہر Package کو عوامی طور پر شائع کرنا ضروری نہیں۔ ٹیم کے اندر تقسیم کے لیے مشترکہ folder والا طریقہ سادہ اور مؤثر ہے۔</p>
+<li>Package کا فولڈر کسی مستقل مشترکہ جگہ پر رکھیں، مثلاً کمپنی کے server یا منظور شدہ مشترکہ drive پر۔</li>
+<li>ہر صارف Dynamo میں <strong>Settings → Manage Node and Package Paths</strong> میں جا کر اس فولڈر کا راستہ شامل کرے۔</li>
+<li>Dynamo دوبارہ شروع کرنے پر Package کے نوڈز لائبریری میں آنے چاہئیں۔</li>
+<li>ٹیم کو ایک صفحے کی ہدایت دیں: راستہ کیا ہے، کہاں شامل کرنا ہے، Dynamo کب دوبارہ چلانا ہے اور مسئلہ ہو تو کس سے رابطہ کرنا ہے۔</li>
+<p>اس طریقے میں الگ تنصیب نہیں ہوتی؛ Dynamo براہِ راست اسی فولڈر سے پڑھتا ہے۔ فائدہ یہ ہے کہ ذمہ دار شخص نئی DLL رکھے تو اگلی بار Dynamo کھلنے پر سب کو نیا ورژن مل جاتا ہے۔ نقصان یہ ہے کہ راستہ بدل جائے یا صارف راستہ شامل کرنا بھول جائے تو نوڈز غائب ہو جاتے ہیں اور گراف میں ”node نہیں ملا“ کی warnings آتی ہیں۔</p>
+<p>اس لیے:</p>
+<li>راستہ مستقل رکھیں۔</li>
+<li>فولڈر کا نام ورژن کے ساتھ بار بار نہ بدلیں۔</li>
+<li>عام صارفین کو صرف پڑھنے کی اجازت دیں۔</li>
+<li>تبدیلی صرف ذمہ دار شخص یا ٹیم کرے۔</li>
+<li>پرانے ورژن کا backup الگ رکھیں۔</li>
+<h3>18.9 دوبارہ شائع کرنا (Republish) اور Version سنبھالنا</h3>
+<p>Package ایک بار بنا کر ختم نہیں ہوتا۔ غلطیاں نکلتی ہیں، نئے نوڈز شامل ہوتے ہیں اور Civil 3D/Dynamo کے نئے ورژن آتے ہیں۔ اس عمل کو منظم رکھیں۔</p>
+<h4>ورژن نمبر کا اصول</h4>
+<p>عام اور سمجھ آنے والا اصول یہ ہے:</p>
+<li><code dir="ltr">1.0.0</code> — پہلا مستحکم ورژن۔</li>
+<li><code dir="ltr">1.0.1</code> — چھوٹی غلطی کی اصلاح، نوڈز کی ساخت وہی۔</li>
+<li><code dir="ltr">1.1.0</code> — نیا نوڈ یا نئی سہولت، پرانے گراف عام طور پر چلتے رہیں۔</li>
+<li><code dir="ltr">2.0.0</code> — بڑی تبدیلی جس سے پرانے گراف ٹوٹ سکتے ہیں۔</li>
+<p>ایک ہی ورژن نمبر کے نیچے خاموشی سے فائلیں بدل دینا سب سے بڑی الجھن پیدا کرتا ہے۔ پھر کسی کو معلوم نہیں رہتا کہ کس کے پاس کیا ہے۔ ہر اشاعت پر ورژن بڑھائیں۔</p>
+<h4>Changelog رکھنا</h4>
+<p><code dir="ltr">CHANGELOG.md</code> میں ہر ورژن کی تبدیلی لکھیں:</p>
+<pre dir="ltr"><code># Changelog
+
+## 1.1.0
+- Added SurveyPoint.Label
+- Improved Chainage.Parse error messages
+- Tested with: یہاں آزمایا ہوا ورژن لکھیں
+
+## 1.0.1
+- Fixed negative chainage message
+- No node inputs or outputs changed
+
+## 1.0.0
+- First release
+- Chainage.Format and Chainage.Parse
+- Survey.ByCoordinates and SurveyPoint.DistanceTo</code></pre>
+<p>Changelog میں خاص طور پر لکھیں:</p>
+<li>نیا نوڈ شامل ہوا؟</li>
+<li>کسی نوڈ کا نام بدلا؟</li>
+<li>Input یا Output بدلی؟</li>
+<li>کوئی نوڈ ہٹایا گیا؟</li>
+<li>کس ورژن میں آزمایا گیا؟</li>
+<li>صارف کو کچھ خاص کرنا ہے؟</li>
+<h4>پرانے گراف کا خیال</h4>
+<p>اگر کسی نوڈ کا نام یا اس کے inputs بدل دیں تو پرانے گراف ٹوٹ سکتے ہیں۔ جہاں ممکن ہو:</p>
+<li>پرانا نوڈ کچھ عرصہ برقرار رکھیں۔</li>
+<li>نیا نوڈ الگ واضح نام سے شامل کریں۔</li>
+<li>ہٹانے سے پہلے changelog اور اطلاع میں متبادل بتائیں۔</li>
+<li>بڑی تبدیلی کو بڑے ورژن نمبر سے ظاہر کریں۔</li>
+<h4>Republish کا طریقہ</h4>
+<li>کوڈ یا Custom Node میں تبدیلی کریں۔</li>
+<li>نمونہ گراف اور جانچ کی جدول دوبارہ چلائیں۔</li>
+<li>ورژن نمبر بڑھائیں۔</li>
+<li>Changelog تازہ کریں۔</li>
+<li>مقامی Package تازہ کریں اور Dynamo دوبارہ چلا کر جانچیں۔</li>
+<li>صاف profile یا دوسرے کمپیوٹر پر آزمائیں۔</li>
+<li>Package Manager پر موجودہ Package کو منتخب کر کے نیا ورژن شائع کریں، تاکہ صارفین کو update ملے، الگ Package نہ بنے۔</li>
+<li>ٹیم کو مختصر اطلاع بھیجیں: کیا بدلا، فائدہ کیا ہے اور کوئی احتیاط ہے تو وہ بھی۔</li>
+<h3>18.10 کمپنی میں تعیناتی (Company Deployment)</h3>
+<p>جب Package پوری کمپنی میں استعمال ہونے لگے تو چند انتظامات ضروری ہو جاتے ہیں۔</p>
+<li><strong>ذمہ دار شخص یا ٹیم مقرر کریں۔</strong> ”سب کا Package“ عموماً ”کسی کا نہیں“ بن جاتا ہے۔</li>
+<li><strong>مشترکہ فولڈر read-only رکھیں۔</strong> عام صارف فائلیں نہ بدل سکے؛ تبدیلی صرف ذمہ دار ٹیم کرے۔</li>
+<li><strong>ورژن جانچنے کا طریقہ رکھیں۔</strong> Package میں ایک چھوٹا نوڈ، <code dir="ltr">extra</code> میں ورژن فائل یا changelog رکھیں۔ مسئلہ آنے پر پہلا سوال یہی ہوتا ہے کہ نصب شدہ ورژن کون سا ہے۔</li>
+<li><strong>نئے ورژن کی اطلاع دیں۔</strong> کیا بدلا، کیا فائدہ ہے اور اگر پرانا نوڈ ہٹایا گیا ہے تو متبادل کیا ہے۔</li>
+<li><strong>نمونہ گراف اور رہنما شامل رکھیں۔</strong> نیا صارف خود سیکھ سکے اور بار بار پوچھنا نہ پڑے۔</li>
+<li><strong>Backup رکھیں۔</strong> ہر شائع شدہ ورژن کی نقل محفوظ ہو تاکہ نیا ورژن مسئلہ کرے تو فوراً پرانے پر واپس جایا جا سکے۔</li>
+<li><strong>جانچ کا ماحول رکھیں۔</strong> کم از کم ایک صاف profile یا آزمائشی کمپیوٹر جہاں نیا ورژن ٹیم سے پہلے آزمایا جائے۔</li>
+<li><strong>رابطے کا راستہ بتائیں۔</strong> غلطی کی اطلاع کہاں دینی ہے اور اطلاع میں کون سی معلومات شامل کرنی ہیں: Package ورژن، Civil 3D/Dynamo ورژن، گراف، ان پٹ اور warning کا متن۔</li>
+<p>یہ انتظامات رسمی لگ سکتے ہیں، مگر یہی اعتماد پیدا کرتے ہیں۔ ٹیم اسی Package کو استعمال کرتی ہے جس کا رویہ معلوم ہو اور جس کی دیکھ بھال کرنے والا موجود ہو۔</p>
+<h3>18.11 README اور نمونہ گراف</h3>
+<p>Package کے ساتھ مختصر README ضرور رکھیں۔ اس میں یہ حصے ہوں:</p>
+<pre dir="ltr"><code># RoadTools
+
+## مقصد
+یہ Package Dynamo for Civil 3D میں chainage، station label
+اور survey point کے عام کاموں کے لیے نوڈز دیتا ہے۔
+
+## تنصیب
+Package Manager سے نصب کریں یا مشترکہ فولڈر کا راستہ
+Manage Node and Package Paths میں شامل کریں۔
+
+## مطابقت
+Tested with: یہاں آزمایا ہوا Civil 3D اور Dynamo ورژن لکھیں
+
+## اہم نوڈز
+- Chainage.Format
+- Chainage.Parse
+- Survey.ByCoordinates
+- SurveyPoint.DistanceTo
+
+## نمونہ
+extra/examples/RoadTools_Example.dyn
+
+## احتیاط
+ڈرائنگ بدلنے والے نوڈز پہلے نقل ڈرائنگ میں آزمائیں۔
+
+## لائسنس
+یہاں لائسنس لکھیں۔</code></pre>
+<p>نمونہ گراف چھوٹا اور صاف ہو۔ اس میں:</p>
+<li>ہر اہم نوڈ کم از کم ایک بار استعمال ہو۔</li>
+<li>ان پٹ کی سادہ معلوم قدریں ہوں۔</li>
+<li>متوقع نتیجہ نوٹ میں لکھا ہو۔</li>
+<li>اصل منصوبے کا حساس data نہ ہو۔</li>
+<li>ذاتی کمپیوٹر کے راستے نہ ہوں۔</li>
+<li>گراف کھولتے ہی ڈرائنگ میں خطرناک تبدیلی نہ ہو۔ اگر تبدیلی والا نوڈ شامل ہے تو واضح نوٹ لکھیں اور Manual موڈ رکھیں۔</li>
+<h3>18.12 جانچ کی عملی فہرستِ عمل (Release Test)</h3>
+<p>ہر اشاعت سے پہلے یہ جانچ کریں:</p>
+<li>Package صاف profile یا دوسرے کمپیوٹر پر نصب کریں۔</li>
+<li>Dynamo بند کر کے دوبارہ کھولیں۔</li>
+<li>لائبریری میں ہر نوڈ تلاش کریں۔</li>
+<li>نمونہ گراف کھولیں اور Manual موڈ میں چلائیں۔</li>
+<li>ہر نوڈ کو سادہ معلوم ان پٹ دیں اور متوقع نتیجہ ملائیں۔</li>
+<li>فہرست والی ان پٹ آزمائیں۔</li>
+<li>غلط ان پٹ دے کر warning کا پیغام پڑھیں۔</li>
+<li>ڈرائنگ بدلنے والا نوڈ نقل ڈرائنگ میں آزمائیں۔</li>
+<li>گراف دوبارہ چلا کر دیکھیں کہ نقل objects تو نہیں بنے۔</li>
+<li>Package ہٹا کر یا راستہ بند کر کے دیکھیں کہ غلطی کی صورت سمجھ آتی ہے یا نہیں۔</li>
+<li><code dir="ltr">bin</code> میں host DLLs کی عدم موجودگی جانچیں۔</li>
+<li><code dir="ltr">pkg.json</code> میں نام، ورژن، تفصیل اور انحصار جانچیں۔</li>
+<p>جانچ کا نتیجہ مختصر جدول میں لکھیں:</p>
+<table>
+<tr><th>نوڈ</th><th>ان پٹ</th><th>متوقع نتیجہ</th><th>اصل نتیجہ</th><th>حالت</th></tr>
+<tr><td><code dir="ltr">Chainage.Format</code></td><td><code dir="ltr">1234.5</code></td><td><code dir="ltr">1+234.500</code></td><td></td><td></td></tr>
+<tr><td><code dir="ltr">Chainage.Parse</code></td><td><code dir="ltr">1+234.500</code></td><td><code dir="ltr">1234.5</code></td><td></td><td></td></tr>
+<tr><td><code dir="ltr">SurveyPoint.DistanceTo</code></td><td>دو معلوم نقاط</td><td>ہاتھ کا حساب</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">Layers.Rename</code></td><td>نقل ڈرائنگ کا layer</td><td>نام بدل جائے</td><td></td><td></td></tr>
+</table>
+<h3>18.13 حفاظت اور اعتماد</h3>
+<p>Package صارف کے کمپیوٹر پر کوڈ چلاتا ہے، اس لیے اعتماد بہت اہم ہے۔</p>
+<li>صرف اپنا جانچا ہوا کوڈ شائع کریں۔</li>
+<li>نامعلوم DLLs Package میں شامل نہ کریں۔</li>
+<li>کوڈ میں پاس ورڈ، ذاتی معلومات یا کمپنی کے خفیہ راستے نہ رکھیں۔</li>
+<li>نمونہ گراف میں اصل منصوبے کا حساس data نہ رکھیں۔</li>
+<li>ڈرائنگ بدلنے والے نوڈز واضح طور پر بتائیں۔</li>
+<li>انحصار والے Packages کے نام اور ورژن لکھیں۔</li>
+<li>اگر Package انٹرنیٹ یا بیرونی فائل سے کچھ لیتا ہے تو یہ بات تفصیل میں واضح لکھیں۔</li>
+<li>صارف کو بغیر بتائے فائلیں مٹانے یا ڈرائنگ بدلنے والا رویہ نہ رکھیں۔</li>
+<p>اچھا Package صرف طاقتور نہیں ہوتا، قابلِ بھروسا بھی ہوتا ہے۔</p>
+<h3>18.14 اس باب کے اہم مینو، فائلیں اور اختیارات</h3>
+<table>
+<tr><th>مینو / فائل / اختیار</th><th>کام</th><th>اردو وضاحت</th></tr>
+<tr><td><code dir="ltr">Publish New Package</code></td><td>نیا Package بنانا</td><td>نام، تفصیل، ورژن اور فائلیں یہیں سے شروع ہوتی ہیں۔</td></tr>
+<tr><td><code dir="ltr">Publish Locally</code></td><td>اپنے کمپیوٹر پر Package بنانا</td><td>پہلی جانچ کے لیے بہترین قدم۔</td></tr>
+<tr><td><code dir="ltr">Publish Online</code></td><td>Package Manager پر شائع کرنا</td><td>عوامی تقسیم کے لیے۔</td></tr>
+<tr><td><code dir="ltr">Package Manager</code></td><td>Package تلاش اور نصب کرنا</td><td>صارف Dynamo کے اندر سے Package لیتا ہے۔</td></tr>
+<tr><td><code dir="ltr">Manage Node and Package Paths</code></td><td>فولڈر کے راستے مقرر کرنا</td><td>مشترکہ فولڈر والی تقسیم کے لیے۔</td></tr>
+<tr><td><code dir="ltr">pkg.json</code></td><td>Package کی شناخت</td><td>نام، ورژن، تفصیل اور انحصار۔</td></tr>
+<tr><td><code dir="ltr">bin/</code></td><td>DLLs کی جگہ</td><td>صرف اپنی DLL رکھیں۔</td></tr>
+<tr><td><code dir="ltr">dyf/</code></td><td>Custom Nodes کی جگہ</td><td><code dir="ltr">.dyf</code> فائلیں یہاں رکھیں۔</td></tr>
+<tr><td><code dir="ltr">extra/</code></td><td>نمونے اور دستاویزات</td><td>README، مثال اور changelog۔</td></tr>
+<tr><td><code dir="ltr">CHANGELOG.md</code></td><td>تبدیلیوں کا ریکارڈ</td><td>ہر ورژن میں کیا بدلا۔</td></tr>
+<tr><td><code dir="ltr">README.md</code></td><td>استعمال کی رہنمائی</td><td>تنصیب، مطابقت، نوڈز اور احتیاط۔</td></tr>
+</table>
+<h3>18.15 عام غلطیاں اور ان کی پہچان</h3>
+<table>
+<tr><th>علامت</th><th>ممکنہ وجہ</th><th>اصلاح</th></tr>
+<tr><td>Package لائبریری میں نہیں آتا</td><td>راستہ شامل نہیں، <code dir="ltr">pkg.json</code> خراب ہے یا Dynamo تازہ نہیں ہوا</td><td>راستہ، JSON اور Dynamo دوبارہ چلانا جانچیں۔</td></tr>
+<tr><td>نوڈ دوسرے کمپیوٹر پر نہیں چلتا</td><td>انحصار یا درست ورژن موجود نہیں</td><td>انحصار اور مطابقت لکھیں، صاف ماحول میں آزمائیں۔</td></tr>
+<tr><td>Package بہت بڑا ہے</td><td>Host DLLs یا غیر ضروری فائلیں شامل ہیں</td><td><code dir="ltr">bin</code> اور <code dir="ltr">extra</code> جانچیں، Copy Local بند کریں۔</td></tr>
+<tr><td>صارف کو معلوم نہیں کون سا ورژن ہے</td><td>ورژن نہیں بڑھایا گیا یا changelog نہیں ہے</td><td>ہر اشاعت پر ورژن اور changelog تازہ کریں۔</td></tr>
+<tr><td>پرانے گراف ٹوٹ گئے</td><td>نوڈ کا نام یا پورٹس بدل گئیں</td><td>پرانا نوڈ برقرار رکھیں، بڑا ورژن دیں اور اطلاع دیں۔</td></tr>
+<tr><td>مشترکہ فولڈر سے نوڈ غائب ہو گئے</td><td>راستہ بدل گیا یا اجازت ختم ہو گئی</td><td>مستقل راستہ اور read-only اجازت جانچیں۔</td></tr>
+<tr><td>نمونہ گراف نہیں چلتا</td><td>ذاتی راستہ یا اصل منصوبے کا data شامل ہے</td><td>سادہ معلوم قدروں والا صاف نمونہ بنائیں۔</td></tr>
+<tr><td>اشاعت کے بعد تفصیل غلط نظر آتی ہے</td><td>Publish سے پہلے آخری جانچ نہیں ہوئی</td><td>Package Manager میں تلاش کر کے خود دیکھیں۔</td></tr>
+<tr><td>ٹیم کے ہر فرد کے پاس الگ رویہ ہے</td><td>ہر ایک کے پاس الگ نقل یا ورژن ہے</td><td>مشترکہ راستہ یا Package Manager سے ایک ہی ورژن دیں۔</td></tr>
+</table>
+<h3>مشق — باب 18</h3>
+<li>باب 17 کی <code dir="ltr">RoadTools</code> DLL اور باب 14 کے <code dir="ltr">StationLabel</code> نوڈ سے مقامی Package بنائیں۔</li>
+<li>Package فولڈر کھول کر <code dir="ltr">pkg.json</code>، <code dir="ltr">bin</code>، <code dir="ltr">dyf</code> اور <code dir="ltr">extra</code> کی جانچ کریں۔ خاص طور پر دیکھیں کہ host DLL شامل نہیں۔</li>
+<li><code dir="ltr">extra</code> میں نمونہ گراف رکھیں جو <code dir="ltr">Chainage.Format</code>، <code dir="ltr">Chainage.Parse</code> اور <code dir="ltr">StationLabel</code> استعمال کرے۔</li>
+<li>README لکھیں جس میں مقصد، تنصیب، مطابقت، اہم نوڈز، احتیاط اور لائسنس ہو۔</li>
+<li>ایک چھوٹی اصلاح کر کے ورژن <code dir="ltr">1.0.1</code> بنائیں اور changelog میں تبدیلی لکھیں۔</li>
+<li>Package کو صاف profile یا دوسرے کمپیوٹر پر نصب کر کے نمونہ گراف چلائیں۔</li>
+<li>مشترکہ فولڈر والی تقسیم آزمائیں اور ایک صفحے کی ہدایت لکھیں۔</li>
+<li>فرض کریں ایک نوڈ کا نام بدلنا ہے۔ پرانے گراف بچانے کا منصوبہ لکھیں۔</li>
+<li>Package کی تفصیل دوبارہ لکھیں تاکہ نیا صارف تیس سیکنڈ میں سمجھ جائے کہ یہ کس کام کا ہے۔</li>
+<li>اشاعت سے پہلے کی جانچ جدول مکمل کریں اور ہر نوڈ کے سامنے اصل نتیجہ لکھیں۔</li>
+<h3>جانچ فہرست — باب 18</h3>
+<li>[ ] Package کا نام واضح، منفرد اور مستقل ہے۔</li>
+<li>[ ] تفصیل میں مقصد، اہم نوڈز، مطابقت، انحصار اور احتیاط موجود ہے۔</li>
+<li>[ ] Keywords متعلقہ اور تلاش کے قابل ہیں۔</li>
+<li>[ ] ورژن نمبر درست اصول سے بڑھایا گیا ہے۔</li>
+<li>[ ] <code dir="ltr">bin</code> میں صرف اپنی DLL ہے؛ host DLLs شامل نہیں۔</li>
+<li>[ ] Custom Nodes کے انحصار جانچے اور لکھے گئے ہیں۔</li>
+<li>[ ] README، نمونہ گراف اور changelog شامل ہیں۔</li>
+<li>[ ] مقامی Package آزمایا گیا ہے۔</li>
+<li>[ ] صاف profile یا دوسرے کمپیوٹر پر تنصیب اور نمونہ گراف آزمایا گیا ہے۔</li>
+<li>[ ] لائسنس اور مصنف واضح ہیں۔</li>
+<li>[ ] دوسروں کا کام بغیر اجازت شامل نہیں۔</li>
+<li>[ ] ذاتی معلومات، پاس ورڈ اور حساس منصوبے کا data شامل نہیں۔</li>
+<li>[ ] ڈرائنگ بدلنے والے نوڈز واضح طور پر بتائے گئے ہیں۔</li>
+<li>[ ] کمپنی میں تقسیم کے لیے مستقل راستہ، read-only اجازت اور ذمہ دار شخص طے ہے۔</li>
+<li>[ ] ہر شائع شدہ ورژن کا backup موجود ہے۔</li>
+<hr>
+<h2>اختتامی نوٹ</h2>
+<p>باب 13 سے باب 18 تک کا سفر ایک ہی سوچ کو آگے بڑھاتا ہے: پہلے حساب کو صاف لکھنا سیکھیں، پھر اسے دوبارہ استعمال کے قابل نوڈ بنائیں، پھر ضرورت پڑے تو C# سے مضبوط نوڈ تیار کریں، اور آخر میں اسے Package کی صورت میں ذمہ داری کے ساتھ دوسروں تک پہنچائیں۔ اصل مہارت صرف نوڈ بنانا نہیں ہے؛ اصل مہارت یہ ہے کہ دوسرا شخص اسے سمجھ کر، بھروسے کے ساتھ اور بغیر ڈرائنگ خراب کیے استعمال کر سکے۔</p>
+<p><strong>#abidcdm</strong></p>
+<hr><nav><a href="chapter-17.html">پچھلا باب</a> <a href="chapter-19.html">اگلا باب</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، Autodesk کی سرکاری اشاعت نہیں۔</footer></body></html>

@@ -1,311 +1,568 @@
-<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 13 — DesignScript: Code Block کی زبان | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 13 — DesignScript: Code Block کی زبان</h2>
-<h3>13.1 تعارف</h3>
-<p>پچھلے ابواب میں آپ نے نوڈز کو تاروں سے جوڑ کر گراف بنایا۔ اس باب میں ہم اسی کام کا دوسرا رخ دیکھیں گے: <strong>DesignScript</strong>۔ یہ Dynamo کی اپنی لکھنے والی زبان ہے جو <strong>Code Block</strong> کے اندر استعمال ہوتی ہے۔</p>
-<p>DesignScript سیکھنے کا مقصد نوڈز کو ختم کرنا نہیں ہے۔ اصل مقصد یہ ہے کہ:</p>
-<li>چھوٹے اور دہرائے جانے والے حساب ایک جگہ صاف طریقے سے لکھے جا سکیں؛</li>
-<li>فہرستوں (lists) پر قابو بہتر ہو؛</li>
-<li>دوسروں کے بنائے ہوئے گراف پڑھے اور سمجھے جا سکیں؛</li>
-<li>اور جب نوڈز کی تعداد بہت بڑھ جائے تو گراف پڑھنے کے قابل رہے۔</li>
-<p>ایک اچھا اصول یاد رکھیں: <strong>جو بات نوڈز سے واضح نظر آتی ہے وہ نوڈز میں رکھیں، اور جو حساب سطر میں صاف لکھا جاتا ہے وہ Code Block میں لکھیں۔</strong> سارا گراف ایک ہی Code Block میں ٹھونس دینا مہارت نہیں، بلکہ بعد میں غلطی تلاش کرنا مشکل بنا دیتا ہے۔</p>
-<p>![Fig. 13.1 — ایک ہی کام نوڈز کی صورت میں اور Code Block کی صورت میں، ساتھ ساتھ](images/fig-13-01-nodes-vs-codeblock.png)</p>
-<p><strong>Fig. 13.1:</strong> ایک ہی حساب دو صورتوں میں۔ بائیں طرف نوڈز، دائیں طرف Code Block۔ دونوں درست ہیں؛ انتخاب وضاحت پر منحصر ہے۔</p>
-<h3>13.2 آسان اشیاء (Easy Objects) بنانا</h3>
-<p>DesignScript میں کسی شے کو بنانے کا عام طریقہ یہ ہے کہ شے کی قسم کا نام لکھیں، پھر نقطہ (dot) لگا کر اس کا بنانے والا طریقہ (constructor) لکھیں، اور قوسین میں ضروری قدریں دیں۔</p>
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 13 — DesignScript: Code Block کی زبان | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 13 — DesignScript: Code Block کی زبان</h2>
+<h3>13.1 DesignScript کیا ہے اور کیوں سیکھیں؟</h3>
+<p>Dynamo میں کام کرنے کی بنیادی صورت نوڈز اور تاروں (wires) کی ہے۔ ہر نوڈ ایک عمل کرتا ہے اور تار ایک نوڈ کا نتیجہ دوسرے نوڈ تک لے جاتی ہے۔ یہ صورت دیکھنے اور سمجھنے میں آسان ہے، مگر بعض جگہ نوڈز کی تعداد اتنی بڑھ جاتی ہے کہ اصل حساب چھپ جاتا ہے۔ مثال کے طور پر صرف یہ لکھنے کے لیے کہ بلندی کو دو اعشاریہ مقامات تک گول کر کے اس کے آگے <code dir="ltr">EL</code> لگایا جائے، کئی نوڈز اور تاریں بن سکتی ہیں۔</p>
+<p><strong>DesignScript</strong> Dynamo کی اپنی تحریری زبان ہے۔ یہ زیادہ تر <strong>Code Block</strong> کے اندر لکھی جاتی ہے۔ Code Block بھی ایک نوڈ ہی ہے: اس کی بائیں طرف ان پٹ پورٹس بن سکتی ہیں، اندر سطریں لکھی جاتی ہیں، اور دائیں طرف ہر اہم متغیر کی آؤٹ پٹ مل سکتی ہے۔</p>
+<p>DesignScript سیکھنے کے چار بڑے فائدے ہیں:</p>
+<li><strong>حساب مختصر ہو جاتا ہے:</strong> جمع، ضرب، فیصد، ڈھلوان اور لیبل بنانا ایک یا چند سطروں میں آ جاتا ہے۔</li>
+<li><strong>فہرستوں پر قابو بہتر ہوتا ہے:</strong> سلسلہ (range)، انڈیکس، replication اور Cross Product صاف لکھا جا سکتا ہے۔</li>
+<li><strong>دوسروں کے گراف پڑھنا آسان ہوتا ہے:</strong> بہت سے تجربہ کار صارفین اور Packages کے نمونوں میں Code Block استعمال ہوتا ہے۔</li>
+<li><strong>Custom Node اور Python کی بنیاد بنتی ہے:</strong> متغیر، شرط، فنکشن اور فہرست کا تصور ہر پروگرامنگ زبان میں کام آتا ہے۔</li>
+<p>اس کا یہ مطلب نہیں کہ پورا گراف ایک Code Block میں بند کر دیا جائے۔ اچھا اصول یہ ہے:</p>
+<p>&gt; <strong>جو مرحلہ تصویر کی صورت میں واضح ہو، وہ نوڈز میں رکھیں؛ جو حساب سطر میں واضح ہو، وہ Code Block میں لکھیں۔</strong></p>
+<p>مثال کے طور پر Civil 3D سے Alignment منتخب کرنا، Surface لینا یا Object کی خصوصیات پڑھنا نوڈز سے واضح رہتا ہے۔ اس کے بعد اسٹیشنوں کا سلسلہ بنانا، آف سیٹ جوڑنا، نام صاف کرنا اور رپورٹ کی سطر بنانا Code Block میں زیادہ صاف ہو سکتا ہے۔</p>
+<h4>کب Code Block نہ استعمال کریں؟</h4>
+<li>جب کام ابھی سمجھ میں نہ آیا ہو اور ہر درمیانی نتیجہ الگ دیکھنا ضروری ہو۔</li>
+<li>جب ٹیم کے افراد نوڈز پڑھ سکتے ہوں مگر کوڈ نہیں، اور گراف انہی کے حوالے کرنا ہو۔</li>
+<li>جب ایک ہی Code Block میں انتخاب، حساب، شرط، فہرست کی صفائی اور ڈرائنگ میں تبدیلی سب جمع ہو جائیں۔</li>
+<li>جب غلطی کی جگہ تلاش کرنا مشکل ہو رہا ہو۔ ایسی صورت میں کوڈ کو چھوٹے حصوں میں توڑیں اور ہر حصے پر <code dir="ltr">Watch</code> لگائیں۔</li>
+<h3>13.2 Code Block کی بنیادی ساخت</h3>
+<p>Code Block میں عام طور پر ہر بیان (statement) کے آخر میں سیمی کولن <code dir="ltr">;</code> لگتا ہے۔ متغیر کو قدر دینے کے لیے <code dir="ltr">=</code> استعمال ہوتا ہے۔</p>
+<pre dir="ltr"><code>station = 125.5;
+offset = 3.5;
+elevation = 102.456;
+label = &quot;STA &quot; + station + &quot; | EL &quot; + Math.Round(elevation, 2);</code></pre>
+<p>اس مثال میں:</p>
+<li><code dir="ltr">station</code>، <code dir="ltr">offset</code> اور <code dir="ltr">elevation</code> متغیرات ہیں۔</li>
+<li><code dir="ltr">125.5</code> اور <code dir="ltr">3.5</code> اعشاریہ والے عدد ہیں۔</li>
+<li><code dir="ltr">&quot;STA &quot;</code> متن یعنی string ہے۔</li>
+<li><code dir="ltr">+</code> عددوں کو جمع بھی کرتا ہے اور متن کو جوڑتا بھی ہے۔ جب ایک طرف متن ہو تو Dynamo دوسری قدر کو متن کی صورت میں جوڑنے کی کوشش کرتا ہے۔</li>
+<li><code dir="ltr">Math.Round(elevation, 2)</code> بلندی کو دو اعشاریہ مقامات تک گول کرتا ہے۔</li>
+<h4>تبصرے (Comments)</h4>
+<p>تبصرہ کوڈ کا وہ حصہ ہے جو چلتا نہیں، مگر پڑھنے والے کو مقصد بتاتا ہے۔</p>
+<pre dir="ltr"><code>// 01 - Input values
+station = 125.5;
+offset = 3.5;
+
+/*
+02 - Calculation
+Offset road ke centre se right side par hai.
+*/
+halfWidth = offset;
+label = &quot;STA &quot; + station;</code></pre>
+<p>ایک سطر کے تبصرے کے لیے <code dir="ltr">//</code> اور کئی سطروں کے لیے <code dir="ltr">/* ... */</code> استعمال ہوتا ہے۔ تبصرے میں صرف یہ نہ لکھیں کہ کوڈ کیا کر رہا ہے، بلکہ یہ بھی لکھیں کہ <strong>کیوں</strong> کر رہا ہے۔ مثال کے طور پر <code dir="ltr">// 0.5 metre safety margin</code> صرف <code dir="ltr">// add 0.5</code> سے زیادہ مفید ہے۔</p>
+<h4>نام رکھنے کے اصول</h4>
+<li>نام معنی خیز رکھیں: <code dir="ltr">designElevation</code>، <code dir="ltr">stationList</code>، <code dir="ltr">leftOffset</code>۔</li>
+<li>نام میں خالی جگہ نہ رکھیں۔ <code dir="ltr">design elevation</code> غلط ہے۔</li>
+<li>نام عدد سے شروع نہ کریں۔ <code dir="ltr">1station</code> کے بجائے <code dir="ltr">station1</code> لکھیں۔</li>
+<li>بڑے اور چھوٹے حروف میں فرق ہوتا ہے۔ <code dir="ltr">Station</code> اور <code dir="ltr">station</code> دو الگ نام سمجھے جا سکتے ہیں۔</li>
+<li>ایک ہی گراف میں ایک ہی نام کو دو مختلف معنوں میں استعمال نہ کریں۔</li>
+<li>بہت چھوٹے نام صرف عارضی آزمائش میں رکھیں۔ مستقل گراف میں <code dir="ltr">a</code>، <code dir="ltr">b</code>، <code dir="ltr">x1</code> بعد میں الجھن پیدا کرتے ہیں۔</li>
+<h3>13.3 قدروں کی اقسام (Data Types)</h3>
+<p>DesignScript میں عام قدریں یہ ہیں:</p>
+<table>
+<tr><th>قسم</th><th>مثال</th><th>استعمال</th></tr>
+<tr><td>Integer</td><td><code dir="ltr">10</code>، <code dir="ltr">-5</code></td><td>گنتی، انڈیکس، تعداد</td></tr>
+<tr><td>Double</td><td><code dir="ltr">12.75</code>، <code dir="ltr">-0.5</code></td><td>اسٹیشن، بلندی، لمبائی، ڈھلوان</td></tr>
+<tr><td>String</td><td><code dir="ltr">&quot;Road-01&quot;</code></td><td>نام، لیبل، پیغام</td></tr>
+<tr><td>Boolean</td><td><code dir="ltr">true</code>، <code dir="ltr">false</code></td><td>ہاں/نہیں، شرط کا نتیجہ</td></tr>
+<tr><td>Null</td><td><code dir="ltr">null</code></td><td>قدر موجود نہیں</td></tr>
+<tr><td>List</td><td><code dir="ltr">{0, 25, 50}</code></td><td>کئی قدروں کا مجموعہ</td></tr>
+<tr><td>Dictionary</td><td>بعد کے ابواب کا موضوع</td><td>نام کے ساتھ قدریں رکھنا</td></tr>
+<tr><td>Geometry/Object</td><td><code dir="ltr">Point</code>، <code dir="ltr">Line</code>، Civil object</td><td>جیومیٹری یا ڈرائنگ کی شے</td></tr>
+</table>
+<p>Boolean ہمیشہ چھوٹے حروف میں لکھیں: <code dir="ltr">true</code> اور <code dir="ltr">false</code>۔ <code dir="ltr">True</code> یا <code dir="ltr">TRUE</code> لکھنے سے غلطی آ سکتی ہے یا Dynamo اسے متغیر سمجھ سکتا ہے۔</p>
+<p><code dir="ltr">null</code> کا مطلب صفر نہیں ہے۔ صفر ایک اصل قدر ہے، جبکہ <code dir="ltr">null</code> بتاتا ہے کہ قدر ملی ہی نہیں۔ مثال کے طور پر کسی Alignment پر مطلوبہ اسٹیشن موجود نہ ہو تو نتیجہ خالی یا <code dir="ltr">null</code> ہو سکتا ہے۔ اسے صفر سمجھ کر آگے حساب کرنا خطرناک ہے، کیونکہ رپورٹ میں غلط بلندی آ سکتی ہے۔</p>
+<h3>13.4 حسابی عمل اور ترتیب (Operators and Precedence)</h3>
+<p>عام حسابی نشانات یہ ہیں:</p>
+<pre dir="ltr"><code>sum = 10 + 5;     // 15
+difference = 10 - 5;  // 5
+product = 10 * 5;   // 50
+quotient = 10 / 4;   // 2.5
+remainder = 10 % 4;  // 2
+powerValue = 2 ^ 3;  // بعض صورتوں میں طاقت کے لیے دستیاب عمل جانچیں</code></pre>
+<p>آخری سطر کے بارے میں احتیاط رکھیں: اپنے Dynamo ورژن میں طاقت کے لیے دستیاب نوڈ یا عمل پہلے آزمائیں۔ عام اور واضح طریقہ <code dir="ltr">Math.Pow(2, 3)</code> ہے۔</p>
+<pre dir="ltr"><code>area = Math.Pow(5, 2);    // 25
+root = Math.Sqrt(81);    // 9
+absolute = Math.Abs(-12.5); // 12.5
+rounded = Math.Round(12.678, 2);
+floorValue = Math.Floor(12.9);
+ceilingValue = Math.Ceiling(12.1);</code></pre>
+<li><code dir="ltr">Math.Round</code> مقررہ اعشاریہ مقامات تک گول کرتا ہے۔</li>
+<li><code dir="ltr">Math.Floor</code> نیچے والے پورے عدد کی طرف جاتا ہے۔</li>
+<li><code dir="ltr">Math.Ceiling</code> اوپر والے پورے عدد کی طرف جاتا ہے۔</li>
+<li><code dir="ltr">Math.Floor</code> اور <code dir="ltr">Math.Ceiling</code> میں اعشاریہ مقامات والی دوسری ان پٹ نہیں ہوتی۔</li>
+<p>حساب کی ترتیب بھی اہم ہے:</p>
+<pre dir="ltr"><code>result1 = 10 + 5 * 2;    // پہلے ضرب: 20
+result2 = (10 + 5) * 2;   // پہلے قوسین: 30
+slope = (102.5 - 100.0) / 50 * 100;</code></pre>
+<p>قوسین لگانے سے پڑھنے والے کو بھی آسانی ہوتی ہے اور غلطی کا امکان بھی کم ہوتا ہے۔ لمبا حساب ایک سطر میں نہ ٹھونسیں؛ درمیانی متغیرات بنائیں۔</p>
+<h4>عملی مثال: ڈھلوان فیصد میں</h4>
+<pre dir="ltr"><code>startElevation = 100.0;
+endElevation = 102.5;
+distance = 50.0;
+
+rise = endElevation - startElevation;
+slopePercent = rise / distance * 100;
+slopeText = Math.Round(slopePercent, 2) + &quot; %&quot;;</code></pre>
+<p>یہاں <code dir="ltr">distance</code> صفر ہو تو تقسیم کی غلطی آئے گی۔ اصل گراف میں فاصلہ باہر سے آئے تو صفر کی جانچ شرط سے کرنی چاہیے، جس کا طریقہ آگے آئے گا۔</p>
+<h3>13.5 آسان اشیاء بنانا (Creating Objects)</h3>
+<p>DesignScript میں کسی شے کو بنانے کی عام صورت یہ ہے:</p>
+<pre dir="ltr"><code>ObjectType.ConstructorName(input1, input2);</code></pre>
+<p>مثال:</p>
 <pre dir="ltr"><code>pt1 = Point.ByCoordinates(10, 20, 0);
 pt2 = Point.ByCoordinates(60, 20, 0);
+pt3 = Point.ByCoordinates(60, 50, 5);
+
 line1 = Line.ByStartPointEndPoint(pt1, pt2);
-circle1 = Circle.ByCenterPointRadius(pt1, 15);</code></pre>
+circle1 = Circle.ByCenterPointRadius(pt1, 15);
+vec = Vector.ByCoordinates(1, 0, 0);
+movedPoint = pt1.Translate(vec, 25);</code></pre>
 <p>یہاں:</p>
-<li><code dir="ltr">Point.ByCoordinates</code> تین قدریں لیتا ہے: X، Y اور Z۔</li>
+<li><code dir="ltr">Point.ByCoordinates(x, y, z)</code> مقام بناتا ہے۔</li>
 <li><code dir="ltr">Line.ByStartPointEndPoint</code> دو نقاط سے لکیر بناتا ہے۔</li>
-<li><code dir="ltr">Circle.ByCenterPointRadius</code> مرکز اور رداس (radius) سے دائرہ بناتا ہے۔</li>
-<p>ہر سطر کے آخر میں سیمی کولن <code dir="ltr">;</code> ضروری ہے۔ سیمی کولن بھولنا شروع میں سب سے عام غلطی ہے۔ اگر Code Block سرخ ہو جائے تو پہلے یہی جانچیں۔</p>
-<p>اسی طرح سمت (direction) کے لیے ویکٹر بنایا جاتا ہے:</p>
-<pre dir="ltr"><code>vec = Vector.ByCoordinates(1, 0, 0);
-movedPt = pt1.Translate(vec, 25);</code></pre>
-<p>یہاں نقطہ X کی سمت میں 25 اکائیاں آگے بڑھ جاتا ہے۔ نوٹ کریں کہ اکائی (unit) آپ کی ڈرائنگ کی اکائی ہے۔ اگر ڈرائنگ میٹر میں ہے تو 25 کا مطلب 25 میٹر ہے۔</p>
-<h3>قدم بہ قدم مثال 13.1 — تین نقاط اور ایک لکیر</h3>
+<li><code dir="ltr">Circle.ByCenterPointRadius</code> مرکز اور رداس سے دائرہ بناتا ہے۔</li>
+<li><code dir="ltr">Vector.ByCoordinates</code> سمت اور مقدار دیتا ہے۔</li>
+<li><code dir="ltr">Translate</code> کسی شے کو سمت میں منتقل کرتا ہے۔</li>
+<p>نقطے کے بعد لکھا نام کبھی بنانے والا عمل ہوتا ہے، کبھی شے کی خصوصیت اور کبھی اس پر کیا جانے والا عمل۔ مثال کے طور پر:</p>
+<pre dir="ltr"><code>pt = Point.ByCoordinates(25, 40, 102.5);
+xValue = pt.X;
+yValue = pt.Y;
+zValue = pt.Z;</code></pre>
+<p><code dir="ltr">pt.X</code> خصوصیت ہے، اس کے بعد قوسین نہیں لگتیں۔ اس کے برعکس <code dir="ltr">pt.Translate(...)</code> عمل ہے، اس لیے قوسین ضروری ہیں۔</p>
+<h4>اکائی (Unit) کی احتیاط</h4>
+<p>DesignScript میں لکھا عدد خود نہیں بتاتا کہ وہ میٹر ہے، فٹ ہے یا ملی میٹر۔ وہی اکائی سمجھی جائے گی جو آپ کے گراف اور ڈرائنگ کے سیاق میں استعمال ہو رہی ہے۔ اگر ڈرائنگ میٹر میں ہے تو <code dir="ltr">25</code> کا مطلب 25 میٹر ہو سکتا ہے۔ اس لیے متغیر کے نام یا تبصرے میں اکائی واضح کریں:</p>
+<pre dir="ltr"><code>offsetMetres = 3.5;
+elevationMetres = 102.456;</code></pre>
+<p>یہ چھوٹی عادت بعد میں بڑی غلطی سے بچاتی ہے۔</p>
+<h4>قدم بہ قدم مثال 13.1 — تین نقاط اور دو لکیریں</h4>
 <li>Dynamo کھولیں اور گراف کو <strong>Manual</strong> موڈ میں رکھیں۔</li>
-<li>کینوس پر ایک <strong>Code Block</strong> رکھیں۔</li>
-<li>اس میں درج ذیل کوڈ لکھیں:</li>
+<li>کینوس پر <strong>Code Block</strong> رکھیں۔</li>
+<li>درج ذیل کوڈ لکھیں:</li>
 <pre dir="ltr"><code>a = Point.ByCoordinates(0, 0, 0);
 b = Point.ByCoordinates(50, 0, 0);
 c = Point.ByCoordinates(50, 30, 0);
 lineAB = Line.ByStartPointEndPoint(a, b);
-lineBC = Line.ByStartPointEndPoint(b, c);</code></pre>
-<li>Code Block کی ہر آؤٹ پٹ پر <strong>Watch</strong> نوڈ جوڑیں۔</li>
-<li><strong>Run</strong> دبائیں اور پس منظر کی پیش نظارہ (background preview) میں دونوں لکیریں دیکھیں۔</li>
-<li>اب <code dir="ltr">b</code> کی X قدر 50 سے بدل کر 80 کریں، دوبارہ Run کریں، اور دیکھیں کہ دونوں لکیریں خود بدل جاتی ہیں۔</li>
-<p>یہی DesignScript کی اصل طاقت ہے: قدر بدلیں، نتیجہ خود تازہ ہو جاتا ہے۔</p>
-<p>![Fig. 13.2 — Code Block سے بنے تین نقاط اور دو لکیریں پیش نظارہ میں](images/fig-13-02-points-lines.png)</p>
-<p><strong>Fig. 13.2:</strong> مثال 13.1 کا نتیجہ۔ نقاط بدلیں تو لکیریں بھی ساتھ بدلتی ہیں۔</p>
-<h3>13.3 کوڈ کی ساخت (Structure)</h3>
-<p>اچھا Code Block تین حصوں میں پڑھا جا سکتا ہے:</p>
-<li><strong>ان پٹ</strong> — وہ قدریں جو باہر سے آتی ہیں یا شروع میں مقرر کی جاتی ہیں۔</li>
-<li><strong>حساب</strong> — درمیانی مراحل، ہر مرحلہ الگ سطر میں۔</li>
-<li><strong>آؤٹ پٹ</strong> — آخری نتیجہ جسے آگے استعمال کرنا ہے۔</li>
-<pre dir="ltr"><code>// 01 - Input
-station = 125.5;
-offset = 3.5;
-
-// 02 - Calculation
-label = &quot;STA &quot; + station;
-halfOffset = offset / 2;
-
-// 03 - Output
-result = label + &quot; | Offset &quot; + halfOffset;</code></pre>
-<p>یہاں <code dir="ltr">//</code> سے شروع ہونے والی سطر تبصرہ (comment) ہے؛ Dynamo اسے نہیں چلاتا، مگر پڑھنے والے کے لیے یہ بہت قیمتی ہے۔ لمبا تبصرہ لکھنا ہو تو <code dir="ltr">/* ... */</code> استعمال کریں۔</p>
-<p>چند بنیادی اصول:</p>
-<li>متغیر (variable) کا نام معنی خیز رکھیں۔ <code dir="ltr">x1</code> کے بجائے <code dir="ltr">station</code> یا <code dir="ltr">designElevation</code> لکھیں۔</li>
-<li>متن (string) ہمیشہ دوہرے واوین (double quotes) میں لکھیں: <code dir="ltr">&quot;Road-01&quot;</code>۔</li>
-<li>منطقی قدر (Boolean) چھوٹے حروف میں لکھی جاتی ہے: <code dir="ltr">true</code> اور <code dir="ltr">false</code>۔</li>
-<li>ایک سطر میں ایک ہی کام کریں۔ لمبی سطر کو توڑ کر دو سطروں میں لکھنا غلطی کم کرتا ہے۔</li>
-<li>نام میں خالی جگہ (space) نہ رکھیں۔ <code dir="ltr">design elevation</code> غلط ہے، <code dir="ltr">designElevation</code> درست ہے۔</li>
-<h3>13.4 فہرستیں (Lists) DesignScript میں</h3>
-<p>سول انجینئرنگ میں ایک قدر کم ہی ہوتی ہے؛ اسٹیشنوں کی فہرست ہوتی ہے، بلندیوں کی فہرست ہوتی ہے۔ DesignScript میں فہرست گھنگھریالے بریکٹ <code dir="ltr">{ }</code> میں بنتی ہے:</p>
+lineBC = Line.ByStartPointEndPoint(b, c);
+lengthAB = lineAB.Length;
+lengthBC = lineBC.Length;</code></pre>
+<li><code dir="ltr">lineAB</code>، <code dir="ltr">lineBC</code>، <code dir="ltr">lengthAB</code> اور <code dir="ltr">lengthBC</code> پر <code dir="ltr">Watch</code> جوڑیں۔</li>
+<li><strong>Run</strong> دبائیں اور پس منظر کی پیش نظارہ (background preview) میں لکیریں دیکھیں۔</li>
+<li><code dir="ltr">b</code> کی X قدر 50 سے 80 کریں اور دوبارہ Run کریں۔</li>
+<li>دیکھیں کہ دونوں لکیریں اور لمبائیاں خود تازہ ہو جاتی ہیں۔</li>
+<p>یہی associative رویہ ہے: ماخذ قدر بدلے تو اس پر منحصر نتیجہ بھی بدل جاتا ہے۔</p>
+<h3>13.6 باہر سے ان پٹ لینا</h3>
+<p>Code Block میں ایسا نام لکھا جائے جو اسی بلاک میں مقرر نہ ہو تو Dynamo اس نام کی ان پٹ پورٹ بنا دیتا ہے۔ مثال:</p>
+<pre dir="ltr"><code>label = &quot;STA &quot; + station + &quot; | Offset &quot; + offset;</code></pre>
+<p>اگر <code dir="ltr">station</code> اور <code dir="ltr">offset</code> اس بلاک میں پہلے مقرر نہیں کیے گئے تو بائیں طرف ان ناموں کی پورٹس بن جائیں گی۔ پھر باہر کے نوڈز سے تاریں جوڑی جا سکتی ہیں۔</p>
+<p>یہ سہولت مفید ہے، مگر ایک حرف کی غلطی بھی نئی پورٹ بنا سکتی ہے۔ مثال کے طور پر آپ نے <code dir="ltr">elevation</code> لکھنا تھا مگر <code dir="ltr">elevaton</code> لکھ دیا؛ Dynamo اسے نئی ان پٹ سمجھ لے گا۔ اس لیے Code Block لکھنے کے بعد بائیں طرف بنی پورٹس ضرور گنیں اور ان کے نام پڑھیں۔</p>
+<p>اچھا طریقہ یہ ہے کہ Code Block کے آغاز میں ان پٹ کو واضح ناموں میں لے کر تبصرہ لکھ دیا جائے:</p>
+<pre dir="ltr"><code>// Inputs from graph: stationValue, offsetValue, elevationValue
+label = &quot;STA &quot; + stationValue
+   + &quot; | Off &quot; + offsetValue
+   + &quot; | EL &quot; + Math.Round(elevationValue, 3);</code></pre>
+<p>لمبی سطر کو مناسب جگہ سے توڑنا پڑھنے میں آسان رہتا ہے، بشرطیکہ بیان کے آخر میں سیمی کولن موجود ہو۔</p>
+<h3>13.7 فہرستیں (Lists) بنانا اور پڑھنا</h3>
+<p>سول کام میں ایک قدر کم ہی ہوتی ہے۔ اسٹیشنوں، بلندیوں، ناموں اور نقاط کی فہرستیں عام ہیں۔ DesignScript میں فہرست گھنگھریالے بریکٹ <code dir="ltr">{ }</code> میں بنتی ہے:</p>
 <pre dir="ltr"><code>stations = {0, 25, 50, 75, 100};
+offsets = {-3.5, 0, 3.5};
 names = {&quot;Road-01&quot;, &quot;Road-02&quot;, &quot;Road-03&quot;};
-emptyList = {};</code></pre>
-<p>فہرست کے کسی رکن تک پہنچنے کے لیے اس کا نمبر (index) مربع بریکٹ میں لکھیں۔ یاد رکھیں، گنتی <strong>صفر</strong> سے شروع ہوتی ہے:</p>
-<pre dir="ltr"><code>firstStation = stations[0];    // نتیجہ: 0
-thirdStation = stations[2];    // نتیجہ: 50
-lastStation = stations[-1];    // آخری رکن</code></pre>
-<p>سلسلہ (range) بنانا اسٹیشنوں کے لیے سب سے مفید ترکیب ہے:</p>
-<pre dir="ltr"><code>stationsA = 0..200..25;     // 0, 25, 50, ... 200
-stationsB = 0..#5..25;      // پانچ قدریں: 0, 25, 50, 75, 100
+emptyList = {};
+mixedExample = {100, &quot;Road&quot;, true};</code></pre>
+<p>آخری مثال صرف سمجھنے کے لیے ہے۔ اصل کام میں ایک فہرست میں ایک ہی قسم کی قدریں رکھنا بہتر ہے، ورنہ بعد کے نوڈز غلطی دے سکتے ہیں۔</p>
+<h4>انڈیکس (Index)</h4>
+<p>فہرست کی گنتی صفر سے شروع ہوتی ہے:</p>
+<pre dir="ltr"><code>stations = {0, 25, 50, 75, 100};
+first = stations[0];    // 0
+second = stations[1];   // 25
+third = stations[2];    // 50
+last = stations[-1];    // 100
+secondLast = stations[-2]; // 75
+count = List.Count(stations);</code></pre>
+<p>منفی انڈیکس آخر سے گنتا ہے۔ یہ آخری رکن لینے کے لیے مفید ہے، مگر ٹیم کے نئے فرد کے لیے تبصرہ لکھ دینا بہتر ہے۔</p>
+<p>اگر انڈیکس فہرست کی حد سے باہر ہو تو غلطی یا خالی نتیجہ آ سکتا ہے۔ اس لیے پہلے <code dir="ltr">List.Count</code> دیکھیں۔</p>
+<h4>سلسلہ (Range)</h4>
+<p>اسٹیشن بنانے کے لیے range سب سے مفید ترکیب ہے:</p>
+<pre dir="ltr"><code>stationsA = 0..200..25;
+stationsB = 0..#5..25;
+stationsC = 100..0..-25;
 countA = List.Count(stationsA);</code></pre>
-<p>یہاں <code dir="ltr">0..200..25</code> کا مطلب ہے: صفر سے شروع کرو، 200 تک جاؤ، ہر قدم 25 کا ہو۔ اور <code dir="ltr">#5</code> کا مطلب ہے کہ کل پانچ قدریں چاہئیں۔ نتیجہ ہمیشہ Watch میں دیکھیں، کیونکہ آخری قدر شامل ہو گی یا نہیں، یہ قدم پر منحصر ہے۔</p>
-<p>فہرست کے اندر فہرست بھی ہو سکتی ہے، جسے nested list کہتے ہیں:</p>
-<pre dir="ltr"><code>roads = {{0, 25, 50}, {0, 30, 60}};
-secondRoadFirst = roads[1][0];   // نتیجہ: 0</code></pre>
-<p>یہ ساخت اس وقت آتی ہے جب ہر سڑک کے اسٹیشن الگ گروپ میں ہوں، یا ہر اسٹیشن کے ساتھ کئی قدریں جڑی ہوں۔</p>
-<p>![Fig. 13.3 — سلسلے سے بنی اسٹیشنوں کی فہرست اور Watch میں اس کی گنتی](images/fig-13-03-station-range.png)</p>
-<p><strong>Fig. 13.3:</strong> <code dir="ltr">0..200..25</code> سے نو اسٹیشن بنتے ہیں۔ گنتی پہلے جانچ لینا بعد کی بڑی غلطی سے بچاتا ہے۔</p>
-<h3>13.5 لیسنگ (Lacing) اور Replication</h3>
-<p>جب ایک عمل کو فہرست دی جائے تو Dynamo وہ عمل فہرست کے ہر رکن پر خود دہرا دیتا ہے۔ اسے replication کہتے ہیں:</p>
+<li><code dir="ltr">0..200..25</code> کا مطلب ہے: 0 سے 200 تک، ہر قدم 25۔</li>
+<li><code dir="ltr">0..#5..25</code> کا مطلب ہے: 0 سے شروع کر کے کل پانچ قدریں، ہر قدم 25۔</li>
+<li>الٹا سلسلہ بناتے وقت قدم منفی رکھنا پڑ سکتا ہے۔</li>
+<p>نتیجہ ہمیشہ <code dir="ltr">Watch</code> میں دیکھیں۔ خاص طور پر یہ جانچیں کہ آخری قدر شامل ہے یا نہیں، کیونکہ قدم اور حد کے ملاپ سے نتیجہ بدل سکتا ہے۔</p>
+<h4>Nested List</h4>
+<p>فہرست کے اندر فہرست ہو تو اسے nested list کہتے ہیں:</p>
+<pre dir="ltr"><code>roads = {
+  {0, 25, 50, 75},
+  {0, 30, 60}
+};
+
+firstRoad = roads[0];
+secondRoadFirstStation = roads[1][0];
+roadCount = List.Count(roads);</code></pre>
+<p>یہاں <code dir="ltr">roadCount</code> کا جواب 2 ہو گا، کیونکہ باہر والی فہرست میں دو گروپ ہیں۔ ہر گروپ کے اندر کتنے اسٹیشن ہیں، یہ الگ سوال ہے اور اس کا تعلق List@Level سے ہے۔</p>
+<p>Nested list اس وقت بنتی ہے جب:</p>
+<li>ہر سڑک کے اسٹیشن الگ گروپ میں ہوں؛</li>
+<li>ہر کراس سیکشن کے نقاط الگ گروپ میں ہوں؛</li>
+<li>Excel کی ہر قطار ایک اندرونی فہرست ہو؛</li>
+<li>ہر Alignment کے ساتھ کئی نتائج جڑے ہوں۔</li>
+<p>گروپ ختم کر کے سب ارکان ایک فہرست میں لانے کے لیے <code dir="ltr">List.Flatten</code> استعمال ہوتا ہے:</p>
+<pre dir="ltr"><code>allStations = List.Flatten(roads, -1);
+totalCount = List.Count(allStations);</code></pre>
+<p>مگر Flatten کرنے سے پہلے سوچیں کہ گروپ کی شناخت بعد میں چاہیے یا نہیں۔ ایک بار گروپ ختم ہو جائے تو یہ معلوم کرنا مشکل ہو جاتا ہے کہ کون سا اسٹیشن کس سڑک کا تھا۔</p>
+<h3>13.8 Replication: ایک عمل، کئی قدریں</h3>
+<p>جب کسی عمل کو ایک قدر کے بجائے فہرست دی جائے تو Dynamo وہ عمل ہر رکن پر دہرا سکتا ہے۔ اسے <strong>replication</strong> کہتے ہیں۔</p>
 <pre dir="ltr"><code>stations = 0..100..25;
 labels = &quot;STA &quot; + stations;
-// نتیجہ: &quot;STA 0&quot;, &quot;STA 25&quot;, &quot;STA 50&quot;, &quot;STA 75&quot;, &quot;STA 100&quot;</code></pre>
-<p>جب دو فہرستیں ایک ساتھ آئیں تو سوال پیدا ہوتا ہے کہ کون سا رکن کس سے ملے گا۔ نوڈز میں یہ اصول <strong>Lacing</strong> سے طے ہوتا ہے، اور Code Block میں اسی کام کے لیے replication guides استعمال ہوتے ہیں:</p>
-<li><strong>Shortest</strong> — دونوں فہرستوں کے رکن جوڑوں میں ملتے ہیں؛ چھوٹی فہرست ختم ہوتے ہی عمل رک جاتا ہے۔</li>
-<li><strong>Longest</strong> — چھوٹی فہرست کا آخری رکن دہرایا جاتا ہے تاکہ لمبی فہرست پوری ہو جائے۔</li>
-<li><strong>Cross Product</strong> — پہلی فہرست کا ہر رکن دوسری فہرست کے ہر رکن سے ملتا ہے۔</li>
-<p>Code Block میں Cross Product کے لیے ہر فہرست کے ساتھ الگ نمبر لگائیں:</p>
-<pre dir="ltr"><code>xs = {0, 25, 50};
-ys = {0, 10};
-gridPoints = Point.ByCoordinates(xs&lt;1&gt;, ys&lt;2&gt;, 0);</code></pre>
-<p>یہاں <code dir="ltr">&lt;1&gt;</code> اور <code dir="ltr">&lt;2&gt;</code> بتاتے ہیں کہ دونوں فہرستوں کو آپس میں ضرب (cross) دیا جائے۔ نتیجے میں 3 × 2 = 6 نقاط بنیں گے۔ اگر یہ نمبر نہ لگائیں تو جوڑے بنیں گے اور صرف تین نقاط ملیں گے۔</p>
-<p>عملی اصول: <strong>جب نتیجے کی تعداد توقع سے کم یا زیادہ ہو تو سب سے پہلے لیسنگ جانچیں۔</strong> نوڈ پر دایاں کلک کر کے Lacing بدلی جا سکتی ہے۔ Cross Product طاقتور ہے مگر خطرناک بھی: 500 اسٹیشن اور 500 آف سیٹ کا Cross Product ڈھائی لاکھ نتائج بنا دے گا اور گراف سست یا بند ہو سکتا ہے۔</p>
-<h3>قدم بہ قدم مثال 13.2 — اسٹیشن اور آف سیٹ کا جال</h3>
-<li>ایک Code Block میں اسٹیشن اور آف سیٹ کی فہرستیں لکھیں:</li>
+roundedElevations = Math.Round({102.456, 98.1, 100.0}, 2);</code></pre>
+<p>یہاں <code dir="ltr">labels</code> میں ہر اسٹیشن کا الگ لیبل بنے گا۔ اسی طرح <code dir="ltr">Math.Round</code> ہر بلندی پر الگ چلے گا۔</p>
+<p>یہ طاقت بہت مفید ہے، مگر اسی سے غیر متوقع نتیجہ بھی بن سکتا ہے۔ اگر آپ سمجھ رہے تھے کہ پوری فہرست ایک چیز کے طور پر جائے گی، مگر عمل ہر رکن پر چل گیا، تو نتیجے کی ساخت بدل جائے گی۔ اس لیے ہر اہم مرحلے پر گنتی اور ساخت دیکھیں۔</p>
+<h3>13.9 Lacing: دو فہرستیں کیسے ملیں؟</h3>
+<p>جب دو فہرستیں ایک عمل میں آئیں تو سوال پیدا ہوتا ہے کہ پہلی فہرست کا کون سا رکن دوسری کے کس رکن سے ملے گا۔ نوڈز میں یہ اصول <strong>Lacing</strong> سے طے ہوتا ہے۔</p>
+<h4>Shortest Lacing</h4>
+<p>دونوں فہرستوں کے رکن جوڑوں میں ملتے ہیں۔ چھوٹی فہرست ختم ہوتے ہی عمل رک جاتا ہے۔</p>
+<pre dir="ltr"><code>xs = {0, 25, 50, 75};
+ys = {0, 10, 20};
+pointsShortest = Point.ByCoordinates(xs, ys, 0);</code></pre>
+<p>عام جوڑوں والی صورت میں تین نقاط بنیں گے، کیونکہ <code dir="ltr">ys</code> میں تین قدریں ہیں۔ چوتھا X استعمال نہیں ہو گا۔</p>
+<h4>Longest Lacing</h4>
+<p>چھوٹی فہرست کا آخری رکن دہرایا جاتا ہے تاکہ لمبی فہرست کے تمام ارکان استعمال ہو جائیں۔ اوپر والی مثال میں چوتھا نقطہ بھی بنے گا اور اس کے لیے آخری Y قدر دوبارہ استعمال ہو گی۔</p>
+<p>یہ رویہ کبھی مفید ہوتا ہے، مگر خاموش غلطی بھی پیدا کر سکتا ہے۔ اگر Y کی ایک قدر کم رہ گئی تھی تو Longest اس کمی کو چھپا کر آخری قدر دہرا دے گا۔</p>
+<h4>Cross Product Lacing</h4>
+<p>پہلی فہرست کا ہر رکن دوسری فہرست کے ہر رکن سے ملتا ہے۔ Code Block میں اس کے لیے replication guides لکھے جاتے ہیں:</p>
 <pre dir="ltr"><code>stations = 0..100..25;
 offsets = {-3.5, 0, 3.5};
-pts = Point.ByCoordinates(stations&lt;1&gt;, offsets&lt;2&gt;, 0);
-total = List.Count(List.Flatten(pts, -1));</code></pre>
-<li><code dir="ltr">pts</code> اور <code dir="ltr">total</code> دونوں پر Watch جوڑیں۔</li>
-<li>Run کریں۔ اسٹیشن پانچ ہیں اور آف سیٹ تین، اس لیے کل نقاط پندرہ ہونے چاہئیں۔</li>
-<li>اب <code dir="ltr">&lt;1&gt;</code> اور <code dir="ltr">&lt;2&gt;</code> ہٹا کر دوبارہ Run کریں اور فرق نوٹ کریں۔</li>
-<p>![Fig. 13.4 — Cross Product سے بنا اسٹیشن اور آف سیٹ کا جال](images/fig-13-04-cross-product-grid.png)</p>
-<p><strong>Fig. 13.4:</strong> ہر اسٹیشن پر تین آف سیٹ۔ یہی سوچ بعد میں کراس سیکشن کے نقاط بنانے میں کام آتی ہے۔</p>
-<h3>13.6 List@Level — فہرست کی سطح پر قابو</h3>
-<p>جب فہرست کے اندر فہرست ہو تو اکثر یہ طے کرنا پڑتا ہے کہ نوڈ پوری فہرست پر چلے یا ہر اندرونی فہرست پر الگ الگ۔ اسی قابو کو <strong>List@Level</strong> کہتے ہیں۔</p>
-<p>مثال کے طور پر دو سڑکوں کے اسٹیشن ایک nested list میں ہیں اور آپ ہر سڑک کی الگ گنتی چاہتے ہیں:</p>
-<pre dir="ltr"><code>roads = {{0, 25, 50, 75}, {0, 30, 60}};</code></pre>
-<li>اگر <code dir="ltr">List.Count</code> کو عام طریقے سے جوڑیں تو جواب <code dir="ltr">2</code> آئے گا، کیونکہ باہر والی فہرست میں دو گروپ ہیں۔</li>
-<li>اگر نوڈ کی ان پٹ پر <strong>@L2</strong> منتخب کریں تو گنتی ہر اندرونی فہرست پر الگ ہو گی اور جواب <code dir="ltr">{4, 3}</code> آئے گا۔</li>
-<p>نوڈ کی ان پٹ کے دائیں طرف چھوٹے تیر (arrow) پر کلک کرنے سے List@Level کے اختیارات کھلتے ہیں:</p>
-<li><strong>@L1</strong> — سب سے اندرونی سطح کے رکن؛</li>
-<li><strong>@L2</strong> — ایک سطح اوپر کی فہرستیں؛</li>
-<li><strong>@L3</strong> — اس سے بھی اوپر کی سطح؛</li>
-<li><strong>Keep list structure</strong> — نتیجے کی ساخت اصل جیسی رکھنا۔</li>
-<p>یاد رکھنے کا آسان طریقہ: <strong>@L1 رکن ہے، @L2 گروپ ہے۔</strong> جب Excel کے لیے ہر گروپ کی الگ قطار چاہیے ہو تو اکثر @L2 ہی درست انتخاب ہوتا ہے۔</p>
-<h3>قدم بہ قدم مثال 13.3 — ہر گروپ کی الگ گنتی</h3>
-<li>Code Block میں اوپر والی <code dir="ltr">roads</code> فہرست لکھیں۔</li>
-<li><strong>List.Count</strong> نوڈ رکھیں اور فہرست اس کی ان پٹ سے جوڑیں۔</li>
-<li>Watch میں نتیجہ دیکھیں؛ عام حالت میں <code dir="ltr">2</code> آئے گا۔</li>
-<li>اب <code dir="ltr">List.Count</code> کی ان پٹ کے تیر پر کلک کر کے <strong>@L2</strong> منتخب کریں۔</li>
-<li>دوبارہ Run کریں؛ اب نتیجہ <code dir="ltr">{4, 3}</code> ہونا چاہیے۔</li>
-<li><strong>Keep list structure</strong> آن اور آف کر کے ساخت کا فرق بھی دیکھیں۔</li>
-<p>![Fig. 13.5 — List.Count پر @L2 منتخب کرنے سے ہر گروپ کی الگ گنتی](images/fig-13-05-list-at-level.png)</p>
-<p><strong>Fig. 13.5:</strong> @L2 کا مطلب ہے کہ عمل ہر اندرونی فہرست پر الگ چلے گا۔</p>
-<h3>13.7 Node to Code — نوڈز کو کوڈ میں بدلنا</h3>
-<p>DesignScript سیکھنے کا سب سے آسان راستہ یہ ہے کہ پہلے نوڈز سے گراف بنائیں، پھر Dynamo سے کہیں کہ اسے کوڈ میں بدل دے۔ اس سہولت کو <strong>Node to Code</strong> کہتے ہیں۔</p>
-<h3>قدم بہ قدم مثال 13.4 — نوڈز سے کوڈ تک</h3>
-<li><strong>Number</strong> نوڈ سے قدر <code dir="ltr">12.678</code> دیں۔</li>
-<li>اسے <strong>Math.Round</strong> نوڈ سے جوڑیں اور اعشاریہ مقامات (digits) کی ان پٹ میں <code dir="ltr">2</code> دیں۔</li>
-<li>نتیجے پر <strong>Watch</strong> جوڑ کر Run کریں؛ جواب <code dir="ltr">12.68</code> آنا چاہیے۔</li>
-<li>اب Number اور Math.Round دونوں نوڈز منتخب کریں، دایاں کلک کریں اور <strong>Node to Code</strong> منتخب کریں۔</li>
-<li>Dynamo منتخب نوڈز کی جگہ ایک Code Block بنا دے گا جس میں تقریباً ایسی سطر ہو گی:</li>
+gridPoints = Point.ByCoordinates(stations&lt;1&gt;, offsets&lt;2&gt;, 0);
+totalPoints = List.Count(List.Flatten(gridPoints, -1));</code></pre>
+<p>یہاں:</p>
+<li>اسٹیشن پانچ ہیں۔</li>
+<li>آف سیٹ تین ہیں۔</li>
+<li>Cross Product سے 5 × 3 = 15 نقاط بنیں گے۔</li>
+<li><code dir="ltr">&lt;1&gt;</code> اور <code dir="ltr">&lt;2&gt;</code> بتاتے ہیں کہ دونوں فہرستوں کو الگ الگ سمتوں میں پھیلایا جائے۔</li>
+<p>Cross Product کراس سیکشن، گرڈ اور ہر اسٹیشن پر کئی آف سیٹ بنانے میں مفید ہے، مگر تعداد تیزی سے بڑھتی ہے۔ 500 اسٹیشن اور 500 آف سیٹ کا Cross Product 250,000 نتائج بنائے گا۔ گراف سست ہو سکتا ہے، میموری بھر سکتی ہے اور Dynamo بند بھی ہو سکتا ہے۔ بڑی فہرستوں سے پہلے تعداد کا حساب کاغذ پر یا چھوٹی مثال سے ضرور کریں۔</p>
+<h4>نوڈ پر Lacing بدلنا</h4>
+<p>نوڈ منتخب کر کے اس کے مینو یا دائیں کلک کے اختیارات میں Lacing منتخب کی جا سکتی ہے۔ جو Lacing منتخب ہو، نوڈ پر اس کا اشارہ بھی نظر آ سکتا ہے۔ گراف کسی اور کو دیتے وقت یہ جانچیں کہ Lacing جان بوجھ کر منتخب کی گئی ہے یا غلطی سے رہ گئی ہے۔</p>
+<p>عملی اصول:</p>
+<p>&gt; <strong>جب نتیجے کی تعداد توقع سے کم یا زیادہ ہو تو سب سے پہلے فہرست کی گنتی، پھر Lacing اور پھر List@Level جانچیں۔</strong></p>
+<h3>13.10 List@Level: فہرست کی سطح پر قابو</h3>
+<p>Nested list میں یہ طے کرنا پڑتا ہے کہ نوڈ پوری باہر والی فہرست پر چلے، ہر اندرونی فہرست پر الگ چلے، یا سب سے اندرونی ارکان پر چلے۔ اس قابو کو <strong>List@Level</strong> کہتے ہیں۔</p>
+<p>مثال:</p>
+<pre dir="ltr"><code>roads = {
+  {0, 25, 50, 75},
+  {0, 30, 60}
+};</code></pre>
+<p>اگر <code dir="ltr">List.Count</code> کو عام طریقے سے جوڑا جائے تو جواب <code dir="ltr">2</code> آئے گا، کیونکہ باہر دو گروپ ہیں۔ اگر <code dir="ltr">List.Count</code> کی ان پٹ پر <strong>@L2</strong> منتخب کیا جائے تو عمل ہر اندرونی فہرست پر الگ چلے گا اور جواب <code dir="ltr">{4, 3}</code> آئے گا۔</p>
+<p>یاد رکھنے کا آسان طریقہ:</p>
+<li><strong>@L1:</strong> سب سے اندرونی رکن کی سطح۔</li>
+<li><strong>@L2:</strong> ایک سطح اوپر، یعنی گروپ کی سطح۔</li>
+<li><strong>@L3:</strong> اس سے بھی اوپر کی سطح۔</li>
+<li><strong>Keep list structure:</strong> نتیجے کی گروپ بندی اصل ساخت جیسی رکھنے کی کوشش۔</li>
+<p>نوڈ کی ان پٹ کے ساتھ موجود چھوٹے تیر سے یہ اختیارات کھلتے ہیں۔ ہر نوڈ اور ہر ان پٹ پر سطح کا اثر ایک جیسا نہیں ہوتا، اس لیے چھوٹی مثال سے آزمائیں۔</p>
+<h4>قدم بہ قدم مثال 13.2 — ہر گروپ کی الگ گنتی</h4>
+<li>Code Block میں <code dir="ltr">roads</code> والی nested list لکھیں۔</li>
+<li><code dir="ltr">List.Count</code> نوڈ رکھیں اور فہرست اس سے جوڑیں۔</li>
+<li><code dir="ltr">Watch</code> میں نتیجہ دیکھیں۔ عام حالت میں <code dir="ltr">2</code> آنا چاہیے۔</li>
+<li><code dir="ltr">List.Count</code> کی ان پٹ پر List@Level کھولیں اور <strong>@L2</strong> منتخب کریں۔</li>
+<li>دوبارہ Run کریں۔ نتیجہ <code dir="ltr">{4, 3}</code> ہونا چاہیے۔</li>
+<li><strong>Keep list structure</strong> آن اور آف کر کے ساخت کا فرق نوٹ کریں۔</li>
+<li>اپنے الفاظ میں لکھیں کہ @L2 نے عمل کو کس سطح پر چلایا۔</li>
+<p>Excel میں رپورٹ بھیجتے وقت یہ فرق بہت اہم ہوتا ہے۔ اگر ہر سڑک کی ایک قطار چاہیے تو گروپ برقرار رکھنا ہو گا۔ اگر ہر اسٹیشن کی الگ قطار چاہیے تو فہرست کو مناسب سطح پر کھولنا ہو گا۔</p>
+<h3>13.11 Node to Code: نوڈز سے کوڈ سیکھنا</h3>
+<p>DesignScript سیکھنے کا آسان راستہ یہ ہے کہ پہلے نوڈز سے چھوٹا گراف بنائیں، پھر Dynamo سے کہیں کہ اسے کوڈ میں بدل دے۔ اس سہولت کو <strong>Node to Code</strong> کہتے ہیں۔</p>
+<h4>قدم بہ قدم مثال 13.3</h4>
+<li>گراف کی نقل محفوظ کریں۔</li>
+<li><code dir="ltr">Number</code> نوڈ سے <code dir="ltr">12.678</code> دیں۔</li>
+<li>اسے <code dir="ltr">Math.Round</code> سے جوڑیں اور digits میں <code dir="ltr">2</code> دیں۔</li>
+<li><code dir="ltr">Watch</code> میں <code dir="ltr">12.68</code> دیکھیں۔</li>
+<li><code dir="ltr">Number</code> اور <code dir="ltr">Math.Round</code> منتخب کریں۔</li>
+<li>دایاں کلک کر کے <strong>Node to Code</strong> منتخب کریں۔</li>
+<li>بننے والے Code Block میں تقریباً ایسی سطر دیکھیں:</li>
 <pre dir="ltr"><code>result = Math.Round(12.678, 2);</code></pre>
-<li>اصل گراف کی نقل (copy) محفوظ رکھیں، تاکہ موازنہ کیا جا سکے۔</li>
-<p>چند احتیاطیں:</p>
-<li>Node to Code ہر نوڈ پر کام نہیں کرتا۔ کچھ نوڈز، خاص طور پر انتخاب (selection) والے اور Python نوڈ، کوڈ میں نہیں بدلتے۔</li>
-<li>بننے والا کوڈ ہمیشہ خوبصورت نہیں ہوتا؛ متغیرات کے نام خود بہتر کرنا پڑتے ہیں۔</li>
-<li>اسے سیکھنے کا ذریعہ سمجھیں، پورے گراف کو ایک ساتھ کوڈ میں بدلنے کی کوشش نہ کریں۔</li>
-<p>![Fig. 13.6 — Node to Code سے پہلے نوڈز اور بعد میں Code Block](images/fig-13-06-node-to-code.png)</p>
-<p><strong>Fig. 13.6:</strong> نوڈز منتخب کر کے Node to Code چلانے سے وہی حساب سطر کی صورت میں مل جاتا ہے۔</p>
-<h3>13.8 شرط: If-Then-Else</h3>
-<p>فیصلہ کرنے کے لیے DesignScript میں مختصر شرط لکھی جاتی ہے، جسے ternary شرط بھی کہتے ہیں:</p>
+<li>متغیر کا نام بہتر کریں، مثلاً <code dir="ltr">roundedElevation</code>۔</li>
+<li>دوبارہ Run کر کے نتیجہ ملائیں۔</li>
+<h4>Node to Code کی حدود</h4>
+<li>ہر نوڈ کوڈ میں نہیں بدلتا۔ انتخاب والے نوڈز، کچھ UI والے نوڈز اور Python نوڈ عام طور پر اسی صورت میں رہتے ہیں۔</li>
+<li>بننے والا کوڈ ہمیشہ خوبصورت نہیں ہوتا۔ نام، ترتیب اور تبصرے خود بہتر کرنے پڑتے ہیں۔</li>
+<li>بڑے گراف کو ایک ساتھ کوڈ میں بدلنے سے پڑھنا مشکل ہو جاتا ہے۔</li>
+<li>اصل گراف کی نقل رکھیں تاکہ موازنہ اور واپسی ممکن ہو۔</li>
+<p>Node to Code کو استاد سمجھیں، آخری مصنف نہیں۔ اس سے عمل کا نام اور ترتیب سیکھیں، پھر کوڈ اپنے انداز میں صاف لکھیں۔</p>
+<h3>13.12 شرط: If-Then-Else</h3>
+<p>DesignScript میں مختصر شرط اس صورت میں لکھی جاتی ہے:</p>
+<pre dir="ltr"><code>result = condition ? valueIfTrue : valueIfFalse;</code></pre>
+<p>مثال:</p>
 <pre dir="ltr"><code>elevation = 102.4;
 status = elevation &gt; 100 ? &quot;اوپر&quot; : &quot;نیچے&quot;;</code></pre>
-<p>اس سطر کو یوں پڑھیں: <strong>اگر</strong> بلندی 100 سے زیادہ ہے <strong>تو</strong> پہلی قدر لو، <strong>ورنہ</strong> دوسری قدر لو۔ سوال کا نشان <code dir="ltr">?</code> شرط کو الگ کرتا ہے اور کولن <code dir="ltr">:</code> دونوں جوابوں کو۔</p>
-<p>یہی اصول فہرست پر بھی چلتا ہے:</p>
+<p>اسے یوں پڑھیں: اگر بلندی 100 سے زیادہ ہے تو <code dir="ltr">&quot;اوپر&quot;</code>، ورنہ <code dir="ltr">&quot;نیچے&quot;</code>۔</p>
+<p>فہرست پر بھی یہی اصول چلتا ہے:</p>
 <pre dir="ltr"><code>elevations = {98.2, 101.5, 100.0, 103.7};
 flags = elevations &gt; 100 ? &quot;OK&quot; : &quot;Check&quot;;
-// نتیجہ: &quot;Check&quot;, &quot;OK&quot;, &quot;Check&quot;, &quot;OK&quot;</code></pre>
-<p>نوٹ کریں کہ <code dir="ltr">100.0</code> پر جواب <code dir="ltr">&quot;Check&quot;</code> آیا، کیونکہ شرط ”100 سے زیادہ“ ہے، ”100 یا زیادہ“ نہیں۔ حد (boundary) والی قدر ہمیشہ الگ سے جانچیں؛ یہی وہ جگہ ہے جہاں خاموش غلطی پیدا ہوتی ہے۔</p>
-<p>موازنہ کے نشانات یہ ہیں: <code dir="ltr">==</code> برابر، <code dir="ltr">!=</code> برابر نہیں، <code dir="ltr">&gt;</code> بڑا، <code dir="ltr">&lt;</code> چھوٹا، <code dir="ltr">&gt;=</code> بڑا یا برابر، <code dir="ltr">&lt;=</code> چھوٹا یا برابر۔ اور دو شرطیں جوڑنے کے لیے <code dir="ltr">&amp;&amp;</code> (اور) اور <code dir="ltr">||</code> (یا) استعمال ہوتے ہیں:</p>
+// نتیجہ: Check, OK, Check, OK</code></pre>
+<p>نوٹ کریں کہ <code dir="ltr">100.0</code> پر جواب <code dir="ltr">&quot;Check&quot;</code> آیا، کیونکہ شرط ”100 سے زیادہ“ ہے۔ اگر اصول ”100 یا زیادہ“ ہے تو <code dir="ltr">&gt;=</code> لکھنا ہو گا۔ حد والی قدر ہمیشہ الگ سے آزمائیں۔</p>
+<h4>موازنہ کے نشانات</h4>
+<table>
+<tr><th>نشان</th><th>معنی</th></tr>
+<tr><td><code dir="ltr">==</code></td><td>برابر ہے</td></tr>
+<tr><td><code dir="ltr">!=</code></td><td>برابر نہیں ہے</td></tr>
+<tr><td><code dir="ltr">&gt;</code></td><td>بڑا ہے</td></tr>
+<tr><td><code dir="ltr">&lt;</code></td><td>چھوٹا ہے</td></tr>
+<tr><td><code dir="ltr">&gt;=</code></td><td>بڑا یا برابر ہے</td></tr>
+<tr><td><code dir="ltr">&lt;=</code></td><td>چھوٹا یا برابر ہے</td></tr>
+<tr><td><code dir="ltr">&amp;&amp;</code></td><td>اور — دونوں شرطیں درست ہوں</td></tr>
+<tr><td><code dir="ltr"></code></td><td></td><td><code dir="ltr"></code></td><td>یا — کم از کم ایک شرط درست ہو</td></tr>
+<tr><td><code dir="ltr">!</code></td><td>نہیں — نتیجہ الٹ دیتا ہے</td></tr>
+</table>
+<p>مثال:</p>
 <pre dir="ltr"><code>station = 150;
-inside = station &gt;= 0 &amp;&amp; station &lt;= 200 ? &quot;حد کے اندر&quot; : &quot;حد سے باہر&quot;;</code></pre>
-<p>ایک عام غلطی <code dir="ltr">=</code> اور <code dir="ltr">==</code> کو ملانا ہے۔ اکیلا <code dir="ltr">=</code> قدر رکھتا ہے، دوہرا <code dir="ltr">==</code> موازنہ کرتا ہے۔</p>
-<h3>13.9 Associative اور Imperative انداز</h3>
+offset = -3.5;
+insideRange = station &gt;= 0 &amp;&amp; station &lt;= 200;
+side = offset &lt; 0 ? &quot;Left&quot; : offset &gt; 0 ? &quot;Right&quot; : &quot;Centre&quot;;
+message = insideRange ? &quot;حد کے اندر&quot; : &quot;حد سے باہر&quot;;</code></pre>
+<p>دوسری سطر میں شرط کے اندر شرط ہے۔ یہ چھوٹی صورت میں ٹھیک ہے، مگر لمبی زنجیر پڑھنا مشکل ہو جاتی ہے۔ ایسی جگہ Imperative انداز یا Python زیادہ صاف ہو سکتا ہے۔</p>
+<p>ایک عام غلطی <code dir="ltr">=</code> اور <code dir="ltr">==</code> کو ملانا ہے:</p>
+<pre dir="ltr"><code>value = 100;     // قدر رکھنا
+isHundred = value == 100; // موازنہ کرنا</code></pre>
+<h4>صفر سے تقسیم سے بچاؤ</h4>
+<pre dir="ltr"><code>rise = 2.5;
+distance = 0;
+slopePercent = distance == 0 ? null : rise / distance * 100;
+message = distance == 0 ? &quot;فاصلہ صفر ہے&quot; : &quot;حساب مکمل&quot;;</code></pre>
+<p>یہاں غلطی چھپائی نہیں گئی، بلکہ واضح پیغام دیا گیا ہے۔ اچھا گراف خاموشی سے غلط عدد دینے کے بجائے مسئلہ بتاتا ہے۔</p>
+<h3>13.13 Associative اور Imperative انداز</h3>
 <p>DesignScript دو انداز میں لکھی جا سکتی ہے۔</p>
-<p><strong>Associative انداز</strong> عام Code Block کا انداز ہے۔ آپ بتاتے ہیں کہ نتیجہ کیا ہونا چاہیے، اور Dynamo خود طے کرتا ہے کہ حساب کس ترتیب سے ہو۔ قدر بدلے تو متعلقہ نتیجہ خود تازہ ہو جاتا ہے۔ اب تک کی تمام مثالیں اسی انداز میں تھیں۔</p>
-<p><strong>Imperative انداز</strong> میں آپ قدم بہ قدم ہدایت دیتے ہیں: پہلے یہ کرو، پھر یہ، شرط پوری ہو تو رکو۔ حلقے (loops) اور مکمل <code dir="ltr">if-else</code> بیانات اسی انداز میں لکھے جاتے ہیں۔ اس کے لیے <code dir="ltr">[Imperative]</code> لکھنا ضروری ہے، اور بڑا حرف <code dir="ltr">I</code> لازمی ہے:</p>
+<h4>Associative انداز</h4>
+<p>یہ عام Code Block کا انداز ہے۔ آپ بتاتے ہیں کہ نتیجہ کیا ہونا چاہیے، اور Dynamo انحصار کے مطابق حساب تازہ کرتا ہے۔ اب تک کی زیادہ تر مثالیں اسی انداز میں تھیں۔</p>
+<p>اس انداز کی خصوصیات:</p>
+<li>مختصر اور صاف ہوتا ہے۔</li>
+<li>فہرستوں پر replication قدرتی طور پر چلتی ہے۔</li>
+<li>قدر بدلنے سے متعلقہ نتیجہ خود تازہ ہوتا ہے۔</li>
+<li>حلقے (loops) براہِ راست نہیں لکھے جاتے۔</li>
+<h4>Imperative انداز</h4>
+<p>جب قدم بہ قدم ہدایت، حلقہ یا کئی مرحلوں والا فیصلہ چاہیے تو Imperative بلاک استعمال ہوتا ہے۔ اس میں <code dir="ltr">[Imperative]</code> لکھنا ضروری ہے اور <code dir="ltr">I</code> بڑا حرف ہو گا۔</p>
 <pre dir="ltr"><code>total = [Imperative]
 {
-    sum = 0;
-    for (value in {10, 20, 30, 40})
-    {
-        sum = sum + value;
-    }
-    return = sum;
+  sum = 0;
+  for (value in {10, 20, 30, 40})
+  {
+    sum = sum + value;
+  }
+  return = sum;
 };
 // نتیجہ: 100</code></pre>
-<p>یہاں <code dir="ltr">for</code> حلقہ فہرست کے ہر رکن کو ایک ایک کر کے <code dir="ltr">value</code> میں رکھتا ہے اور جمع کرتا جاتا ہے۔ آخر میں <code dir="ltr">return = sum;</code> نتیجہ باہر بھیجتا ہے۔</p>
-<p>مکمل شرط بھی اسی انداز میں لکھی جاتی ہے:</p>
+<p>یہاں:</p>
+<li><code dir="ltr">for</code> حلقہ فہرست کے ہر رکن کو ایک ایک کر کے <code dir="ltr">value</code> میں رکھتا ہے۔</li>
+<li><code dir="ltr">sum = sum + value;</code> پچھلی جمع میں نئی قدر شامل کرتا ہے۔</li>
+<li><code dir="ltr">return = sum;</code> نتیجہ باہر بھیجتا ہے۔</li>
+<li>پورے Imperative بیان کے آخر میں سیمی کولن آتا ہے۔</li>
+<p>مکمل شرط بھی اسی انداز میں لکھی جا سکتی ہے:</p>
 <pre dir="ltr"><code>grade = [Imperative]
 {
-    mark = 72;
-    if (mark &gt;= 80)
-    {
-        result = &quot;بہترین&quot;;
-    }
-    elseif (mark &gt;= 50)
-    {
-        result = &quot;کامیاب&quot;;
-    }
-    else
-    {
-        result = &quot;مزید محنت&quot;;
-    }
-    return = result;
+  mark = 72;
+  if (mark &gt;= 80)
+  {
+    result = &quot;بہترین&quot;;
+  }
+  elseif (mark &gt;= 50)
+  {
+    result = &quot;کامیاب&quot;;
+  }
+  else
+  {
+    result = &quot;مزید محنت&quot;;
+  }
+  return = result;
 };</code></pre>
-<p>کب کون سا انداز؟</p>
-<li>عام حساب، فہرستوں پر replication اور سادہ شرط کے لیے <strong>Associative</strong> انداز رکھیں؛ یہ مختصر اور محفوظ ہے۔</li>
-<li>جب حلقہ، گنتی کے ساتھ جمع، یا کئی مرحلوں والا فیصلہ چاہیے تو <strong>Imperative</strong> انداز استعمال کریں۔</li>
-<li>Imperative بلاک کے اندر فہرستوں پر خودکار replication اسی طرح کام نہیں کرتی جیسے باہر کرتی ہے؛ وہاں ہر رکن کو حلقے سے خود سنبھالنا پڑتا ہے۔</li>
-<h3>13.10 اپنے فنکشن (Custom Functions) بنانا</h3>
-<p>جب ایک ہی حساب بار بار دہرایا جائے تو اسے ایک فنکشن میں بند کر دینا بہتر ہے۔ فنکشن <code dir="ltr">def</code> سے شروع ہوتا ہے:</p>
+<p><code dir="ltr">while</code> حلقہ بھی ممکن ہے، مگر اس میں رکنے کی شرط بہت احتیاط سے لکھنی چاہیے۔ اگر شرط کبھی ختم نہ ہو تو گراف لٹک سکتا ہے۔ عام کاموں میں <code dir="ltr">for</code> زیادہ محفوظ ہے کیونکہ فہرست کی حد معلوم ہوتی ہے۔</p>
+<h4>کون سا انداز کب؟</h4>
+<table>
+<tr><th>ضرورت</th><th>مناسب انداز</th></tr>
+<tr><td>سادہ حساب اور لیبل</td><td>Associative</td></tr>
+<tr><td>فہرست کے ہر رکن پر ایک عمل</td><td>Associative / replication</td></tr>
+<tr><td>جمع کو قدم بہ قدم بڑھانا</td><td>Imperative</td></tr>
+<tr><td>کئی شرطوں کا فیصلہ</td><td>Imperative یا Python</td></tr>
+<tr><td>پچھلے نتیجے پر اگلا مرحلہ منحصر ہو</td><td>Imperative</td></tr>
+<tr><td>مختصر شرط</td><td>Ternary شرط</td></tr>
+</table>
+<p>Imperative بلاک کے اندر replication کا رویہ باہر جیسا نہیں ہوتا۔ وہاں ہر رکن کو حلقے سے خود سنبھالنا پڑتا ہے۔ اس لیے Imperative صرف ضرورت پر استعمال کریں۔</p>
+<h3>13.14 اپنے فنکشن بنانا (Custom Functions)</h3>
+<p>جب ایک ہی حساب بار بار آئے تو اسے فنکشن میں بند کر دینا چاہیے۔ فنکشن <code dir="ltr">def</code> سے شروع ہوتا ہے۔</p>
 <pre dir="ltr"><code>def StationLabel(station)
 {
-    return = &quot;STA &quot; + Math.Round(station, 2);
+  return = &quot;STA &quot; + Math.Round(station, 2);
 };
 
 labels = StationLabel({0, 25.5, 50.125});
-// نتیجہ: &quot;STA 0&quot;, &quot;STA 25.5&quot;, &quot;STA 50.13&quot;</code></pre>
+// نتیجہ: STA 0, STA 25.5, STA 50.13</code></pre>
 <p>ساخت سمجھیں:</p>
-<li><code dir="ltr">def</code> کے بعد فنکشن کا نام اور قوسین میں اس کی ان پٹ۔</li>
-<li>گھنگھریالے بریکٹ کے اندر حساب۔</li>
-<li><code dir="ltr">return =</code> سے نتیجہ واپس۔ نئے ورژنز میں <code dir="ltr">return</code> کے بعد <code dir="ltr">=</code> کے بغیر بھی چلتا ہے، مگر <code dir="ltr">=</code> لکھنا پرانے ورژنز میں بھی محفوظ رہتا ہے۔</li>
-<li>فنکشن کی تعریف کے آخر میں سیمی کولن <code dir="ltr">;</code> لگائیں۔</li>
-<p>فنکشن فہرست پر بھی خود دہرایا جاتا ہے، جیسا کہ اوپر نظر آیا۔ یہی بات اسے طاقتور بناتی ہے: ایک بار درست اصول لکھیں، پھر ہر اسٹیشن پر وہی اصول لاگو ہو گا۔</p>
-<p>ایک اور مفید مثال — بلندی کو مقررہ اعشاریہ تک گول کر کے متن بنانا:</p>
+<li><code dir="ltr">def</code> کے بعد فنکشن کا نام۔</li>
+<li>قوسین میں ان پٹ۔</li>
+<li>گھنگھریالے بریکٹ میں حساب۔</li>
+<li><code dir="ltr">return =</code> سے نتیجہ واپس۔</li>
+<li>تعریف کے آخر میں سیمی کولن۔</li>
+<p>فنکشن فہرست پر بھی replication کے ذریعے چل سکتا ہے۔ یہی اس کی طاقت ہے: اصول ایک جگہ لکھیں اور ہر اسٹیشن پر وہی لاگو کریں۔</p>
+<h4>دو ان پٹ والا فنکشن</h4>
 <pre dir="ltr"><code>def ElevationText(elevation, digits)
 {
-    return = &quot;EL &quot; + Math.Round(elevation, digits);
+  return = &quot;EL &quot; + Math.Round(elevation, digits);
 };
 
 texts = ElevationText({102.456, 98.1, 100.0}, 2);
-// نتیجہ: &quot;EL 102.46&quot;, &quot;EL 98.1&quot;, &quot;EL 100&quot;</code></pre>
-<p>نوٹ کریں کہ <code dir="ltr">98.1</code> اور <code dir="ltr">100</code> کے آخر میں صفر نہیں آیا۔ اگر رپورٹ میں ہمیشہ دو اعشاریہ مقامات چاہئیں تو صرف گول کرنا کافی نہیں؛ متن کی صورت بندی (formatting) الگ سے کرنی پڑے گی، جو Python والے باب میں آئے گی۔</p>
-<h3>13.11 متن بدلنا (Replace Texts)</h3>
-<p>ناموں اور لیبلوں کی صفائی روز کا کام ہے: کہیں ہائفن کی جگہ انڈر اسکور چاہیے، کہیں پرانا سابقہ (prefix) بدلنا ہے۔ اس کے لیے <code dir="ltr">String.Replace</code> استعمال ہوتا ہے:</p>
+// نتیجہ: EL 102.46, EL 98.1, EL 100</code></pre>
+<p>نوٹ کریں کہ <code dir="ltr">98.1</code> کے آخر میں صفر نہیں آیا اور <code dir="ltr">100</code> بھی <code dir="ltr">100.00</code> نہیں بنا۔ گول کرنا اور متن کی صورت بندی ایک چیز نہیں ہیں۔ اگر رپورٹ میں ہمیشہ دو اعشاریہ مقامات چاہئیں تو Python کی formatting یا کوئی مخصوص formatting عمل استعمال کرنا پڑے گا۔</p>
+<h4>زیادہ عملی فنکشن: اسٹیشن اور بلندی کی سطر</h4>
+<pre dir="ltr"><code>def StationElevationLine(station, elevation)
+{
+  stationText = &quot;STA &quot; + Math.Round(station, 2);
+  elevationText = &quot;EL &quot; + Math.Round(elevation, 3);
+  return = stationText + &quot; | &quot; + elevationText;
+};
+
+lines = StationElevationLine(
+  {0, 25, 50},
+  {100.0, 100.456, 101.2}
+);</code></pre>
+<p>یہاں دونوں فہرستوں کے رکن جوڑوں میں ملیں گے۔ اگر ایک فہرست چھوٹی ہو تو Lacing اور replication کا اثر جانچنا ہو گا۔</p>
+<h4>فنکشن لکھتے وقت اصول</h4>
+<li>فنکشن ایک واضح کام کرے۔</li>
+<li>نام فعل یا مقصد ظاہر کرے: <code dir="ltr">StationLabel</code>، <code dir="ltr">CleanName</code>، <code dir="ltr">SlopePercent</code>۔</li>
+<li>ان پٹ کے نام معنی خیز ہوں۔</li>
+<li>فنکشن کے اندر باہر کے کسی چھپے ہوئے متغیر پر انحصار نہ کریں؛ جو چاہیے وہ ان پٹ سے دیں۔</li>
+<li>فنکشن کو ایک قدر، فہرست، حد والی قدر اور غلط قدر پر آزمائیں۔</li>
+<li>اگر فنکشن کئی گرافوں میں چاہیے تو اسے Custom Node بنانے پر غور کریں، جو باب 14 کا موضوع ہے۔</li>
+<h3>13.15 متن بدلنا اور صاف کرنا (Replace Texts)</h3>
+<p>ناموں اور لیبلوں کی صفائی روز کا کام ہے۔ کہیں پرانا سابقہ بدلنا ہے، کہیں ہائفن کی جگہ انڈر اسکور چاہیے، کہیں اضافی خالی جگہ ختم کرنی ہے۔</p>
+<p><code dir="ltr">String.Replace</code> تین چیزیں لیتا ہے: اصل متن، تلاش کرنے والا حصہ اور اس کی جگہ رکھنے والا حصہ۔</p>
 <pre dir="ltr"><code>oldName = &quot;Road-01-Existing&quot;;
 newName = String.Replace(oldName, &quot;Existing&quot;, &quot;Proposed&quot;);
-// نتیجہ: &quot;Road-01-Proposed&quot;
+// نتیجہ: Road-01-Proposed
 
 cleanName = String.Replace(oldName, &quot;-&quot;, &quot;_&quot;);
-// نتیجہ: &quot;Road_01_Existing&quot;</code></pre>
-<p><code dir="ltr">String.Replace</code> تین چیزیں لیتا ہے: اصل متن، تلاش کرنے والا حصہ، اور اس کی جگہ رکھنے والا حصہ۔ یہ فہرست پر بھی چلتا ہے:</p>
+// نتیجہ: Road_01_Existing</code></pre>
+<p>فہرست پر بھی یہی عمل چلتا ہے:</p>
 <pre dir="ltr"><code>names = {&quot;AL-01&quot;, &quot;AL-02&quot;, &quot;AL-03&quot;};
 renamed = String.Replace(names, &quot;AL-&quot;, &quot;Alignment-&quot;);
-// نتیجہ: &quot;Alignment-01&quot;, &quot;Alignment-02&quot;, &quot;Alignment-03&quot;</code></pre>
-<p>ساتھ کے مفید متن والے عمل:</p>
-<pre dir="ltr"><code>text = &quot;  Wadi Laban Bridge  &quot;;
+nameCountBefore = List.Count(names);
+nameCountAfter = List.Count(renamed);</code></pre>
+<p>نام بدلنے کے بعد گنتی ملانا ضروری ہے۔ اگر پہلے پانچ نام تھے اور بعد میں چار رہ گئے تو کہیں فہرست کی ساخت یا شرط نے ایک نام گرا دیا ہے۔</p>
+<h4>ساتھ کے مفید متن والے عمل</h4>
+<pre dir="ltr"><code>text = &quot; Wadi Laban Bridge &quot;;
 length = String.Length(text);
 hasBridge = String.Contains(text, &quot;Bridge&quot;);
 parts = String.Split(&quot;STA-125-Left&quot;, &quot;-&quot;);
-joined = String.Join(&quot;-&quot;, {&quot;STA&quot;, &quot;125&quot;, &quot;Left&quot;});</code></pre>
-<li><code dir="ltr">String.Length</code> حروف کی گنتی دیتا ہے، خالی جگہ سمیت۔</li>
-<li><code dir="ltr">String.Contains</code> بتاتا ہے کہ تلاش والا حصہ موجود ہے یا نہیں؛ جواب <code dir="ltr">true</code> یا <code dir="ltr">false</code> ہوتا ہے۔</li>
-<li><code dir="ltr">String.Split</code> متن کو کسی نشان سے توڑ کر فہرست بناتا ہے۔</li>
-<li><code dir="ltr">String.Join</code> فہرست کے حصوں کو کسی نشان سے جوڑ کر ایک متن بناتا ہے۔</li>
-<p>احتیاط: <code dir="ltr">String.Replace</code> بڑے اور چھوٹے حروف میں فرق کرتا ہے۔ <code dir="ltr">&quot;existing&quot;</code> تلاش کرنے سے <code dir="ltr">&quot;Existing&quot;</code> نہیں ملے گا۔ نام بدلنے سے پہلے اصل نام Watch میں ضرور دیکھیں، اور بدلنے کے بعد گنتی ملا کر دیکھیں کہ کوئی نام چھوٹ تو نہیں گیا۔</p>
-<h3>قدم بہ قدم مثال 13.5 — ناموں کی صفائی</h3>
-<li>Code Block میں تین پرانے ناموں کی فہرست لکھیں۔</li>
-<li><code dir="ltr">String.Replace</code> سے سابقہ بدلیں۔</li>
-<li>دوسری سطر میں ہائفن کو انڈر اسکور سے بدلیں۔</li>
-<li>اصل اور نئی دونوں فہرستیں Watch میں رکھ کر آنکھ سے ملائیں۔</li>
-<li><code dir="ltr">List.Count</code> سے دونوں کی گنتی برابر ہونے کی تصدیق کریں۔</li>
-<h3>13.12 اس باب کے اہم نوڈز اور عمل</h3>
+joined = String.Join(&quot;-&quot;, {&quot;STA&quot;, &quot;125&quot;, &quot;Left&quot;});
+upperText = String.ToUpper(&quot;Road-01&quot;);
+lowerText = String.ToLower(&quot;Road-01&quot;);</code></pre>
+<li><code dir="ltr">String.Length</code> خالی جگہ سمیت حروف گنتا ہے۔</li>
+<li><code dir="ltr">String.Contains</code> بتاتا ہے کہ مطلوبہ حصہ موجود ہے یا نہیں۔</li>
+<li><code dir="ltr">String.Split</code> متن کو نشان سے توڑ کر فہرست بناتا ہے۔</li>
+<li><code dir="ltr">String.Join</code> حصوں کو نشان سے جوڑتا ہے۔</li>
+<li>بڑے اور چھوٹے حروف میں تبدیلی موازنے سے پہلے مفید ہو سکتی ہے۔</li>
+<p>احتیاط: <code dir="ltr">String.Replace</code> اور <code dir="ltr">String.Contains</code> میں بڑے اور چھوٹے حروف کا فرق اہم ہو سکتا ہے۔ <code dir="ltr">&quot;existing&quot;</code> تلاش کرنے سے <code dir="ltr">&quot;Existing&quot;</code> نہیں ملے گا۔ اصل نام پہلے <code dir="ltr">Watch</code> میں دیکھیں، پھر تبدیلی کریں، پھر نتیجہ دوبارہ دیکھیں۔</p>
+<h4>قدم بہ قدم مثال 13.4 — ناموں کی صفائی</h4>
+<li>Code Block میں پرانے ناموں کی فہرست لکھیں:</li>
+<pre dir="ltr"><code>oldNames = {
+  &quot;AL-01-Existing&quot;,
+  &quot;AL-02-Existing&quot;,
+  &quot;AL-03-Proposed&quot;
+};
+step1 = String.Replace(oldNames, &quot;Existing&quot;, &quot;Proposed&quot;);
+step2 = String.Replace(step1, &quot;-&quot;, &quot;_&quot;);
+countBefore = List.Count(oldNames);
+countAfter = List.Count(step2);</code></pre>
+<li><code dir="ltr">oldNames</code> اور <code dir="ltr">step2</code> دونوں پر <code dir="ltr">Watch</code> لگائیں۔</li>
+<li>آنکھ سے ہر نام ملائیں۔</li>
+<li>گنتی برابر ہونے کی تصدیق کریں۔</li>
+<li>دیکھیں کہ تیسرا نام پہلے سے <code dir="ltr">Proposed</code> تھا؛ اس پر تبدیلی نے کوئی نقصان نہیں کیا۔</li>
+<p>یہی جانچ اصل ڈرائنگ کے نام بدلنے سے پہلے کرنی چاہیے۔ پہلے رپورٹ بنائیں، پھر تبدیلی لاگو کریں۔</p>
+<h3>13.16 Civil 3D کے عملی نمونے</h3>
+<h4>نمونہ 1: اسٹیشن، آف سیٹ اور بلندی کی رپورٹ سطر</h4>
+<pre dir="ltr"><code>stations = {0, 25, 50, 75};
+offsets = {-3.5, -3.5, 3.5, 3.5};
+elevations = {100.0, 100.25, 100.5, 100.75};
+
+reportLines =
+  &quot;STA &quot; + stations
+  + &quot; | Off &quot; + offsets
+  + &quot; | EL &quot; + Math.Round(elevations, 3);
+
+lineCount = List.Count(reportLines);</code></pre>
+<p>یہاں تینوں فہرستوں کی لمبائی برابر ہے، اس لیے ہر سطر میں متعلقہ قدریں آئیں گی۔ اگر ایک فہرست چھوٹی ہو جائے تو نتیجہ بدل جائے گا؛ اس لیے پہلے تینوں کی گنتی الگ الگ دیکھیں۔</p>
+<h4>نمونہ 2: دو بلندیوں کے درمیان درمیانی بلندی</h4>
+<p>فرض کریں اسٹیشن 0 پر بلندی 100 اور اسٹیشن 50 پر بلندی 102 ہے۔ اسٹیشن 20 پر خطی تناسب سے بلندی نکالنی ہے۔</p>
+<pre dir="ltr"><code>def InterpolateElevation(s1, e1, s2, e2, s)
+{
+  ratio = (s - s1) / (s2 - s1);
+  return = e1 + ratio * (e2 - e1);
+};
+
+midElevation = InterpolateElevation(0, 100, 50, 102, 20);
+// نتیجہ: 100.8</code></pre>
+<p>یہ سادہ خطی حساب ہے۔ اصل Profile یا Surface کی بلندی کے لیے Civil 3D کے متعلقہ نوڈز استعمال کریں؛ یہ فنکشن صرف اس وقت مناسب ہے جب خطی تبدیلی کا مفروضہ درست ہو۔</p>
+<h4>نمونہ 3: شرط سے جانچ کا پیغام</h4>
+<pre dir="ltr"><code>designElevations = {100.0, 100.4, 99.8, 101.2};
+existingElevations = {99.9, 100.5, 99.8, 100.0};
+differences = designElevations - existingElevations;
+status = differences &gt; 0 ? &quot;Fill&quot; : differences &lt; 0 ? &quot;Cut&quot; : &quot;Same&quot;;</code></pre>
+<p>یہاں مثبت فرق کو <code dir="ltr">Fill</code> اور منفی کو <code dir="ltr">Cut</code> کہا گیا ہے، مگر اصل منصوبے میں یہ تعریف پہلے طے کرنی چاہیے۔ کوڈ میں لکھا لفظ خود بخود انجینئرنگ اصول نہیں بن جاتا۔</p>
+<h4>نمونہ 4: ہر اسٹیشن پر تین آف سیٹ</h4>
+<pre dir="ltr"><code>stations = 0..200..50;
+offsets = {-7, 0, 7};
+points = Point.ByCoordinates(stations&lt;1&gt;, offsets&lt;2&gt;, 0);
+pointCount = List.Count(List.Flatten(points, -1));</code></pre>
+<p>اسٹیشن پانچ اور آف سیٹ تین ہیں، اس لیے نقاط پندرہ ہوں گے۔ یہ صرف مقامی نقاط ہیں؛ اصل Alignment پر اسٹیشن اور آف سیٹ سے مقام لینے کے لیے Civil 3D کے متعلقہ نوڈز استعمال ہوں گے۔</p>
+<h3>13.17 اس باب کے اہم نوڈز اور عمل</h3>
 <table>
-<tr><th>نوڈ / عمل</th><th>کام</th></tr>
-<tr><td><code dir="ltr">Code Block</code></td><td>DesignScript لکھنے کی جگہ</td></tr>
-<tr><td></td><td>یہ وہ خانہ ہے جس میں کوڈ کی سطریں لکھی جاتی ہیں۔</td></tr>
-<tr><td><code dir="ltr">Point.ByCoordinates</code></td><td>X، Y، Z سے نقطہ بنانا</td></tr>
-<tr><td></td><td>تین قدریں دے کر مقام مقرر کیا جاتا ہے۔</td></tr>
-<tr><td><code dir="ltr">Line.ByStartPointEndPoint</code></td><td>دو نقاط سے لکیر بنانا</td></tr>
-<tr><td></td><td>آغاز اور اختتام کے نقاط دینے سے لکیر تیار ہوتی ہے۔</td></tr>
-<tr><td><code dir="ltr">Circle.ByCenterPointRadius</code></td><td>مرکز اور رداس سے دائرہ بنانا</td></tr>
-<tr><td></td><td>مرکز کا نقطہ اور رداس کی قدر درکار ہوتی ہے۔</td></tr>
-<tr><td><code dir="ltr">Vector.ByCoordinates</code></td><td>سمت اور مقدار بنانا</td></tr>
-<tr><td></td><td>کسی شے کو حرکت دینے کے لیے استعمال ہوتا ہے۔</td></tr>
-<tr><td><code dir="ltr">List.Count</code></td><td>فہرست کے ارکان کی گنتی</td></tr>
-<tr><td></td><td>نتیجے کی تعداد جانچنے کا سب سے پہلا ذریعہ ہے۔</td></tr>
-<tr><td><code dir="ltr">List.Flatten</code></td><td>nested فہرست کو ایک سطح پر لانا</td></tr>
-<tr><td></td><td>گروپ ختم کر کے سارے رکن ایک فہرست میں آ جاتے ہیں۔</td></tr>
-<tr><td><code dir="ltr">Math.Round</code></td><td>مقررہ اعشاریہ مقامات تک گول کرنا</td></tr>
-<tr><td></td><td>دوسری ان پٹ بتاتی ہے کہ کتنے اعشاریہ مقامات رکھنے ہیں۔</td></tr>
-<tr><td><code dir="ltr">Math.Floor</code></td><td>نیچے والے پورے عدد تک جانا</td></tr>
-<tr><td></td><td>اس میں اعشاریہ مقامات کی کوئی ان پٹ نہیں ہوتی۔</td></tr>
-<tr><td><code dir="ltr">Math.Ceiling</code></td><td>اوپر والے پورے عدد تک جانا</td></tr>
-<tr><td></td><td>اس میں بھی اعشاریہ مقامات کی ان پٹ نہیں ہوتی۔</td></tr>
-<tr><td><code dir="ltr">String.Replace</code></td><td>متن کا حصہ بدلنا</td></tr>
-<tr><td></td><td>اصل متن، تلاش والا حصہ اور نیا حصہ دیا جاتا ہے۔</td></tr>
-<tr><td><code dir="ltr">String.Contains</code></td><td>متن میں حصے کی موجودگی جانچنا</td></tr>
-<tr><td></td><td>جواب صرف <code dir="ltr">true</code> یا <code dir="ltr">false</code> ہوتا ہے۔</td></tr>
-<tr><td><code dir="ltr">String.Split</code></td><td>متن کو نشان سے توڑنا</td></tr>
-<tr><td></td><td>نتیجے میں حصوں کی فہرست ملتی ہے۔</td></tr>
-<tr><td><code dir="ltr">String.Join</code></td><td>حصوں کو نشان سے جوڑنا</td></tr>
-<tr><td></td><td>فہرست سے ایک مکمل متن بنتا ہے۔</td></tr>
-<tr><td><code dir="ltr">Watch</code></td><td>نتیجہ دیکھنا</td></tr>
-<tr><td></td><td>ہر مرحلے پر نتیجہ آنکھ سے جانچنے کے لیے لگائیں۔</td></tr>
+<tr><th>نوڈ / عمل</th><th>کام</th><th>اردو وضاحت</th></tr>
+<tr><td><code dir="ltr">Code Block</code></td><td>DesignScript لکھنے کی جگہ</td><td>کوڈ کی سطریں یہیں لکھی جاتی ہیں۔</td></tr>
+<tr><td><code dir="ltr">Watch</code></td><td>نتیجہ دیکھنا</td><td>ہر مرحلے کی قدر اور ساخت جانچنے کے لیے۔</td></tr>
+<tr><td><code dir="ltr">Point.ByCoordinates</code></td><td>X، Y، Z سے نقطہ</td><td>مقام مقرر کرنے کا بنیادی عمل۔</td></tr>
+<tr><td><code dir="ltr">Line.ByStartPointEndPoint</code></td><td>دو نقاط سے لکیر</td><td>آغاز اور اختتام دینے سے لکیر بنتی ہے۔</td></tr>
+<tr><td><code dir="ltr">Circle.ByCenterPointRadius</code></td><td>مرکز اور رداس سے دائرہ</td><td>مرکز کا نقطہ اور رداس درکار ہے۔</td></tr>
+<tr><td><code dir="ltr">Vector.ByCoordinates</code></td><td>سمت بنانا</td><td>کسی شے کو حرکت دینے کے لیے۔</td></tr>
+<tr><td><code dir="ltr">List.Count</code></td><td>فہرست کی گنتی</td><td>نتیجے کی تعداد جانچنے کا پہلا ذریعہ۔</td></tr>
+<tr><td><code dir="ltr">List.Flatten</code></td><td>Nested list کھولنا</td><td>گروپ ختم کر کے ارکان ایک فہرست میں آتے ہیں۔</td></tr>
+<tr><td><code dir="ltr">List.FirstItem</code></td><td>پہلا رکن</td><td>فہرست کا آغاز دیکھنے کے لیے۔</td></tr>
+<tr><td><code dir="ltr">List.LastItem</code></td><td>آخری رکن</td><td>فہرست کا اختتام دیکھنے کے لیے۔</td></tr>
+<tr><td><code dir="ltr">Math.Round</code></td><td>گول کرنا</td><td>اعشاریہ مقامات دوسری ان پٹ سے طے ہوتے ہیں۔</td></tr>
+<tr><td><code dir="ltr">Math.Floor</code></td><td>نیچے کا پورا عدد</td><td>اعشاریہ مقامات والی ان پٹ نہیں ہوتی۔</td></tr>
+<tr><td><code dir="ltr">Math.Ceiling</code></td><td>اوپر کا پورا عدد</td><td>اعشاریہ مقامات والی ان پٹ نہیں ہوتی۔</td></tr>
+<tr><td><code dir="ltr">Math.Abs</code></td><td>مطلق قدر</td><td>منفی نشان ختم کر کے مقدار دیتا ہے۔</td></tr>
+<tr><td><code dir="ltr">Math.Sqrt</code></td><td>جذر</td><td>فاصلے کے حساب میں مفید ہے۔</td></tr>
+<tr><td><code dir="ltr">Math.Pow</code></td><td>طاقت</td><td>عدد کو مقررہ طاقت تک بڑھاتا ہے۔</td></tr>
+<tr><td><code dir="ltr">String.Replace</code></td><td>متن کا حصہ بدلنا</td><td>اصل متن، تلاش اور نیا حصہ دیا جاتا ہے۔</td></tr>
+<tr><td><code dir="ltr">String.Contains</code></td><td>موجودگی جانچنا</td><td>جواب <code dir="ltr">true</code> یا <code dir="ltr">false</code> ہوتا ہے۔</td></tr>
+<tr><td><code dir="ltr">String.Split</code></td><td>متن توڑنا</td><td>نشان سے حصوں کی فہرست بنتی ہے۔</td></tr>
+<tr><td><code dir="ltr">String.Join</code></td><td>متن جوڑنا</td><td>حصوں سے ایک مکمل متن بنتا ہے۔</td></tr>
+<tr><td><code dir="ltr">String.Length</code></td><td>حروف کی گنتی</td><td>خالی جگہ بھی گنی جاتی ہے۔</td></tr>
+<tr><td><code dir="ltr">String.ToUpper</code></td><td>بڑے حروف</td><td>موازنے اور صفائی میں مفید ہے۔</td></tr>
+<tr><td><code dir="ltr">String.ToLower</code></td><td>چھوٹے حروف</td><td>موازنے اور صفائی میں مفید ہے۔</td></tr>
 </table>
-<h3>13.13 عام غلطیاں</h3>
-<li>سطر کے آخر میں سیمی کولن <code dir="ltr">;</code> بھول جانا۔</li>
-<li>متن کو واوین کے بغیر لکھنا، جس سے Dynamo اسے متغیر سمجھ لیتا ہے۔</li>
-<li><code dir="ltr">=</code> اور <code dir="ltr">==</code> کو ایک سمجھنا۔</li>
-<li>Cross Product لگا کر نتیجے کی تعداد نہ جانچنا۔</li>
-<li>@L1 اور @L2 کا فرق سمجھے بغیر گنتی پر بھروسا کرنا۔</li>
-<li><code dir="ltr">[Imperative]</code> میں چھوٹا حرف لکھنا؛ درست صورت بڑے <code dir="ltr">I</code> کے ساتھ ہے۔</li>
-<li>فنکشن کی تعریف کے بعد سیمی کولن نہ لگانا۔</li>
-<li>نام بدلتے وقت بڑے اور چھوٹے حروف کا فرق نظر انداز کرنا۔</li>
+<h3>13.18 عام غلطیاں اور ان کی پہچان</h3>
+<table>
+<tr><th>علامت</th><th>ممکنہ وجہ</th><th>اصلاح</th></tr>
+<tr><td>پورا Code Block سرخ ہے</td><td>سیمی کولن، بریکٹ یا واوین رہ گیا</td><td>پہلے ہر سطر کا آخر اور جوڑے والے بریکٹ جانچیں۔</td></tr>
+<tr><td>نئی ان پٹ پورٹ بن گئی</td><td>متغیر کے نام میں حرف کی غلطی</td><td>پورٹ کا نام پڑھیں اور کوڈ میں وہی نام تلاش کریں۔</td></tr>
+<tr><td>نتیجہ توقع سے کم ہے</td><td>Shortest Lacing یا چھوٹی فہرست</td><td>دونوں فہرستوں کی گنتی اور Lacing دیکھیں۔</td></tr>
+<tr><td>نتیجہ بہت زیادہ ہے</td><td>Cross Product لگ گیا</td><td><code dir="ltr">&lt;1&gt;</code>، <code dir="ltr">&lt;2&gt;</code> اور نوڈ کی Lacing جانچیں۔</td></tr>
+<tr><td>گنتی 2 آ رہی ہے، حالانکہ ارکان زیادہ ہیں</td><td>Nested list کے گروپ گنے جا رہے ہیں</td><td>@L2 یا Flatten کا فیصلہ مقصد کے مطابق کریں۔</td></tr>
+<tr><td>شرط کا نتیجہ الٹ ہے</td><td><code dir="ltr">&gt;</code> اور <code dir="ltr">&gt;=</code> یا <code dir="ltr">=</code> اور <code dir="ltr">==</code> کی غلطی</td><td>حد والی قدر الگ سے آزمائیں۔</td></tr>
+<tr><td>نام نہیں بدلا</td><td>بڑے/چھوٹے حروف کا فرق</td><td>اصل نام <code dir="ltr">Watch</code> میں دیکھ کر تلاش والا حصہ ملائیں۔</td></tr>
+<tr><td><code dir="ltr">[imperative]</code> کام نہیں کرتا</td><td>چھوٹا <code dir="ltr">i</code> لکھا گیا</td><td>درست صورت <code dir="ltr">[Imperative]</code> ہے۔</td></tr>
+<tr><td>فنکشن نہیں چلتا</td><td>تعریف کے بعد سیمی کولن یا <code dir="ltr">return</code> رہ گیا</td><td>فنکشن کی ساخت سطر بہ سطر جانچیں۔</td></tr>
+<tr><td>بلندی <code dir="ltr">100</code> آئی، <code dir="ltr">100.00</code> نہیں</td><td>گول کرنا formatting نہیں ہے</td><td>متن کی صورت بندی کے لیے مناسب عمل یا Python استعمال کریں۔</td></tr>
+<tr><td>گراف بہت سست ہو گیا</td><td>بڑی فہرستوں کا Cross Product</td><td>پہلے تعداد گنیں، چھوٹی مثال سے آزمائیں۔</td></tr>
+</table>
 <h3>مشق — باب 13</h3>
-<li><code dir="ltr">0..500..50</code> سے اسٹیشن بنائیں، گنتی نکالیں، اور ہر اسٹیشن کا لیبل <code dir="ltr">&quot;STA &quot;</code> جوڑ کر بنائیں۔</li>
-<li>تین آف سیٹ <code dir="ltr">{-7, 0, 7}</code> اور پانچ اسٹیشنوں کا Cross Product بنا کر کل نقاط کی تعداد پہلے کاغذ پر سوچیں، پھر Watch میں ملائیں۔</li>
-<li>دو گروپوں والی nested فہرست بنا کر <code dir="ltr">List.Count</code> کو عام حالت اور @L2 دونوں میں چلائیں اور فرق اپنے الفاظ میں لکھیں۔</li>
-<li>کوئی چھوٹا گراف نوڈز سے بنائیں، پھر Node to Code سے اسے کوڈ میں بدلیں اور متغیرات کے نام بہتر کریں۔</li>
-<li>شرط لکھ کر 100 سے بڑی بلندیوں کے لیے <code dir="ltr">&quot;OK&quot;</code> اور باقی کے لیے <code dir="ltr">&quot;Check&quot;</code> نکالیں۔ حد والی قدر 100 کو الگ سے جانچیں۔</li>
-<li><code dir="ltr">def</code> سے ایک فنکشن بنائیں جو اسٹیشن اور بلندی لے کر ایک سطر کا لیبل واپس کرے۔</li>
-<li>پانچ ناموں کی فہرست میں <code dir="ltr">String.Replace</code> سے پرانا سابقہ نئے سابقے سے بدلیں اور گنتی ملا کر دیکھیں۔</li>
+<li><code dir="ltr">0..500..50</code> سے اسٹیشن بنائیں، گنتی نکالیں اور ہر اسٹیشن کا لیبل <code dir="ltr">&quot;STA &quot;</code> جوڑ کر بنائیں۔</li>
+<li>پانچ اسٹیشنوں اور تین آف سیٹ <code dir="ltr">{-7, 0, 7}</code> کا Cross Product بنائیں۔ پہلے کاغذ پر نقاط کی تعداد لکھیں، پھر <code dir="ltr">Watch</code> میں ملائیں۔</li>
+<li>دو گروپوں والی nested list بنا کر <code dir="ltr">List.Count</code> کو عام حالت اور @L2 دونوں میں چلائیں۔ فرق اپنے الفاظ میں لکھیں۔</li>
+<li>نوڈز سے چھوٹا گراف بنائیں، Node to Code استعمال کریں اور متغیرات کے نام بہتر کریں۔</li>
+<li>بلندیوں کی فہرست پر شرط لکھیں: 100 سے بڑی ہو تو <code dir="ltr">&quot;OK&quot;</code>، ورنہ <code dir="ltr">&quot;Check&quot;</code>۔ قدر 100 کو خاص طور پر جانچیں۔</li>
+<li><code dir="ltr">def</code> سے فنکشن بنائیں جو اسٹیشن اور بلندی لے کر ایک سطر کا لیبل واپس کرے۔</li>
+<li>پانچ ناموں میں <code dir="ltr">String.Replace</code> سے پرانا سابقہ بدلیں اور پہلے/بعد کی گنتی ملائیں۔</li>
+<li>Imperative انداز میں دس عددوں کا مجموعہ اور اوسط نکالیں۔</li>
+<li>فاصلہ صفر ہونے کی صورت میں ڈھلوان کے فنکشن سے واضح پیغام یا <code dir="ltr">null</code> واپس کریں۔</li>
+<li>ایک Code Block کو تین حصوں میں تقسیم کریں: Input، Calculation، Output۔ ہر حصے پر تبصرہ لکھیں۔</li>
 <h3>جانچ فہرست — باب 13</h3>
-<li>[ ] ہر سطر کے آخر میں سیمی کولن موجود ہے۔</li>
+<li>[ ] ہر بیان کے آخر میں سیمی کولن موجود ہے۔</li>
 <li>[ ] متن واوین میں اور Boolean چھوٹے حروف میں لکھا ہے۔</li>
-<li>[ ] فہرست کی گنتی Watch میں توقع کے مطابق ہے۔</li>
-<li>[ ] لیسنگ یا replication guides سوچ کر لگائے گئے ہیں۔</li>
+<li>[ ] Code Block کی ان پٹ پورٹس کے نام جان بوجھ کر بنے ہیں، حرف کی غلطی سے نہیں۔</li>
+<li>[ ] فہرست کی گنتی اور ساخت <code dir="ltr">Watch</code> میں توقع کے مطابق ہے۔</li>
+<li>[ ] Lacing یا replication guides سوچ کر لگائے گئے ہیں۔</li>
 <li>[ ] List@Level کی سطح مقصد کے مطابق منتخب کی گئی ہے۔</li>
 <li>[ ] شرط کی حد والی قدر الگ سے آزمائی گئی ہے۔</li>
-<li>[ ] فنکشن کا نتیجہ ایک قدر اور فہرست دونوں پر جانچا گیا ہے۔</li>
+<li>[ ] فنکشن ایک قدر اور فہرست دونوں پر جانچا گیا ہے۔</li>
 <li>[ ] نام بدلنے کے بعد اصل اور نئی گنتی برابر ہے۔</li>
-<hr><nav><a href="chapter-12.html">پچھلا باب</a> <a href="chapter-14.html">اگلا باب</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، AI کی مدد سے، Autodesk کی سرکاری اشاعت نہیں۔ AI ✓ | عابد کی جانچ ✗</footer></body></html>
+<li>[ ] اکائی متغیر کے نام یا تبصرے میں واضح ہے۔</li>
+<li>[ ] بڑی فہرست چلانے سے پہلے نتیجے کی متوقع تعداد گنی گئی ہے۔</li>
+<hr>
+<hr><nav><a href="chapter-12.html">پچھلا باب</a> <a href="chapter-14.html">اگلا باب</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، Autodesk کی سرکاری اشاعت نہیں۔</footer></body></html>

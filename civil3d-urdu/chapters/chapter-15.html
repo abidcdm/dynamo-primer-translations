@@ -1,188 +1,350 @@
-<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 15 — Python نوڈز | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 15 — Python نوڈز</h2>
-<h3>15.1 تعارف: جب نوڈز کافی نہ ہوں</h3>
-<p>کچھ کام نوڈز سے ہوتے تو ہیں مگر گراف اتنا پھیل جاتا ہے کہ پڑھنا مشکل ہو جاتا ہے: متن کی باریک صورت بندی، شرطوں کی لمبی زنجیر، یا فہرست کے ہر رکن پر الگ فیصلہ۔ ایسے موقع پر <strong>Python Script</strong> نوڈ کام آتا ہے۔ یہ ایک ہی نوڈ ہے جس کے اندر آپ Python زبان میں کوڈ لکھتے ہیں۔</p>
-<p>Python سیکھنے کا یہ مطلب نہیں کہ نوڈز چھوڑ دیے جائیں۔ درست ترتیب یہ ہے: پہلے نوڈز اور DesignScript سے کام چلائیں، اور جہاں وہ رک جائیں وہاں Python لائیں۔ اس باب میں ہم Python کی گہرائی میں نہیں جائیں گے؛ صرف اتنا سیکھیں گے جتنا Dynamo کے اندر روزمرہ کام کے لیے ضروری ہے۔</p>
-<p>ایک دیانت دارانہ بات بھی نوٹ کر لیں: Python نوڈ کے اندر کا کوڈ گراف میں نظر نہیں آتا۔ اس لیے کوڈ میں تبصرے (comments) لکھنا اور نوڈ کا نام مقصد ظاہر کرنے والا رکھنا یہاں اور بھی ضروری ہے۔</p>
-<p>![Fig. 15.1 — Python Script نوڈ گراف میں، ان پٹ بائیں طرف اور آؤٹ پٹ دائیں طرف](images/fig-15-01-python-node.png)</p>
-<p><strong>Fig. 15.1:</strong> Python Script نوڈ بھی عام نوڈ کی طرح جڑتا ہے؛ فرق صرف یہ ہے کہ اس کے اندر کوڈ چلتا ہے۔</p>
-<h3>15.2 Python کا ورژن (Version) اور انجن</h3>
-<p>Dynamo میں Python چلانے کے دو انجن رہے ہیں:</p>
-<li><strong>IronPython 2.7</strong> — پرانا انجن، جو Python 2 پر مبنی ہے۔ بہت سے پرانے گراف اور پیکج اسی پر بنے ہیں۔</li>
-<li><strong>CPython 3</strong> — نیا انجن، جو Python 3 چلاتا ہے۔ نئے کام کے لیے یہی منتخب کریں۔</li>
-<p>دونوں میں لکھائی کے کچھ فرق ہیں۔ مثال کے طور پر Python 3 میں <code dir="ltr">print(&quot;سلام&quot;)</code> قوسین کے ساتھ لکھا جاتا ہے، اور متن کی صورت بندی کے نئے طریقے دستیاب ہیں۔ اگر کسی پرانے گراف کا Python نوڈ غلطی دے تو سب سے پہلے یہی جانچیں کہ انجن کون سا منتخب ہے۔</p>
-<p>انجن بدلنے کے لیے Python نوڈ کھولیں؛ ایڈیٹر کے نیچے انجن منتخب کرنے کا اختیار ملتا ہے۔ جو انجن منتخب کریں، اس کا ذکر نوڈ کی وضاحت یا گراف کے نوٹ میں ضرور لکھیں، تاکہ دوسرے شخص کو معلوم ہو کہ گراف کس ماحول میں آزمایا گیا تھا۔</p>
-<p>اپنے ماحول کا ورژن جانچنے کے لیے یہ چھوٹا کوڈ چلائیں:</p>
-<pre dir="ltr"><code>import sys
-OUT = sys.version</code></pre>
-<p>Watch میں جو سطر آئے گی وہ بتائے گی کہ اس وقت کون سا Python چل رہا ہے۔</p>
-<h3>15.3 ایڈیٹر (Editor) اور IN / OUT کا اصول</h3>
-<p>Python نوڈ رکھنے کے لیے لائبریری کی تلاش میں <code dir="ltr">Python Script</code> لکھیں۔ نوڈ پر دوہرا کلک کرنے سے کوڈ ایڈیٹر کھلتا ہے، جس میں پہلے سے ایک نمونہ کوڈ موجود ہوتا ہے۔ اس نمونے کی اصل بات صرف دو نام ہیں:</p>
-<li><strong><code dir="ltr">IN</code></strong> — نوڈ کی ان پٹ کی فہرست۔ پہلی تار <code dir="ltr">IN[0]</code>، دوسری <code dir="ltr">IN[1]</code>، تیسری <code dir="ltr">IN[2]</code>۔</li>
-<li><strong><code dir="ltr">OUT</code></strong> — وہ ایک نتیجہ جو نوڈ سے باہر جائے گا۔</li>
-<p>ان پٹ بڑھانی ہو تو نوڈ کے نیچے بائیں طرف موجود <code dir="ltr">+</code> کے نشان سے نئی ان پٹ شامل کریں۔ ان پٹ کی ترتیب ہی <code dir="ltr">IN</code> کی ترتیب ہے، اس لیے تار لگاتے وقت ترتیب کا خیال رکھیں۔</p>
-<p>ایڈیٹر میں کام کرتے وقت یہ باتیں یاد رکھیں:</p>
-<li>Python میں سطر کے آخر میں سیمی کولن نہیں لگتا۔</li>
-<li>حلقے اور شرط کے اندر کی سطریں خالی جگہ (indentation) سے پہچانی جاتی ہیں۔ عام طور پر چار خالی جگہیں استعمال ہوتی ہیں۔ خالی جگہ کی غلطی Python کی سب سے عام غلطی ہے۔</li>
-<li>تبصرہ <code dir="ltr">#</code> سے شروع ہوتا ہے۔</li>
-<li>کوڈ اوپر سے نیچے چلتا ہے، اور آخر میں <code dir="ltr">OUT</code> کو قدر دینا ضروری ہے۔ اگر <code dir="ltr">OUT</code> نہ دیا جائے تو نتیجہ خالی آئے گا۔</li>
-<p>![Fig. 15.2 — Python ایڈیٹر کھلا ہوا، نیچے انجن کا انتخاب نظر آ رہا ہے](images/fig-15-02-python-editor.png)</p>
-<p><strong>Fig. 15.2:</strong> ایڈیٹر میں کوڈ لکھا جاتا ہے اور نیچے سے انجن منتخب کیا جاتا ہے۔</p>
-<h3>قدم بہ قدم مثال 15.1 — پہلا Python نوڈ</h3>
-<li>لائبریری سے <strong>Python Script</strong> نوڈ رکھیں۔</li>
-<li>Code Block میں <code dir="ltr">12.678</code> لکھ کر اسے Python نوڈ کی ان پٹ سے جوڑیں۔</li>
-<li>Python نوڈ پر دوہرا کلک کر کے ایڈیٹر کھولیں اور سارا کوڈ مٹا کر یہ لکھیں:</li>
-<pre dir="ltr"><code># پہلی ان پٹ کو دو اعشاریہ مقامات تک گول کرنا
-value = IN[0]
-OUT = round(value, 2)</code></pre>
-<li>ایڈیٹر بند کریں، آؤٹ پٹ پر <strong>Watch</strong> جوڑیں اور Run کریں۔ نتیجہ <code dir="ltr">12.68</code> آنا چاہیے۔</li>
-<li>اب ان پٹ کی قدر بدل کر دوبارہ Run کریں اور نتیجہ بدلتے دیکھیں۔</li>
-<h3>15.4 Python میں متن (String)</h3>
-<p>رپورٹ اور لیبل کے کام میں متن کی صفائی سب سے زیادہ درکار ہوتی ہے۔ Python میں متن کے اہم عمل یہ ہیں:</p>
-<pre dir="ltr"><code>name = &quot;  Road-01-Existing  &quot;
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 15: ڈائنامو میں پائتھن (Python in Dynamo) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 15: ڈائنامو میں پائتھن (Python in Dynamo)</h2>
+<h3>15.1 تعارف: نوڈز کے بعد اگلا قدم</h3>
+<p>ڈائنامو میں زیادہ تر کام نوڈز جوڑ کر ہو جاتا ہے، مگر بعض اوقات گراف بہت لمبا ہو جاتا ہے۔ مثال کے طور پر:</p>
+<li>ایک فہرست میں سے خالی قدریں (null) نکالنا؛</li>
+<li>شرط کے مطابق اشیاء کو دو گروہوں میں بانٹنا؛</li>
+<li>بار بار ایک ہی حساب دہرانا؛</li>
+<li>متن (text) کو صاف، ترتیب اور یکساں کرنا؛</li>
+<li>کسی خاص ترتیب سے لیبل (labels) بنانا؛</li>
+<li>غلط ڈیٹا کو خاموشی سے آگے بڑھانے کے بجائے واضح پیغام دینا۔</li>
+<p>ایسے کاموں کے لیے <strong>Python Script</strong> نوڈ بہت مفید ہے۔ یہ نوڈ ڈائنامو کے اندر ایک چھوٹا سا پائتھن پروگرام چلاتا ہے۔ باہر سے آنے والا ڈیٹا <code dir="ltr">IN</code> میں ملتا ہے اور نتیجہ <code dir="ltr">OUT</code> میں واپس بھیجا جاتا ہے۔</p>
+<p>یاد رکھیں: پائتھن کا مقصد ہر نوڈ کو ختم کرنا نہیں ہے۔ اچھا اصول یہ ہے:</p>
+<p>&gt; جو کام چند واضح نوڈز سے سمجھ آ جائے، وہ نوڈز سے کریں۔ جو کام لمبی شرطوں، لوپس (loops) یا پیچیدہ فہرست صفائی کا ہو، وہاں پائتھن استعمال کریں۔</p>
+<p>اس باب کے اختتام پر آپ یہ کر سکیں گے:</p>
+<li>Python Script نوڈ میں ان پٹ شامل کرنا اور ان کا نام سمجھنا؛</li>
+<li><code dir="ltr">IN[0]</code>، <code dir="ltr">IN[1]</code> اور <code dir="ltr">OUT</code> کا درست استعمال؛</li>
+<li>فہرست، عدد، متن اور پوائنٹ پر بنیادی پائتھن لکھنا؛</li>
+<li>خالی یا غلط ڈیٹا کی صورت میں محفوظ نتیجہ دینا؛</li>
+<li>عام غلطیوں کو پڑھ کر ان کی وجہ تلاش کرنا؛</li>
+<li>اپنے کوڈ کو اس طرح لکھنا کہ دوسرا صارف بھی اسے سمجھ سکے۔</li>
+<h3>15.2 Python Script نوڈ کی بنیادی ساخت</h3>
+<p>ڈائنامو لائبریری میں <strong>Python Script</strong> تلاش کریں اور اسے کینوس پر رکھیں۔ نوڈ پر عام طور پر ایک ان پٹ <code dir="ltr">IN</code> نظر آتا ہے۔ نوڈ کے اوپر موجود <code dir="ltr">+</code> کے نشان سے مزید ان پٹ شامل کیے جا سکتے ہیں۔ ہر نیا ان پٹ ترتیب سے ملتا ہے:</p>
+<table>
+<tr><th>ڈائنامو میں تار</th><th>پائتھن میں نام</th><th>مطلب</th></tr>
+<tr><td>پہلا ان پٹ</td><td><code dir="ltr">IN[0]</code></td><td>پہلی جڑی ہوئی قدر</td></tr>
+<tr><td>دوسرا ان پٹ</td><td><code dir="ltr">IN[1]</code></td><td>دوسری جڑی ہوئی قدر</td></tr>
+<tr><td>تیسرا ان پٹ</td><td><code dir="ltr">IN[2]</code></td><td>تیسری جڑی ہوئی قدر</td></tr>
+<tr><td>آؤٹ پٹ</td><td><code dir="ltr">OUT</code></td><td>وہ نتیجہ جو نوڈ سے باہر جائے گا</td></tr>
+</table>
+<p>نوڈ پر ڈبل کلک کرنے سے کوڈ ایڈیٹر کھلتا ہے۔ وہاں کوڈ لکھ کر <strong>Run</strong> یا <strong>Save and Run</strong> دبایا جاتا ہے، جس کا نام ڈائنامو کے ورژن کے مطابق تھوڑا مختلف ہو سکتا ہے۔</p>
+<p>سب سے چھوٹی مثال یہ ہے۔ فرض کریں پہلے ان پٹ میں ایک عدد آ رہا ہے اور ہم اسے دوگنا کرنا چاہتے ہیں:</p>
+<pre dir="ltr"><code># IN[0] = ایک عدد
+number = IN[0]
 
-clean = name.strip()                 # کناروں کی خالی جگہ ختم
-upper = clean.upper()                # بڑے حروف
-replaced = clean.replace(&quot;-&quot;, &quot;_&quot;)   # نشان بدلنا
-parts = clean.split(&quot;-&quot;)             # توڑ کر فہرست بنانا
-joined = &quot;_&quot;.join(parts)             # جوڑ کر ایک متن بنانا
-has_road = &quot;Road&quot; in clean           # موجودگی کی جانچ: True</code></pre>
-<p>عدد کو متن میں بدلتے وقت صورت بندی (formatting) پر قابو Python کی بڑی طاقت ہے:</p>
-<pre dir="ltr"><code>station = 125.5
-elevation = 102.4
+OUT = number * 2</code></pre>
+<p>اگر <code dir="ltr">IN[0]</code> میں <code dir="ltr">25</code> آئے تو <code dir="ltr">OUT</code> میں <code dir="ltr">50</code> جائے گا۔</p>
+<p>دو ان پٹ والی مثال:</p>
+<pre dir="ltr"><code># IN[0] = لمبائی
+# IN[1] = چوڑائی
+length = IN[0]
+width = IN[1]
 
-label = &quot;STA {0:.2f} | EL {1:.3f}&quot;.format(station, elevation)
-# نتیجہ: &quot;STA 125.50 | EL 102.400&quot;</code></pre>
-<p>یہاں <code dir="ltr">{0:.2f}</code> کا مطلب ہے: پہلی قدر لو اور دو اعشاریہ مقامات کے ساتھ دکھاؤ۔ باب 13 میں ہم نے دیکھا تھا کہ صرف گول کرنے سے آخر کا صفر نہیں آتا؛ یہاں صورت بندی سے <code dir="ltr">125.50</code> اور <code dir="ltr">102.400</code> مکمل صورت میں ملتے ہیں۔ رپورٹوں میں یہی تسلسل چاہیے ہوتا ہے۔</p>
-<p>نوٹ کریں کہ یہاں <code dir="ltr">.format</code> والا طریقہ استعمال کیا گیا ہے جو CPython 3 اور پرانے انجن دونوں میں چلتا ہے۔ نئے Python میں f-string بھی دستیاب ہے، مگر وہ پرانے IronPython انجن میں نہیں چلتی۔ جو کوڈ دونوں جگہ چلانا ہو، اس میں <code dir="ltr">.format</code> محفوظ انتخاب ہے۔</p>
-<h3>15.5 فہرستوں پر حلقہ اور شرط</h3>
-<p>Python میں فہرست کے ہر رکن پر کام حلقے (loop) سے ہوتا ہے:</p>
-<pre dir="ltr"><code>stations = IN[0]
+area = length * width
+
+OUT = area</code></pre>
+<p>یہاں ایک اہم عادت نظر آ رہی ہے: <code dir="ltr">IN[0]</code> کو فوراً ایک واضح نام دے دیا گیا ہے۔ اس سے کوڈ پڑھنا آسان ہو جاتا ہے اور بعد میں یہ یاد نہیں رکھنا پڑتا کہ کون سا ان پٹ کس کام کا تھا۔</p>
+<h3>15.3 انجن (Engine) کا انتخاب: IronPython اور CPython3</h3>
+<p>ڈائنامو کے نئے ورژنز میں Python Script نوڈ کے اندر انجن منتخب کرنے کا اختیار مل سکتا ہے، جیسے <strong>IronPython2</strong> یا <strong>CPython3</strong>۔ دونوں میں بنیادی پائتھن تقریباً ایک جیسی ہے، مگر کچھ فرق اہم ہیں:</p>
+<table>
+<tr><th>بات</th><th>IronPython2</th><th>CPython3</th></tr>
+<tr><td>پائتھن کا انداز</td><td>پرانی پائتھن 2 کے قریب</td><td>جدید پائتھن 3</td></tr>
+<tr><td>f-string</td><td>استعمال نہ کریں</td><td>استعمال ہو سکتی ہے</td></tr>
+<tr><td><code dir="ltr">print</code></td><td>پرانے انداز کی پابندی ہو سکتی ہے</td><td>فنکشن کے طور پر لکھا جاتا ہے</td></tr>
+<tr><td>پرانی اسکرپٹس</td><td>اکثر اسی میں بنی ہوتی ہیں</td><td>پرانی اسکرپٹ کو جانچنا پڑ سکتا ہے</td></tr>
+<tr><td>نئی اسکرپٹ</td><td>صرف ضرورت پر</td><td>عام طور پر بہتر انتخاب، اگر دستیاب ہو</td></tr>
+</table>
+<p>اس کتاب کے کوڈ میں جان بوجھ کر سادہ انداز رکھا گیا ہے اور f-string استعمال نہیں کی گئی، تاکہ زیادہ تر مثالیں دونوں انجنوں میں چل سکیں۔ مثال کے طور پر یہ انداز محفوظ ہے:</p>
+<pre dir="ltr"><code>name = &quot;Alignment-01&quot;
+message = &quot;Name = &quot; + name
+OUT = message</code></pre>
+<p>اور یہ انداز بھی:</p>
+<pre dir="ltr"><code>station = 1250
+label = &quot;CH {0}+{1:03d}&quot;.format(station // 1000, station % 1000)
+OUT = label</code></pre>
+<p>&gt; <strong>اصول:</strong> اگر آپ کسی اور کی اسکرپٹ استعمال کر رہے ہیں تو پہلے دیکھیں کہ وہ کس انجن کے لیے لکھی گئی تھی۔ صرف کوڈ کاپی کر لینا کافی نہیں؛ انجن، ڈائنامو ورژن اور سول تھری ڈی (Civil 3D) ورژن بھی نوٹ کریں۔</p>
+<h3>15.4 ڈیٹا کی اقسام (Data Types)</h3>
+<p>پائتھن میں ہر قدر کی ایک قسم ہوتی ہے۔ ڈائنامو سے آنے والا ڈیٹا عموماً ان صورتوں میں ہوتا ہے:</p>
+<table>
+<tr><th>قسم</th><th>مثال</th><th>عام استعمال</th></tr>
+<tr><td>عدد صحیح (int)</td><td><code dir="ltr">10</code></td><td>گنتی، انڈیکس</td></tr>
+<tr><td>اعشاری عدد (float)</td><td><code dir="ltr">12.75</code></td><td>لمبائی، لیول، کوآرڈینیٹ</td></tr>
+<tr><td>متن (str)</td><td><code dir="ltr">&quot;Road-A&quot;</code></td><td>نام، لیبل، فائل کا راستہ</td></tr>
+<tr><td>سچ/جھوٹ (bool)</td><td><code dir="ltr">True</code>، <code dir="ltr">False</code></td><td>شرط</td></tr>
+<tr><td>فہرست (list)</td><td><code dir="ltr">[10, 20, 30]</code></td><td>کئی قدریں ایک ساتھ</td></tr>
+<tr><td>خالی قدر (None)</td><td><code dir="ltr">None</code></td><td>ڈائنامو کا null</td></tr>
+<tr><td>جیومیٹری آبجیکٹ</td><td>Point، Curve وغیرہ</td><td>ڈائنامو کی جیومیٹری</td></tr>
+<tr><td>سول آبجیکٹ</td><td>Alignment، Surface وغیرہ</td><td>Civil 3D کی اشیاء</td></tr>
+</table>
+<p>قسم جانچنے کے لیے عارضی طور پر یہ کوڈ استعمال کیا جا سکتا ہے:</p>
+<pre dir="ltr"><code>data = IN[0]
+
+OUT = str(type(data))</code></pre>
+<p>اگر ڈیٹا فہرست ہے تو نتیجہ فہرست کی قسم دکھائے گا۔ یہ چھوٹی سی جانچ بہت سی غلطیوں سے بچاتی ہے، کیونکہ اکثر مسئلہ کوڈ کا نہیں ہوتا بلکہ یہ ہوتا ہے کہ ہم عدد سمجھ رہے ہوتے ہیں اور اصل میں فہرست آ رہی ہوتی ہے، یا اس کے برعکس۔</p>
+<h3>15.5 فہرستوں کے ساتھ کام</h3>
+<p>سول تھری ڈی کے کام میں فہرستیں ہر جگہ ہیں: پوائنٹس کی فہرست، لیولز کی فہرست، ناموں کی فہرست، اسٹیشنز کی فہرست۔ پائتھن میں فہرست کے اہم عمل یہ ہیں:</p>
+<pre dir="ltr"><code>values = [10, 20, 30, 40]
+
+first = values[0]   # 10
+last = values[-1]   # 40
+count = len(values)  # 4
+total = sum(values)  # 100
+
+OUT = [first, last, count, total]</code></pre>
+<p>لوپ (loop) کا مطلب ہے: فہرست کی ہر قدر پر ایک ہی کام دہرانا۔</p>
+<pre dir="ltr"><code>values = IN[0]
+
+doubled = []
+for value in values:
+  doubled.append(value * 2)
+
+OUT = doubled</code></pre>
+<p>یہاں <code dir="ltr">append</code> نئی فہرست میں ایک ایک قدر شامل کرتا ہے۔ یہی انداز آگے کی تقریباً ہر مثال میں استعمال ہوگا۔</p>
+<p>شرط کے ساتھ چھانٹی (filter) اس طرح ہوتی ہے:</p>
+<pre dir="ltr"><code>values = IN[0]
+limit = IN[1]
+
+result = []
+for value in values:
+  if value &gt;= limit:
+    result.append(value)
+
+OUT = result</code></pre>
+<h3>15.6 مثال 15.1 — عددوں کا مجموعہ، اوسط اور گنتی</h3>
+<p><strong>مقصد:</strong> عددوں کی فہرست سے مجموعہ (total)، اوسط (average)، سب سے چھوٹی اور سب سے بڑی قدر نکالنا۔ خالی فہرست یا null آنے پر پروگرام گرنا نہیں چاہیے۔</p>
+<p><strong>گراف کی ترتیب:</strong></p>
+<li>ایک Code Block میں یہ فہرست لکھیں: <code dir="ltr">[12.5, 18.0, 9.75, 21.25, null, 15.0];</code></li>
+<li>اسے Python Script نوڈ کے پہلے ان پٹ سے جوڑیں۔</li>
+<li>نیچے والا کوڈ کاپی کر کے نوڈ میں رکھیں۔</li>
+<li>آؤٹ پٹ پر Watch نوڈ لگائیں۔</li>
+<p><strong>مکمل کوڈ:</strong></p>
+<pre dir="ltr"><code># IN[0] = عددوں کی فہرست (اس میں null بھی ہو سکتا ہے)
+
+data = IN[0]
+
+# اگر ایک ہی عدد آئے تو اسے فہرست بنا لیں
+if not isinstance(data, list):
+  data = [data]
+
+clean = []
+for value in data:
+  if value is not None:
+    clean.append(float(value))
+
+if len(clean) == 0:
+  OUT = [0, 0, 0, 0, 0]
+else:
+  total = sum(clean)
+  count = len(clean)
+  average = total / count
+  minimum = min(clean)
+  maximum = max(clean)
+  OUT = [total, average, count, minimum, maximum]</code></pre>
+<p><strong>متوقع نتیجہ:</strong></p>
+<table>
+<tr><th>آؤٹ پٹ کی ترتیب</th><th>مطلب</th><th>قدر</th></tr>
+<tr><td>پہلی</td><td>مجموعہ</td><td>76.5</td></tr>
+<tr><td>دوسری</td><td>اوسط</td><td>15.3</td></tr>
+<tr><td>تیسری</td><td>گنتی</td><td>5</td></tr>
+<tr><td>چوتھی</td><td>سب سے چھوٹی قدر</td><td>9.75</td></tr>
+<tr><td>پانچویں</td><td>سب سے بڑی قدر</td><td>21.25</td></tr>
+</table>
+<p>غور کریں کہ <code dir="ltr">null</code> کو پہلے ہی نکال دیا گیا ہے۔ اگر یہ صفائی نہ ہوتی تو <code dir="ltr">sum</code> غلطی دیتا۔ اچھی اسکرپٹ وہی ہے جو صرف درست ڈیٹا پر نہیں، بلکہ ادھورے ڈیٹا پر بھی سنبھل کر چلے۔</p>
+<h3>15.7 مثال 15.2 — لیول کے مطابق پوائنٹس کی چھانٹی</h3>
+<p><strong>مقصد:</strong> پوائنٹس کی فہرست میں سے صرف وہ پوائنٹس رکھنا جن کا Z لیول دی گئی حد کے برابر یا اس سے زیادہ ہو۔</p>
+<p><strong>گراف کی ترتیب:</strong></p>
+<li>پوائنٹس بنانے والے نوڈز سے پوائنٹس کی فہرست پہلے ان پٹ میں دیں۔</li>
+<li>ایک Number نوڈ یا Code Block سے کم سے کم لیول دوسرے ان پٹ میں دیں، مثلاً <code dir="ltr">100.0</code>۔</li>
+<li>نیچے والا کوڈ استعمال کریں۔</li>
+<p><strong>مکمل کوڈ:</strong></p>
+<pre dir="ltr"><code># IN[0] = پوائنٹس کی فہرست
+# IN[1] = کم سے کم Z لیول
+
+points = IN[0]
+min_z = float(IN[1])
+
+if not isinstance(points, list):
+  points = [points]
+
+selected = []
+rejected = []
+
+for point in points:
+  if point is None:
+    continue
+  if point.Z &gt;= min_z:
+    selected.append(point)
+  else:
+    rejected.append(point)
+
+OUT = [selected, rejected]</code></pre>
+<p>یہاں آؤٹ پٹ ایک فہرست ہے جس کے اندر دو فہرستیں ہیں۔ ڈائنامو میں اسے کھولنے کے لیے <strong>List.GetItemAtIndex</strong> نوڈ دو بار استعمال کریں: انڈیکس <code dir="ltr">0</code> سے منتخب پوائنٹس اور انڈیکس <code dir="ltr">1</code> سے رد شدہ پوائنٹس ملیں گے۔</p>
+<p>&gt; <strong>نوٹ:</strong> <code dir="ltr">point.Z</code> ڈائنامو کے Point آبجیکٹ کی خصوصیت ہے۔ اگر ان پٹ میں سول تھری ڈی کے COGO پوائنٹس یا کوئی اور آبجیکٹ آ رہا ہو تو خصوصیت کا نام مختلف ہو سکتا ہے۔ پہلے Watch نوڈ میں آبجیکٹ کی قسم دیکھیں، پھر کوڈ لکھیں۔</p>
+<h3>15.8 مثال 15.3 — ناموں کی صفائی اور ترتیب</h3>
+<p><strong>مقصد:</strong> لیئرز، الائنمنٹس یا پروفائلز کے ناموں کی فہرست کو صاف کرنا: اضافی خالی جگہیں ختم کرنا، خالی نام نکالنا، دہرائے ہوئے نام ایک بار رکھنا اور حروفِ تہجی کی ترتیب دینا۔</p>
+<p><strong>مکمل کوڈ:</strong></p>
+<pre dir="ltr"><code># IN[0] = ناموں کی فہرست
+
+names = IN[0]
+
+if not isinstance(names, list):
+  names = [names]
+
+clean = []
+for name in names:
+  if name is None:
+    continue
+  text = str(name).strip()
+  if text == &quot;&quot;:
+    continue
+  if text not in clean:
+    clean.append(text)
+
+clean.sort()
+
+OUT = clean</code></pre>
+<p>اگر ان پٹ یہ ہو:</p>
+<pre dir="ltr"><code>&quot; Road-A &quot;, &quot;Road-B&quot;, &quot;Road-A&quot;, &quot;&quot;, null, &quot;Drain-01&quot;</code></pre>
+<p>تو آؤٹ پٹ یہ ہوگا:</p>
+<pre dir="ltr"><code>Drain-01, Road-A, Road-B</code></pre>
+<p>یہ چھوٹی سی اسکرپٹ رپورٹ، لیجنڈ یا ڈراپ ڈاؤن فہرست بنانے سے پہلے بہت کام آتی ہے، کیونکہ گندے نام آگے جا کر نقل (duplicate) اور تلاش کی غلطیوں کا سبب بنتے ہیں۔</p>
+<h3>15.9 مثال 15.4 — چینج (Chainage) لیبل بنانا</h3>
+<p><strong>مقصد:</strong> شروعاتی اسٹیشن، آخری اسٹیشن اور وقفے (interval) سے چینج لیبلز کی فہرست بنانا، جیسے <code dir="ltr">CH 0+000</code>، <code dir="ltr">CH 0+100</code>، <code dir="ltr">CH 0+200</code>۔</p>
+<p><strong>گراف کی ترتیب:</strong></p>
+<li><code dir="ltr">IN[0]</code> میں شروعاتی اسٹیشن دیں، مثلاً <code dir="ltr">0</code>۔</li>
+<li><code dir="ltr">IN[1]</code> میں آخری اسٹیشن دیں، مثلاً <code dir="ltr">1250</code>۔</li>
+<li><code dir="ltr">IN[2]</code> میں وقفہ دیں، مثلاً <code dir="ltr">100</code>۔</li>
+<p><strong>مکمل کوڈ:</strong></p>
+<pre dir="ltr"><code># IN[0] = شروعاتی اسٹیشن (میٹر)
+# IN[1] = آخری اسٹیشن (میٹر)
+# IN[2] = وقفہ (میٹر)
+
+start = float(IN[0])
+end = float(IN[1])
+interval = float(IN[2])
+
 labels = []
+stations = []
 
-for station in stations:
-    labels.append(&quot;STA {0:.2f}&quot;.format(station))
+if interval &lt;= 0:
+  OUT = [&quot;Error: interval must be greater than zero&quot;]
+else:
+  station = start
+  while station &lt;= end + 0.0001:
+    whole = int(station // 1000)
+    part = int(round(station - whole * 1000))
+    label = &quot;CH {0}+{1:03d}&quot;.format(whole, part)
+    stations.append(station)
+    labels.append(label)
+    station = station + interval
 
-OUT = labels</code></pre>
-<p>یہاں خالی فہرست <code dir="ltr">labels</code> سے آغاز ہوتا ہے، حلقہ ہر اسٹیشن کا لیبل بنا کر اس میں شامل کرتا ہے، اور آخر میں پوری فہرست <code dir="ltr">OUT</code> میں جاتی ہے۔</p>
-<p>شرط کے ساتھ چھانٹی بھی اسی طرح ہوتی ہے:</p>
-<pre dir="ltr"><code>elevations = IN[0]
-warnings = []
+  OUT = [stations, labels]</code></pre>
+<p><code dir="ltr">0</code> سے <code dir="ltr">1250</code> تک <code dir="ltr">100</code> کے وقفے سے اسٹیشنز <code dir="ltr">0, 100, 200, ... 1200</code> بنیں گے اور لیبلز <code dir="ltr">CH 0+000</code> سے <code dir="ltr">CH 1+200</code> تک جائیں گے۔</p>
+<p>یہاں تین حفاظتی باتیں شامل ہیں:</p>
+<li>وقفہ صفر یا منفی ہو تو واضح غلطی کا پیغام آتا ہے، لامتناہی لوپ نہیں بنتا۔</li>
+<li><code dir="ltr">while</code> کی شرط میں چھوٹی سی رعایت (<code dir="ltr">0.0001</code>) اعشاری حساب کی معمولی غلطی سے بچاتی ہے۔</li>
+<li>اسٹیشن اور لیبل الگ الگ فہرستوں میں ہیں، تاکہ آگے پوائنٹ بنانے اور متن لگانے کا کام الگ رکھا جا سکے۔</li>
+<h3>15.10 مثال 15.5 — دو فہرستوں کو جوڑ کر رپورٹ کی سطریں بنانا</h3>
+<p><strong>مقصد:</strong> ناموں کی فہرست اور لیولز کی فہرست کو جوڑ کر پڑھنے کے قابل سطریں بنانا، جو بعد میں CSV یا متن فائل میں جا سکیں۔</p>
+<p><strong>مکمل کوڈ:</strong></p>
+<pre dir="ltr"><code># IN[0] = ناموں کی فہرست
+# IN[1] = لیولز کی فہرست
 
-for elevation in elevations:
-    if elevation &gt; 100:
-        warnings.append(&quot;OK&quot;)
-    else:
-        warnings.append(&quot;Check&quot;)
+names = IN[0]
+levels = IN[1]
 
-OUT = warnings</code></pre>
-<p>ایک احتیاط: Dynamo سے آنے والی قدر کبھی ایک عدد ہوتی ہے اور کبھی فہرست۔ اگر کوڈ فہرست سمجھ کر حلقہ چلائے اور قدر ایک عدد نکلے تو غلطی آئے گی۔ اسی لیے اگلی مکمل مثال میں پہلے قدر کی قسم جانچی گئی ہے۔</p>
-<h3>15.6 مکمل مثال — نقل کر کے چلائیں (Copy and Run)</h3>
-<p>یہ مثال اسٹیشنوں اور بلندیوں کی فہرست لے کر ہر اسٹیشن کی ایک سطر بناتی ہے، اور ساتھ بتاتی ہے کہ بلندی حد سے اوپر ہے یا نیچے۔ یہ کوڈ مکمل ہے؛ اسے جوں کا توں نقل کر کے چلایا جا سکتا ہے۔</p>
-<h3>گراف کی تیاری</h3>
-<li>پہلا <strong>Code Block</strong> رکھیں اور اس میں لکھیں:</li>
-<pre dir="ltr"><code>stations = {0, 25, 50, 75, 100};</code></pre>
-<li>دوسرا <strong>Code Block</strong> رکھیں:</li>
-<pre dir="ltr"><code>elevations = {98.20, 99.75, 100.00, 101.40, 102.85};</code></pre>
-<li>تیسرا <strong>Code Block</strong> رکھیں:</li>
-<pre dir="ltr"><code>limit = 100;</code></pre>
-<li><strong>Python Script</strong> نوڈ رکھیں اور <code dir="ltr">+</code> سے اس کی ان پٹ تین کر لیں۔</li>
-<li>تینوں Code Block ترتیب سے جوڑیں: اسٹیشن پہلی ان پٹ میں، بلندیاں دوسری میں، حد تیسری میں۔</li>
-<li>Python نوڈ پر دوہرا کلک کریں، موجودہ کوڈ مٹائیں اور درج ذیل مکمل کوڈ چسپاں کریں:</li>
-<pre dir="ltr"><code># اسٹیشن اور بلندی کی سطریں بنانا
-# IN[0] = اسٹیشنوں کی فہرست
-# IN[1] = بلندیوں کی فہرست
-# IN[2] = حد (limit) کی قدر
-
-stations = IN[0]
-elevations = IN[1]
-limit = IN[2]
-
-# اگر ایک ہی قدر آئی ہو تو اسے فہرست بنا لو
-if not isinstance(stations, list):
-    stations = [stations]
-if not isinstance(elevations, list):
-    elevations = [elevations]
+if not isinstance(names, list):
+  names = [names]
+if not isinstance(levels, list):
+  levels = [levels]
 
 rows = []
-count = min(len(stations), len(elevations))
+count = min(len(names), len(levels))
 
 for i in range(count):
-    station = stations[i]
-    elevation = elevations[i]
-
-    if elevation is None:
-        status = &quot;No Data&quot;
-        elevation_text = &quot;---&quot;
-    else:
-        elevation_text = &quot;{0:.2f}&quot;.format(elevation)
-        if elevation &gt; limit:
-            status = &quot;OK&quot;
-        else:
-            status = &quot;Check&quot;
-
-    row = &quot;STA {0:.2f} | EL {1} | {2}&quot;.format(
-        station, elevation_text, status)
-    rows.append(row)
+  name = str(names[i])
+  level = float(levels[i])
+  row = &quot;{0},{1:.3f}&quot;.format(name, level)
+  rows.append(row)
 
 OUT = rows</code></pre>
-<li>ایڈیٹر بند کریں، آؤٹ پٹ پر <strong>Watch</strong> جوڑیں اور <strong>Run</strong> دبائیں۔</li>
-<p>متوقع نتیجہ:</p>
-<pre dir="ltr"><code>STA 0.00 | EL 98.20 | Check
-STA 25.00 | EL 99.75 | Check
-STA 50.00 | EL 100.00 | Check
-STA 75.00 | EL 101.40 | OK
-STA 100.00 | EL 102.85 | OK</code></pre>
-<p>غور کریں کہ اسٹیشن 50 پر بلندی بالکل حد کے برابر ہے، اس لیے جواب <code dir="ltr">&quot;Check&quot;</code> آیا۔ یہ باب 13 والی حد کی جانچ ہی ہے، اب Python میں۔ اگر آپ کے اصول کے مطابق حد کے برابر قدر بھی درست ہے تو شرط میں <code dir="ltr">&gt;</code> کی جگہ <code dir="ltr">&gt;=</code> لکھیں، مگر یہ فیصلہ سوچ کر اور نوٹ کر کے کریں۔</p>
-<p>کوڈ کی اہم باتیں:</p>
-<li><code dir="ltr">isinstance</code> سے جانچا گیا کہ قدر فہرست ہے یا ایک عدد، تاکہ کوڈ دونوں حالتوں میں چلے۔</li>
-<li><code dir="ltr">min(len(...), len(...))</code> اس بات کی حفاظت ہے کہ اگر دونوں فہرستوں کی لمبائی برابر نہ ہو تو کوڈ رک نہ جائے۔ البتہ لمبائی کا فرق خود ایک انتباہ ہے؛ اصل کام میں اسے چھپانے کے بجائے رپورٹ کرنا بہتر ہے۔</li>
-<li>خالی قدر (<code dir="ltr">None</code>) کو الگ سنبھالا گیا ہے، کیونکہ اصل ڈیٹا میں خالی جگہیں آتی ہی ہیں۔</li>
-<li>آخر میں صرف ایک <code dir="ltr">OUT</code> دیا گیا ہے، جس میں ساری سطروں کی فہرست ہے۔</li>
-<p>![Fig. 15.3 — مکمل مثال کا گراف اور Watch میں بنی ہوئی سطریں](images/fig-15-03-python-full-example.png)</p>
-<p><strong>Fig. 15.3:</strong> تین ان پٹ، ایک Python نوڈ، اور نتیجے میں صاف سطریں۔ یہی سطریں آگے Excel یا متن فائل میں جا سکتی ہیں۔</p>
-<h3>15.7 سیکھنے کے مفت ذرائع (Resources)</h3>
-<p>Python اور Dynamo کے بارے میں مزید پڑھنے کے لیے قانونی مفت ذرائع یہ ہیں:</p>
-<li><strong>Dynamo Primer</strong> — Dynamo کی سرکاری مفت رہنمائی، جس میں Code Block اور Python کے ابواب شامل ہیں: https://primer.dynamobim.org/</li>
-<li><strong>Autodesk Help</strong> — Civil 3D اور Dynamo Player سمیت سرکاری مدد: https://help.autodesk.com/</li>
-<li><strong>Python کی سرکاری ویب سائٹ</strong> — زبان کی دستاویزات اور سیکھنے کا مواد: https://www.python.org/</li>
-<li><strong>Dynamo Forum</strong> — صارفین کے سوال جواب؛ اپنا مسئلہ لکھنے سے پہلے وہاں تلاش ضرور کریں، اکثر جواب پہلے سے موجود ہوتا ہے۔</li>
-<p>ایک اصول یاد رکھیں: انٹرنیٹ سے لیا ہوا کوڈ بغیر سمجھے اصل پروجیکٹ پر نہ چلائیں۔ پہلے نقل ڈرائنگ میں آزمائیں، ہر سطر کا مطلب سمجھیں، اور جہاں سے لیا ہے اس کا حوالہ تبصرے میں لکھ دیں۔ یہ دیانت بھی ہے اور بعد میں غلطی تلاش کرنے میں مدد بھی۔</p>
-<h3>15.8 اس باب کے اہم نوڈز</h3>
+<p>اگر نام <code dir="ltr">[&quot;P1&quot;, &quot;P2&quot;, &quot;P3&quot;]</code> اور لیولز <code dir="ltr">[101.25, 102.5, 99.875]</code> ہوں تو نتیجہ یہ ہوگا:</p>
+<pre dir="ltr"><code>P1,101.250
+P2,102.500
+P3,99.875</code></pre>
+<p><code dir="ltr">min(len(names), len(levels))</code> اس لیے استعمال ہوا ہے کہ اگر ایک فہرست چھوٹی ہو تو پروگرام حد سے باہر نہ جائے۔ البتہ اصل پروجیکٹ میں یہ بھی جانچنا چاہیے کہ دونوں فہرستوں کی لمبائی برابر ہے یا نہیں؛ خاموشی سے ڈیٹا کاٹ دینا بعض اوقات غلطی چھپا دیتا ہے۔</p>
+<h3>15.11 فنکشن (Function) بنا کر کوڈ صاف رکھنا</h3>
+<p>جب ایک ہی کام بار بار ہو تو اسے فنکشن میں رکھیں۔ فنکشن کوڈ کو چھوٹے، نام والے حصوں میں بانٹ دیتا ہے۔</p>
+<pre dir="ltr"><code># IN[0] = اسٹیشنز کی فہرست
+
+def station_label(station):
+  whole = int(station // 1000)
+  part = int(round(station - whole * 1000))
+  return &quot;CH {0}+{1:03d}&quot;.format(whole, part)
+
+stations = IN[0]
+
+if not isinstance(stations, list):
+  stations = [stations]
+
+labels = []
+for station in stations:
+  if station is not None:
+    labels.append(station_label(float(station)))
+
+OUT = labels</code></pre>
+<p>فنکشن کا فائدہ یہ ہے کہ لیبل کا فارمیٹ بدلنا ہو تو صرف ایک جگہ تبدیلی کرنی پڑتی ہے، پورے کوڈ میں تلاش نہیں کرنا پڑتا۔</p>
+<h3>15.12 اہم نوڈز اور عمل — باب 15</h3>
 <table>
-<tr><th>نوڈ</th><th>کام</th></tr>
-<tr><td><code dir="ltr">Python Script</code></td><td>Python کوڈ چلانا</td></tr>
-<tr><td></td><td>اندر لکھا کوڈ ان پٹ لے کر ایک نتیجہ واپس کرتا ہے۔</td></tr>
-<tr><td><code dir="ltr">Code Block</code></td><td>Python نوڈ کو قدریں دینا</td></tr>
-<tr><td></td><td>اسٹیشن، بلندی اور حد جیسی قدریں یہیں سے جاتی ہیں۔</td></tr>
-<tr><td><code dir="ltr">Watch</code></td><td>Python کا نتیجہ دیکھنا</td></tr>
-<tr><td></td><td>سطروں کی فہرست یہاں آنکھ سے جانچی جاتی ہے۔</td></tr>
-<tr><td><code dir="ltr">String</code></td><td>متن کی ان پٹ دینا</td></tr>
-<tr><td></td><td>سابقہ یا فائل کا نام جیسا متن اس نوڈ سے دیا جاتا ہے۔</td></tr>
-<tr><td><code dir="ltr">Boolean</code></td><td>ہاں یا نہیں کی ان پٹ دینا</td></tr>
-<tr><td></td><td>کسی اختیار کو آن یا آف کرنے کے لیے مفید ہے۔</td></tr>
+<tr><th>نوڈ / عمل</th><th>مقصد</th><th>ان پٹ</th><th>آؤٹ پٹ</th><th>احتیاط</th></tr>
+<tr><td>Python Script</td><td>پائتھن کوڈ چلانا</td><td><code dir="ltr">IN[0]</code>, <code dir="ltr">IN[1]</code> ...</td><td><code dir="ltr">OUT</code></td><td>انجن اور ورژن نوٹ کریں</td></tr>
+<tr><td>Code Block</td><td>فوری قدر یا فہرست لکھنا</td><td>متن</td><td>قدر / فہرست</td><td>آخر میں <code dir="ltr">;</code> کا خیال رکھیں</td></tr>
+<tr><td>Number / Integer Slider</td><td>عدد دینا</td><td>صارف کی قدر</td><td>عدد</td><td>حد اور قدم درست رکھیں</td></tr>
+<tr><td>String</td><td>متن دینا</td><td>صارف کا متن</td><td>متن</td><td>خالی متن بھی ایک قدر ہے</td></tr>
+<tr><td>Watch</td><td>نتیجہ دیکھنا</td><td>کوئی بھی ڈیٹا</td><td>وہی ڈیٹا</td><td>قسم اور ساخت دیکھنے کے لیے لازمی</td></tr>
+<tr><td>List.GetItemAtIndex</td><td>فہرست سے ایک شے نکالنا</td><td>فہرست، انڈیکس</td><td>منتخب شے</td><td>انڈیکس صفر سے شروع ہوتا ہے</td></tr>
+<tr><td>List.Flatten</td><td>اندرونی فہرستیں کھولنا</td><td>گہری فہرست</td><td>سادہ فہرست</td><td>اصل گروہ بندی ختم ہو سکتی ہے</td></tr>
+<tr><td>List.Clean</td><td>null نکالنا</td><td>فہرست</td><td>صاف فہرست</td><td>انڈیکس بدل جاتے ہیں، سوچ کر استعمال کریں</td></tr>
+<tr><td>Object.Type</td><td>آبجیکٹ کی قسم دیکھنا</td><td>آبجیکٹ</td><td>قسم کا نام</td><td>کوڈ لکھنے سے پہلے جانچیں</td></tr>
 </table>
-<h3>15.9 عام غلطیاں</h3>
-<li><code dir="ltr">IN</code> کی ترتیب بھول جانا اور تاریں الٹ لگا دینا۔</li>
-<li>حلقے یا شرط کے اندر خالی جگہ (indentation) غلط رکھنا۔</li>
-<li>آخر میں <code dir="ltr">OUT</code> کو قدر نہ دینا۔</li>
-<li>پرانے انجن میں نیا Python کوڈ چلانے کی کوشش کرنا، خاص طور پر f-string۔</li>
-<li>ایک عدد کو فہرست سمجھ کر حلقہ چلانا، یا اس کے الٹ۔</li>
-<li>خالی قدر (<code dir="ltr">None</code>) کا خیال نہ رکھنا۔</li>
-<li>کوڈ میں تبصرے نہ لکھنا، جس سے بعد میں خود کو بھی سمجھ نہیں آتا۔</li>
+<h3>15.13 عام غلطیاں — باب 15</h3>
+<table>
+<tr><th>علامت</th><th>ممکنہ وجہ</th><th>حل</th></tr>
+<tr><td><code dir="ltr">OUT</code> میں null آ رہا ہے</td><td>کوڈ میں <code dir="ltr">OUT</code> کو قدر نہیں دی گئی، یا شرط کے اندر رہ گیا</td><td>ہر راستے پر <code dir="ltr">OUT</code> ضرور مقرر کریں</td></tr>
+<tr><td><code dir="ltr">IndexError</code></td><td><code dir="ltr">IN[1]</code> مانگا مگر نوڈ میں صرف ایک ان پٹ ہے</td><td><code dir="ltr">+</code> سے ان پٹ بڑھائیں اور تار جوڑیں</td></tr>
+<tr><td><code dir="ltr">TypeError</code></td><td>عدد اور متن کو جمع کرنے کی کوشش</td><td><code dir="ltr">float()</code> یا <code dir="ltr">str()</code> سے قسم بدلیں</td></tr>
+<tr><td>فہرست پر حساب نہیں ہو رہا</td><td>ایک قدر سمجھ کر فہرست پر عمل کیا گیا</td><td>لوپ استعمال کریں یا پہلے قسم جانچیں</td></tr>
+<tr><td>ایک قدر پر لوپ کی غلطی</td><td>فہرست سمجھ کر ایک عدد پر لوپ چلایا گیا</td><td><code dir="ltr">isinstance</code> سے جانچ کر فہرست بنائیں</td></tr>
+<tr><td>کوڈ چلتا ہے مگر نتیجہ پرانا ہے</td><td>گراف Manual موڈ میں ہے یا Run نہیں دبایا</td><td>Run دبائیں، موڈ جانچیں</td></tr>
+<tr><td>f-string پر غلطی</td><td>انجن IronPython2 ہے</td><td><code dir="ltr">format</code> یا <code dir="ltr">+</code> والا انداز استعمال کریں</td></tr>
+<tr><td>انڈینٹ (indent) کی غلطی</td><td>اسپیس اور ٹیب مل گئے، یا قطار آگے پیچھے ہو گئی</td><td>ایک ہی انداز رکھیں، عام طور پر چار اسپیس</td></tr>
+<tr><td>نتیجہ درست مگر ترتیب الٹ</td><td>فہرست کی اصل ترتیب سمجھی نہیں گئی</td><td>Watch میں ان پٹ اور آؤٹ پٹ ساتھ ساتھ دیکھیں</td></tr>
+<tr><td>null پر پروگرام رک گیا</td><td>صفائی کے بغیر حساب کیا گیا</td><td><code dir="ltr">if value is not None</code> کی جانچ شامل کریں</td></tr>
+</table>
+<p>غلطی کا پیغام پڑھنے کی عادت ڈالیں۔ پیغام کی آخری سطر عموماً غلطی کی قسم بتاتی ہے اور اس سے اوپر والی سطر میں کوڈ کی وہ لائن نمبر ملتا ہے جہاں مسئلہ ہوا۔ اندازے سے کوڈ بدلنے کے بجائے پہلے وہی لائن دیکھیں۔</p>
+<h3>15.14 اچھی اسکرپٹ لکھنے کے اصول</h3>
+<li><strong>اوپر تبصرہ لکھیں:</strong> ہر اسکرپٹ کے شروع میں لکھیں کہ <code dir="ltr">IN[0]</code> کیا ہے، <code dir="ltr">IN[1]</code> کیا ہے اور <code dir="ltr">OUT</code> میں کیا جائے گا۔</li>
+<li><strong>واضح نام رکھیں:</strong> <code dir="ltr">a</code>، <code dir="ltr">b</code>، <code dir="ltr">x1</code> کے بجائے <code dir="ltr">station</code>، <code dir="ltr">level</code>، <code dir="ltr">point_list</code> جیسے نام رکھیں۔</li>
+<li><strong>ایک نوڈ، ایک کام:</strong> ایک Python نوڈ میں پورا پروجیکٹ نہ ڈالیں۔ چھوٹے نوڈز جانچنا اور ٹھیک کرنا آسان ہوتا ہے۔</li>
+<li><strong>پہلے چھوٹے ڈیٹا پر آزمائیں:</strong> تین چار قدروں سے شروع کریں، نتیجہ ہاتھ سے حساب کر کے ملائیں، پھر اصل ڈیٹا لگائیں۔</li>
+<li><strong>خالی ڈیٹا کا سوچیں:</strong> فہرست خالی ہو، null ہو، یا ایک ہی قدر ہو تو کیا ہوگا؟ یہ سوال ہر اسکرپٹ میں پوچھیں۔</li>
+<li><strong>اصل ڈیٹا نہ بدلیں:</strong> جب تک ضرورت نہ ہو، ان پٹ فہرست کو ویسے ہی رکھیں اور نئی فہرست بنائیں۔</li>
+<li><strong>ورژن نوٹ کریں:</strong> گراف کے ساتھ ایک نوٹ (note) میں لکھیں کہ اسکرپٹ کس ڈائنامو اور سول تھری ڈی ورژن پر آزمائی گئی ہے۔</li>
 <h3>مشق — باب 15</h3>
-<li><code dir="ltr">import sys</code> والا کوڈ چلا کر اپنے Python کا ورژن نوٹ کریں۔</li>
-<li>مثال 15.1 میں قدر بدل بدل کر نتیجہ دیکھیں۔</li>
-<li>مکمل مثال میں حد 100 سے بدل کر 101 کریں اور دیکھیں کہ کون سی سطریں بدلتی ہیں۔</li>
-<li>مکمل مثال میں ایک بلندی خالی چھوڑنے کی صورت آزمائیں اور <code dir="ltr">&quot;No Data&quot;</code> والا رویہ دیکھیں۔</li>
-<li>متن والے عمل آزمائیں: ایک نام لے کر <code dir="ltr">strip</code>، <code dir="ltr">replace</code> اور <code dir="ltr">split</code> کے نتائج Watch میں دیکھیں۔</li>
-<li>اپنے الفاظ میں لکھیں کہ <code dir="ltr">IN[0]</code>، <code dir="ltr">IN[1]</code> اور <code dir="ltr">OUT</code> کا مطلب کیا ہے۔</li>
+<p><strong>مشق 15.1:</strong> ایک Python Script نوڈ بنائیں جو عددوں کی فہرست لے کر صرف مثبت عدد واپس کرے۔ جانچ کے لیے یہ فہرست استعمال کریں: <code dir="ltr">[-5, 0, 12, -1, 7.5, null, 20]</code>۔ متوقع نتیجہ: <code dir="ltr">[12, 7.5, 20]</code>۔</p>
+<p><strong>مشق 15.2:</strong> مثال 15.4 کو بدلیں تاکہ لیبل اس صورت میں آئے: <code dir="ltr">STA 1+250</code>۔ شروع <code dir="ltr">1000</code>، اختتام <code dir="ltr">2000</code> اور وقفہ <code dir="ltr">250</code> رکھ کر نتیجہ ہاتھ سے لکھیں، پھر گراف چلا کر ملائیں۔</p>
+<p><strong>مشق 15.3:</strong> ناموں کی فہرست اور لیولز کی فہرست لے کر وہ نام الگ کریں جن کا لیول <code dir="ltr">100.0</code> سے کم ہے۔ آؤٹ پٹ میں دو فہرستیں بھیجیں: کم لیول والے نام اور باقی نام۔</p>
+<p><strong>مشق 15.4:</strong> مثال 15.1 میں ایک اور قدر شامل کریں: درمیانی قدر (median) کے بجائے یہ بتائیں کہ کتنی قدریں اوسط سے زیادہ ہیں۔ اشارہ: پہلے اوسط نکالیں، پھر دوسرا لوپ چلائیں۔</p>
 <h3>جانچ فہرست — باب 15</h3>
-<li>[ ] انجن منتخب ہے اور اس کا ذکر نوٹ میں موجود ہے۔</li>
-<li>[ ] ان پٹ کی ترتیب اور <code dir="ltr">IN</code> کے نمبر آپس میں ملتے ہیں۔</li>
-<li>[ ] خالی جگہ (indentation) ہر جگہ یکساں ہے۔</li>
-<li>[ ] آخر میں <code dir="ltr">OUT</code> کو قدر دی گئی ہے۔</li>
-<li>[ ] کوڈ ایک قدر اور فہرست دونوں پر آزمایا گیا ہے۔</li>
-<li>[ ] خالی قدر کی صورت سنبھالی گئی ہے۔</li>
-<li>[ ] کوڈ میں تبصرے موجود ہیں اور نوڈ کا نام مقصد ظاہر کرتا ہے۔</li>
-<li>[ ] نتیجہ Watch میں آنکھ سے جانچا گیا ہے۔</li>
-<hr><nav><a href="chapter-14.html">پچھلا باب</a> <a href="chapter-16.html">اگلا باب</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، AI کی مدد سے، Autodesk کی سرکاری اشاعت نہیں۔ AI ✓ | عابد کی جانچ ✗</footer></body></html>
+<li>[ ] میں Python Script نوڈ میں ان پٹ بڑھا اور گھٹا سکتا ہوں۔</li>
+<li>[ ] مجھے معلوم ہے کہ <code dir="ltr">IN[0]</code> پہلا اور <code dir="ltr">IN[1]</code> دوسرا ان پٹ ہے۔</li>
+<li>[ ] میں ہر اسکرپٹ کے اوپر ان پٹ اور آؤٹ پٹ کی وضاحت لکھتا ہوں۔</li>
+<li>[ ] میں فہرست اور ایک قدر، دونوں صورتوں کو سنبھال سکتا ہوں۔</li>
+<li>[ ] میں null اور خالی فہرست کی جانچ شامل کرتا ہوں۔</li>
+<li>[ ] میں لوپ اور شرط سے چھانٹی کر سکتا ہوں۔</li>
+<li>[ ] میں Watch نوڈ سے ڈیٹا کی قسم اور ساخت دیکھتا ہوں۔</li>
+<li>[ ] میں غلطی کا پیغام پڑھ کر لائن نمبر تک پہنچ سکتا ہوں۔</li>
+<li>[ ] میں چھوٹے ڈیٹا پر آزما کر نتیجہ ہاتھ کے حساب سے ملاتا ہوں۔</li>
+<li>[ ] مجھے IronPython2 اور CPython3 کے بنیادی فرق کا علم ہے۔</li>
+<h3>15.15 خلاصہ</h3>
+<p>پائتھن ڈائنامو کی طاقت بڑھاتی ہے، مگر اس کی اصل قدر صفائی، شرط اور دہراؤ والے کاموں میں ہے۔ <code dir="ltr">IN</code> سے ڈیٹا لینا، واضح نام دینا، قسم جانچنا، null صاف کرنا، لوپ چلانا اور <code dir="ltr">OUT</code> میں صاف نتیجہ بھیجنا — یہی اس باب کی بنیاد ہے۔ اگلے باب میں ہم دیکھیں گے کہ اسی گراف کو ایسے تیار کیا جائے کہ وہ صارف بغیر ڈائنامو کھولے، صرف چند قدریں دے کر چلا سکے۔</p>
+<hr><nav><a href="chapter-14.html">پچھلا باب</a> <a href="chapter-16.html">اگلا باب</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، Autodesk کی سرکاری اشاعت نہیں۔</footer></body></html>

@@ -1,308 +1,614 @@
-<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 17: Zero Touch Nodes — C# سے اپنے Nodes بنانا | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 17: Zero Touch Nodes — C# سے اپنے Nodes بنانا</h2>
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 17 — Zero Touch Nodes: C# سے اپنے نوڈز بنانا | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 17 — Zero Touch Nodes: C# سے اپنے نوڈز بنانا</h2>
 <h3>17.1 Zero Touch کیا ہے؟</h3>
-<p>Dynamo میں node بنانے کے تین عام طریقے ہیں:</p>
-<li><strong>Custom Node (.dyf)</strong> — موجودہ nodes کو جوڑ کر ایک نیا node بنانا۔</li>
-<li><strong>Python Node</strong> — Python code لکھ کر ایک graph کے اندر کام کرانا۔</li>
-<li><strong>Zero Touch Node</strong> — C# (یا کسی .NET زبان) میں ایک class library لکھنا، جس کے public methods خود بخود Dynamo nodes بن جاتے ہیں۔</li>
-<p>&quot;Zero Touch&quot; نام اس لیے ہے کہ آپ کو node کی شکل، اس کے inputs اور outputs الگ سے ڈیزائن نہیں کرنے پڑتے۔ Dynamo آپ کی DLL کو پڑھتا ہے، ہر public method کو دیکھتا ہے، اور اسی کے نام، parameters اور return type سے node خود بنا لیتا ہے۔ آپ صرف code لکھتے ہیں؛ node بنانا Dynamo کا کام ہے۔</p>
-<p>Zero Touch کب مناسب ہے؟</p>
-<li>جب کوئی حساب بار بار، کئی graphs میں استعمال ہو اور آپ چاہتے ہوں کہ پوری ٹیم اسے ایک ہی node سے استعمال کرے۔</li>
-<li>جب رفتار اہم ہو — C#، Python کے مقابلے میں عموماً تیز ہوتا ہے، خاص طور پر بڑی lists پر۔</li>
-<li>جب آپ Civil 3D یا AutoCAD کی .NET API کو براہِ راست استعمال کرنا چاہتے ہوں۔</li>
-<li>جب آپ اپنا کام package کی صورت میں دوسروں کو دینا چاہتے ہوں (باب 18 دیکھیں)۔</li>
-<p>اور کب مناسب نہیں؟ اگر کام صرف ایک graph کے لیے ہے، یا ابھی تجرباتی مرحلے میں ہے، تو Python node یا Custom Node تیز اور آسان رہے گا۔ پہلے خیال کو Python میں آزمائیں، جب وہ پختہ ہو جائے تو اسے Zero Touch میں منتقل کر دیں — یہی عملی ترتیب ہے۔</p>
-<p><strong>Fig. 17.1</strong> — تین طریقوں کا موازنہ: Custom Node (nodes کا مجموعہ)، Python Node (graph کے اندر code)، Zero Touch (DLL سے خودکار nodes)۔</p>
+<p>Dynamo میں اپنا نوڈ بنانے کے تین عام راستے ہیں:</p>
+<li><strong>Custom Node (<code dir="ltr">.dyf</code>)</strong> — موجودہ نوڈز کو جوڑ کر ایک نیا نوڈ بنانا۔</li>
+<li><strong>Python Node</strong> — ایک گراف کے اندر Python کوڈ لکھنا۔</li>
+<li><strong>Zero Touch Node</strong> — C# یا کسی اور .NET زبان میں Class Library لکھنا، جس کے public methods خود بخود Dynamo nodes بن جاتے ہیں۔</li>
+<p>”Zero Touch“ نام اس لیے ہے کہ آپ کو نوڈ کی شکل، ان پٹ پورٹس اور آؤٹ پٹ پورٹس الگ سے ڈیزائن نہیں کرنے پڑتے۔ Dynamo آپ کی DLL کو پڑھتا ہے، public class اور public method دیکھتا ہے، اور method کے نام، parameters اور return type سے نوڈ خود بنا لیتا ہے۔ آپ منطق لکھتے ہیں؛ نوڈ کا چہرہ Dynamo تیار کرتا ہے۔</p>
+<p>مثال کے طور پر C# میں یہ method لکھا جائے:</p>
+<pre dir="ltr"><code>public static string Format(double metres)
+{
+  return metres.ToString(&quot;0.000&quot;);
+}</code></pre>
+<p>تو Dynamo میں <code dir="ltr">Format</code> نام کا نوڈ بن سکتا ہے جس کی ایک ان پٹ <code dir="ltr">metres</code> اور ایک آؤٹ پٹ string ہو گی۔ Namespace اور class لائبریری کی category اور ذیلی category بنتے ہیں۔</p>
+<h3>17.2 Zero Touch کب مناسب ہے اور کب نہیں؟</h3>
+<p>Zero Touch مناسب ہے جب:</p>
+<li>کوئی حساب بار بار اور کئی گرافوں میں استعمال ہو۔</li>
+<li>پوری ٹیم کو ایک ہی مستحکم نوڈ دینا ہو۔</li>
+<li>بڑی فہرستوں پر رفتار اہم ہو۔</li>
+<li>Civil 3D یا AutoCAD کی .NET API براہِ راست استعمال کرنی ہو۔</li>
+<li>کام کو Package کی صورت میں شائع کرنا ہو۔</li>
+<li>ان پٹ کی جانچ، غلطی کے پیغامات اور ورژن پر مضبوط قابو چاہیے۔</li>
+<p>Zero Touch مناسب نہیں جب:</p>
+<li>کام صرف ایک گراف کے لیے ہو۔</li>
+<li>خیال ابھی تجرباتی ہو اور روز بدل رہا ہو۔</li>
+<li>مسئلہ چند نوڈز یا ایک Code Block سے حل ہو جاتا ہو۔</li>
+<li>ٹیم کے پاس DLL کو برقرار رکھنے والا کوئی شخص نہ ہو۔</li>
+<p>عملی ترتیب یہ رکھیں: پہلے خیال نوڈز، DesignScript یا Python میں آزمائیں۔ جب اصول پختہ ہو جائے، ان پٹ اور آؤٹ پٹ طے ہو جائیں اور دوبارہ استعمال یقینی ہو جائے تو اسے Zero Touch میں منتقل کریں۔ براہِ راست C# سے شروع کرنے سے اکثر وقت اس چیز پر لگ جاتا ہے جو بعد میں بدلنی پڑتی ہے۔</p>
 <table>
-<tr><th>طریقہ</th><th>کہاں رہتا ہے</th><th>دوبارہ استعمال</th><th>رفتار</th></tr>
-<tr><td>Custom Node (.dyf)</td><td>package / graph کے ساتھ</td><td>آسان</td><td>عام</td></tr>
-<tr><td>Python Node</td><td>ایک graph کے اندر</td><td>نقل کر کے</td><td>درمیانی</td></tr>
-<tr><td>Zero Touch (.dll)</td><td>package کی <code dir="ltr">bin</code> folder میں</td><td>بہترین</td><td>تیز</td></tr>
+<tr><th>طریقہ</th><th>کہاں رہتا ہے</th><th>دوبارہ استعمال</th><th>رفتار</th><th>برقرار رکھنے کی ذمہ داری</th></tr>
+<tr><td>Custom Node</td><td><code dir="ltr">.dyf</code> فائل / Package</td><td>آسان</td><td>عام</td><td>درمیانی</td></tr>
+<tr><td>Python Node</td><td>ایک گراف کے اندر</td><td>نقل کر کے</td><td>درمیانی</td><td>گراف کے ساتھ</td></tr>
+<tr><td>Zero Touch</td><td>Package کی <code dir="ltr">bin</code> فولڈر میں DLL</td><td>بہترین</td><td>عموماً تیز</td><td>زیادہ، کیونکہ کوڈ اور ورژن سنبھالنا پڑتا ہے</td></tr>
 </table>
-<p>*اوپر کی جدول: تینوں طریقے اپنی جگہ مفید ہیں؛ انتخاب کام کی نوعیت پر منحصر ہے۔*</p>
-<h3>17.2 شروعات: منصوبہ بنانا (Step by Step)</h3>
-<p>آپ کو چاہیے: Visual Studio (مفت Community edition کافی ہے) یا کوئی بھی C# IDE، اور آپ کے کمپیوٹر پر نصب Civil 3D کے ساتھ آنے والا Dynamo۔</p>
-<p><strong>Step 1 — نیا project بنائیں۔</strong> Visual Studio میں <strong>Class Library</strong> قسم کا نیا project بنائیں۔ Project کا نام سوچ کر رکھیں، کیونکہ یہی نام Dynamo library میں category بنے گا۔ مثال کے طور پر <code dir="ltr">RoadTools</code> نام رکھنے سے library میں &quot;RoadTools&quot; کی category آئے گی۔</p>
-<p><strong>Step 2 — درست .NET version منتخب کریں۔</strong> یہ سب سے اہم قدم ہے۔ آپ کی DLL اسی .NET version کے لیے بنی ہونی چاہیے جس پر آپ کا Civil 3D اور Dynamo چل رہا ہے۔ مختلف Civil 3D versions مختلف .NET versions استعمال کرتے ہیں، اس لیے اپنے نصب شدہ version کی سرکاری دستاویزات میں دیکھ کر وہی target framework چنیں۔ غلط version کی DLL Dynamo میں load نہیں ہوگی، اور غلطی کا پیغام اکثر واضح بھی نہیں ہوتا۔</p>
-<p><strong>Step 3 — پہلی class لکھیں</strong> (اگلے حصے میں مثال دی گئی ہے)۔</p>
-<p><strong>Step 4 — Build کریں</strong> اور بننے والی <code dir="ltr">.dll</code> فائل کو Dynamo میں شامل کریں: Dynamo میں <strong>File → Import Library</strong> سے DLL منتخب کریں، یا اسے اپنے package کی <code dir="ltr">bin</code> folder میں رکھیں (باب 18)۔</p>
-<p><strong>Step 5 — Library میں تلاش کریں۔</strong> Dynamo کی library میں اپنے project کے نام کی category کھولیں؛ آپ کا method وہاں node کی صورت میں موجود ہوگا۔ اسے canvas پر رکھیں، inputs جوڑیں اور نتیجہ دیکھیں۔</p>
-<p><strong>Fig. 17.2</strong> — Visual Studio میں Class Library project، اور Dynamo کی library میں اسی نام کی نئی category۔</p>
-<h3>17.3 References شامل کرنا</h3>
-<p>سادہ حساب کتاب کے لیے آپ کو کسی خاص reference کی ضرورت نہیں؛ عام C# کافی ہے۔ لیکن جیسے ہی آپ Dynamo کی geometry یا Civil 3D کے objects استعمال کرنا چاہیں، متعلقہ DLLs کا reference دینا پڑے گا۔ عام references یہ ہیں:</p>
+<h3>17.3 ضروری اوزار اور ورژن کی مطابقت</h3>
+<p>آپ کو عام طور پر یہ چیزیں چاہئیں:</p>
+<li>Visual Studio یا کوئی اور C# IDE۔ مفت Community edition عام طور پر کافی ہوتا ہے، بشرطیکہ اس کا استعمال آپ کے لیے لائسنس کے مطابق ہو۔</li>
+<li>نصب شدہ Civil 3D اور اس کے ساتھ چلنے والا Dynamo۔</li>
+<li>اپنے Civil 3D/Dynamo ورژن کے مطابق .NET target framework۔</li>
+<li>جانچ کے لیے ڈرائنگ کی نقل اور چھوٹے نمونہ گراف۔</li>
+<p>سب سے اہم بات ورژن کی مطابقت ہے۔ آپ کی DLL اسی .NET ماحول کے لیے بنی ہونی چاہیے جس پر آپ کا Civil 3D اور Dynamo چل رہا ہے۔ مختلف Civil 3D ورژن مختلف .NET ورژن استعمال کر سکتے ہیں۔ اس لیے کتاب میں لکھا کوئی ایک ورژن اندھا دھند نہ چنیں؛ اپنے نصب شدہ ورژن کی سرکاری دستاویزات اور Dynamo کی معلومات دیکھ کر target framework منتخب کریں۔</p>
+<p>غلط .NET ورژن کی DLL اکثر لائبریری میں نظر ہی نہیں آتی، یا load ہونے میں ناکام ہو جاتی ہے اور پیغام بھی واضح نہیں ہوتا۔ جب نوڈ نظر نہ آئے تو ورژن کی جانچ ابتدائی قدموں میں شامل رکھیں۔</p>
+<h3>17.4 قدم بہ قدم آغاز</h3>
+<li>Visual Studio میں نیا <strong>Class Library</strong> project بنائیں۔</li>
+<li>Project کا نام سوچ کر رکھیں، مثلاً <code dir="ltr">RoadTools</code>۔ یہی نام namespace اور لائبریری کی بڑی category بن سکتا ہے۔</li>
+<li>اپنے Civil 3D/Dynamo کے مطابق target framework منتخب کریں۔</li>
+<li>پہلی public static class لکھیں، مثلاً <code dir="ltr">Chainage</code>۔</li>
+<li>اس میں پہلا public static method لکھیں۔</li>
+<li>XML comments لکھیں تاکہ نوڈ کی وضاحت نظر آئے۔</li>
+<li>Project کی ترتیبات میں XML documentation file بنانا فعال کریں، اگر آپ کے project کی قسم میں یہ اختیار موجود ہو۔</li>
+<li><strong>Build</strong> کریں اور بننے والی <code dir="ltr">.dll</code> تلاش کریں۔</li>
+<li>Dynamo میں <strong>File → Import Library</strong> سے DLL شامل کریں، یا اسے اپنے Package کی <code dir="ltr">bin</code> فولڈر میں رکھیں۔</li>
+<li>لائبریری میں اپنے namespace اور class کی category کھولیں۔</li>
+<li>نوڈ کینوس پر رکھیں، سادہ معلوم قدر دیں اور <code dir="ltr">Watch</code> میں نتیجہ دیکھیں۔</li>
+<li>Dynamo بند کر کے دوبارہ کھولیں اور جانچیں کہ نوڈ اب بھی آتا ہے۔</li>
+<p>نام رکھتے وقت مستقبل سوچیں۔ <code dir="ltr">Test1</code>، <code dir="ltr">MyLibrary</code> یا <code dir="ltr">NewProject</code> جیسے نام بعد میں ٹیم کے لیے بے معنی ہو جاتے ہیں۔ <code dir="ltr">RoadTools</code>، <code dir="ltr">SurveyTools</code> یا کمپنی کے طے شدہ سابقے کے ساتھ واضح نام بہتر ہے۔</p>
+<h3>17.5 References شامل کرنا</h3>
+<p>سادہ حساب کے لیے کسی خاص reference کی ضرورت نہیں؛ عام C# کافی ہے۔ جب Dynamo geometry، Dynamo attributes یا Civil 3D/AutoCAD API استعمال کرنی ہو تو متعلقہ DLLs کا reference دینا پڑتا ہے۔</p>
 <table>
-<tr><th>Reference</th><th>کس کام کے لیے</th></tr>
-<tr><td><code dir="ltr">ProtoGeometry.dll</code></td><td>Dynamo کی geometry اقسام، جیسے <code dir="ltr">Point</code>، <code dir="ltr">Vector</code>، <code dir="ltr">Curve</code></td></tr>
-<tr><td><code dir="ltr">DynamoServices.dll</code></td><td>Dynamo کی خدمات اور attributes، جیسے node چھپانا یا multiple outputs</td></tr>
-<tr><td><code dir="ltr">AcMgd.dll</code></td><td>AutoCAD کی managed API (Document، Editor وغیرہ)</td></tr>
-<tr><td><code dir="ltr">AcDbMgd.dll</code></td><td>AutoCAD database API (entities، transactions)</td></tr>
-<tr><td><code dir="ltr">AeccDbMgd.dll</code></td><td>Civil 3D کی API (Alignment، Profile، Surface وغیرہ)</td></tr>
+<tr><th>Reference</th><th>کس کام کے لیے</th><th>احتیاط</th></tr>
+<tr><td><code dir="ltr">ProtoGeometry.dll</code></td><td>Dynamo geometry، جیسے <code dir="ltr">Point</code>، <code dir="ltr">Vector</code>، <code dir="ltr">Curve</code></td><td>صرف geometry درکار ہو تو شامل کریں۔</td></tr>
+<tr><td><code dir="ltr">DynamoServices.dll</code></td><td>Dynamo attributes اور خدمات، جیسے نوڈ چھپانا، MultiReturn، DefaultArgument</td><td>attribute استعمال کرنے کے لیے ضروری ہو سکتا ہے۔</td></tr>
+<tr><td><code dir="ltr">AcMgd.dll</code></td><td>AutoCAD managed API، Document اور Editor وغیرہ</td><td>ورژن نصب شدہ AutoCAD/Civil 3D سے ملائیں۔</td></tr>
+<tr><td><code dir="ltr">AcDbMgd.dll</code></td><td>AutoCAD database API، entities اور transactions</td><td>ڈرائنگ پڑھنے/بدلنے کے لیے۔</td></tr>
+<tr><td><code dir="ltr">AeccDbMgd.dll</code></td><td>Civil 3D API، جیسے Alignment، Profile، Surface</td><td>صرف Civil مخصوص کام کے لیے۔</td></tr>
 </table>
-<p>*اوپر کی جدول: ہر reference صرف اسی وقت شامل کریں جب واقعی اس کی ضرورت ہو۔*</p>
-<p>دو اہم اصول یاد رکھیں:</p>
-<li><strong>Copy Local = False رکھیں۔</strong> یہ DLLs پہلے سے Civil 3D کے ساتھ نصب ہوتی ہیں۔ اگر آپ ان کی نقل اپنے package میں بھی ڈال دیں گے تو version کے ٹکراؤ سے عجیب غلطیاں پیدا ہوں گی۔ Reference کی properties میں جا کر <strong>Copy Local</strong> کو <strong>False</strong> کر دیں۔</li>
-<li><strong>صرف ضرورت کی references رکھیں۔</strong> ہر اضافی reference آپ کے package کو کسی خاص version سے باندھ دیتی ہے۔</li>
-<p><strong>Fig. 17.3</strong> — Visual Studio میں references کی فہرست، ہر ایک پر Copy Local = False۔</p>
-<h3>17.4 پہلی مثال: ایک Static Class اور اس کے Methods</h3>
-<p>Zero Touch کا بنیادی اصول سادہ ہے: <strong>public static class</strong> کے <strong>public static methods</strong> nodes بن جاتے ہیں۔ Class کا نام ذیلی category بنتا ہے اور method کا نام node کا نام۔</p>
-<p>نیچے ایک چھوٹی سی اصل مثال ہے۔ فرض کریں ہم سڑک کے کام میں chainage (station) کو پڑھنے کے قابل صورت میں بدلنا چاہتے ہیں، مثلاً <code dir="ltr">1234.5</code> میٹر کو <code dir="ltr">1+234.500</code> لکھنا۔ یہ کام ہم بار بار کرتے ہیں، اس لیے اس کا اپنا node ہونا چاہیے:</p>
+<p>دو اصول ہمیشہ یاد رکھیں:</p>
+<li><strong>Copy Local = False رکھیں۔</strong> یہ DLLs پہلے سے Civil 3D کے ساتھ نصب ہوتی ہیں۔ ان کی نقل اپنے Package میں ڈالنے سے ورژن کا ٹکراؤ اور عجیب غلطیاں پیدا ہو سکتی ہیں۔</li>
+<li><strong>صرف ضرورت کی references رکھیں۔</strong> ہر اضافی reference آپ کے Package کو کسی خاص ماحول سے باندھ دیتی ہے۔</li>
+<p>Reference شامل کرنے کے بعد اس کی Properties میں جا کر <strong>Copy Local</strong> جانچیں۔ Build کے بعد output فولڈر بھی دیکھیں کہ کہیں AutoCAD یا Dynamo کی DLLs ساتھ نقل تو نہیں ہو گئیں۔</p>
+<h3>17.6 پہلی مثال: Static Class اور اس کے Methods</h3>
+<p>Zero Touch کا بنیادی اصول سادہ ہے:</p>
+<li><strong>Namespace</strong> لائبریری کی بڑی category بنتا ہے۔</li>
+<li><strong>Public static class</strong> ذیلی category بنتی ہے۔</li>
+<li><strong>Public static method</strong> نوڈ بنتا ہے۔</li>
+<li>Method کے parameters ان پٹ پورٹس بنتے ہیں۔</li>
+<li>Return value آؤٹ پٹ پورٹ بنتی ہے۔</li>
+<li>XML comments نوڈ اور پورٹس کی وضاحت بن سکتے ہیں۔</li>
+<p>فرض کریں ہم chainage کو میٹر سے پڑھنے کے قابل صورت میں بدلنا چاہتے ہیں: <code dir="ltr">1234.5</code> میٹر کو <code dir="ltr">1+234.500</code> لکھنا ہے۔</p>
 <pre dir="ltr"><code>using System;
 
 namespace RoadTools
 {
+  /// &lt;summary&gt;
+  /// سڑک کے عمومی حسابات کے لیے مددگار نوڈز۔
+  /// &lt;/summary&gt;
+  public static class Chainage
+  {
     /// &lt;summary&gt;
-    /// سڑک کے عمومی حسابات کے لیے مددگار nodes۔
+    /// میٹر میں دی گئی chainage کو km+mmm.mmm صورت میں لکھتا ہے۔
     /// &lt;/summary&gt;
-    public static class Chainage
+    /// &lt;param name=&quot;metres&quot;&gt;Chainage میٹر میں، مثلاً 1234.5&lt;/param&gt;
+    /// &lt;returns&gt;لکھی ہوئی صورت، مثلاً 1+234.500&lt;/returns&gt;
+    public static string Format(double metres)
     {
-        /// &lt;summary&gt;
-        /// میٹر میں دی گئی chainage کو &quot;km+mmm.mmm&quot; صورت میں لکھتا ہے۔
-        /// &lt;/summary&gt;
-        /// &lt;param name=&quot;metres&quot;&gt;Chainage میٹر میں، مثلاً 1234.5&lt;/param&gt;
-        /// &lt;returns&gt;لکھی ہوئی صورت، مثلاً &quot;1+234.500&quot;&lt;/returns&gt;
-        public static string Format(double metres)
-        {
-            if (metres &lt; 0)
-                throw new ArgumentException(&quot;Chainage منفی نہیں ہو سکتی۔&quot;);
+      if (double.IsNaN(metres) || double.IsInfinity(metres))
+        throw new ArgumentException(&quot;Chainage درست عدد ہونی چاہیے۔&quot;);
 
-            int km = (int)(metres / 1000.0);
-            double rest = metres - km * 1000.0;
-            return string.Format(&quot;{0}+{1:000.000}&quot;, km, rest);
-        }
+      if (metres &lt; 0)
+        throw new ArgumentException(&quot;Chainage منفی نہیں ہو سکتی۔ قدر جانچیں۔&quot;);
+
+      int km = (int)(metres / 1000.0);
+      double rest = metres - km * 1000.0;
+      return string.Format(&quot;{0}+{1:000.000}&quot;, km, rest);
     }
-}</code></pre>
-<p>اس code میں چند باتیں غور طلب ہیں:</p>
-<li><strong>Namespace</strong> (<code dir="ltr">RoadTools</code>) Dynamo library کی بڑی category بنتا ہے۔</li>
-<li><strong>Class</strong> (<code dir="ltr">Chainage</code>) اس کے اندر ذیلی category بنتی ہے۔</li>
-<li><strong>Method</strong> (<code dir="ltr">Format</code>) node بنتا ہے؛ اس کا parameter <code dir="ltr">metres</code> input port اور return value output port بنتی ہے۔</li>
-<li><strong>XML comments</strong> (<code dir="ltr">&lt;summary&gt;</code> اور <code dir="ltr">&lt;param&gt;</code>) ضائع نہیں جاتے — Dynamo انہیں پڑھ کر node کی تفصیل اور ہر input کی وضاحت کے طور پر دکھاتا ہے۔ اچھی وضاحت لکھنا آپ کے node کو دوسروں کے لیے قابلِ استعمال بناتا ہے۔</li>
-<p>Build کر کے DLL import کریں تو library میں <strong>RoadTools → Chainage → Format</strong> node ملے گا۔</p>
-<p><strong>Fig. 17.4</strong> — اوپر والے code سے بنا ہوا Format node، جس کے input پر metres اور output پر لکھی ہوئی chainage ہے۔</p>
-<table>
-<tr><th>Node</th><th>Input</th><th>Output</th></tr>
-<tr><td><code dir="ltr">Chainage.Format</code></td><td><code dir="ltr">metres</code> (double)</td><td><code dir="ltr">&quot;1+234.500&quot;</code> جیسی string</td></tr>
-</table>
-<p>*اوپر کی جدول: method کا parameter input اور return value output بن جاتی ہے۔*</p>
-<h3>17.5 کسی Method کو Library سے چھپانا</h3>
-<p>ہر public method کا node بننا ہمیشہ مطلوب نہیں ہوتا۔ مددگار (helper) methods، جو صرف اندرونی استعمال کے لیے ہیں، library میں نظر آئیں تو صارف الجھتا ہے۔ انہیں چھپانے کے لیے <code dir="ltr">DynamoServices.dll</code> کا reference دے کر یہ attribute لگائیں:</p>
-<pre dir="ltr"><code>using Autodesk.DesignScript.Runtime;
 
-[IsVisibleInDynamoLibrary(false)]
-public static double RoundToMillimetre(double value)
-{
-    return Math.Round(value, 3);
-}</code></pre>
-<p>یہی attribute پوری class پر بھی لگ سکتا ہے، اگر آپ چاہتے ہیں کہ اس class کا کوئی node نظر نہ آئے۔ اصول یہ رکھیں: <strong>library میں صرف وہی دکھائیں جو صارف کے لیے ہے</strong>؛ باقی سب چھپا دیں۔</p>
-<h3>17.6 Transactions اور <code dir="ltr">using</code> کا درست استعمال</h3>
-<p>جب آپ کا node صرف حساب کرتا ہے تو کوئی خاص احتیاط نہیں چاہیے۔ لیکن جب node Civil 3D کی drawing میں کچھ <strong>بدلتا</strong> ہے — کوئی object بناتا، مٹاتا یا اس کی خصوصیات تبدیل کرتا ہے — تو یہ تبدیلی ایک <strong>transaction</strong> کے اندر ہونی چاہیے۔ Transaction ایک حفاظتی گھیرا ہے: یا تو ساری تبدیلیاں مکمل طور پر لاگو ہوں گی، یا غلطی کی صورت میں سب واپس ہو جائیں گی اور drawing خراب نہیں ہوگی۔</p>
-<p>عام نمونہ یہ ہے:</p>
-<pre dir="ltr"><code>using Autodesk.AutoCAD.ApplicationServices;
-using Autodesk.AutoCAD.DatabaseServices;
-
-public static string RenameLayer(string oldName, string newName)
-{
-    Document doc = Application.DocumentManager.MdiActiveDocument;
-    Database db = doc.Database;
-
-    using (doc.LockDocument())
-    using (Transaction tr = db.TransactionManager.StartTransaction())
+    /// &lt;summary&gt;
+    /// لکھی ہوئی chainage کو واپس میٹر میں بدلتا ہے۔
+    /// &lt;/summary&gt;
+    /// &lt;param name=&quot;text&quot;&gt;Chainage اس صورت میں: 1+234.500&lt;/param&gt;
+    /// &lt;returns&gt;Chainage میٹر میں&lt;/returns&gt;
+    public static double Parse(string text)
     {
-        LayerTable layers = (LayerTable)tr.GetObject(
-            db.LayerTableId, OpenMode.ForRead);
+      if (string.IsNullOrWhiteSpace(text))
+        throw new ArgumentException(&quot;Chainage کا متن خالی نہیں ہو سکتا۔&quot;);
 
-        if (!layers.Has(oldName))
-            throw new ArgumentException(&quot;یہ layer موجود نہیں: &quot; + oldName);
+      string[] parts = text.Trim().Split(&#x27;+&#x27;);
+      if (parts.Length != 2)
+        throw new ArgumentException(&quot;Chainage کی صورت 1+234.500 جیسی ہونی چاہیے۔&quot;);
 
-        LayerTableRecord layer = (LayerTableRecord)tr.GetObject(
-            layers[oldName], OpenMode.ForWrite);
-        layer.Name = newName;
+      double km;
+      double rest;
+      if (!double.TryParse(parts[0], out km) ||
+        !double.TryParse(parts[1], out rest))
+      {
+        throw new ArgumentException(&quot;Chainage میں صرف عدد اور + کا نشان ہونا چاہیے۔&quot;);
+      }
 
-        tr.Commit();
+      if (km &lt; 0 || rest &lt; 0 || rest &gt;= 1000)
+        throw new ArgumentException(&quot;Chainage کے حصے درست حد میں نہیں ہیں۔&quot;);
+
+      return km * 1000.0 + rest;
     }
-    return newName;
+  }
 }</code></pre>
-<p>اس نمونے کے اصول:</p>
-<li><strong><code dir="ltr">using</code> ہر اس چیز کے ساتھ لگائیں جو <code dir="ltr">IDisposable</code> ہو</strong> — transaction، document lock، اور وہ objects جو آپ خود بناتے ہیں۔ <code dir="ltr">using</code> اس بات کی ضمانت ہے کہ کام ختم ہوتے ہی وسائل آزاد ہو جائیں گے، چاہے درمیان میں غلطی ہی کیوں نہ آ جائے۔</li>
-<li><strong><code dir="ltr">tr.Commit()</code> صرف آخر میں</strong>، جب سارا کام کامیاب ہو جائے۔ اگر اس سے پہلے exception آئے تو transaction خود بخود واپس (abort) ہو جائے گا اور drawing اصل حالت میں رہے گی۔</li>
-<li><strong>Document کو lock کریں</strong> جب آپ اس میں تبدیلی کر رہے ہوں، تاکہ اسی وقت کوئی اور عمل drawing کو نہ چھیڑے۔</li>
-<li><strong>Objects کو درست mode میں کھولیں</strong>: صرف پڑھنا ہے تو <code dir="ltr">OpenMode.ForRead</code>، بدلنا ہے تو <code dir="ltr">OpenMode.ForWrite</code>۔ ضرورت سے زیادہ write mode کارکردگی اور استحکام دونوں کے لیے برا ہے۔</li>
-<p>ایک اور اہم بات: Dynamo خود بھی graph چلتے وقت اپنے transactions سنبھالتا ہے، خاص طور پر جب آپ Civil 3D کے تیار nodes استعمال کر رہے ہوں۔ اپنے Zero Touch node کے اندر الگ transaction تب بنائیں جب آپ براہِ راست .NET API سے database بدل رہے ہوں۔ دونوں کو بے سوچے سمجھے ملانے سے &quot;object پہلے سے کھلا ہے&quot; جیسی غلطیاں آ سکتی ہیں، اس لیے چھوٹے نمونے سے شروع کر کے آزمائیں۔</p>
-<p><strong>Fig. 17.5</strong> — Transaction کا بہاؤ: lock → transaction شروع → تبدیلیاں → Commit، اور غلطی کی صورت میں خودکار واپسی۔</p>
-<h3>17.7 اپنی Custom Class بنانا</h3>
-<p>اب تک ہم نے static class استعمال کی، جس کے methods الگ الگ nodes بنتے ہیں۔ لیکن بعض اوقات آپ چاہتے ہیں کہ کوئی <strong>چیز</strong> (object) بنے، جس کی خصوصیات ہوں اور جس پر مزید کام ہو — مثلاً ایک survey point جس کا نام، northing، easting اور elevation اکٹھے رہیں۔ اس کے لیے عام (non-static) class لکھیں:</p>
+<p>اس کوڈ میں چند باتیں خاص ہیں:</p>
+<li>غلط ان پٹ پر صاف پیغام کے ساتھ exception پھینکا گیا ہے۔</li>
+<li><code dir="ltr">Parse</code> میں متن کی صورت جانچی گئی ہے۔</li>
+<li>اکائی parameter کے نام اور وضاحت میں واضح ہے: <code dir="ltr">metres</code>۔</li>
+<li>XML comments صارف کو مثال بھی دیتے ہیں۔</li>
+<p>Build کر کے DLL شامل کریں تو لائبریری میں عام طور پر <strong>RoadTools → Chainage → Format</strong> اور <strong>Parse</strong> نوڈز ملیں گے۔ دونوں کو جوڑ کر جانچیں:</p>
+<pre dir="ltr"><code>1234.5 -&gt; Format -&gt; 1+234.500 -&gt; Parse -&gt; 1234.5</code></pre>
+<p>اگر اصل قدر واپس نہ آئے تو کہیں گول کرنے یا صورت بندی میں مسئلہ ہے۔</p>
+<h3>17.7 نوڈ چھپانا (Hiding Helper Methods)</h3>
+<p>ہر public method کا نوڈ بننا ہمیشہ مطلوب نہیں ہوتا۔ اندرونی مددگار method لائبریری میں نظر آئے تو صارف الجھتا ہے۔ اسے چھپانے کے لیے <code dir="ltr">DynamoServices.dll</code> کا reference دے کر attribute لگایا جا سکتا ہے:</p>
 <pre dir="ltr"><code>using System;
-
-namespace RoadTools
-{
-    /// &lt;summary&gt;
-    /// ایک survey point کی معلومات۔
-    /// &lt;/summary&gt;
-    public class SurveyPoint
-    {
-        public string Name { get; private set; }
-        public double Northing { get; private set; }
-        public double Easting { get; private set; }
-        public double Elevation { get; private set; }
-
-        internal SurveyPoint(string name, double northing,
-                             double easting, double elevation)
-        {
-            Name = name;
-            Northing = northing;
-            Easting = easting;
-            Elevation = elevation;
-        }
-
-        /// &lt;summary&gt;
-        /// دو survey points کے درمیان افقی فاصلہ۔
-        /// &lt;/summary&gt;
-        public double DistanceTo(SurveyPoint other)
-        {
-            double dn = Northing - other.Northing;
-            double de = Easting - other.Easting;
-            return Math.Sqrt(dn * dn + de * de);
-        }
-
-        public override string ToString()
-        {
-            return string.Format(&quot;{0} (N {1:0.000}, E {2:0.000}, Z {3:0.000})&quot;,
-                                 Name, Northing, Easting, Elevation);
-        }
-    }
-
-    public static class Survey
-    {
-        /// &lt;summary&gt;
-        /// نام اور coordinates سے نیا survey point بناتا ہے۔
-        /// &lt;/summary&gt;
-        public static SurveyPoint ByCoordinates(string name, double northing,
-                                                double easting, double elevation)
-        {
-            return new SurveyPoint(name, northing, easting, elevation);
-        }
-    }
-}</code></pre>
-<p>یہاں کیا ہوا:</p>
-<li><code dir="ltr">Survey.ByCoordinates</code> ایک <strong>constructor node</strong> بن گیا جو <code dir="ltr">SurveyPoint</code> object دیتا ہے۔</li>
-<li>Class کی <strong>properties</strong> (<code dir="ltr">Name</code>، <code dir="ltr">Northing</code> وغیرہ) خود بخود ایسے nodes بن جاتی ہیں جو object سے وہ قدر نکالتی ہیں۔</li>
-<li><strong>Instance method</strong> <code dir="ltr">DistanceTo</code> ایسا node بنتا ہے جس کا پہلا input خود وہ object ہوتا ہے۔</li>
-<li><code dir="ltr">ToString()</code> لکھنے سے Dynamo کے Watch node میں object کی صاف اور پڑھنے کے قابل صورت نظر آتی ہے۔ یہ چھوٹی سی محنت صارف کے لیے بڑی سہولت ہے۔</li>
-<li>Constructor کو <code dir="ltr">internal</code> رکھا گیا ہے تاکہ object صرف ہمارے بنائے ہوئے راستے سے بنے اور غلط قدروں کے ساتھ نہ بن سکے۔</li>
-<p><strong>Fig. 17.6</strong> — SurveyPoint کے nodes: بنانے والا node، properties نکالنے والے nodes، اور DistanceTo۔</p>
-<table>
-<tr><th>Node</th><th>کام</th></tr>
-<tr><td><code dir="ltr">Survey.ByCoordinates</code></td><td>نیا SurveyPoint بناتا ہے</td></tr>
-<tr><td><code dir="ltr">SurveyPoint.Name</code> / <code dir="ltr">.Northing</code> / <code dir="ltr">.Easting</code> / <code dir="ltr">.Elevation</code></td><td>object سے قدر نکالتا ہے</td></tr>
-<tr><td><code dir="ltr">SurveyPoint.DistanceTo</code></td><td>دوسرے point سے فاصلہ دیتا ہے</td></tr>
-</table>
-<p>*اوپر کی جدول: custom class کے constructor، properties اور methods سب nodes بن جاتے ہیں۔*</p>
-<h3>17.8 Trace کرنا اور غلطیاں پکڑنا</h3>
-<p>جب node غلط نتیجہ دے تو آپ کو اندر جھانکنا پڑتا ہے۔ اس کے تین درجے ہیں:</p>
-<li><strong>Watch node سے جانچ:</strong> سب سے پہلے graph میں درمیانی قدریں Watch سے دیکھیں۔ اکثر غلطی code میں نہیں، inputs میں ہوتی ہے۔</li>
-<li><strong>عارضی پیغامات:</strong> ترقی کے دوران اہم قدریں عارضی طور پر output کے طور پر باہر نکال کر دیکھیں، یا Civil 3D کی command line پر لکھیں۔ کام مکمل ہونے پر یہ عارضی راستے ہٹا دیں — شائع شدہ node میں شور نہیں ہونا چاہیے۔</li>
-<li><strong>Debugger جوڑنا:</strong> Visual Studio میں <strong>Debug → Attach to Process</strong> سے چلتے ہوئے Civil 3D کے process سے جڑیں، اپنے code میں breakpoint لگائیں، پھر Dynamo میں graph چلائیں۔ Code breakpoint پر رکے گا اور آپ ہر variable کی قدر دیکھ سکیں گے۔ یہ سب سے طاقتور طریقہ ہے، بس یہ یاد رہے کہ DLL وہی ہو جو آپ نے تازہ build کی ہے، ورنہ breakpoint نہیں لگے گا۔</li>
-<p><strong>Fig. 17.7</strong> — Visual Studio کا debugger Civil 3D کے process سے جڑا ہوا، breakpoint پر رکا ہوا code۔</p>
-<h3>17.9 Single اور Multiple Inputs — Lists کا برتاؤ</h3>
-<p>Dynamo کی سب سے بڑی طاقت lists ہیں، اور Zero Touch میں یہ آپ کو مفت ملتی ہے۔ اگر آپ کا method ایک <code dir="ltr">double</code> لیتا ہے اور صارف اسے list دے دے، تو Dynamo خود method کو ہر عنصر پر چلا کر نتائج کی list بنا دیتا ہے۔ اسے <strong>replication</strong> کہتے ہیں۔ یعنی <code dir="ltr">Chainage.Format</code> کو ایک قدر بھی دی جا سکتی ہے اور سو قدروں کی list بھی — آپ کو الگ سے کچھ نہیں لکھنا۔</p>
-<p>لیکن کبھی آپ چاہتے ہیں کہ پوری list ایک ساتھ method کے اندر آئے، مثلاً اوسط نکالنا یا سب سے بڑی قدر تلاش کرنا۔ تب parameter کی قسم list رکھیں:</p>
-<pre dir="ltr"><code>using System.Collections.Generic;
-using System.Linq;
-
-public static double AverageElevation(List&lt;double&gt; elevations)
-{
-    if (elevations == null || elevations.Count == 0)
-        throw new ArgumentException(&quot;کم از کم ایک elevation دیں۔&quot;);
-    return elevations.Average();
-}</code></pre>
-<p>فیصلہ سادہ ہے:</p>
-<li><strong>Single قدر والا parameter</strong> — جب ہر عنصر پر الگ کام ہو؛ replication خود سنبھال لے گی۔</li>
-<li><strong>List والا parameter</strong> — جب کام پوری list پر مجموعی ہو۔</li>
-<p>دونوں کو ایک ہی method میں ملاتے وقت احتیاط کریں، کیونکہ Dynamo کے لیے یہ اندازہ لگانا مشکل ہو جاتا ہے کہ آپ list کو ایک چیز سمجھتے ہیں یا کئی چیزیں۔</p>
-<h3>17.10 Generic یا Specific؟</h3>
-<p>Method لکھتے وقت ایک بنیادی فیصلہ یہ ہے کہ اسے کتنا عمومی رکھا جائے:</p>
-<li><strong>Generic (عمومی)</strong> method عام اقسام لیتا ہے — <code dir="ltr">double</code>، <code dir="ltr">string</code>، <code dir="ltr">Point</code>۔ یہ ہر جگہ چلتا ہے، دوبارہ استعمال آسان ہے، اور کسی خاص Civil 3D version سے نہیں بندھتا۔ ہماری <code dir="ltr">Chainage.Format</code> اسی قسم کی ہے۔</li>
-<li><strong>Specific (خاص)</strong> method Civil 3D کے خاص objects لیتا ہے — مثلاً <code dir="ltr">Alignment</code>۔ یہ طاقتور ہوتا ہے مگر اسی ماحول تک محدود رہتا ہے اور version بدلنے پر ٹوٹنے کا امکان بڑھ جاتا ہے۔</li>
-<p>عملی اصول: <strong>جہاں ممکن ہو generic لکھیں، جہاں ضرورت ہو وہاں specific۔</strong> اکثر بہترین ڈیزائن یہ ہوتا ہے کہ خاص object سے پہلے سادہ قدریں (اعداد، نام) نکال لی جائیں، پھر اصل حساب generic method کرے۔ اس طرح حساب کی جانچ بھی آسان رہتی ہے اور code لمبے عرصے تک چلتا ہے۔</p>
-<h3>17.11 Default Values دینا</h3>
-<p>اچھا node وہ ہے جو کم سے کم inputs سے بھی چل جائے۔ جن parameters کی معقول طے شدہ قدر ہو، انہیں default دے دیں تاکہ صارف چاہے تو وہ input خالی چھوڑ دے:</p>
-<pre dir="ltr"><code>using Autodesk.DesignScript.Runtime;
-
-public static string FormatWithPrefix(
-    double metres,
-    [DefaultArgument(&quot;\&quot;CH \&quot;&quot;)] string prefix)
-{
-    return prefix + Chainage.Format(metres);
-}</code></pre>
-<p>یہاں <code dir="ltr">DefaultArgument</code> attribute Dynamo کو بتاتا ہے کہ اگر <code dir="ltr">prefix</code> نہ دیا جائے تو <code dir="ltr">&quot;CH &quot;</code> استعمال ہو۔ C# کے اپنے default parameters (<code dir="ltr">string prefix = &quot;CH &quot;</code>) بھی اکثر کام کرتے ہیں، مگر attribute کا طریقہ Dynamo کے لیے زیادہ واضح ہے، خاص طور پر جب default قدر کوئی فہرست یا خاص عبارت ہو۔</p>
-<p>اصول یہ رکھیں: جو قدر نوے فیصد صورتوں میں ایک ہی رہتی ہے، اسے default بنا دیں؛ جو ہر بار بدلتی ہے، اسے لازمی input رکھیں۔</p>
-<h3>17.12 Multiple Outputs دینا</h3>
-<p>بعض اوقات ایک ہی حساب سے کئی نتائج نکلتے ہیں۔ مثلاً chainage اور offset سے coordinates نکالتے وقت northing اور easting دونوں چاہئیں۔ اس کے لیے method ایک dictionary واپس کرے اور <code dir="ltr">MultiReturn</code> attribute سے ہر output کا نام بتائے:</p>
-<pre dir="ltr"><code>using System.Collections.Generic;
 using Autodesk.DesignScript.Runtime;
 
-[MultiReturn(new[] { &quot;northing&quot;, &quot;easting&quot; })]
-public static Dictionary&lt;string, object&gt; PointFromChainageOffset(
-    double startNorthing, double startEasting,
-    double bearingDegrees, double chainage, double offset)
+namespace RoadTools
 {
-    double bearing = bearingDegrees * Math.PI / 180.0;
-    // سمت کے ساتھ آگے، پھر دائیں طرف offset
-    double n = startNorthing + chainage * Math.Cos(bearing)
-                             - offset * Math.Sin(bearing);
-    double e = startEasting + chainage * Math.Sin(bearing)
-                            + offset * Math.Cos(bearing);
-
-    return new Dictionary&lt;string, object&gt;
+  public static class Chainage
+  {
+    [IsVisibleInDynamoLibrary(false)]
+    public static double RoundToMillimetre(double value)
     {
-        { &quot;northing&quot;, n },
-        { &quot;easting&quot;, e }
-    };
+      return Math.Round(value, 3);
+    }
+  }
 }</code></pre>
-<p>اب node پر دو الگ output ports آئیں گے: <code dir="ltr">northing</code> اور <code dir="ltr">easting</code>۔ نام چھوٹے اور واضح رکھیں، کیونکہ یہی نام canvas پر نظر آئیں گے۔</p>
-<p><strong>Fig. 17.8</strong> — دو outputs والا node، جس کے ports پر northing اور easting لکھا ہے۔</p>
-<table>
-<tr><th>Node</th><th>Inputs</th><th>Outputs</th></tr>
-<tr><td><code dir="ltr">PointFromChainageOffset</code></td><td>آغاز کے coordinates، bearing، chainage، offset</td><td><code dir="ltr">northing</code>، <code dir="ltr">easting</code></td></tr>
-</table>
-<p>*اوپر کی جدول: ایک حساب، دو صاف نتائج — dictionary اور MultiReturn سے۔*</p>
-<h3>17.13 Node کا User Interface</h3>
-<p>Zero Touch node کا چہرہ سادہ ہوتا ہے: نام، inputs، outputs اور وضاحت۔ اسی سادگی میں اس کی خوبصورتی ہے، مگر چند باتیں اسے واقعی قابلِ استعمال بناتی ہیں:</p>
-<li><strong>نام فعل سے شروع کریں</strong> جہاں عمل ہو، مثلاً <code dir="ltr">Format</code>، <code dir="ltr">ByCoordinates</code>، <code dir="ltr">DistanceTo</code>۔ نام پڑھ کر کام سمجھ آ جانا چاہیے۔</li>
-<li><strong>XML comments ضرور لکھیں۔</strong> یہی وضاحت node پر hover کرنے سے نظر آتی ہے۔ ہر parameter کی اکائی (میٹر، درجے) اور مثال شامل کریں۔</li>
-<li><strong>Inputs کی ترتیب منطقی رکھیں</strong> — پہلے وہ چیز جس پر کام ہو رہا ہے، پھر اختیاری قدریں آخر میں۔</li>
-<li>اگر آپ کو node کے اندر بٹن، dropdown یا خاص شکل چاہیے تو وہ Zero Touch سے آگے کی دنیا ہے (custom node view)، جس کے لیے الگ مہارت درکار ہے۔ زیادہ تر کاموں کے لیے سادہ node ہی بہترین ہے؛ پیچیدہ interface اکثر مسئلہ حل کرنے کے بجائے مسئلہ بن جاتا ہے۔</li>
-<h3>17.14 Debugging کا عملی طریقہ</h3>
-<p>جب node نہ چلے تو گھبراہٹ کے بجائے ترتیب سے جانچیں:</p>
-<li><strong>کیا DLL تازہ ہے؟</strong> Code بدلنے کے بعد build کرنا اور Dynamo کو نئی DLL دینا بھول جانا سب سے عام غلطی ہے۔ Dynamo چلتے ہوئے DLL کو lock کر لیتا ہے، اس لیے نئی DLL رکھنے سے پہلے Dynamo بند کرنا پڑ سکتا ہے۔</li>
-<li><strong>کیا node library میں آیا؟</strong> اگر نہیں آیا تو دیکھیں: class اور method <code dir="ltr">public</code> ہیں؟ Method <code dir="ltr">static</code> ہے (یا class کا درست نمونہ ہے)؟ کہیں <code dir="ltr">[IsVisibleInDynamoLibrary(false)]</code> تو نہیں لگا؟ .NET version درست ہے؟</li>
-<li><strong>Warning کا پیغام پڑھیں۔</strong> Dynamo node پر زرد warning میں exception کا پیغام دکھاتا ہے۔ اگر آپ نے اپنے exception میں صاف پیغام لکھا ہے تو مسئلہ وہیں سمجھ آ جائے گا۔</li>
-<li><strong>Inputs الگ کر کے آزمائیں۔</strong> سادہ، معلوم قدریں دے کر دیکھیں کہ node اکیلا درست چلتا ہے یا نہیں۔ پھر اصل graph سے جوڑیں۔</li>
-<li><strong>Debugger جوڑیں</strong> (حصہ 17.8) اور breakpoint پر قدریں دیکھیں۔</li>
-<h3>17.15 Log رکھنا اور Exceptions سنبھالنا</h3>
-<p>اچھا node ناکامی پر خاموش نہیں رہتا اور نہ ہی پوری drawing کو خطرے میں ڈالتا ہے۔ دو اصول اپنائیں:</p>
-<p><strong>پہلا اصول — غلط input پر صاف exception پھینکیں۔</strong> Dynamo اسے warning کی صورت میں node پر دکھا دے گا اور graph کا باقی حصہ چلتا رہے گا:</p>
-<pre dir="ltr"><code>if (string.IsNullOrWhiteSpace(name))
-    throw new ArgumentException(&quot;نام خالی نہیں ہو سکتا۔&quot;);</code></pre>
-<p>پیغام ایسا لکھیں جو صارف کو بتائے کہ <strong>کیا غلط ہے اور کیا کرنا ہے</strong>۔ &quot;Error&quot; لکھنا کافی نہیں؛ &quot;Chainage منفی نہیں ہو سکتی، قدر جانچیں&quot; مفید ہے۔</p>
-<p><strong>دوسرا اصول — exception کو نگلیں مت۔</strong> خالی <code dir="ltr">catch { }</code> لکھ کر غلطی چھپا دینا سب سے بری عادت ہے؛ node خاموشی سے غلط نتیجہ دے گا اور آپ کو خبر بھی نہیں ہوگی۔ اگر آپ کسی غلطی کو سنبھال سکتے ہیں تو سنبھالیں اور درست نتیجہ دیں؛ نہیں سنبھال سکتے تو اسے آگے بڑھنے دیں تاکہ warning نظر آئے۔</p>
-<p><strong>Log</strong> کے لیے: ترقی اور جانچ کے دوران اہم واقعات کسی سادہ text فائل میں لکھنا مفید رہتا ہے، خاص طور پر جب node ٹیم کے دوسرے لوگوں کے کمپیوٹروں پر چلے اور آپ وہاں موجود نہ ہوں۔ Log میں تاریخ، وقت، inputs کا خلاصہ اور غلطی کا پیغام لکھیں۔ مگر خیال رہے کہ log لکھنا خود کبھی node کو نہ گرائے — اسے الگ <code dir="ltr">try/catch</code> میں رکھیں، اور ذاتی یا حساس معلومات log میں نہ ڈالیں۔</p>
-<h3>17.16 Resources آزاد کرنا</h3>
-<p>.NET میں زیادہ تر چیزیں garbage collector خود سنبھال لیتا ہے، مگر کچھ وسائل آپ کو خود آزاد کرنے پڑتے ہیں: کھلی فائلیں، transactions، document locks، اور Civil 3D/AutoCAD کے وہ objects جو آپ نے بنائے ہوں۔ قاعدہ ایک ہی ہے:</p>
-<p>&gt; جو چیز <code dir="ltr">IDisposable</code> ہو، اسے <code dir="ltr">using</code> میں رکھیں۔</p>
-<pre dir="ltr"><code>using (var writer = new System.IO.StreamWriter(logPath, true))
+<p>یہ attribute پوری class پر بھی لگ سکتا ہے اگر اس class کا کوئی نوڈ دکھانا مقصود نہ ہو۔ اصول رکھیں: <strong>لائبریری میں صرف وہی دکھائیں جو صارف کے لیے ہے۔</strong></p>
+<p>ایک اور طریقہ یہ ہے کہ مددگار method کو <code dir="ltr">private</code> رکھا جائے۔ اگر method صرف اسی class کے اندر استعمال ہوتا ہے تو private رکھنا سب سے صاف حل ہے۔ Attribute اس وقت مفید ہے جب method کو public رکھنا کسی اور وجہ سے ضروری ہو مگر نوڈ نہ بنانا ہو۔</p>
+<h3>17.8 اپنی Custom Class بنانا</h3>
+<p>Static class کے methods الگ الگ نوڈز بنتے ہیں۔ بعض اوقات آپ چاہتے ہیں کہ ایک <strong>چیز</strong> بنے جس کی خصوصیات اکٹھی رہیں، مثلاً survey point جس کا نام، northing، easting اور elevation ایک ساتھ ہوں۔ اس کے لیے عام non-static class لکھی جاتی ہے۔</p>
+<pre dir="ltr"><code>using System;
+
+namespace RoadTools
 {
-    writer.WriteLine(message);
-}   // فائل یہاں خود بخود بند ہو جائے گی</code></pre>
-<p><code dir="ltr">using</code> کی خوبصورتی یہ ہے کہ exception آنے پر بھی وسائل آزاد ہو جاتے ہیں۔ اس کے بغیر فائل lock رہ سکتی ہے، transaction ادھورا رہ سکتا ہے، اور اگلی بار graph چلانے پر عجیب غلطیاں آ سکتی ہیں جن کی جڑ تلاش کرنا مشکل ہوتا ہے۔</p>
-<h3>17.17 مشق اور جانچ فہرست</h3>
-<p><strong>مشق 17.1</strong> — <code dir="ltr">Chainage</code> class میں ایک اور method شامل کریں جو لکھی ہوئی صورت (<code dir="ltr">&quot;1+234.500&quot;</code>) کو واپس میٹر میں بدلے۔ غلط صورت آنے پر صاف exception پھینکیں۔ پھر Dynamo میں دونوں nodes کو جوڑ کر جانچیں کہ اصل قدر واپس ملتی ہے۔</p>
-<p><strong>مشق 17.2</strong> — <code dir="ltr">SurveyPoint</code> میں ایک property <code dir="ltr">Label</code> شامل کریں جو نام اور elevation کو ایک سطر میں دے۔ Watch node میں نتیجہ دیکھیں۔</p>
-<p><strong>مشق 17.3</strong> — <code dir="ltr">AverageElevation</code> کو خالی list دے کر دیکھیں کہ warning کا پیغام کتنا واضح ہے۔ پیغام بہتر بنائیں۔</p>
-<p><strong>جانچ فہرست — باب 17</strong></p>
-<li>[ ] Class Library project درست .NET version پر بنایا۔</li>
+  /// &lt;summary&gt;
+  /// ایک survey point کی معلومات۔
+  /// &lt;/summary&gt;
+  public class SurveyPoint
+  {
+    public string Name { get; private set; }
+    public double Northing { get; private set; }
+    public double Easting { get; private set; }
+    public double Elevation { get; private set; }
+
+    internal SurveyPoint(string name, double northing,
+               double easting, double elevation)
+    {
+      if (string.IsNullOrWhiteSpace(name))
+        throw new ArgumentException(&quot;Point کا نام خالی نہیں ہو سکتا۔&quot;);
+
+      Name = name.Trim();
+      Northing = northing;
+      Easting = easting;
+      Elevation = elevation;
+    }
+
+    /// &lt;summary&gt;
+    /// دو survey points کے درمیان افقی فاصلہ میٹر میں دیتا ہے۔
+    /// &lt;/summary&gt;
+    /// &lt;param name=&quot;other&quot;&gt;دوسرا survey point&lt;/param&gt;
+    /// &lt;returns&gt;افقی فاصلہ میٹر میں&lt;/returns&gt;
+    public double DistanceTo(SurveyPoint other)
+    {
+      if (other == null)
+        throw new ArgumentException(&quot;دوسرا point موجود نہیں ہے۔&quot;);
+
+      double dn = Northing - other.Northing;
+      double de = Easting - other.Easting;
+      return Math.Sqrt(dn * dn + de * de);
+    }
+
+    /// &lt;summary&gt;
+    /// نام اور بلندی کو ایک سطر میں دیتا ہے۔
+    /// &lt;/summary&gt;
+    public string Label
+    {
+      get
+      {
+        return string.Format(&quot;{0} | EL {1:0.000}&quot;, Name, Elevation);
+      }
+    }
+
+    public override string ToString()
+    {
+      return string.Format(
+        &quot;{0} (N {1:0.000}, E {2:0.000}, Z {3:0.000})&quot;,
+        Name, Northing, Easting, Elevation);
+    }
+  }
+
+  public static class Survey
+  {
+    /// &lt;summary&gt;
+    /// نام اور coordinates سے نیا survey point بناتا ہے۔
+    /// &lt;/summary&gt;
+    /// &lt;param name=&quot;name&quot;&gt;Point کا نام&lt;/param&gt;
+    /// &lt;param name=&quot;northing&quot;&gt;Northing میٹر میں&lt;/param&gt;
+    /// &lt;param name=&quot;easting&quot;&gt;Easting میٹر میں&lt;/param&gt;
+    /// &lt;param name=&quot;elevation&quot;&gt;Elevation میٹر میں&lt;/param&gt;
+    /// &lt;returns&gt;نیا SurveyPoint&lt;/returns&gt;
+    public static SurveyPoint ByCoordinates(
+      string name, double northing, double easting, double elevation)
+    {
+      return new SurveyPoint(name, northing, easting, elevation);
+    }
+  }
+}</code></pre>
+<p>یہاں کیا ہوا:</p>
+<li><code dir="ltr">Survey.ByCoordinates</code> بنانے والا نوڈ بن گیا۔</li>
+<li><code dir="ltr">Name</code>، <code dir="ltr">Northing</code>، <code dir="ltr">Easting</code>، <code dir="ltr">Elevation</code> اور <code dir="ltr">Label</code> خصوصیات سے قدر نکالنے والے نوڈز بن سکتے ہیں۔</li>
+<li><code dir="ltr">DistanceTo</code> ایسا نوڈ بنتا ہے جس کی پہلی ان پٹ خود <code dir="ltr">SurveyPoint</code> ہوتی ہے۔</li>
+<li><code dir="ltr">ToString()</code> لکھنے سے <code dir="ltr">Watch</code> میں صاف صورت نظر آتی ہے۔</li>
+<li>Constructor <code dir="ltr">internal</code> رکھا گیا ہے تاکہ object ہمارے جانچے ہوئے راستے سے بنے۔</li>
+<p>Custom class بناتے وقت یہ سوچیں کہ object بننے کے بعد اس کی قدریں بدلنی چاہئیں یا نہیں۔ اگر قدریں ثابت رہیں تو گراف کا رویہ سمجھنا آسان ہوتا ہے۔ اسی لیے اوپر properties میں <code dir="ltr">private set</code> رکھا گیا ہے۔</p>
+<h3>17.9 Single Input، List Input اور Replication</h3>
+<p>Dynamo کی بڑی طاقت فہرستیں ہیں، اور Zero Touch میں اس کا فائدہ خود ملتا ہے۔ اگر method ایک <code dir="ltr">double</code> لیتا ہے اور صارف اسے فہرست دے دے تو Dynamo method کو ہر رکن پر چلا کر نتائج کی فہرست بنا سکتا ہے۔ اسے replication کہتے ہیں۔</p>
+<p>یعنی <code dir="ltr">Chainage.Format</code> کو ایک قدر بھی دی جا سکتی ہے اور سو قدروں کی فہرست بھی۔ آپ کو الگ سے حلقہ نہیں لکھنا پڑتا۔</p>
+<p>لیکن کبھی پوری فہرست ایک ساتھ method کے اندر چاہیے ہوتی ہے، مثلاً اوسط نکالنا یا سب سے بڑی قدر تلاش کرنا۔ تب parameter کی قسم فہرست رکھیں:</p>
+<pre dir="ltr"><code>using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace RoadTools
+{
+  public static class ElevationStats
+  {
+    /// &lt;summary&gt;
+    /// بلندیوں کی اوسط نکالتا ہے۔
+    /// &lt;/summary&gt;
+    /// &lt;param name=&quot;elevations&quot;&gt;بلندیوں کی فہرست میٹر میں&lt;/param&gt;
+    /// &lt;returns&gt;اوسط بلندی میٹر میں&lt;/returns&gt;
+    public static double Average(List&lt;double&gt; elevations)
+    {
+      if (elevations == null || elevations.Count == 0)
+        throw new ArgumentException(&quot;کم از کم ایک elevation دیں۔&quot;);
+
+      return elevations.Average();
+    }
+
+    /// &lt;summary&gt;
+    /// سب سے کم اور سب سے زیادہ بلندی کا فرق دیتا ہے۔
+    /// &lt;/summary&gt;
+    public static double Range(List&lt;double&gt; elevations)
+    {
+      if (elevations == null || elevations.Count == 0)
+        throw new ArgumentException(&quot;کم از کم ایک elevation دیں۔&quot;);
+
+      return elevations.Max() - elevations.Min();
+    }
+  }
+}</code></pre>
+<p>فیصلہ سادہ ہے:</p>
+<li><strong>Single قدر والا parameter:</strong> ہر رکن پر الگ کام ہو؛ replication سنبھال لے گی۔</li>
+<li><strong>List والا parameter:</strong> کام پوری فہرست پر مجموعی ہو۔</li>
+<li><strong>Nested list:</strong> ساخت پہلے طے کریں اور چھوٹی مثال سے آزمائیں۔ ضرورت پڑے تو Dynamo کے متعلقہ attributes اور دستاویزات دیکھیں، اندازے سے attribute نہ لگائیں۔</li>
+<p>ایک ہی method میں single اور list دونوں معنوں کو الجھانا خطرناک ہے۔ صارف کو وضاحت میں بتائیں کہ نوڈ ایک قدر لیتا ہے یا پوری فہرست۔</p>
+<h3>17.10 Generic یا Specific؟</h3>
+<p>Method لکھتے وقت بنیادی فیصلہ یہ ہے کہ اسے کتنا عمومی رکھا جائے۔</p>
+<li><strong>Generic method</strong> عام اقسام لیتا ہے: <code dir="ltr">double</code>، <code dir="ltr">string</code>، Dynamo <code dir="ltr">Point</code>۔ یہ ہر جگہ چلتا ہے اور کسی خاص Civil ورژن سے کم بندھتا ہے۔</li>
+<li><strong>Specific method</strong> Civil 3D کے خاص object یا API سے جڑتا ہے۔ یہ طاقتور ہوتا ہے مگر ماحول اور ورژن سے زیادہ بندھ جاتا ہے۔</li>
+<p>عملی اصول:</p>
+<p>&gt; <strong>جہاں ممکن ہو generic لکھیں، جہاں ضرورت ہو وہاں specific۔</strong></p>
+<p>اکثر بہترین ڈیزائن یہ ہوتا ہے کہ پہلے Civil object سے سادہ قدریں نکالی جائیں، مثلاً نام، اسٹیشن اور بلندی، پھر اصل حساب generic method کرے۔ اس طرح حساب کی جانچ Dynamo کے بغیر بھی آسان رہتی ہے اور کوڈ لمبے عرصے تک چلتا ہے۔</p>
+<p>Civil 3D کے .NET object کو براہِ راست Dynamo آؤٹ پٹ کے طور پر واپس کرنے میں بھی احتیاط کریں۔ ہر .NET قسم Dynamo میں صاف صورت میں منتقل نہیں ہوتی۔ اکثر بہتر ہوتا ہے کہ نام، handle، ObjectId کی متن صورت، عدد، متن یا Dynamo geometry واپس کی جائے، اور اصل object کو transaction کے اندر ہی سنبھالا جائے۔ اپنے ورژن میں چھوٹی مثال سے یہ رویہ ضرور آزمائیں۔</p>
+<h3>17.11 Default Values دینا</h3>
+<p>اچھا نوڈ کم سے کم ان پٹ سے بھی چلنا چاہیے۔ جس parameter کی معقول طے شدہ قدر ہو، اسے default دیں۔ Dynamo کے لیے <code dir="ltr">DefaultArgument</code> attribute واضح طریقہ ہے:</p>
+<pre dir="ltr"><code>using Autodesk.DesignScript.Runtime;
+
+namespace RoadTools
+{
+  public static class ChainageLabels
+  {
+    /// &lt;summary&gt;
+    /// Chainage کو سابقے کے ساتھ لکھتا ہے۔
+    /// &lt;/summary&gt;
+    /// &lt;param name=&quot;metres&quot;&gt;Chainage میٹر میں&lt;/param&gt;
+    /// &lt;param name=&quot;prefix&quot;&gt;لیبل سے پہلے لکھا جانے والا متن&lt;/param&gt;
+    /// &lt;returns&gt;مکمل لیبل&lt;/returns&gt;
+    public static string FormatWithPrefix(
+      double metres,
+      [DefaultArgument(&quot;\&quot;CH \&quot;&quot;)] string prefix)
+    {
+      if (prefix == null)
+        prefix = string.Empty;
+
+      return prefix + Chainage.Format(metres);
+    }
+  }
+}</code></pre>
+<p>یہاں اگر <code dir="ltr">prefix</code> نہ دیا جائے تو <code dir="ltr">&quot;CH &quot;</code> استعمال ہو گا۔ Attribute کے اندر متن کو DesignScript کی صورت میں لکھنا پڑتا ہے، اس لیے واوین کے اندر واوین کا خیال رکھیں۔</p>
+<p>C# کے اپنے default parameters بھی بعض صورتوں میں کام کرتے ہیں، مگر Dynamo کے لیے attribute زیادہ واضح ہے، خاص طور پر جب default قدر متن، فہرست یا خاص عبارت ہو۔ اپنے ورژن میں نوڈ بنا کر default ضرور آزمائیں؛ صرف کوڈ دیکھ کر مطمئن نہ ہوں۔</p>
+<h3>17.12 Multiple Outputs دینا</h3>
+<p>بعض اوقات ایک حساب سے کئی نتائج نکلتے ہیں۔ مثال کے طور پر آغاز کے coordinates، bearing، chainage اور offset سے northing اور easting دونوں چاہئیں۔ اس کے لیے method dictionary واپس کرے اور <code dir="ltr">MultiReturn</code> attribute سے ہر آؤٹ پٹ کا نام بتائے۔</p>
+<pre dir="ltr"><code>using System;
+using System.Collections.Generic;
+using Autodesk.DesignScript.Runtime;
+
+namespace RoadTools
+{
+  public static class Coordinates
+  {
+    /// &lt;summary&gt;
+    /// سیدھی سمت میں chainage اور دائیں offset سے نیا مقام نکالتا ہے۔
+    /// یہ سادہ مقامی حساب ہے؛ اصل Alignment کے لیے Civil 3D کا متعلقہ طریقہ استعمال کریں۔
+    /// &lt;/summary&gt;
+    /// &lt;param name=&quot;startNorthing&quot;&gt;آغاز کی northing میٹر میں&lt;/param&gt;
+    /// &lt;param name=&quot;startEasting&quot;&gt;آغاز کی easting میٹر میں&lt;/param&gt;
+    /// &lt;param name=&quot;bearingDegrees&quot;&gt;Bearing درجوں میں، شمال سے گھڑی کی سمت&lt;/param&gt;
+    /// &lt;param name=&quot;chainage&quot;&gt;آغاز سے فاصلہ میٹر میں&lt;/param&gt;
+    /// &lt;param name=&quot;offset&quot;&gt;دائیں طرف مثبت، بائیں طرف منفی offset میٹر میں&lt;/param&gt;
+    /// &lt;returns&gt;Northing اور easting&lt;/returns&gt;
+    [MultiReturn(new[] { &quot;northing&quot;, &quot;easting&quot; })]
+    public static Dictionary&lt;string, object&gt; FromChainageOffset(
+      double startNorthing,
+      double startEasting,
+      double bearingDegrees,
+      double chainage,
+      double offset)
+    {
+      double bearing = bearingDegrees * Math.PI / 180.0;
+
+      double northing = startNorthing
+        + chainage * Math.Cos(bearing)
+        - offset * Math.Sin(bearing);
+
+      double easting = startEasting
+        + chainage * Math.Sin(bearing)
+        + offset * Math.Cos(bearing);
+
+      return new Dictionary&lt;string, object&gt;
+      {
+        { &quot;northing&quot;, northing },
+        { &quot;easting&quot;, easting }
+      };
+    }
+  }
+}</code></pre>
+<p>اب نوڈ پر دو آؤٹ پٹ پورٹس آئیں گی: <code dir="ltr">northing</code> اور <code dir="ltr">easting</code>۔ نام چھوٹے، واضح اور مستقل رکھیں۔ Dictionary کی keys اور <code dir="ltr">MultiReturn</code> کے نام حرف بہ حرف ایک جیسے ہونے چاہئیں۔ ایک حرف کا فرق آؤٹ پٹ خالی کر سکتا ہے۔</p>
+<p>یہ مثال سادہ سیدھی سمت کا حساب ہے۔ اصل Alignment خم دار ہو سکتی ہے، اس لیے اصل منصوبے میں Civil 3D Alignment سے اسٹیشن اور آف سیٹ کا مقام لینے کا متعلقہ طریقہ استعمال کریں۔</p>
+<h3>17.13 Transactions اور <code dir="ltr">using</code> کا درست استعمال</h3>
+<p>جب نوڈ صرف حساب کرتا ہے تو خاص احتیاط نہیں چاہیے۔ لیکن جب نوڈ Civil 3D ڈرائنگ میں کچھ <strong>بدلتا</strong> ہے — object بناتا، مٹاتا یا خصوصیت تبدیل کرتا ہے — تو تبدیلی transaction کے اندر ہونی چاہیے۔</p>
+<p>Transaction حفاظتی گھیرا ہے: یا تو ساری تبدیلیاں مکمل لاگو ہوں گی، یا غلطی پر سب واپس ہو جائیں گی اور ڈرائنگ آدھی بدلی ہوئی حالت میں نہیں رہے گی۔</p>
+<p>نیچے layer کا نام بدلنے کی مثال ہے۔ اسے صرف ڈرائنگ کی نقل میں آزمائیں۔</p>
+<pre dir="ltr"><code>using System;
+using Autodesk.AutoCAD.ApplicationServices;
+using Autodesk.AutoCAD.DatabaseServices;
+
+namespace RoadTools
+{
+  public static class Layers
+  {
+    /// &lt;summary&gt;
+    /// موجودہ layer کا نام بدلتا ہے۔ یہ عمل ڈرائنگ میں تبدیلی کرتا ہے۔
+    /// &lt;/summary&gt;
+    /// &lt;param name=&quot;oldName&quot;&gt;موجودہ layer کا نام&lt;/param&gt;
+    /// &lt;param name=&quot;newName&quot;&gt;نیا نام&lt;/param&gt;
+    /// &lt;returns&gt;نیا نام&lt;/returns&gt;
+    public static string Rename(string oldName, string newName)
+    {
+      if (string.IsNullOrWhiteSpace(oldName))
+        throw new ArgumentException(&quot;پرانا layer نام خالی نہیں ہو سکتا۔&quot;);
+
+      if (string.IsNullOrWhiteSpace(newName))
+        throw new ArgumentException(&quot;نیا layer نام خالی نہیں ہو سکتا۔&quot;);
+
+      Document doc = Application.DocumentManager.MdiActiveDocument;
+      if (doc == null)
+        throw new InvalidOperationException(&quot;کوئی فعال ڈرائنگ موجود نہیں ہے۔&quot;);
+
+      Database db = doc.Database;
+
+      using (doc.LockDocument())
+      using (Transaction tr = db.TransactionManager.StartTransaction())
+      {
+        LayerTable layers = (LayerTable)tr.GetObject(
+          db.LayerTableId, OpenMode.ForRead);
+
+        if (!layers.Has(oldName))
+          throw new ArgumentException(&quot;یہ layer موجود نہیں: &quot; + oldName);
+
+        if (layers.Has(newName))
+          throw new ArgumentException(&quot;یہ نام پہلے سے موجود ہے: &quot; + newName);
+
+        LayerTableRecord layer = (LayerTableRecord)tr.GetObject(
+          layers[oldName], OpenMode.ForWrite);
+
+        layer.Name = newName;
+        tr.Commit();
+      }
+
+      return newName;
+    }
+  }
+}</code></pre>
+<p>اس نمونے کے اصول:</p>
+<li><strong>Document lock کریں</strong> جب ڈرائنگ بدل رہے ہوں۔</li>
+<li><strong>Transaction <code dir="ltr">using</code> میں رکھیں</strong> تاکہ غلطی پر بھی وسائل آزاد ہوں اور نامکمل تبدیلی واپس ہو۔</li>
+<li><strong><code dir="ltr">Commit</code> صرف آخر میں</strong> کریں، جب سارا کام کامیاب ہو جائے۔</li>
+<li><strong>Object درست mode میں کھولیں:</strong> پڑھنا ہے تو <code dir="ltr">ForRead</code>، بدلنا ہے تو <code dir="ltr">ForWrite</code>۔</li>
+<li><strong>پہلے جانچ، پھر تبدیلی:</strong> نام موجود ہے یا نہیں، نیا نام پہلے سے ہے یا نہیں، یہ تبدیلی سے پہلے دیکھیں۔</li>
+<p>Dynamo خود بھی گراف چلتے وقت اپنے transactions سنبھال سکتا ہے، خاص طور پر جب Civil 3D کے تیار نوڈز استعمال ہو رہے ہوں۔ اپنے Zero Touch نوڈ کے اندر الگ transaction تب بنائیں جب آپ براہِ راست .NET API سے database بدل رہے ہوں۔ دونوں کو بے سوچے ملانے سے ”object پہلے سے کھلا ہے“ جیسی غلطیاں آ سکتی ہیں۔ چھوٹے نمونے سے شروع کریں اور نقل ڈرائنگ میں آزمائیں۔</p>
+<h4>دوبارہ چلانے پر نقل بننے کا مسئلہ</h4>
+<p>جو نوڈ ڈرائنگ میں object بناتا ہے، اسے دوبارہ چلانے پر دوسرا object بھی بن سکتا ہے۔ اسے پہلے سے سوچیں:</p>
+<li>کیا نوڈ ہر بار نیا object بنائے گا یا موجودہ کو تازہ کرے گا؟</li>
+<li>موجودہ object کو نام، handle یا کسی مستقل شناخت سے تلاش کیا جا سکتا ہے؟</li>
+<li>گراف دوبارہ کھولنے اور چلانے پر کیا ہو گا؟</li>
+<li>اگر صارف غلطی سے دو بار Run دبا دے تو کیا ہو گا؟</li>
+<p>اچھا نوڈ جہاں ممکن ہو وہاں <strong>idempotent</strong> رویہ رکھتا ہے: ایک ہی ان پٹ سے بار بار چلانے پر غیر ضروری نقل نہیں بنتی۔ یہ رویہ خود بخود نہیں آتا؛ اسے ڈیزائن اور جانچ میں شامل کرنا پڑتا ہے۔</p>
+<h3>17.14 Trace، شناخت اور مستقل تعلق</h3>
+<p>Dynamo میں بعض نوڈز بنائی گئی شے کو اگلی بار پہچان کر اسی کو تازہ کرتے ہیں۔ اس کے پیچھے host کے مطابق binding یا trace کا نظام ہو سکتا ہے۔ Civil 3D میں یہ رویہ ہر قسم کے object اور ہر طریقے کے لیے ایک جیسا نہیں ہوتا۔</p>
+<p>اپنے Zero Touch نوڈ کے لیے عملی احتیاط یہ ہے:</p>
+<li>بنائی گئی شے کی مستقل شناخت، جیسے handle یا طے شدہ نام، واپس کریں۔</li>
+<li>اگلی بار پہلے اسی شناخت سے موجودہ شے تلاش کریں۔</li>
+<li>نہ ملے تو نئی بنائیں، مل جائے تو اسی کو تازہ کریں۔</li>
+<li>گراف بند کر کے دوبارہ کھولنے اور چلانے کی جانچ ضرور کریں۔</li>
+<li>صارف کو وضاحت میں بتائیں کہ نوڈ نیا object بناتا ہے یا موجودہ کو بدلتا ہے۔</li>
+<p>کسی خاص binding API کا نام یا طریقہ اپنے ورژن کی دستاویزات سے تصدیق کیے بغیر نہ لکھیں۔ غلط مفروضہ نقل objects اور خراب ڈرائنگ کا سبب بن سکتا ہے۔</p>
+<h3>17.15 Node کا User Interface اور وضاحت</h3>
+<p>Zero Touch نوڈ کا چہرہ سادہ ہوتا ہے: نام، ان پٹ، آؤٹ پٹ اور وضاحت۔ اسی سادگی کو اچھا بنانا آپ کے ہاتھ میں ہے۔</p>
+<li><strong>نام فعل سے شروع کریں</strong> جہاں عمل ہو: <code dir="ltr">Format</code>، <code dir="ltr">Parse</code>، <code dir="ltr">ByCoordinates</code>، <code dir="ltr">DistanceTo</code>، <code dir="ltr">Rename</code>۔</li>
+<li><strong>Class کا نام موضوع بتائے:</strong> <code dir="ltr">Chainage</code>، <code dir="ltr">Survey</code>، <code dir="ltr">Layers</code>۔</li>
+<li><strong>Parameter کا نام اکائی سمیت ہو:</strong> <code dir="ltr">metres</code>، <code dir="ltr">bearingDegrees</code>، <code dir="ltr">offsetMetres</code>۔</li>
+<li><strong>XML comments ضرور لکھیں۔</strong> یہی وضاحت نوڈ پر hover کرنے سے نظر آ سکتی ہے۔</li>
+<li><strong>Inputs کی ترتیب منطقی رکھیں:</strong> پہلے اصل چیز، پھر ضروری قدریں، آخر میں اختیاری قدریں۔</li>
+<li><strong>آؤٹ پٹ کے نام واضح رکھیں:</strong> <code dir="ltr">northing</code> اور <code dir="ltr">easting</code>، نہ کہ <code dir="ltr">output1</code> اور <code dir="ltr">output2</code>۔</li>
+<li><strong>ڈرائنگ بدلنے والے نوڈ کے نام یا وضاحت میں تبدیلی واضح لکھیں۔</strong></li>
+<p>اگر نوڈ کے اندر بٹن، dropdown یا خاص شکل چاہیے تو وہ Zero Touch سے آگے کی دنیا ہے، جسے custom node view کہا جاتا ہے۔ اس کے لیے الگ مہارت اور زیادہ برقرار رکھنے کی ذمہ داری درکار ہے۔ زیادہ تر کاموں کے لیے سادہ نوڈ ہی بہترین ہے۔</p>
+<p>Package میں نوڈ کی مدد کے لیے دستاویزات اور نمونہ گراف بھی رکھے جا سکتے ہیں۔ ان کا انتظام باب 18 میں آئے گا۔</p>
+<h3>17.16 Debugging: غلطی تلاش کرنا</h3>
+<p>جب نوڈ غلط نتیجہ دے تو ترتیب سے جانچیں۔</p>
+<h4>پہلا درجہ: Graph میں جانچ</h4>
+<li>درمیانی قدریں <code dir="ltr">Watch</code> سے دیکھیں۔</li>
+<li>ان پٹ کی قسم اور فہرست کی ساخت جانچیں۔</li>
+<li>نوڈ کو اصل گراف سے الگ کر کے سادہ معلوم قدر دیں۔</li>
+<li>متوقع نتیجہ پہلے کاغذ پر لکھیں، پھر اصل نتیجہ ملائیں۔</li>
+<p>اکثر غلطی کوڈ میں نہیں، ان پٹ میں ہوتی ہے۔</p>
+<h4>دوسرا درجہ: Warning پڑھیں</h4>
+<p>Dynamo نوڈ پر warning میں exception کا پیغام دکھا سکتا ہے۔ اگر آپ نے exception میں صاف پیغام لکھا ہے تو مسئلہ وہیں سمجھ آ جائے گا۔ پیغام ایسا ہو جو بتائے کہ کیا غلط ہے اور کیا کرنا ہے۔</p>
+<h4>تیسرا درجہ: Debugger جوڑنا</h4>
+<p>Visual Studio میں <strong>Debug → Attach to Process</strong> سے چلتے ہوئے Civil 3D process سے جڑیں، اپنے کوڈ میں breakpoint لگائیں اور Dynamo میں گراف چلائیں۔ کوڈ breakpoint پر رکے گا اور آپ ہر variable کی قدر دیکھ سکیں گے۔</p>
+<p>احتیاطیں:</p>
+<li>DLL وہی ہو جو تازہ build کی گئی ہے، ورنہ breakpoint نہیں لگے گا۔</li>
+<li>Debug build اور symbols (<code dir="ltr">.pdb</code>) کا تعلق سمجھ کر استعمال کریں۔</li>
+<li>Dynamo چلتے ہوئے DLL lock کر سکتا ہے۔ نئی DLL رکھنے کے لیے Dynamo یا Civil 3D بند کرنا پڑ سکتا ہے۔</li>
+<li>اصل منصوبے کی ڈرائنگ پر debugger کے ساتھ تبدیلی والا نوڈ نہ آزمائیں؛ نقل استعمال کریں۔</li>
+<h4>نوڈ لائبریری میں نہ آئے تو</h4>
+<li>Class اور method <code dir="ltr">public</code> ہیں؟</li>
+<li>Static class کا method <code dir="ltr">static</code> ہے؟</li>
+<li>کہیں <code dir="ltr">[IsVisibleInDynamoLibrary(false)]</code> تو نہیں لگا؟</li>
+<li>.NET target framework درست ہے؟</li>
+<li>DLL درست جگہ پر ہے اور Dynamo نے اسے load کیا ہے؟</li>
+<li>Build کامیاب ہوا تھا یا پرانی DLL پڑی ہے؟</li>
+<li>References کی ورژن مطابقت درست ہے؟</li>
+<li>Dynamo دوبارہ چلا کر دیکھا؟</li>
+<h3>17.17 Log رکھنا اور Exceptions سنبھالنا</h3>
+<p>اچھا نوڈ ناکامی پر خاموش نہیں رہتا اور نہ ہی پوری ڈرائنگ کو خطرے میں ڈالتا ہے۔</p>
+<h4>غلط ان پٹ پر صاف exception</h4>
+<pre dir="ltr"><code>if (string.IsNullOrWhiteSpace(name))
+  throw new ArgumentException(&quot;نام خالی نہیں ہو سکتا۔ نام درج کریں۔&quot;);</code></pre>
+<p>پیغام میں یہ بتائیں:</p>
+<li>کیا غلط ہے؟</li>
+<li>کس ان پٹ میں غلط ہے؟</li>
+<li>صارف کیا کرے؟</li>
+<p>صرف <code dir="ltr">&quot;Error&quot;</code> لکھنا کافی نہیں۔</p>
+<h4>Exception کو نگلیں مت</h4>
+<p>خالی <code dir="ltr">catch { }</code> لکھ کر غلطی چھپا دینا بری عادت ہے۔ نوڈ خاموشی سے غلط یا خالی نتیجہ دے گا اور صارف کو خبر بھی نہیں ہو گی۔</p>
+<p>اگر غلطی کو سنبھال کر درست نتیجہ دیا جا سکتا ہے تو سنبھالیں۔ نہیں تو exception کو آگے بڑھنے دیں تاکہ warning نظر آئے۔</p>
+<h4>Log فائل</h4>
+<p>ترقی اور جانچ کے دوران اہم واقعات سادہ text فائل میں لکھنا مفید ہو سکتا ہے، خاص طور پر جب نوڈ دوسروں کے کمپیوٹروں پر چلے۔ Log میں لکھیں:</p>
+<li>تاریخ اور وقت</li>
+<li>نوڈ کا نام اور ورژن</li>
+<li>ان پٹ کا خلاصہ</li>
+<li>غلطی کا پیغام</li>
+<li>Civil 3D/Dynamo ورژن، اگر دستیاب ہو</li>
+<p>احتیاطیں:</p>
+<li>Log لکھنا خود نوڈ کو نہ گرائے؛ اسے الگ <code dir="ltr">try/catch</code> میں رکھیں۔</li>
+<li>ذاتی یا حساس معلومات log میں نہ ڈالیں۔</li>
+<li>ہر عام کامیاب عمل پر بڑی log فائل نہ بنائیں۔</li>
+<li>Log کا راستہ ایسا ہو جہاں صارف کو لکھنے کی اجازت ہو۔</li>
+<pre dir="ltr"><code>using System;
+using System.IO;
+
+public static class SimpleLog
+{
+  public static void Write(string logPath, string message)
+  {
+    try
+    {
+      string line = DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)
+        + &quot; | &quot; + message;
+
+      using (StreamWriter writer = new StreamWriter(logPath, true))
+      {
+        writer.WriteLine(line);
+      }
+    }
+    catch
+    {
+      // Log ناکام ہو جائے تو اصل نوڈ کو نہ گرائیں۔
+    }
+  }
+}</code></pre>
+<p>یہاں خالی جیسا <code dir="ltr">catch</code> صرف log کے لیے ہے، اصل حساب کی غلطی چھپانے کے لیے نہیں۔ یہ فرق کوڈ میں تبصرے سے واضح رکھیں۔</p>
+<h3>17.18 Resources آزاد کرنا</h3>
+<p>.NET میں زیادہ تر چیزیں garbage collector سنبھال لیتا ہے، مگر کچھ وسائل خود آزاد کرنے پڑتے ہیں: کھلی فائلیں، transactions، document locks اور وہ objects جو آپ نے بنائے ہوں۔</p>
+<p>قاعدہ ایک ہی ہے:</p>
+<p>&gt; <strong>جو چیز <code dir="ltr">IDisposable</code> ہو، اسے <code dir="ltr">using</code> میں رکھیں۔</strong></p>
+<pre dir="ltr"><code>using (StreamWriter writer = new StreamWriter(logPath, true))
+{
+  writer.WriteLine(message);
+} // فائل یہاں بند ہو جائے گی</code></pre>
+<p><code dir="ltr">using</code> کی خوبی یہ ہے کہ exception آنے پر بھی وسائل آزاد ہو جاتے ہیں۔ اس کے بغیر فائل lock رہ سکتی ہے، transaction ادھورا رہ سکتا ہے اور اگلی بار گراف چلانے پر عجیب غلطیاں آ سکتی ہیں۔</p>
+<h3>17.19 کارکردگی اور حفاظت</h3>
+<li>بڑی فہرست پر کام کرنے سے پہلے گنتی جانچیں۔</li>
+<li>ڈرائنگ میں تبدیلی سے پہلے ساری ان پٹ جانچ لیں، تاکہ آدھا کام کر کے غلطی نہ آئے۔</li>
+<li>بار بار ایک ہی object کو تلاش کرنے کے بجائے ضروری معلومات ایک بار پڑھ کر رکھیں، مگر پرانی معلومات پر اندھا بھروسا نہ کریں۔</li>
+<li>صارف کی دی ہوئی فائل کے راستے اور نام کو جانچیں۔</li>
+<li>کسی بیرونی فائل یا DLL کو بغیر جانچے load نہ کریں۔</li>
+<li>Package میں صرف اپنی DLL رکھیں؛ Civil 3D اور Dynamo کی DLLs ساتھ نہ بھیجیں۔</li>
+<li>کوڈ میں پاس ورڈ، ذاتی راستے یا حساس معلومات نہ لکھیں۔</li>
+<h3>17.20 اس باب کے اہم نوڈز، Attributes اور References</h3>
+<table>
+<tr><th>چیز</th><th>کام</th><th>اردو وضاحت</th></tr>
+<tr><td><code dir="ltr">Chainage.Format</code></td><td>میٹر کو <code dir="ltr">1+234.500</code> صورت میں لکھنا</td><td>اس باب کی پہلی مثال کا نوڈ۔</td></tr>
+<tr><td><code dir="ltr">Chainage.Parse</code></td><td>لکھی صورت کو میٹر میں بدلنا</td><td>غلط صورت پر صاف exception دیتا ہے۔</td></tr>
+<tr><td><code dir="ltr">Survey.ByCoordinates</code></td><td><code dir="ltr">SurveyPoint</code> بنانا</td><td>نام اور coordinates لیتا ہے۔</td></tr>
+<tr><td><code dir="ltr">SurveyPoint.DistanceTo</code></td><td>دو نقاط کا افقی فاصلہ</td><td>پہلی ان پٹ خود point ہوتی ہے۔</td></tr>
+<tr><td><code dir="ltr">ElevationStats.Average</code></td><td>بلندیوں کی اوسط</td><td>پوری فہرست ایک ساتھ لیتا ہے۔</td></tr>
+<tr><td><code dir="ltr">Coordinates.FromChainageOffset</code></td><td>Northing اور easting دینا</td><td>MultiReturn کی مثال ہے۔</td></tr>
+<tr><td><code dir="ltr">Layers.Rename</code></td><td>Layer کا نام بدلنا</td><td>ڈرائنگ بدلتا ہے؛ نقل میں آزمائیں۔</td></tr>
+<tr><td><code dir="ltr">[IsVisibleInDynamoLibrary(false)]</code></td><td>نوڈ چھپانا</td><td>Helper method لائبریری میں نہیں آتا۔</td></tr>
+<tr><td><code dir="ltr">[DefaultArgument(...)]</code></td><td>طے شدہ قدر دینا</td><td>اختیاری ان پٹ کے لیے۔</td></tr>
+<tr><td><code dir="ltr">[MultiReturn(...)]</code></td><td>کئی آؤٹ پٹ کے نام دینا</td><td>Dictionary کی keys سے نام ملائیں۔</td></tr>
+<tr><td><code dir="ltr">ProtoGeometry.dll</code></td><td>Dynamo geometry کا reference</td><td><code dir="ltr">Point</code>، <code dir="ltr">Vector</code> وغیرہ کے لیے۔</td></tr>
+<tr><td><code dir="ltr">DynamoServices.dll</code></td><td>Dynamo attributes کا reference</td><td>چھپانا، default اور MultiReturn کے لیے۔</td></tr>
+<tr><td><code dir="ltr">AcMgd.dll</code></td><td>AutoCAD managed API</td><td>Document اور Editor کے لیے۔</td></tr>
+<tr><td><code dir="ltr">AcDbMgd.dll</code></td><td>AutoCAD database API</td><td>Entities اور transactions کے لیے۔</td></tr>
+<tr><td><code dir="ltr">AeccDbMgd.dll</code></td><td>Civil 3D API</td><td>Alignment، Profile، Surface وغیرہ کے لیے۔</td></tr>
+</table>
+<h3>17.21 عام غلطیاں اور ان کی پہچان</h3>
+<table>
+<tr><th>علامت</th><th>ممکنہ وجہ</th><th>اصلاح</th></tr>
+<tr><td>نوڈ لائبریری میں نہیں آتا</td><td>Class/method public نہیں، .NET ورژن غلط، DLL load نہیں ہوئی</td><td>Public/static، target framework اور DLL کا راستہ جانچیں۔</td></tr>
+<tr><td>پرانا رویہ نظر آتا ہے</td><td>نئی DLL build یا نقل نہیں ہوئی، پرانی DLL lock ہے</td><td>Dynamo بند کر کے نئی DLL رکھیں اور ورژن جانچیں۔</td></tr>
+<tr><td>Breakpoint نہیں لگتا</td><td>DLL اور کوڈ کا ورژن مختلف ہے</td><td>تازہ Debug build استعمال کریں۔</td></tr>
+<tr><td>آؤٹ پٹ خالی ہے</td><td>MultiReturn کے نام اور Dictionary keys مختلف ہیں</td><td>نام حرف بہ حرف ملائیں۔</td></tr>
+<tr><td>Default کام نہیں کرتا</td><td>Attribute کی عبارت غلط ہے</td><td>نوڈ بنا کر آزمائیں اور واوین جانچیں۔</td></tr>
+<tr><td>فہرست پر نتیجہ عجیب ہے</td><td>Single اور list parameter کا فرق نہیں سمجھا گیا</td><td>Replication اور فہرست کی ساخت آزمائیں۔</td></tr>
+<tr><td>ڈرائنگ آدھی بدل گئی</td><td>Transaction درست نہیں یا Commit جلدی ہو گیا</td><td>ساری جانچ پہلے کریں، Commit آخر میں کریں۔</td></tr>
+<tr><td>دوبارہ Run پر نقل بن گئی</td><td>موجودہ object تلاش نہیں کیا گیا</td><td>مستقل شناخت سے پہلے تلاش کریں۔</td></tr>
+<tr><td>”Object پہلے سے کھلا ہے“</td><td>Transaction یا OpenMode کا ٹکراؤ</td><td>چھوٹی مثال میں lock، transaction اور mode جانچیں۔</td></tr>
+<tr><td>دوسرے کمپیوٹر پر DLL نہیں چلتی</td><td>.NET یا Civil ورژن مختلف ہے</td><td>مطابقت کی فہرست لکھیں اور صاف ماحول میں آزمائیں۔</td></tr>
+<tr><td>Package بہت بڑا یا خراب ہے</td><td>Host DLLs ساتھ نقل ہو گئیں</td><td>Copy Local = False کریں اور <code dir="ltr">bin</code> جانچیں۔</td></tr>
+</table>
+<h3>مشق — باب 17</h3>
+<li><code dir="ltr">Chainage.Format</code> اور <code dir="ltr">Chainage.Parse</code> لکھیں اور دونوں کو جوڑ کر اصل قدر واپس لائیں۔</li>
+<li><code dir="ltr">Format</code> کو منفی قدر، خالی متن اور غلط صورت دے کر warning کے پیغامات بہتر بنائیں۔</li>
+<li><code dir="ltr">SurveyPoint</code> میں <code dir="ltr">Label</code> property شامل کریں اور <code dir="ltr">Watch</code> میں نتیجہ دیکھیں۔</li>
+<li><code dir="ltr">ElevationStats.Average</code> کو خالی فہرست دیں اور پیغام جانچیں۔</li>
+<li>ایک helper method کو private رکھیں اور ایک کو <code dir="ltr">[IsVisibleInDynamoLibrary(false)]</code> سے چھپا کر فرق سمجھیں۔</li>
+<li><code dir="ltr">FormatWithPrefix</code> میں default قدر رکھیں اور پورٹ خالی چھوڑ کر آزمائیں۔</li>
+<li><code dir="ltr">FromChainageOffset</code> سے دو آؤٹ پٹ لیں اور ہاتھ کے حساب سے ایک مثال ملائیں۔</li>
+<li>نقل ڈرائنگ میں <code dir="ltr">Layers.Rename</code> آزمائیں: موجود layer، غیر موجود layer اور پہلے سے موجود نیا نام۔</li>
+<li>Debugger جوڑ کر <code dir="ltr">Parse</code> میں breakpoint لگائیں اور ہر مرحلے پر variable دیکھیں۔</li>
+<li>اپنے نوڈ کے لیے جانچ کی جدول بنائیں: ان پٹ، متوقع نتیجہ، اصل نتیجہ اور ورژن۔</li>
+<h3>جانچ فہرست — باب 17</h3>
+<li>[ ] Class Library project درست .NET target پر بنایا گیا ہے۔</li>
 <li>[ ] References صرف ضرورت کی ہیں اور Copy Local = False ہے۔</li>
-<li>[ ] Public static methods nodes بن رہے ہیں اور XML comments نظر آ رہے ہیں۔</li>
-<li>[ ] Helper methods <code dir="ltr">[IsVisibleInDynamoLibrary(false)]</code> سے چھپے ہوئے ہیں۔</li>
-<li>[ ] Drawing بدلنے والا code transaction اور <code dir="ltr">using</code> کے اندر ہے۔</li>
-<li>[ ] غلط inputs پر صاف پیغام والا exception آتا ہے؛ کوئی خالی <code dir="ltr">catch</code> نہیں۔</li>
-<li>[ ] Multiple outputs کے نام واضح ہیں اور defaults سوچ کر دیے گئے ہیں۔</li>
-<hr><nav><a href="chapter-16.html">پچھلا باب</a> <a href="chapter-18.html">اگلا باب</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، AI کی مدد سے، Autodesk کی سرکاری اشاعت نہیں۔ AI ✓ | عابد کی جانچ ✗</footer></body></html>
+<li>[ ] Public static methods نوڈز بن رہے ہیں۔</li>
+<li>[ ] XML comments اور اکائیاں وضاحت میں نظر آتی ہیں۔</li>
+<li>[ ] Helper methods private یا چھپے ہوئے ہیں۔</li>
+<li>[ ] Single اور list parameter کا رویہ آزمایا گیا ہے۔</li>
+<li>[ ] Default values اور MultiReturn کے نام جانچے گئے ہیں۔</li>
+<li>[ ] غلط ان پٹ پر صاف پیغام والا exception آتا ہے۔</li>
+<li>[ ] کوئی خالی <code dir="ltr">catch</code> اصل غلطی نہیں چھپا رہا۔</li>
+<li>[ ] ڈرائنگ بدلنے والا کوڈ document lock، transaction اور <code dir="ltr">using</code> میں ہے۔</li>
+<li>[ ] دوبارہ Run کرنے پر نقل بننے کا رویہ جانچا گیا ہے۔</li>
+<li>[ ] Debugger سے کم از کم ایک غلطی تلاش کر کے دیکھی گئی ہے۔</li>
+<li>[ ] Log حساس معلومات نہیں رکھتا اور log کی ناکامی نوڈ کو نہیں گراتی۔</li>
+<li>[ ] DLL صاف ماحول یا دوسرے profile میں آزمائی گئی ہے۔</li>
+<hr>
+<hr><nav><a href="chapter-16.html">پچھلا باب</a> <a href="chapter-18.html">اگلا باب</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، Autodesk کی سرکاری اشاعت نہیں۔</footer></body></html>

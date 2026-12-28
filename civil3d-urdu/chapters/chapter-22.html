@@ -1,47 +1,52 @@
-<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ضمیمہ الف — Nodes کی فوری فہرست (Quick List) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>ضمیمہ الف — Nodes کی فوری فہرست (Quick List)</h2>
-<p>یہ فہرست اس کتاب میں استعمال ہونے والے اہم nodes کا خلاصہ ہے۔ ہر node کے نیچے اردو میں اس کا کام لکھا ہے۔ مکمل تفصیل کے لیے Dynamo Dictionary دیکھیں (باب 20)۔</p>
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ضمیمہ A (الف) — نوڈز کی فوری فہرست (Node Quick List) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>ضمیمہ A (الف) — نوڈز کی فوری فہرست (Node Quick List)</h2>
+<p>یہ فہرست یاد دہانی کے لیے ہے، حتمی حوالہ نہیں۔ نوڈ کے نام اور inputs/outputs ورژن اور package کے مطابق بدل سکتے ہیں؛ اصل تصدیق ہمیشہ اپنے Dynamo کی Library، نوڈ کے Tooltip اور Dynamo Dictionary سے کریں۔</p>
+<h3>A.1 آغاز اور انتخاب</h3>
 <table>
-<tr><th>Node</th><th>کام</th></tr>
-<tr><td><code dir="ltr">Watch</code></td><td>کسی بھی قدر کو دیکھنا</td></tr>
-<tr><td>*ہر مرحلے پر نتیجہ جانچنے کا سب سے اہم node*</td><td></td></tr>
-<tr><td><code dir="ltr">Code Block</code></td><td>DesignScript لکھنا، قدریں اور فہرستیں بنانا</td></tr>
-<tr><td>*چھوٹے حساب اور ranges کے لیے تیز راستہ*</td><td></td></tr>
-<tr><td><code dir="ltr">Number</code> / <code dir="ltr">String</code> / <code dir="ltr">Boolean</code></td><td>بنیادی قدریں دینا</td></tr>
-<tr><td>*graph کے inputs یہیں سے شروع ہوتے ہیں*</td><td></td></tr>
-<tr><td><code dir="ltr">List.Create</code></td><td>کئی قدروں کو ایک list میں جوڑنا</td></tr>
-<tr><td>*الگ الگ چیزوں کو ایک مجموعہ بنانا*</td><td></td></tr>
-<tr><td><code dir="ltr">List.GetItemAtIndex</code></td><td>list سے مقررہ نمبر کی چیز نکالنا</td></tr>
-<tr><td>*index صفر سے شروع ہوتا ہے*</td><td></td></tr>
-<tr><td><code dir="ltr">List.FilterByBoolMask</code></td><td>شرط کے مطابق list چھانٹنا</td></tr>
-<tr><td>*دو outputs: شرط پوری کرنے والے اور نہ کرنے والے*</td><td></td></tr>
-<tr><td><code dir="ltr">List.Map</code></td><td>list کے ہر عنصر پر ایک ہی عمل لگانا</td></tr>
-<tr><td>*replication سے آگے کا قابو*</td><td></td></tr>
-<tr><td><code dir="ltr">List.Flatten</code></td><td>اندرونی lists کو ایک سطح پر لانا</td></tr>
-<tr><td>*گہرائی ختم کر کے سادہ list بنانا*</td><td></td></tr>
-<tr><td><code dir="ltr">Math.Round</code></td><td>عدد کو مقررہ اعشاریہ تک گول کرنا</td></tr>
-<tr><td>*رپورٹ اور label کے لیے قدر صاف کرنا*</td><td></td></tr>
-<tr><td><code dir="ltr">String.Concat</code></td><td>عبارتوں کو جوڑنا</td></tr>
-<tr><td>*نام اور label بنانے کا بنیادی node*</td><td></td></tr>
-<tr><td><code dir="ltr">String.FromObject</code></td><td>کسی قدر کو عبارت میں بدلنا</td></tr>
-<tr><td>*عدد کو label میں شامل کرنے سے پہلے*</td><td></td></tr>
-<tr><td><code dir="ltr">Point.ByCoordinates</code></td><td>coordinates سے point بنانا</td></tr>
-<tr><td>*geometry کی شروعات*</td><td></td></tr>
-<tr><td><code dir="ltr">Vector.ByCoordinates</code></td><td>سمت اور لمبائی والا vector بنانا</td></tr>
-<tr><td>*offset اور حرکت کے لیے*</td><td></td></tr>
-<tr><td><code dir="ltr">Curve.PointAtParameter</code></td><td>curve پر مقررہ نسبت کی جگہ point لینا</td></tr>
-<tr><td>*parameter صفر سے ایک تک ہوتا ہے*</td><td></td></tr>
-<tr><td><code dir="ltr">Python Script</code></td><td>Python code چلانا</td></tr>
-<tr><td>*nodes کی حد سے آگے کی منطق یہاں لکھی جاتی ہے*</td><td></td></tr>
-<tr><td><code dir="ltr">Select Object</code></td><td>Civil 3D drawing سے object منتخب کرنا</td></tr>
-<tr><td>*graph کو اصل drawing سے جوڑنا*</td><td></td></tr>
-<tr><td><code dir="ltr">Object.Name</code></td><td>Civil 3D object کا نام پڑھنا</td></tr>
-<tr><td>*شناخت اور رپورٹ کے لیے*</td><td></td></tr>
-<tr><td><code dir="ltr">Alignment.StationOffset</code></td><td>point کی chainage اور offset معلوم کرنا</td></tr>
-<tr><td>*سڑک کے کام کا بنیادی حساب*</td><td></td></tr>
-<tr><td><code dir="ltr">Surface.ElevationAtXY</code></td><td>surface سے مقررہ جگہ کی بلندی لینا</td></tr>
-<tr><td>*زمین کی سطح جانچنا*</td><td></td></tr>
-<tr><td><code dir="ltr">Dictionary.ByKeysValues</code></td><td>نام اور قدر کے جوڑے بنانا</td></tr>
-<tr><td>*multiple outputs اور منظم data کے لیے*</td><td></td></tr>
+<tr><th>نوڈ</th><th>کام</th></tr>
+<tr><td><code dir="ltr">Document.Current</code></td><td>فعال ڈرائنگ</td></tr>
+<tr><td><code dir="ltr">Document.FileName</code></td><td>ڈرائنگ کا نام؛ درست فائل کی تصدیق</td></tr>
+<tr><td><code dir="ltr">Select Object</code> / <code dir="ltr">Select Objects</code></td><td>ڈرائنگ سے ہاتھ سے انتخاب</td></tr>
+<tr><td><code dir="ltr">Choose Object Type</code></td><td>قسم منتخب کرنا (پرانا نام <code dir="ltr">Objects Types</code>)</td></tr>
+<tr><td><code dir="ltr">All Objects of Type</code></td><td>قسم کی تمام اشیاء</td></tr>
+<tr><td><code dir="ltr">Civil Object by Name</code></td><td>نام سے Civil 3D شے (پرانے نام <code dir="ltr">AlignmentByName</code> وغیرہ)</td></tr>
+<tr><td><code dir="ltr">Document.LayerNames</code></td><td>تمام Layers کے نام</td></tr>
+<tr><td><code dir="ltr">Layer.GetLayerByName</code></td><td>نام سے Layer</td></tr>
 </table>
-<p>&gt; <strong>نوٹ:</strong> Civil 3D کے nodes کے نام اور دستیابی Dynamo کے version کے مطابق کچھ بدل سکتے ہیں۔ اپنے version میں library کی تلاش سے تصدیق کر لیں۔</p>
-<p><strong>Fig. A.1</strong> — فوری فہرست کو canvas کے پاس رکھ کر graph بنانے کا منظر۔</p><nav><a href="chapter-21.html">پچھلا باب</a> <a href="chapter-23.html">اگلا باب</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، AI کی مدد سے، Autodesk کی سرکاری اشاعت نہیں۔ AI ✓ | عابد کی جانچ ✗</footer></body></html>
+<h3>A.2 فہرستیں اور ڈیٹا</h3>
+<table>
+<tr><th>نوڈ</th><th>کام</th></tr>
+<tr><td><code dir="ltr">List.Count</code></td><td>گنتی</td></tr>
+<tr><td><code dir="ltr">List.Create</code></td><td>فہرست یا قطار بنانا</td></tr>
+<tr><td><code dir="ltr">List.FirstItem</code> / <code dir="ltr">List.LastItem</code></td><td>پہلی / آخری قدر</td></tr>
+<tr><td><code dir="ltr">List.GetItemAtIndex</code></td><td>مقررہ جگہ کی قدر (index صفر سے)</td></tr>
+<tr><td><code dir="ltr">List.FilterByBoolMask</code></td><td>شرط کے مطابق چھانٹی؛ درست اور غلط الگ الگ</td></tr>
+<tr><td><code dir="ltr">List.Flatten</code></td><td>گھریلو فہرستیں سیدھی کرنا؛ احتیاط سے</td></tr>
+<tr><td><code dir="ltr">List.Transpose</code></td><td>قطاریں اور کالم بدلنا؛ Excel جدول میں مفید</td></tr>
+<tr><td><code dir="ltr">List.Join</code></td><td>فہرستیں جوڑنا</td></tr>
+<tr><td><code dir="ltr">Dictionary.ByKeysValues</code></td><td>نام (key) کے ساتھ قدریں رکھنا</td></tr>
+<tr><td><code dir="ltr">Dictionary.ValueAtKey</code></td><td>نام سے قدر نکالنا</td></tr>
+</table>
+<h3>A.3 متن، عدد اور ان پٹ</h3>
+<table>
+<tr><th>نوڈ</th><th>کام</th></tr>
+<tr><td><code dir="ltr">String</code> / <code dir="ltr">Number</code> / <code dir="ltr">Integer Slider</code></td><td>بنیادی ان پٹ</td></tr>
+<tr><td><code dir="ltr">Boolean</code></td><td>ہاں/نہ کا سوئچ؛ Dry-Run کے لیے بھی</td></tr>
+<tr><td><code dir="ltr">String.ToNumber</code></td><td>متن کو عدد بنانا؛ ناکامی پر جانچ ضروری</td></tr>
+<tr><td><code dir="ltr">Code Block</code></td><td>DesignScript لکھنا؛ سلسلہ مثلاً <code dir="ltr">0..500..25;</code></td></tr>
+<tr><td><code dir="ltr">Watch</code></td><td>نتیجہ دیکھنا؛ ہر مرحلے پر</td></tr>
+<tr><td><code dir="ltr">Python Script</code></td><td>Python code؛ <code dir="ltr">IN</code> اور <code dir="ltr">OUT</code> کا اصول</td></tr>
+</table>
+<h3>A.4 اشیاء، خصوصیات اور Excel</h3>
+<table>
+<tr><th>نوڈ</th><th>کام</th></tr>
+<tr><td><code dir="ltr">Object.Layer</code> / <code dir="ltr">Object.SetLayer</code></td><td>شے کی Layer پڑھنا / بدلنا</td></tr>
+<tr><td><code dir="ltr">CivilObject.Style</code></td><td>شے کا Style</td></tr>
+<tr><td><code dir="ltr">Property.Value</code> / <code dir="ltr">Property.SetValue</code></td><td>خصوصیت پڑھنا / لکھنا</td></tr>
+<tr><td><code dir="ltr">PropertySetDefinition.GetPropertySetDefinitions</code></td><td>موجود Property Sets کی فہرست</td></tr>
+<tr><td><code dir="ltr">CogoPoint.ByPoint</code></td><td>نقطے سے COGO Point بنانا</td></tr>
+<tr><td><code dir="ltr">Data.ImportExcel</code> / <code dir="ltr">Excel.ReadFromFile</code></td><td>Excel پڑھنا (نام ورژن کے مطابق)</td></tr>
+<tr><td><code dir="ltr">Data.ExportExcel</code> / <code dir="ltr">Excel.WriteToFile</code></td><td>Excel لکھنا (نام ورژن کے مطابق)</td></tr>
+<tr><td><code dir="ltr">File.ReadText</code></td><td>text فائل پڑھنا</td></tr>
+</table>
+<hr>
+<hr><nav><a href="chapter-21.html">پچھلا باب</a> <a href="chapter-23.html">اگلا باب</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، Autodesk کی سرکاری اشاعت نہیں۔</footer></body></html>

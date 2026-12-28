@@ -1,20 +1,39 @@
-<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ضمیمہ ج — Script چلانے سے پہلے کی جانچ فہرست | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>ضمیمہ ج — Script چلانے سے پہلے کی جانچ فہرست</h2>
-<p>ہر بار graph چلانے سے پہلے، خاص طور پر جب graph drawing میں تبدیلی کرتا ہو، یہ فہرست دیکھ لیں:</p>
-<p><strong>Drawing اور data</strong></p>
-<li>[ ] درست drawing کھلی ہے اور اس کی ایک نقل (backup) محفوظ ہے۔</li>
-<li>[ ] Units اور coordinate system وہی ہیں جو graph فرض کرتا ہے۔</li>
-<li>[ ] جن objects پر کام ہونا ہے وہ موجود ہیں اور ان کے نام درست ہیں۔</li>
-<p><strong>Graph</strong></p>
-<li>[ ] تمام لازمی inputs جڑے ہوئے ہیں؛ کوئی خالی port نہیں جو قدر مانگتا ہو۔</li>
-<li>[ ] Lists کی لمبائی اور lacing جانچ لی ہے۔</li>
-<li>[ ] پہلے ایک object یا چھوٹی list پر آزما لیا ہے۔</li>
-<li>[ ] Watch nodes سے درمیانی قدریں دیکھ لی ہیں اور وہ معقول ہیں۔</li>
-<p><strong>چلانے کے بعد</strong></p>
-<li>[ ] Warnings پڑھ لی ہیں؛ کوئی warning نظر انداز نہیں کی۔</li>
-<li>[ ] چند نتائج ہاتھ سے یا الگ طریقے سے جانچ لیے ہیں۔</li>
-<li>[ ] تبدیلیاں محفوظ کرنے سے پہلے drawing کا جائزہ لے لیا ہے۔</li>
-<li>[ ] اگر نتیجہ غلط ہو تو undo کر کے وجہ تلاش کی ہے، اوپر سے دوبارہ نہیں چلایا۔</li>
-<p><strong>بانٹنے سے پہلے</strong></p>
-<li>[ ] Graph کا نام اور مختصر وضاحت لکھی ہے: inputs کیا ہیں، نتیجہ کیا ہے۔</li>
-<li>[ ] ذاتی راستے (file paths) اور خفیہ معلومات ہٹا دی ہیں۔</li>
-<li>[ ] Version لکھ دیا ہے تاکہ بعد میں پہچان ہو سکے۔</li><nav><a href="chapter-23.html">پچھلا باب</a> <a href="chapter-25.html">اگلا باب</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، AI کی مدد سے، Autodesk کی سرکاری اشاعت نہیں۔ AI ✓ | عابد کی جانچ ✗</footer></body></html>
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ضمیمہ C (ج) — جانچ فہرست، خرابی تلاش اور نام رکھنا (Checklist, Troubleshooting, Naming, Dry-Run) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>ضمیمہ C (ج) — جانچ فہرست، خرابی تلاش اور نام رکھنا (Checklist, Troubleshooting, Naming, Dry-Run)</h2>
+<h3>C.1 گراف چلانے سے پہلے (Dry-Run)</h3>
+<li>[ ] ڈرائنگ کی نقل پر آزمایا ہے؛ اصل محفوظ ہے۔</li>
+<li>[ ] Run Mode Manual ہے؛ خودکار چلنے سے اچانک تبدیلی نہیں ہوگی۔</li>
+<li>[ ] ڈرائنگ کا نام اور ریویژن <code dir="ltr">Watch</code> میں دیکھ لیا ہے۔</li>
+<li>[ ] پہلے صرف پڑھنے والا حصہ چلایا ہے؛ گنتی اور نمونہ قدریں مل گئی ہیں۔</li>
+<li>[ ] تبدیلی والا حصہ <code dir="ltr">Boolean</code> سوئچ کے پیچھے ہے؛ پہلے بند رکھ کر رپورٹ دیکھی، پھر کھولا۔</li>
+<li>[ ] کتنی اشیاء بدلیں گی، یہ عدد پہلے سے معلوم ہے۔</li>
+<li>[ ] Undo سے واپسی آزما لی ہے؛ ضرورت ہو تو فائل کی تاریخ والی نقل موجود ہے۔</li>
+<p><strong>Dry-Run کا اصول:</strong> پہلی بار گراف صرف بتائے کہ وہ کیا کرے گا — کتنی اشیاء، کون سی، کیا قدر بدلے گی — اور خود کچھ نہ بدلے۔ رپورٹ درست ہو تو دوسری بار اصل تبدیلی کریں۔</p>
+<h3>C.2 خرابی تلاش (Troubleshooting) کی ترتیب</h3>
+<li><strong>پیغام پڑھیں۔</strong> نوڈ کا رنگ اور warning کا متن اکثر وجہ خود بتاتا ہے۔</li>
+<li><strong>پہلا خراب نوڈ تلاش کریں۔</strong> تاروں کے ساتھ پیچھے جائیں؛ جہاں نتیجہ پہلی بار <code dir="ltr">null</code> یا خالی ہوا، مسئلہ وہیں ہے۔</li>
+<li><strong>گنتی ملائیں۔</strong> ہر مرحلے پر <code dir="ltr">List.Count</code>؛ جہاں گنتی اچانک بدلی، وہیں رکیں۔</li>
+<li><strong>قسم جانچیں۔</strong> متن جہاں عدد چاہیے، یا ایک قدر جہاں فہرست چاہیے — یہ دو عام ترین وجوہات ہیں۔</li>
+<li><strong>نام نقل کر کے لائیں۔</strong> ہاتھ سے لکھا نام، اضافی خالی جگہ یا بڑے چھوٹے حروف کا فرق <code dir="ltr">null</code> کی بڑی وجہ ہے۔</li>
+<li><strong>چھوٹی مثال بنائیں۔</strong> مسئلہ ایک شے پر دکھائیں؛ حل ہو تو پوری فہرست پر لگائیں۔</li>
+<li><strong>ورژن دیکھیں۔</strong> نوڈ کا نام یا package کا ورژن بدلا تو نہیں؟ Library اور Dictionary سے تصدیق کریں۔</li>
+<li><strong>Excel فائل بند کریں۔</strong> کھلی فائل پر لکھنا ناکام ہو سکتا ہے؛ راستہ اور Sheet کا نام بھی دیکھیں۔</li>
+<h3>C.3 نام رکھنے کے اصول (Naming)</h3>
+<table>
+<tr><th>چیز</th><th>اچھی مثال</th><th>بچیں</th></tr>
+<tr><td>گراف</td><td><code dir="ltr">Alignment-Report_v03.dyn</code></td><td><code dir="ltr">test.dyn</code>، <code dir="ltr">new1.dyn</code></td></tr>
+<tr><td>گروپ</td><td><code dir="ltr">01-Select</code>، <code dir="ltr">02-Filter</code>، <code dir="ltr">03-Export</code></td><td>بغیر نام کے گروپ</td></tr>
+<tr><td>رپورٹ</td><td><code dir="ltr">Pipe-Quantities_Rev-C_2026-12-28.xlsx</code></td><td><code dir="ltr">Final2.xlsx</code></td></tr>
+<tr><td>Package</td><td>مقصد واضح، ورژن کے ساتھ</td><td>ہر بار نیا نام</td></tr>
+<tr><td>Layer/Object</td><td>پروجیکٹ کے معیار کے مطابق سابقہ</td><td>ذاتی مخففات جو صرف آپ سمجھیں</td></tr>
+</table>
+<p>اصول سادہ ہے: نام پڑھ کر مقصد، ورژن اور تاریخ سمجھ آ جائے، اور چھ ماہ بعد آپ خود بھی نہ بھولیں۔</p>
+<h3>C.4 معیار کی جانچ (QA) — نتیجہ دینے سے پہلے</h3>
+<li>[ ] گنتی اصل ڈرائنگ سے ملی ہوئی ہے۔</li>
+<li>[ ] پہلی، درمیانی اور آخری قدر ہاتھ سے جانچی گئی ہے۔</li>
+<li>[ ] اکائی ہر کالم کے ساتھ ہے؛ عدد متن نہیں بنا۔</li>
+<li>[ ] خالی/مشکوک اشیاء رپورٹ میں دکھائی گئی ہیں۔</li>
+<li>[ ] ڈرائنگ کا ریویژن، تاریخ اور گراف کا ورژن لکھا ہے۔</li>
+<li>[ ] فائل کھول کر خود پڑھی ہے؛ مجموعے کا فارمولا دیکھا ہے۔</li>
+<li>[ ] وصول کرنے والے کو معلوم ہے کہ یہ ابتدائی حساب ہے یا حتمی مقدار۔</li>
+<hr>
+<hr><nav><a href="chapter-23.html">پچھلا باب</a> <a href="chapter-25.html">اگلا باب</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، Autodesk کی سرکاری اشاعت نہیں۔</footer></body></html>
