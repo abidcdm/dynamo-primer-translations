@@ -1,9 +1,0 @@
-<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDF ڈاؤن لوڈ — Dynamo for Civil 3D اردو گائیڈ | #abidcdm</title><link rel="stylesheet" href="style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><h1>Dynamo for Civil 3D — اردو گائیڈ</h1><p>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span></p></header><main><p id="status">PDF تیار ہو رہی ہے…</p><p><a id="dl" href="#" download="dynamo-for-civil-3d-urdu-guide.pdf" style="display:none">PDF ڈاؤن لوڈ کریں</a></p><p><a href="index.html">فہرستِ مضامین پر واپس</a></p></main><footer>عابد سرفراز خان • #abidcdm<br><span class="ask">ASK once, build smarter forever.</span></footer><script>
-fetch('dynamo-for-civil-3d-urdu-guide.pdf.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>{
- const bin=atob(t.replace(/\s/g,''));const bytes=new Uint8Array(bin.length);
- for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
- const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
- const a=document.getElementById('dl');a.href=url;a.style.display='inline';
- document.getElementById('status').textContent='PDF تیار ہے — ڈاؤن لوڈ کے لیے نیچے کلک کریں۔';
-}).catch(e=>{document.getElementById('status').textContent='PDF لوڈ نہیں ہو سکی: '+e.message;});
-</script></body></html>
