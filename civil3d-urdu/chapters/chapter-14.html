@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 14 — کسٹم نوڈز (Custom Nodes) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 14 — کسٹم نوڈز (Custom Nodes)</h2>
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 14 — کسٹم نوڈز (Custom Nodes) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header class="hero"><div class="hero-inner"><div class="hero-badge">ASK once, build smarter forever.</div><div class="hero-kicker">Dynamo for Civil 3D — اردو گائیڈ</div><h1>باب 14 — کسٹم نوڈز (Custom Nodes)</h1><p class="hero-sub">سول انجینئرز کے لیے بصری پروگرامنگ کی عملی کتاب</p><div class="hero-meta"><span>عابد سرفراز خان (Abid Sarfraz Khan)</span><span class="tag">#abidcdm</span><span>Driven by Sharing — Let's Learn Together ❤️</span><a href="../index.html">📑 فہرستِ مضامین</a></div></div></header><main><h2>باب 14 — کسٹم نوڈز (Custom Nodes)</h2>
 <h3>14.1 کسٹم نوڈ کیا ہے؟</h3>
 <p>ہر گراف میں کچھ حصے بار بار آتے ہیں: اسٹیشن کا لیبل بنانا، بلندی گول کرنا، نام صاف کرنا، فہرست کی جانچ کرنا یا ڈھلوان نکالنا۔ اگر یہی نوڈز ہر گراف میں دوبارہ جوڑنے پڑیں تو وقت بھی لگتا ہے اور ہر بار غلطی کا نیا موقع بھی پیدا ہوتا ہے۔</p>
 <p><strong>Custom Node</strong> نوڈز کے ایک گروپ کو ایک ہی نوڈ کی صورت میں بند کر دیتا ہے۔ اس کی اپنی ان پٹ پورٹس، آؤٹ پٹ پورٹس، نام، زمرہ اور وضاحت ہوتی ہے۔ بننے کے بعد یہ Dynamo کی لائبریری میں عام نوڈز کی طرح تلاش اور استعمال کیا جا سکتا ہے۔</p>
@@ -137,7 +137,7 @@ cleanName = String.Replace(step1, &quot;-&quot;, &quot;_&quot;);</code></pre>
 <p>Output:</p>
 <pre dir="ltr"><code>cleanName</code></pre>
 <p>جانچ:</p>
-<pre dir="ltr"><code>Input: AL-01-Existing
+<pre dir="ltr"><code>Input:  AL-01-Existing
 Output: Alignment_01_Existing</code></pre>
 <p>یہاں ایک بات نوٹ کریں: <code dir="ltr">Existing</code> نہیں بدلا، کیونکہ نوڈ کا مقصد صرف سابقہ اور ہائفن بدلنا تھا۔ نوڈ کو ضرورت سے زیادہ کام نہ دیں۔ اگر <code dir="ltr">Existing</code> کو <code dir="ltr">Proposed</code> بھی کرنا ہے تو یا تو الگ ان پٹ رکھیں یا نوڈ کا نام اور وضاحت اسی کے مطابق بدلیں۔</p>
 <h3>14.11 عملی مثال 14.4 — <code dir="ltr">SlopeCheck</code>، کئی آؤٹ پٹ کے ساتھ</h3>
@@ -150,8 +150,8 @@ distance:double</code></pre>
 <pre dir="ltr"><code>rise = endElevation - startElevation;
 slopePercent = distance == 0 ? null : rise / distance * 100;
 status = distance == 0 ? &quot;فاصلہ صفر ہے&quot; :
-     slopePercent &gt; 0 ? &quot;چڑھائی&quot; :
-     slopePercent &lt; 0 ? &quot;اتار&quot; : &quot;ہموار&quot;;
+         slopePercent &gt; 0 ? &quot;چڑھائی&quot; :
+         slopePercent &lt; 0 ? &quot;اتار&quot; : &quot;ہموار&quot;;
 isValid = distance != 0;</code></pre>
 <p>Outputs:</p>
 <pre dir="ltr"><code>slopePercent

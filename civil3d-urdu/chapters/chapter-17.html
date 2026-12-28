@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 17 — Zero Touch Nodes: C# سے اپنے نوڈز بنانا | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 17 — Zero Touch Nodes: C# سے اپنے نوڈز بنانا</h2>
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 17 — Zero Touch Nodes: C# سے اپنے نوڈز بنانا | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header class="hero"><div class="hero-inner"><div class="hero-badge">ASK once, build smarter forever.</div><div class="hero-kicker">Dynamo for Civil 3D — اردو گائیڈ</div><h1>باب 17 — Zero Touch Nodes: C# سے اپنے نوڈز بنانا</h1><p class="hero-sub">سول انجینئرز کے لیے بصری پروگرامنگ کی عملی کتاب</p><div class="hero-meta"><span>عابد سرفراز خان (Abid Sarfraz Khan)</span><span class="tag">#abidcdm</span><span>Driven by Sharing — Let's Learn Together ❤️</span><a href="../index.html">📑 فہرستِ مضامین</a></div></div></header><main><h2>باب 17 — Zero Touch Nodes: C# سے اپنے نوڈز بنانا</h2>
 <h3>17.1 Zero Touch کیا ہے؟</h3>
 <p>Dynamo میں اپنا نوڈ بنانے کے تین عام راستے ہیں:</p>
 <li><strong>Custom Node (<code dir="ltr">.dyf</code>)</strong> — موجودہ نوڈز کو جوڑ کر ایک نیا نوڈ بنانا۔</li>
@@ -8,7 +8,7 @@
 <p>مثال کے طور پر C# میں یہ method لکھا جائے:</p>
 <pre dir="ltr"><code>public static string Format(double metres)
 {
-  return metres.ToString(&quot;0.000&quot;);
+    return metres.ToString(&quot;0.000&quot;);
 }</code></pre>
 <p>تو Dynamo میں <code dir="ltr">Format</code> نام کا نوڈ بن سکتا ہے جس کی ایک ان پٹ <code dir="ltr">metres</code> اور ایک آؤٹ پٹ string ہو گی۔ Namespace اور class لائبریری کی category اور ذیلی category بنتے ہیں۔</p>
 <h3>17.2 Zero Touch کب مناسب ہے اور کب نہیں؟</h3>
@@ -80,57 +80,57 @@
 
 namespace RoadTools
 {
-  /// &lt;summary&gt;
-  /// سڑک کے عمومی حسابات کے لیے مددگار نوڈز۔
-  /// &lt;/summary&gt;
-  public static class Chainage
-  {
     /// &lt;summary&gt;
-    /// میٹر میں دی گئی chainage کو km+mmm.mmm صورت میں لکھتا ہے۔
+    /// سڑک کے عمومی حسابات کے لیے مددگار نوڈز۔
     /// &lt;/summary&gt;
-    /// &lt;param name=&quot;metres&quot;&gt;Chainage میٹر میں، مثلاً 1234.5&lt;/param&gt;
-    /// &lt;returns&gt;لکھی ہوئی صورت، مثلاً 1+234.500&lt;/returns&gt;
-    public static string Format(double metres)
+    public static class Chainage
     {
-      if (double.IsNaN(metres) || double.IsInfinity(metres))
-        throw new ArgumentException(&quot;Chainage درست عدد ہونی چاہیے۔&quot;);
+        /// &lt;summary&gt;
+        /// میٹر میں دی گئی chainage کو km+mmm.mmm صورت میں لکھتا ہے۔
+        /// &lt;/summary&gt;
+        /// &lt;param name=&quot;metres&quot;&gt;Chainage میٹر میں، مثلاً 1234.5&lt;/param&gt;
+        /// &lt;returns&gt;لکھی ہوئی صورت، مثلاً 1+234.500&lt;/returns&gt;
+        public static string Format(double metres)
+        {
+            if (double.IsNaN(metres) || double.IsInfinity(metres))
+                throw new ArgumentException(&quot;Chainage درست عدد ہونی چاہیے۔&quot;);
 
-      if (metres &lt; 0)
-        throw new ArgumentException(&quot;Chainage منفی نہیں ہو سکتی۔ قدر جانچیں۔&quot;);
+            if (metres &lt; 0)
+                throw new ArgumentException(&quot;Chainage منفی نہیں ہو سکتی۔ قدر جانچیں۔&quot;);
 
-      int km = (int)(metres / 1000.0);
-      double rest = metres - km * 1000.0;
-      return string.Format(&quot;{0}+{1:000.000}&quot;, km, rest);
+            int km = (int)(metres / 1000.0);
+            double rest = metres - km * 1000.0;
+            return string.Format(&quot;{0}+{1:000.000}&quot;, km, rest);
+        }
+
+        /// &lt;summary&gt;
+        /// لکھی ہوئی chainage کو واپس میٹر میں بدلتا ہے۔
+        /// &lt;/summary&gt;
+        /// &lt;param name=&quot;text&quot;&gt;Chainage اس صورت میں: 1+234.500&lt;/param&gt;
+        /// &lt;returns&gt;Chainage میٹر میں&lt;/returns&gt;
+        public static double Parse(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+                throw new ArgumentException(&quot;Chainage کا متن خالی نہیں ہو سکتا۔&quot;);
+
+            string[] parts = text.Trim().Split(&#x27;+&#x27;);
+            if (parts.Length != 2)
+                throw new ArgumentException(&quot;Chainage کی صورت 1+234.500 جیسی ہونی چاہیے۔&quot;);
+
+            double km;
+            double rest;
+            if (!double.TryParse(parts[0], out km) ||
+                !double.TryParse(parts[1], out rest))
+            {
+                throw new ArgumentException(&quot;Chainage میں صرف عدد اور + کا نشان ہونا چاہیے۔&quot;);
+            }
+
+            if (km &lt; 0 || rest &lt; 0 || rest &gt;= 1000)
+                throw new ArgumentException(&quot;Chainage کے حصے درست حد میں نہیں ہیں۔&quot;);
+
+            return km * 1000.0 + rest;
+        }
     }
-
-    /// &lt;summary&gt;
-    /// لکھی ہوئی chainage کو واپس میٹر میں بدلتا ہے۔
-    /// &lt;/summary&gt;
-    /// &lt;param name=&quot;text&quot;&gt;Chainage اس صورت میں: 1+234.500&lt;/param&gt;
-    /// &lt;returns&gt;Chainage میٹر میں&lt;/returns&gt;
-    public static double Parse(string text)
-    {
-      if (string.IsNullOrWhiteSpace(text))
-        throw new ArgumentException(&quot;Chainage کا متن خالی نہیں ہو سکتا۔&quot;);
-
-      string[] parts = text.Trim().Split(&#x27;+&#x27;);
-      if (parts.Length != 2)
-        throw new ArgumentException(&quot;Chainage کی صورت 1+234.500 جیسی ہونی چاہیے۔&quot;);
-
-      double km;
-      double rest;
-      if (!double.TryParse(parts[0], out km) ||
-        !double.TryParse(parts[1], out rest))
-      {
-        throw new ArgumentException(&quot;Chainage میں صرف عدد اور + کا نشان ہونا چاہیے۔&quot;);
-      }
-
-      if (km &lt; 0 || rest &lt; 0 || rest &gt;= 1000)
-        throw new ArgumentException(&quot;Chainage کے حصے درست حد میں نہیں ہیں۔&quot;);
-
-      return km * 1000.0 + rest;
-    }
-  }
 }</code></pre>
 <p>اس کوڈ میں چند باتیں خاص ہیں:</p>
 <li>غلط ان پٹ پر صاف پیغام کے ساتھ exception پھینکا گیا ہے۔</li>
@@ -147,14 +147,14 @@ using Autodesk.DesignScript.Runtime;
 
 namespace RoadTools
 {
-  public static class Chainage
-  {
-    [IsVisibleInDynamoLibrary(false)]
-    public static double RoundToMillimetre(double value)
+    public static class Chainage
     {
-      return Math.Round(value, 3);
+        [IsVisibleInDynamoLibrary(false)]
+        public static double RoundToMillimetre(double value)
+        {
+            return Math.Round(value, 3);
+        }
     }
-  }
 }</code></pre>
 <p>یہ attribute پوری class پر بھی لگ سکتا ہے اگر اس class کا کوئی نوڈ دکھانا مقصود نہ ہو۔ اصول رکھیں: <strong>لائبریری میں صرف وہی دکھائیں جو صارف کے لیے ہے۔</strong></p>
 <p>ایک اور طریقہ یہ ہے کہ مددگار method کو <code dir="ltr">private</code> رکھا جائے۔ اگر method صرف اسی class کے اندر استعمال ہوتا ہے تو private رکھنا سب سے صاف حل ہے۔ Attribute اس وقت مفید ہے جب method کو public رکھنا کسی اور وجہ سے ضروری ہو مگر نوڈ نہ بنانا ہو۔</p>
@@ -164,78 +164,78 @@ namespace RoadTools
 
 namespace RoadTools
 {
-  /// &lt;summary&gt;
-  /// ایک survey point کی معلومات۔
-  /// &lt;/summary&gt;
-  public class SurveyPoint
-  {
-    public string Name { get; private set; }
-    public double Northing { get; private set; }
-    public double Easting { get; private set; }
-    public double Elevation { get; private set; }
-
-    internal SurveyPoint(string name, double northing,
-               double easting, double elevation)
-    {
-      if (string.IsNullOrWhiteSpace(name))
-        throw new ArgumentException(&quot;Point کا نام خالی نہیں ہو سکتا۔&quot;);
-
-      Name = name.Trim();
-      Northing = northing;
-      Easting = easting;
-      Elevation = elevation;
-    }
-
     /// &lt;summary&gt;
-    /// دو survey points کے درمیان افقی فاصلہ میٹر میں دیتا ہے۔
+    /// ایک survey point کی معلومات۔
     /// &lt;/summary&gt;
-    /// &lt;param name=&quot;other&quot;&gt;دوسرا survey point&lt;/param&gt;
-    /// &lt;returns&gt;افقی فاصلہ میٹر میں&lt;/returns&gt;
-    public double DistanceTo(SurveyPoint other)
+    public class SurveyPoint
     {
-      if (other == null)
-        throw new ArgumentException(&quot;دوسرا point موجود نہیں ہے۔&quot;);
+        public string Name { get; private set; }
+        public double Northing { get; private set; }
+        public double Easting { get; private set; }
+        public double Elevation { get; private set; }
 
-      double dn = Northing - other.Northing;
-      double de = Easting - other.Easting;
-      return Math.Sqrt(dn * dn + de * de);
+        internal SurveyPoint(string name, double northing,
+                             double easting, double elevation)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException(&quot;Point کا نام خالی نہیں ہو سکتا۔&quot;);
+
+            Name = name.Trim();
+            Northing = northing;
+            Easting = easting;
+            Elevation = elevation;
+        }
+
+        /// &lt;summary&gt;
+        /// دو survey points کے درمیان افقی فاصلہ میٹر میں دیتا ہے۔
+        /// &lt;/summary&gt;
+        /// &lt;param name=&quot;other&quot;&gt;دوسرا survey point&lt;/param&gt;
+        /// &lt;returns&gt;افقی فاصلہ میٹر میں&lt;/returns&gt;
+        public double DistanceTo(SurveyPoint other)
+        {
+            if (other == null)
+                throw new ArgumentException(&quot;دوسرا point موجود نہیں ہے۔&quot;);
+
+            double dn = Northing - other.Northing;
+            double de = Easting - other.Easting;
+            return Math.Sqrt(dn * dn + de * de);
+        }
+
+        /// &lt;summary&gt;
+        /// نام اور بلندی کو ایک سطر میں دیتا ہے۔
+        /// &lt;/summary&gt;
+        public string Label
+        {
+            get
+            {
+                return string.Format(&quot;{0} | EL {1:0.000}&quot;, Name, Elevation);
+            }
+        }
+
+        public override string ToString()
+        {
+            return string.Format(
+                &quot;{0} (N {1:0.000}, E {2:0.000}, Z {3:0.000})&quot;,
+                Name, Northing, Easting, Elevation);
+        }
     }
 
-    /// &lt;summary&gt;
-    /// نام اور بلندی کو ایک سطر میں دیتا ہے۔
-    /// &lt;/summary&gt;
-    public string Label
+    public static class Survey
     {
-      get
-      {
-        return string.Format(&quot;{0} | EL {1:0.000}&quot;, Name, Elevation);
-      }
+        /// &lt;summary&gt;
+        /// نام اور coordinates سے نیا survey point بناتا ہے۔
+        /// &lt;/summary&gt;
+        /// &lt;param name=&quot;name&quot;&gt;Point کا نام&lt;/param&gt;
+        /// &lt;param name=&quot;northing&quot;&gt;Northing میٹر میں&lt;/param&gt;
+        /// &lt;param name=&quot;easting&quot;&gt;Easting میٹر میں&lt;/param&gt;
+        /// &lt;param name=&quot;elevation&quot;&gt;Elevation میٹر میں&lt;/param&gt;
+        /// &lt;returns&gt;نیا SurveyPoint&lt;/returns&gt;
+        public static SurveyPoint ByCoordinates(
+            string name, double northing, double easting, double elevation)
+        {
+            return new SurveyPoint(name, northing, easting, elevation);
+        }
     }
-
-    public override string ToString()
-    {
-      return string.Format(
-        &quot;{0} (N {1:0.000}, E {2:0.000}, Z {3:0.000})&quot;,
-        Name, Northing, Easting, Elevation);
-    }
-  }
-
-  public static class Survey
-  {
-    /// &lt;summary&gt;
-    /// نام اور coordinates سے نیا survey point بناتا ہے۔
-    /// &lt;/summary&gt;
-    /// &lt;param name=&quot;name&quot;&gt;Point کا نام&lt;/param&gt;
-    /// &lt;param name=&quot;northing&quot;&gt;Northing میٹر میں&lt;/param&gt;
-    /// &lt;param name=&quot;easting&quot;&gt;Easting میٹر میں&lt;/param&gt;
-    /// &lt;param name=&quot;elevation&quot;&gt;Elevation میٹر میں&lt;/param&gt;
-    /// &lt;returns&gt;نیا SurveyPoint&lt;/returns&gt;
-    public static SurveyPoint ByCoordinates(
-      string name, double northing, double easting, double elevation)
-    {
-      return new SurveyPoint(name, northing, easting, elevation);
-    }
-  }
 }</code></pre>
 <p>یہاں کیا ہوا:</p>
 <li><code dir="ltr">Survey.ByCoordinates</code> بنانے والا نوڈ بن گیا۔</li>
@@ -254,32 +254,32 @@ using System.Linq;
 
 namespace RoadTools
 {
-  public static class ElevationStats
-  {
-    /// &lt;summary&gt;
-    /// بلندیوں کی اوسط نکالتا ہے۔
-    /// &lt;/summary&gt;
-    /// &lt;param name=&quot;elevations&quot;&gt;بلندیوں کی فہرست میٹر میں&lt;/param&gt;
-    /// &lt;returns&gt;اوسط بلندی میٹر میں&lt;/returns&gt;
-    public static double Average(List&lt;double&gt; elevations)
+    public static class ElevationStats
     {
-      if (elevations == null || elevations.Count == 0)
-        throw new ArgumentException(&quot;کم از کم ایک elevation دیں۔&quot;);
+        /// &lt;summary&gt;
+        /// بلندیوں کی اوسط نکالتا ہے۔
+        /// &lt;/summary&gt;
+        /// &lt;param name=&quot;elevations&quot;&gt;بلندیوں کی فہرست میٹر میں&lt;/param&gt;
+        /// &lt;returns&gt;اوسط بلندی میٹر میں&lt;/returns&gt;
+        public static double Average(List&lt;double&gt; elevations)
+        {
+            if (elevations == null || elevations.Count == 0)
+                throw new ArgumentException(&quot;کم از کم ایک elevation دیں۔&quot;);
 
-      return elevations.Average();
+            return elevations.Average();
+        }
+
+        /// &lt;summary&gt;
+        /// سب سے کم اور سب سے زیادہ بلندی کا فرق دیتا ہے۔
+        /// &lt;/summary&gt;
+        public static double Range(List&lt;double&gt; elevations)
+        {
+            if (elevations == null || elevations.Count == 0)
+                throw new ArgumentException(&quot;کم از کم ایک elevation دیں۔&quot;);
+
+            return elevations.Max() - elevations.Min();
+        }
     }
-
-    /// &lt;summary&gt;
-    /// سب سے کم اور سب سے زیادہ بلندی کا فرق دیتا ہے۔
-    /// &lt;/summary&gt;
-    public static double Range(List&lt;double&gt; elevations)
-    {
-      if (elevations == null || elevations.Count == 0)
-        throw new ArgumentException(&quot;کم از کم ایک elevation دیں۔&quot;);
-
-      return elevations.Max() - elevations.Min();
-    }
-  }
 }</code></pre>
 <p>فیصلہ سادہ ہے:</p>
 <li><strong>Single قدر والا parameter:</strong> ہر رکن پر الگ کام ہو؛ replication سنبھال لے گی۔</li>
@@ -300,24 +300,24 @@ namespace RoadTools
 
 namespace RoadTools
 {
-  public static class ChainageLabels
-  {
-    /// &lt;summary&gt;
-    /// Chainage کو سابقے کے ساتھ لکھتا ہے۔
-    /// &lt;/summary&gt;
-    /// &lt;param name=&quot;metres&quot;&gt;Chainage میٹر میں&lt;/param&gt;
-    /// &lt;param name=&quot;prefix&quot;&gt;لیبل سے پہلے لکھا جانے والا متن&lt;/param&gt;
-    /// &lt;returns&gt;مکمل لیبل&lt;/returns&gt;
-    public static string FormatWithPrefix(
-      double metres,
-      [DefaultArgument(&quot;\&quot;CH \&quot;&quot;)] string prefix)
+    public static class ChainageLabels
     {
-      if (prefix == null)
-        prefix = string.Empty;
+        /// &lt;summary&gt;
+        /// Chainage کو سابقے کے ساتھ لکھتا ہے۔
+        /// &lt;/summary&gt;
+        /// &lt;param name=&quot;metres&quot;&gt;Chainage میٹر میں&lt;/param&gt;
+        /// &lt;param name=&quot;prefix&quot;&gt;لیبل سے پہلے لکھا جانے والا متن&lt;/param&gt;
+        /// &lt;returns&gt;مکمل لیبل&lt;/returns&gt;
+        public static string FormatWithPrefix(
+            double metres,
+            [DefaultArgument(&quot;\&quot;CH \&quot;&quot;)] string prefix)
+        {
+            if (prefix == null)
+                prefix = string.Empty;
 
-      return prefix + Chainage.Format(metres);
+            return prefix + Chainage.Format(metres);
+        }
     }
-  }
 }</code></pre>
 <p>یہاں اگر <code dir="ltr">prefix</code> نہ دیا جائے تو <code dir="ltr">&quot;CH &quot;</code> استعمال ہو گا۔ Attribute کے اندر متن کو DesignScript کی صورت میں لکھنا پڑتا ہے، اس لیے واوین کے اندر واوین کا خیال رکھیں۔</p>
 <p>C# کے اپنے default parameters بھی بعض صورتوں میں کام کرتے ہیں، مگر Dynamo کے لیے attribute زیادہ واضح ہے، خاص طور پر جب default قدر متن، فہرست یا خاص عبارت ہو۔ اپنے ورژن میں نوڈ بنا کر default ضرور آزمائیں؛ صرف کوڈ دیکھ کر مطمئن نہ ہوں۔</p>
@@ -329,43 +329,43 @@ using Autodesk.DesignScript.Runtime;
 
 namespace RoadTools
 {
-  public static class Coordinates
-  {
-    /// &lt;summary&gt;
-    /// سیدھی سمت میں chainage اور دائیں offset سے نیا مقام نکالتا ہے۔
-    /// یہ سادہ مقامی حساب ہے؛ اصل Alignment کے لیے Civil 3D کا متعلقہ طریقہ استعمال کریں۔
-    /// &lt;/summary&gt;
-    /// &lt;param name=&quot;startNorthing&quot;&gt;آغاز کی northing میٹر میں&lt;/param&gt;
-    /// &lt;param name=&quot;startEasting&quot;&gt;آغاز کی easting میٹر میں&lt;/param&gt;
-    /// &lt;param name=&quot;bearingDegrees&quot;&gt;Bearing درجوں میں، شمال سے گھڑی کی سمت&lt;/param&gt;
-    /// &lt;param name=&quot;chainage&quot;&gt;آغاز سے فاصلہ میٹر میں&lt;/param&gt;
-    /// &lt;param name=&quot;offset&quot;&gt;دائیں طرف مثبت، بائیں طرف منفی offset میٹر میں&lt;/param&gt;
-    /// &lt;returns&gt;Northing اور easting&lt;/returns&gt;
-    [MultiReturn(new[] { &quot;northing&quot;, &quot;easting&quot; })]
-    public static Dictionary&lt;string, object&gt; FromChainageOffset(
-      double startNorthing,
-      double startEasting,
-      double bearingDegrees,
-      double chainage,
-      double offset)
+    public static class Coordinates
     {
-      double bearing = bearingDegrees * Math.PI / 180.0;
+        /// &lt;summary&gt;
+        /// سیدھی سمت میں chainage اور دائیں offset سے نیا مقام نکالتا ہے۔
+        /// یہ سادہ مقامی حساب ہے؛ اصل Alignment کے لیے Civil 3D کا متعلقہ طریقہ استعمال کریں۔
+        /// &lt;/summary&gt;
+        /// &lt;param name=&quot;startNorthing&quot;&gt;آغاز کی northing میٹر میں&lt;/param&gt;
+        /// &lt;param name=&quot;startEasting&quot;&gt;آغاز کی easting میٹر میں&lt;/param&gt;
+        /// &lt;param name=&quot;bearingDegrees&quot;&gt;Bearing درجوں میں، شمال سے گھڑی کی سمت&lt;/param&gt;
+        /// &lt;param name=&quot;chainage&quot;&gt;آغاز سے فاصلہ میٹر میں&lt;/param&gt;
+        /// &lt;param name=&quot;offset&quot;&gt;دائیں طرف مثبت، بائیں طرف منفی offset میٹر میں&lt;/param&gt;
+        /// &lt;returns&gt;Northing اور easting&lt;/returns&gt;
+        [MultiReturn(new[] { &quot;northing&quot;, &quot;easting&quot; })]
+        public static Dictionary&lt;string, object&gt; FromChainageOffset(
+            double startNorthing,
+            double startEasting,
+            double bearingDegrees,
+            double chainage,
+            double offset)
+        {
+            double bearing = bearingDegrees * Math.PI / 180.0;
 
-      double northing = startNorthing
-        + chainage * Math.Cos(bearing)
-        - offset * Math.Sin(bearing);
+            double northing = startNorthing
+                + chainage * Math.Cos(bearing)
+                - offset * Math.Sin(bearing);
 
-      double easting = startEasting
-        + chainage * Math.Sin(bearing)
-        + offset * Math.Cos(bearing);
+            double easting = startEasting
+                + chainage * Math.Sin(bearing)
+                + offset * Math.Cos(bearing);
 
-      return new Dictionary&lt;string, object&gt;
-      {
-        { &quot;northing&quot;, northing },
-        { &quot;easting&quot;, easting }
-      };
+            return new Dictionary&lt;string, object&gt;
+            {
+                { &quot;northing&quot;, northing },
+                { &quot;easting&quot;, easting }
+            };
+        }
     }
-  }
 }</code></pre>
 <p>اب نوڈ پر دو آؤٹ پٹ پورٹس آئیں گی: <code dir="ltr">northing</code> اور <code dir="ltr">easting</code>۔ نام چھوٹے، واضح اور مستقل رکھیں۔ Dictionary کی keys اور <code dir="ltr">MultiReturn</code> کے نام حرف بہ حرف ایک جیسے ہونے چاہئیں۔ ایک حرف کا فرق آؤٹ پٹ خالی کر سکتا ہے۔</p>
 <p>یہ مثال سادہ سیدھی سمت کا حساب ہے۔ اصل Alignment خم دار ہو سکتی ہے، اس لیے اصل منصوبے میں Civil 3D Alignment سے اسٹیشن اور آف سیٹ کا مقام لینے کا متعلقہ طریقہ استعمال کریں۔</p>
@@ -379,50 +379,50 @@ using Autodesk.AutoCAD.DatabaseServices;
 
 namespace RoadTools
 {
-  public static class Layers
-  {
-    /// &lt;summary&gt;
-    /// موجودہ layer کا نام بدلتا ہے۔ یہ عمل ڈرائنگ میں تبدیلی کرتا ہے۔
-    /// &lt;/summary&gt;
-    /// &lt;param name=&quot;oldName&quot;&gt;موجودہ layer کا نام&lt;/param&gt;
-    /// &lt;param name=&quot;newName&quot;&gt;نیا نام&lt;/param&gt;
-    /// &lt;returns&gt;نیا نام&lt;/returns&gt;
-    public static string Rename(string oldName, string newName)
+    public static class Layers
     {
-      if (string.IsNullOrWhiteSpace(oldName))
-        throw new ArgumentException(&quot;پرانا layer نام خالی نہیں ہو سکتا۔&quot;);
+        /// &lt;summary&gt;
+        /// موجودہ layer کا نام بدلتا ہے۔ یہ عمل ڈرائنگ میں تبدیلی کرتا ہے۔
+        /// &lt;/summary&gt;
+        /// &lt;param name=&quot;oldName&quot;&gt;موجودہ layer کا نام&lt;/param&gt;
+        /// &lt;param name=&quot;newName&quot;&gt;نیا نام&lt;/param&gt;
+        /// &lt;returns&gt;نیا نام&lt;/returns&gt;
+        public static string Rename(string oldName, string newName)
+        {
+            if (string.IsNullOrWhiteSpace(oldName))
+                throw new ArgumentException(&quot;پرانا layer نام خالی نہیں ہو سکتا۔&quot;);
 
-      if (string.IsNullOrWhiteSpace(newName))
-        throw new ArgumentException(&quot;نیا layer نام خالی نہیں ہو سکتا۔&quot;);
+            if (string.IsNullOrWhiteSpace(newName))
+                throw new ArgumentException(&quot;نیا layer نام خالی نہیں ہو سکتا۔&quot;);
 
-      Document doc = Application.DocumentManager.MdiActiveDocument;
-      if (doc == null)
-        throw new InvalidOperationException(&quot;کوئی فعال ڈرائنگ موجود نہیں ہے۔&quot;);
+            Document doc = Application.DocumentManager.MdiActiveDocument;
+            if (doc == null)
+                throw new InvalidOperationException(&quot;کوئی فعال ڈرائنگ موجود نہیں ہے۔&quot;);
 
-      Database db = doc.Database;
+            Database db = doc.Database;
 
-      using (doc.LockDocument())
-      using (Transaction tr = db.TransactionManager.StartTransaction())
-      {
-        LayerTable layers = (LayerTable)tr.GetObject(
-          db.LayerTableId, OpenMode.ForRead);
+            using (doc.LockDocument())
+            using (Transaction tr = db.TransactionManager.StartTransaction())
+            {
+                LayerTable layers = (LayerTable)tr.GetObject(
+                    db.LayerTableId, OpenMode.ForRead);
 
-        if (!layers.Has(oldName))
-          throw new ArgumentException(&quot;یہ layer موجود نہیں: &quot; + oldName);
+                if (!layers.Has(oldName))
+                    throw new ArgumentException(&quot;یہ layer موجود نہیں: &quot; + oldName);
 
-        if (layers.Has(newName))
-          throw new ArgumentException(&quot;یہ نام پہلے سے موجود ہے: &quot; + newName);
+                if (layers.Has(newName))
+                    throw new ArgumentException(&quot;یہ نام پہلے سے موجود ہے: &quot; + newName);
 
-        LayerTableRecord layer = (LayerTableRecord)tr.GetObject(
-          layers[oldName], OpenMode.ForWrite);
+                LayerTableRecord layer = (LayerTableRecord)tr.GetObject(
+                    layers[oldName], OpenMode.ForWrite);
 
-        layer.Name = newName;
-        tr.Commit();
-      }
+                layer.Name = newName;
+                tr.Commit();
+            }
 
-      return newName;
+            return newName;
+        }
     }
-  }
 }</code></pre>
 <p>اس نمونے کے اصول:</p>
 <li><strong>Document lock کریں</strong> جب ڈرائنگ بدل رہے ہوں۔</li>
@@ -488,7 +488,7 @@ namespace RoadTools
 <p>اچھا نوڈ ناکامی پر خاموش نہیں رہتا اور نہ ہی پوری ڈرائنگ کو خطرے میں ڈالتا ہے۔</p>
 <h4>غلط ان پٹ پر صاف exception</h4>
 <pre dir="ltr"><code>if (string.IsNullOrWhiteSpace(name))
-  throw new ArgumentException(&quot;نام خالی نہیں ہو سکتا۔ نام درج کریں۔&quot;);</code></pre>
+    throw new ArgumentException(&quot;نام خالی نہیں ہو سکتا۔ نام درج کریں۔&quot;);</code></pre>
 <p>پیغام میں یہ بتائیں:</p>
 <li>کیا غلط ہے؟</li>
 <li>کس ان پٹ میں غلط ہے؟</li>
@@ -514,23 +514,23 @@ using System.IO;
 
 public static class SimpleLog
 {
-  public static void Write(string logPath, string message)
-  {
-    try
+    public static void Write(string logPath, string message)
     {
-      string line = DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)
-        + &quot; | &quot; + message;
+        try
+        {
+            string line = DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)
+                + &quot; | &quot; + message;
 
-      using (StreamWriter writer = new StreamWriter(logPath, true))
-      {
-        writer.WriteLine(line);
-      }
+            using (StreamWriter writer = new StreamWriter(logPath, true))
+            {
+                writer.WriteLine(line);
+            }
+        }
+        catch
+        {
+            // Log ناکام ہو جائے تو اصل نوڈ کو نہ گرائیں۔
+        }
     }
-    catch
-    {
-      // Log ناکام ہو جائے تو اصل نوڈ کو نہ گرائیں۔
-    }
-  }
 }</code></pre>
 <p>یہاں خالی جیسا <code dir="ltr">catch</code> صرف log کے لیے ہے، اصل حساب کی غلطی چھپانے کے لیے نہیں۔ یہ فرق کوڈ میں تبصرے سے واضح رکھیں۔</p>
 <h3>17.18 Resources آزاد کرنا</h3>
@@ -539,7 +539,7 @@ public static class SimpleLog
 <p>&gt; <strong>جو چیز <code dir="ltr">IDisposable</code> ہو، اسے <code dir="ltr">using</code> میں رکھیں۔</strong></p>
 <pre dir="ltr"><code>using (StreamWriter writer = new StreamWriter(logPath, true))
 {
-  writer.WriteLine(message);
+    writer.WriteLine(message);
 } // فائل یہاں بند ہو جائے گی</code></pre>
 <p><code dir="ltr">using</code> کی خوبی یہ ہے کہ exception آنے پر بھی وسائل آزاد ہو جاتے ہیں۔ اس کے بغیر فائل lock رہ سکتی ہے، transaction ادھورا رہ سکتا ہے اور اگلی بار گراف چلانے پر عجیب غلطیاں آ سکتی ہیں۔</p>
 <h3>17.19 کارکردگی اور حفاظت</h3>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 18 — Packages شائع کرنا: اپنا کام دوسروں تک پہنچانا | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 18 — Packages شائع کرنا: اپنا کام دوسروں تک پہنچانا</h2>
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 18 — Packages شائع کرنا: اپنا کام دوسروں تک پہنچانا | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header class="hero"><div class="hero-inner"><div class="hero-badge">ASK once, build smarter forever.</div><div class="hero-kicker">Dynamo for Civil 3D — اردو گائیڈ</div><h1>باب 18 — Packages شائع کرنا: اپنا کام دوسروں تک پہنچانا</h1><p class="hero-sub">سول انجینئرز کے لیے بصری پروگرامنگ کی عملی کتاب</p><div class="hero-meta"><span>عابد سرفراز خان (Abid Sarfraz Khan)</span><span class="tag">#abidcdm</span><span>Driven by Sharing — Let's Learn Together ❤️</span><a href="../index.html">📑 فہرستِ مضامین</a></div></div></header><main><h2>باب 18 — Packages شائع کرنا: اپنا کام دوسروں تک پہنچانا</h2>
 <h3>18.1 Package کیا ہے؟</h3>
 <p>Package ایک منظم فولڈر ہے جس میں آپ کے نوڈز اور ان سے متعلق فائلیں طے شدہ ڈھانچے میں رکھی ہوتی ہیں، تاکہ Dynamo انہیں پہچان کر لائبریری میں شامل کر لے۔ ایک Package میں یہ چیزیں ہو سکتی ہیں:</p>
 <li><strong>Zero Touch DLLs</strong> — باب 17 میں بنائی گئی C# لائبریری۔</li>
@@ -13,18 +13,18 @@
 <pre dir="ltr"><code>RoadTools/
 ├── pkg.json
 ├── bin/
-│  └── RoadTools.dll
+│   └── RoadTools.dll
 ├── dyf/
-│  ├── StationLabel.dyf
-│  └── CleanName.dyf
+│   ├── StationLabel.dyf
+│   └── CleanName.dyf
 ├── extra/
-│  ├── examples/
-│  │  └── RoadTools_Example.dyn
-│  ├── docs/
-│  │  └── README.md
-│  └── CHANGELOG.md
+│   ├── examples/
+│   │   └── RoadTools_Example.dyn
+│   ├── docs/
+│   │   └── README.md
+│   └── CHANGELOG.md
 └── doc/
-  └── node-help-files</code></pre>
+    └── node-help-files</code></pre>
 <p>ہر حصے کا کام:</p>
 <table>
 <tr><th>فولڈر / فائل</th><th>اس میں کیا رکھیں</th><th>احتیاط</th></tr>
@@ -70,29 +70,29 @@
 <h3>18.5 <code dir="ltr">pkg.json</code> کو سمجھنا</h3>
 <p><code dir="ltr">pkg.json</code> Package کی شناختی فائل ہے۔ اس کی درست صورت Dynamo اور Package Manager کے ورژن کے مطابق ہو سکتی ہے، اس لیے نیچے دی گئی مثال کو سمجھنے کے لیے استعمال کریں، آنکھ بند کر کے نقل نہ کریں۔ اصل فائل Dynamo سے بنوائیں اور اسی میں احتیاط سے تبدیلی کریں۔</p>
 <pre dir="ltr"><code>{
- &quot;license&quot;: &quot;MIT&quot;,
- &quot;file_hash&quot;: null,
- &quot;name&quot;: &quot;RoadTools&quot;,
- &quot;version&quot;: &quot;1.0.0&quot;,
- &quot;description&quot;: &quot;Road chainage, survey point and label tools for Dynamo for Civil 3D.&quot;,
- &quot;group&quot;: &quot;&quot;,
- &quot;keywords&quot;: [
-  &quot;civil3d&quot;,
-  &quot;road&quot;,
-  &quot;chainage&quot;,
-  &quot;survey&quot;
- ],
- &quot;dependencies&quot;: [],
- &quot;contents&quot;: &quot;&quot;,
- &quot;engine_version&quot;: &quot;یہاں اپنے آزمائے ہوئے Dynamo ورژن کے مطابق قدر رکھیں&quot;,
- &quot;engine&quot;: &quot;dynamo&quot;,
- &quot;engine_metadata&quot;: &quot;&quot;,
- &quot;site_url&quot;: &quot;&quot;,
- &quot;repository_url&quot;: &quot;&quot;,
- &quot;contains_binaries&quot;: true,
- &quot;node_libraries&quot;: [
-  &quot;RoadTools.dll&quot;
- ]
+  &quot;license&quot;: &quot;MIT&quot;,
+  &quot;file_hash&quot;: null,
+  &quot;name&quot;: &quot;RoadTools&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;Road chainage, survey point and label tools for Dynamo for Civil 3D.&quot;,
+  &quot;group&quot;: &quot;&quot;,
+  &quot;keywords&quot;: [
+    &quot;civil3d&quot;,
+    &quot;road&quot;,
+    &quot;chainage&quot;,
+    &quot;survey&quot;
+  ],
+  &quot;dependencies&quot;: [],
+  &quot;contents&quot;: &quot;&quot;,
+  &quot;engine_version&quot;: &quot;یہاں اپنے آزمائے ہوئے Dynamo ورژن کے مطابق قدر رکھیں&quot;,
+  &quot;engine&quot;: &quot;dynamo&quot;,
+  &quot;engine_metadata&quot;: &quot;&quot;,
+  &quot;site_url&quot;: &quot;&quot;,
+  &quot;repository_url&quot;: &quot;&quot;,
+  &quot;contains_binaries&quot;: true,
+  &quot;node_libraries&quot;: [
+    &quot;RoadTools.dll&quot;
+  ]
 }</code></pre>
 <p>اہم خانے:</p>
 <li><code dir="ltr">name</code> — Package کا نام۔</li>

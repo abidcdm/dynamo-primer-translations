@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 11 — ڈیٹا نوڈز: XData، Object Data، Property Sets اور شناختوں کی کوڈنگ | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 11 — ڈیٹا نوڈز: XData، Object Data، Property Sets اور شناختوں کی کوڈنگ</h2>
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 11 — ڈیٹا نوڈز: XData، Object Data، Property Sets اور شناختوں کی کوڈنگ | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header class="hero"><div class="hero-inner"><div class="hero-badge">ASK once, build smarter forever.</div><div class="hero-kicker">Dynamo for Civil 3D — اردو گائیڈ</div><h1>باب 11 — ڈیٹا نوڈز: XData، Object Data، Property Sets اور شناختوں کی کوڈنگ</h1><p class="hero-sub">سول انجینئرز کے لیے بصری پروگرامنگ کی عملی کتاب</p><div class="hero-meta"><span>عابد سرفراز خان (Abid Sarfraz Khan)</span><span class="tag">#abidcdm</span><span>Driven by Sharing — Let's Learn Together ❤️</span><a href="../index.html">📑 فہرستِ مضامین</a></div></div></header><main><h2>باب 11 — ڈیٹا نوڈز: XData، Object Data، Property Sets اور شناختوں کی کوڈنگ</h2>
 <h3>11.1 اس باب کا مقصد</h3>
 <p>اب تک ہم نے زیادہ تر اشیاء بنانا، چننا اور ان کی جیومیٹری یا خصوصیات بدلنا سیکھا ہے۔ مگر اصل منصوبے میں صرف شکل کافی نہیں ہوتی۔ ایک پائپ صرف ایک پائپ نہیں ہوتا؛ اس کے ساتھ یہ معلومات بھی جڑی ہوتی ہیں کہ اس کا اثاثہ نمبر کیا ہے، مالک کون ہے، معائنہ کب ہوا، مواد کیا ہے، اور یہ کس نظام یا مرحلے سے تعلق رکھتا ہے۔ یہی اضافی معلومات شے کو محض ڈرائنگ کی لکیر سے نکال کر قابلِ انتظام اثاثہ بنا دیتی ہیں۔</p>
 <p>اس باب میں ہم Civil 3D اور AutoCAD کی ڈرائنگ میں ڈیٹا رکھنے کے تین مختلف نظام سمجھیں گے:</p>
@@ -51,10 +51,10 @@
 <h4>مثال: کلورٹ پر معائنے کی معلومات رکھنا</h4>
 <p>فرض کریں ہمارے پاس کلورٹ (culvert) کی اشیاء ہیں اور ہم ہر ایک پر یہ رکھنا چاہتے ہیں: اثاثہ نمبر، حالت (اچھی/مرمت طلب)، اور آخری معائنے کی تاریخ۔ ہماری ساخت یہ ہوگی:</p>
 <pre dir="ltr"><code>AppName : ASK_CULVERT
-قدر 1  : &quot;V1&quot;       (نسخہ)
-قدر 2  : &quot;CUL-014&quot;     (اثاثہ نمبر)
-قدر 3  : &quot;مرمت طلب&quot;    (حالت) — بہتر ہے کوڈ رکھیں، مثلاً &quot;REPAIR&quot;
-قدر 4  : 20261228     (تاریخ، YYYYMMDD کی شکل میں عدد)</code></pre>
+قدر 1   : &quot;V1&quot;              (نسخہ)
+قدر 2   : &quot;CUL-014&quot;         (اثاثہ نمبر)
+قدر 3   : &quot;مرمت طلب&quot;        (حالت) — بہتر ہے کوڈ رکھیں، مثلاً &quot;REPAIR&quot;
+قدر 4   : 20261228          (تاریخ، YYYYMMDD کی شکل میں عدد)</code></pre>
 <p>غور کریں کہ حالت کے لیے اردو متن کی بجائے مختصر انگریزی کوڈ <code dir="ltr">REPAIR</code> رکھنا زیادہ محفوظ ہے، کیونکہ کوڈ میں ہجے کی تبدیلی نہیں ہوتی اور فلٹر لگانا آسان رہتا ہے۔ انسان کے لیے ترجمہ رپورٹ بناتے وقت کیا جا سکتا ہے۔ اسی طرح تاریخ کو عدد کی شکل میں رکھنے سے ترتیب اور موازنہ آسان ہو جاتا ہے۔</p>
 <p>گراف کی ترتیب کچھ یوں ہوگی: اشیاء چنیں، ہر شے کے لیے قدروں کی فہرست بنائیں، پھر XData لکھنے والے نوڈ کو شے، AppName اور فہرست دیں۔ چلانے کے بعد فوراً ایک شے کا XData واپس پڑھ کر <code dir="ltr">Watch</code> میں دیکھیں کہ جو لکھا تھا وہی واپس آیا ہے یا نہیں۔ یہ ”لکھ کر واپس پڑھنا“ ہر ڈیٹا گراف کی بنیادی جانچ ہے۔</p>
 <h3>11.4 Object Data: Map 3D کی جدولیں</h3>
@@ -157,9 +157,9 @@ ASK1|STRUCTURE|MH-07|DWG=DRAINAGE-02</code></pre>
 <p>ان جانچوں کے بغیر decode کرنا خطرناک ہے، کیونکہ غلط شے پر خاموشی سے ڈیٹا لکھ دینا، ڈیٹا نہ لکھنے سے کہیں برا ہے۔</p>
 <h4>مثال: Excel رپورٹ سے واپس ڈرائنگ تک</h4>
 <p>ایک مکمل چکر یوں بنتا ہے۔ پہلے گراف تمام ڈھانچوں (structures) کے Handle اور نام نکال کر کوڈ بناتا ہے اور Excel میں لکھ دیتا ہے:</p>
-<pre dir="ltr"><code>کوڈ      نام    حالت
-ASK1|STR|3A91 MH-01   (خالی)
-ASK1|STR|3A92 MH-02   (خالی)</code></pre>
+<pre dir="ltr"><code>کوڈ            نام        حالت
+ASK1|STR|3A91  MH-01      (خالی)
+ASK1|STR|3A92  MH-02      (خالی)</code></pre>
 <p>میدانی ٹیم Excel میں حالت بھر کر واپس بھیجتی ہے۔ دوسرا گراف Excel پڑھتا ہے، ہر کوڈ کو decode کرتا ہے، Handle سے ڈھانچہ تلاش کرتا ہے، قسم کی جانچ کرتا ہے، اور حالت Property Set میں لکھ دیتا ہے۔ جو کوڈ نہ ملے، اس کی الگ فہرست بنتی ہے تاکہ انسان دیکھ سکے کہ کون سی شے غائب ہے۔ یہی ”نہ ملنے والوں کی فہرست“ اس پورے نظام کی جان ہے؛ اس کے بغیر ناکامی خاموش رہتی ہے۔</p>
 <h3>11.7 نوڈز کی جدول — باب 11</h3>
 <table>

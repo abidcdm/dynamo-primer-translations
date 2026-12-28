@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 16: ڈائنامو پلیئر اور آٹومیشن ورک فلو (Dynamo Player and Automation Workflows) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 16: ڈائنامو پلیئر اور آٹومیشن ورک فلو (Dynamo Player and Automation Workflows)</h2>
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 16: ڈائنامو پلیئر اور آٹومیشن ورک فلو (Dynamo Player and Automation Workflows) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header class="hero"><div class="hero-inner"><div class="hero-badge">ASK once, build smarter forever.</div><div class="hero-kicker">Dynamo for Civil 3D — اردو گائیڈ</div><h1>باب 16: ڈائنامو پلیئر اور آٹومیشن ورک فلو (Dynamo Player and Automation Workflows)</h1><p class="hero-sub">سول انجینئرز کے لیے بصری پروگرامنگ کی عملی کتاب</p><div class="hero-meta"><span>عابد سرفراز خان (Abid Sarfraz Khan)</span><span class="tag">#abidcdm</span><span>Driven by Sharing — Let's Learn Together ❤️</span><a href="../index.html">📑 فہرستِ مضامین</a></div></div></header><main><h2>باب 16: ڈائنامو پلیئر اور آٹومیشن ورک فلو (Dynamo Player and Automation Workflows)</h2>
 <h3>16.1 تعارف: گراف بنانا ایک بات، دوسروں سے چلوانا دوسری بات</h3>
 <p>جب گراف صرف آپ کے لیے ہو تو آپ کو معلوم ہوتا ہے کہ کون سا نوڈ کہاں ہے، کون سی قدر بدلنی ہے اور کس ترتیب سے Run دبانا ہے۔ مگر جب وہی گراف ٹیم کے دوسرے فرد، سائٹ انجینئر یا ڈرافٹس مین کو دینا ہو تو صورتحال بدل جاتی ہے۔ اسے پورا گراف سمجھنے کی ضرورت نہیں ہونی چاہیے؛ اسے صرف یہ نظر آنا چاہیے:</p>
 <li>کون سی قدریں دینی ہیں؛</li>
@@ -101,7 +101,7 @@ rows = IN[0]
 path = str(IN[1])
 
 if not isinstance(rows, list):
-  rows = [rows]
+    rows = [rows]
 
 count = len(rows)
 message = &quot;Done: {0} rows written to {1}&quot;.format(count, path)
@@ -122,18 +122,18 @@ OUT = message</code></pre>
 names = IN[0]
 
 if not isinstance(names, list):
-  names = [names]
+    names = [names]
 
 clean = []
 for name in names:
-  if name is not None:
-    clean.append(str(name))
+    if name is not None:
+        clean.append(str(name))
 
 if len(clean) == 0:
-  OUT = &quot;OK: all points are within the limit&quot;
+    OUT = &quot;OK: all points are within the limit&quot;
 else:
-  OUT = &quot;Warning: {0} point(s) below limit: {1}&quot;.format(
-    len(clean), &quot;, &quot;.join(clean))</code></pre>
+    OUT = &quot;Warning: {0} point(s) below limit: {1}&quot;.format(
+        len(clean), &quot;, &quot;.join(clean))</code></pre>
 <h3>16.9 مثال 16.3 — بیچ (Batch) ورک فلو کا خاکہ</h3>
 <p>بیچ ورک فلو کا مطلب ہے: ایک ہی کام کئی اشیاء یا کئی فائلوں پر دہرانا۔ مثال کے طور پر ایک فولڈر کی تمام CSV فائلوں کو پڑھ کر ایک مشترکہ رپورٹ بنانا۔</p>
 <p><strong>محفوظ خاکہ:</strong></p>
@@ -169,15 +169,15 @@ else:
 <h3>16.12 فائل اور فولڈر کی ترتیب</h3>
 <p>ٹیم کے ساتھ کام ہو تو ترتیب ہی آدھا نظام ہے۔ ایک سادہ ڈھانچہ یہ ہو سکتا ہے:</p>
 <pre dir="ltr"><code>Dynamo-Workflows/
-  01-Labels/
-    Chainage-Labels_v1.0.dyn
-  02-Reports/
-    Points-CSV-Report_v1.0.dyn
-  03-QA-Checks/
-    Low-Level-Check_v1.0.dyn
-  Archive/
-    Chainage-Labels_v0.9.dyn
-  README.txt</code></pre>
+    01-Labels/
+        Chainage-Labels_v1.0.dyn
+    02-Reports/
+        Points-CSV-Report_v1.0.dyn
+    03-QA-Checks/
+        Low-Level-Check_v1.0.dyn
+    Archive/
+        Chainage-Labels_v0.9.dyn
+    README.txt</code></pre>
 <p><code dir="ltr">README.txt</code> میں ہر ورک فلو کے لیے تین سطریں لکھیں: مقصد، ان پٹ، آؤٹ پٹ۔ نیا فرد بغیر پوچھے کام شروع کر سکے تو سمجھیں نظام درست ہے۔</p>
 <p>نام رکھنے کے اصول:</p>
 <li>نام سے مقصد ظاہر ہو: <code dir="ltr">Points-CSV-Report</code>، نہ کہ <code dir="ltr">Graph1</code> یا <code dir="ltr">Final-Final2</code>۔</li>

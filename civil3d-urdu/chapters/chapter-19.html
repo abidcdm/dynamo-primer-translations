@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 19 — اختتامی کلمات (Epilogue) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 19 — اختتامی کلمات (Epilogue)</h2>
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 19 — اختتامی کلمات (Epilogue) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a><a href="../../civil3d-urdu/">Dynamo for Civil 3D — اردو گائیڈ</a><a href="../../quantity-surveyors-urdu/">Dynamo for Quantity Surveyors — اردو گائیڈ</a><a href="../index.html">فہرستِ مضامین</a></div><header class="hero"><div class="hero-inner"><div class="hero-badge">ASK once, build smarter forever.</div><div class="hero-kicker">Dynamo for Civil 3D — اردو گائیڈ</div><h1>باب 19 — اختتامی کلمات (Epilogue)</h1><p class="hero-sub">سول انجینئرز کے لیے بصری پروگرامنگ کی عملی کتاب</p><div class="hero-meta"><span>عابد سرفراز خان (Abid Sarfraz Khan)</span><span class="tag">#abidcdm</span><span>Driven by Sharing — Let's Learn Together ❤️</span><a href="../index.html">📑 فہرستِ مضامین</a></div></div></header><main><h2>باب 19 — اختتامی کلمات (Epilogue)</h2>
 <h3>19.1 سفر کا خلاصہ</h3>
 <p>اس کتاب کا آغاز ایک سادہ سوال سے ہوا تھا: جو کام ہم Civil 3D میں بار بار ہاتھ سے کرتے ہیں، کیا وہ ایک بار اچھی طرح سوچ کر، نوڈز کی صورت میں لکھ کر، ہر بار اسی درستی سے دہرایا جا سکتا ہے؟</p>
 <p>راستے میں آپ نے Dynamo کا انٹرفیس دیکھا، نوڈز اور تاریں جوڑیں، فہرستوں (lists) اور Lacing کو سمجھا، ڈرائنگ سے اشیاء حاصل کیں، انہیں بدلا، Excel سے ڈیٹا لیا اور دیا، DesignScript اور Python لکھا، Custom Nodes بنائے، Dynamo Player سے گراف دوسروں کے ہاتھ میں دیا، اور آخر میں C# سے Zero Touch nodes اور Packages شائع کرنے تک پہنچے۔</p>
@@ -47,34 +47,34 @@ layers = IN[2]
 
 # اگر ایک ہی قدر آئی ہو تو اسے فہرست بنا لو
 if not isinstance(names, list):
-  names = [names]
+    names = [names]
 if not isinstance(layers, list):
-  layers = [layers]
+    layers = [layers]
 if not isinstance(lengths, list):
-  lengths = [lengths]
+    lengths = [lengths]
 
 rows = [[&quot;Name&quot;, &quot;Length (m)&quot;, &quot;Layer&quot;, &quot;Remarks&quot;]]
 total = 0.0
 problems = 0
 
 for i in range(len(names)):
-  name = str(names[i]).strip() if names[i] is not None else &quot;&quot;
-  layer = str(layers[i]).strip() if i &lt; len(layers) and layers[i] is not None else &quot;&quot;
-  try:
-    length = float(lengths[i])
-  except:
-    length = 0.0
+    name = str(names[i]).strip() if names[i] is not None else &quot;&quot;
+    layer = str(layers[i]).strip() if i &lt; len(layers) and layers[i] is not None else &quot;&quot;
+    try:
+        length = float(lengths[i])
+    except:
+        length = 0.0
 
-  remarks = &quot;&quot;
-  if name == &quot;&quot;:
-    remarks = &quot;Name missing&quot;
-    problems += 1
-  elif length &lt;= 0:
-    remarks = &quot;Check length&quot;
-    problems += 1
+    remarks = &quot;&quot;
+    if name == &quot;&quot;:
+        remarks = &quot;Name missing&quot;
+        problems += 1
+    elif length &lt;= 0:
+        remarks = &quot;Check length&quot;
+        problems += 1
 
-  total += length
-  rows.append([name, round(length, 3), layer, remarks])
+    total += length
+    rows.append([name, round(length, 3), layer, remarks])
 
 rows.append([&quot;TOTAL&quot;, round(total, 3), &quot;&quot;, &quot;Problems: &quot; + str(problems)])
 OUT = rows</code></pre>
