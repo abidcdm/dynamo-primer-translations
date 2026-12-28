@@ -78,7 +78,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">Input: Revit model &nbsp;•&nbsp; Output: ایک عدد — خالی Mark والے Doors کی تعداد</div>
    <div class="speak" data-audio-slot="slide-01">
      <b>🎙 بولنے کی سکرپٹ — Slide 1:</b>
-     <p>السلام علیکم! آج کا سوال ہے: ماڈل میں کتنے دروازوں کا مارک خالی ہے؟ یہ اسکرپٹ ماڈل بدلے بغیر صرف گنتی نکالے گا۔</p>
+     <p>السلام علیکم ورحمۃ اللہ وبرکاتہ! آج کا سوال: ماڈل میں کتنے دروازے ہیں اور اس میں سے کتنے دروازوں کا Mark کی value خالی ہے؟</p>
      <p class="en">Assalamu Alaikum! Today's question: how many doors in the model have an empty Mark? This script only counts them, without changing the model.</p>
    </div>
   </div>
@@ -95,7 +95,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">1 Categories → 2 All Elements → 4 GetParameter → 5 شرط → 6 Filter → 7 Count → 10 Watch</div>
    <div class="speak" data-audio-slot="slide-02">
      <b>🎙 بولنے کی سکرپٹ — Slide 2:</b>
-     <p>یہ پورا اسکرپٹ ہے، دس نوڈز، سب نمبر کے ساتھ۔ ڈیٹا بائیں سے دائیں چلتا ہے۔ اب ہر نوڈ الگ سلائیڈ پر سمجھیں گے۔</p>
+     <p>یہ پورا script ہے، دس nodes کے نمبر کے ساتھ۔ Data بائیں سے دائیں طرف چلتا ہے۔</p>
      <p class="en">Here is the whole script: ten nodes, all numbered. Data flows from left to right. Now we will understand each node on its own slide.</p>
    </div>
   </div>
@@ -112,7 +112,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">Manual = graph صرف تب چلے جب آپ خود Run دبائیں</div>
    <div class="speak" data-audio-slot="slide-03">
      <b>🎙 بولنے کی سکرپٹ — Slide 3:</b>
-     <p>پہلا اصول: رن ہمیشہ مینوئل رکھیں۔ آٹومیٹک پر گراف خود چل پڑتا ہے، اور یہ خطرناک ہے۔</p>
+     <p>Slide نمبر تین، پہلا اصول: Run ہمیشہ Manual رکھیں، Automatic نہیں۔ بڑے script کی صورت میں Dynamo crash ہو تو Revit بھی ساتھ crash ہو جاتا ہے۔</p>
      <p class="en">First rule: always keep Run on Manual. On Automatic the graph runs by itself, and that is dangerous.</p>
    </div>
   </div>
@@ -129,7 +129,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">Input: کوئی wire نہیں، dropdown سے انتخاب &nbsp;•&nbsp; Output: Doors category selected</div>
    <div class="speak" data-audio-slot="slide-04">
      <b>🎙 بولنے کی سکرپٹ — Slide 4:</b>
-     <p>نوڈ نمبر ایک، کیٹیگریز۔ یہاں ڈراپ ڈاؤن سے ڈورز منتخب ہے۔ ابھی صرف قسم چنی گئی ہے۔</p>
+     <p>Slide نمبر چار، نمبر ایک Categories select کریں اور Category کے اندر Doors کی Category کو منتخب کریں۔</p>
      <p class="en">Node one, Categories. Doors is selected from the dropdown. So far, only the type is chosen.</p>
    </div>
   </div>
@@ -146,7 +146,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">Input: category = Doors &nbsp;•&nbsp; Output: model کے سارے Door elements</div>
    <div class="speak" data-audio-slot="slide-05">
      <b>🎙 بولنے کی سکرپٹ — Slide 5:</b>
-     <p>نوڈ نمبر دو، آل ایلیمنٹس آف کیٹیگری۔ یہ ماڈل کے سارے اصل دروازے لے آتا ہے۔</p>
+     <p>نمبر دو All Elements of Category، یہ node select کریں اور Category کی output کو All Elements of Category کی input میں جوڑ دیں۔</p>
      <p class="en">Node two, All Elements of Category. This brings all the real doors from the model.</p>
    </div>
   </div>
@@ -163,7 +163,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">Output: text "Mark"</div>
    <div class="speak" data-audio-slot="slide-06">
      <b>🎙 بولنے کی سکرپٹ — Slide 6:</b>
-     <p>نوڈ نمبر تین، کوڈ بلاک۔ اس میں صرف پیرامیٹر کا نام مارک لکھا ہے، کوٹس کے ساتھ۔</p>
+     <p>نمبر تین Code Block، canvas پر double click کریں اور Code Block کے اندر inverted comma Mark inverted comma لکھ کر cursor کو باہر click کریں۔ یا پھر right click کر کے String کا node search کریں اور جب String سامنے آئے تو اس میں MARK لکھ دیں، inverted comma لگانے کی ضرورت نہیں ہے۔</p>
      <p class="en">Node three, Code Block. It holds only the parameter name Mark, in quotes.</p>
    </div>
   </div>
@@ -180,7 +180,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">Input: element = سارے Doors، parameterName = "Mark" &nbsp;•&nbsp; Output: ہر Door کے Mark کی value</div>
    <div class="speak" data-audio-slot="slide-07">
      <b>🎙 بولنے کی سکرپٹ — Slide 7:</b>
-     <p>نوڈ نمبر چار، گیٹ پیرامیٹر ویلیو بائی نیم۔ یہ ہر دروازے کا مارک پڑھتا ہے، بدلتا نہیں۔</p>
+     <p>یہ node Door elements میں Mark کی value کو read کرے گا، جس سے ہمیں پتہ چلے گا کہ کون سے Door ایسے ہیں جن میں Mark کی value fill نہیں ہے۔</p>
      <p class="en">Node four, Get Parameter Value By Name. It reads every door's Mark; it does not change it.</p>
    </div>
   </div>
@@ -197,7 +197,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">Input: x = Mark values &nbsp;•&nbsp; Output: true / false کی فہرست</div>
    <div class="speak" data-audio-slot="slide-08">
      <b>🎙 بولنے کی سکرپٹ — Slide 8:</b>
-     <p>نوڈ نمبر پانچ، دوسرا کوڈ بلاک۔ شرط ہے: کیا مارک خالی ہے؟ جواب ٹرو یا فالس آتا ہے۔</p>
+     <p>آپ پھر سے double click کریں اور Code Block میں x == ""; کر دیں — یعنی Mark خالی ہے؟</p>
      <p class="en">Node five, the second Code Block. The test asks: is the Mark empty? The answer is true or false.</p>
    </div>
   </div>
@@ -214,7 +214,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">Input: list = سارے Doors، mask = true/false &nbsp;•&nbsp; Output in: خالی Mark والے، out: باقی</div>
    <div class="speak" data-audio-slot="slide-09">
      <b>🎙 بولنے کی سکرپٹ — Slide 9:</b>
-     <p>نوڈ نمبر چھ، فلٹر بائی بول ماسک۔ یہ خالی مارک والے دروازے الگ فہرست میں رکھ دیتا ہے۔</p>
+     <p>آپ جو Mark والا node ہے اس کو as mask use کریں اور جو All Elements والا node ہے اس کو filter node میں as input دے دیں۔</p>
      <p class="en">Node six, Filter By Bool Mask. It puts the empty-Mark doors into a separate list.</p>
    </div>
   </div>
@@ -231,7 +231,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">Input: list = خالی Mark والے Doors &nbsp;•&nbsp; Output: ایک عدد — تعداد</div>
    <div class="speak" data-audio-slot="slide-10">
      <b>🎙 بولنے کی سکرپٹ — Slide 10:</b>
-     <p>نوڈ نمبر سات، لسٹ کاؤنٹ۔ یہ خالی مارک والے دروازے گن لیتا ہے۔</p>
+     <p>اب filter کی output سے نکلنے والے node میں List.Count لگا دیں یا Watch کا node سامنے لگا دیں تو آپ کے سامنے number of elements یا خالی Mark والے Doors نظر آ جائیں گے۔</p>
      <p class="en">Node seven, List Count. It counts the empty-Mark doors.</p>
    </div>
   </div>
@@ -248,7 +248,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">Watch 8 = کل &nbsp;•&nbsp; Watch 9 = خالی فہرست &nbsp;•&nbsp; Watch 10 = تعداد</div>
    <div class="speak" data-audio-slot="slide-11">
      <b>🎙 بولنے کی سکرپٹ — Slide 11:</b>
-     <p>نوڈ آٹھ، نو اور دس، واچ۔ ہر مرحلے کا نتیجہ آنکھ سے دیکھیں: کل، خالی فہرست، اور تعداد۔</p>
+     <p>یہ میں آپ کو پچھلے اس میں بتا چکا ہوں — Watch لگانا، تاکہ ہر مرحلے کا نتیجہ سامنے نظر آئے۔</p>
      <p class="en">Nodes eight, nine and ten: Watch. See every step with your eyes: total, empty list, and count.</p>
    </div>
   </div>
@@ -265,7 +265,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">D-101 ✓ &nbsp;•&nbsp; (خالی) ✗ &nbsp;•&nbsp; D-103 ✓ &nbsp;•&nbsp; (خالی) ✗ &nbsp;•&nbsp; …</div>
    <div class="speak" data-audio-slot="slide-12">
      <b>🎙 بولنے کی سکرپٹ — Slide 12:</b>
-     <p>مثال کے طور پر اڑتالیس دروازے، سات خالی۔ ماڈل میں کوئی تبدیلی نہیں ہوئی، یہ صرف جانچ تھی۔</p>
+     <p>اچھا، اب اگر مثال کے طور پر آپ کے model میں 48 Doors ہیں جن میں سے سات خالی ہیں، اب model نہیں بدلا لیکن آپ نے آسانی سے پتہ لگا لیا کہ سات کون کون سے Doors خالی ہیں۔</p>
      <p class="en">For example: forty-eight doors, seven empty. The model is unchanged; this was only an audit.</p>
    </div>
   </div>
@@ -282,7 +282,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">جانچ: Run = Manual ✓ &nbsp;•&nbsp; کل تعداد schedule سے ملتی ہے ✓ &nbsp;•&nbsp; 2–3 Doors تصدیق ✓</div>
    <div class="speak" data-audio-slot="slide-13">
      <b>🎙 بولنے کی سکرپٹ — Slide 13:</b>
-     <p>چار غلطیاں نہ کریں: آٹومیٹک رن، مارک کی غلط اسپیلنگ، نل کو بھولنا، اور واچ نہ لگانا۔</p>
+     <p>یہ چار غلطیاں ہرگز مت کریں: Automatic Run کرنا غلط ہے، Mark کی spelling کا خاص خیال رکھنا ہے، اور Watch لگانا نہیں بھولنا۔</p>
      <p class="en">Avoid four mistakes: Automatic run, misspelling Mark, forgetting null, and leaving out the Watch nodes.</p>
    </div>
   </div>
@@ -299,7 +299,7 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
    <div class="io-chip">#abidcdm &nbsp;•&nbsp; ASK once, build smarter forever. &nbsp;•&nbsp; Driven by Sharing</div>
    <div class="speak" data-audio-slot="slide-14">
      <b>🎙 بولنے کی سکرپٹ — Slide 14:</b>
-     <p>خلاصہ یہ ہے: دروازے چنے، لائے، مارک پڑھا، شرط لگائی، خالی الگ کیے، گنے، اور نتیجہ دیکھا۔ جزاک اللہ خیرا، اگلی ٹپ میں ملیں گے۔</p>
+     <p>دروازے چنے، لائے، اور Mark پڑھا، شرط لگائی، خالی الگ کیے گئے، نتیجہ دیکھا۔ جزاک اللہ خیرا۔</p>
      <p class="en">In summary: pick the doors, bring them in, read the Mark, test, separate, count, and watch the result. Jazakumullah khairan, see you in the next tip.</p>
    </div>
   </div>
@@ -364,10 +364,10 @@ table.script-table td:first-child{text-align:center;font-weight:800;color:#b8860
 <p class="en" style="text-align:left">Build it: open Dynamo in Revit, set Run to Manual, place nodes 1–10 exactly as numbered in the script above, wire them as drawn, press Run once, and read the three Watch nodes.</p>
 
 <h2>🎙 بولنے کی سکرپٹ — ہر Slide کے لیے ایک Bullet</h2>
-<p>عابد، ہر bullet ایک slide کی بولنے والی لائن ہے۔ ہر ایک الگ record کر کے بھیجیں، recording اسی slide پر لگا دی جائے گی۔<br>
-<span class="en">Abid, each bullet is one slide's speaking line. Record each one separately and send it; the recording will be placed on that slide.</span></p>
+<p>یہ عابد کے اپنے 14 voice notes کے الفاظ ہیں، ہر slide کے لیے ایک bullet۔ اصل audio recordings ابھی اس صفحے پر نہیں لگیں — ہر slide پر recording کی جگہ تیار ہے، audio ملتے ہی وہیں لگا دی جائے گی۔ Presentation صفحہ کھلتے ہی خود چلنا شروع ہو جاتی ہے؛ اگلا/پچھلا دبانے سے رک جاتی ہے۔<br>
+<span class="en">These are Abid's own words from his 14 voice notes, one bullet per slide. The original audio recordings are not on this page yet — each slide has its audio slot ready. The presentation autoplays on load; pressing Next/Prev pauses it.</span></p>
 <ul class="speak-list">
-<li><strong>Slide 1 — سوال • The question:</strong> السلام علیکم! آج کا سوال ہے: ماڈل میں کتنے دروازوں کا مارک خالی ہے؟ یہ اسکرپٹ ماڈل بدلے بغیر صرف گنتی نکالے گا۔<span class="en">Assalamu Alaikum! Today's question: how many doors in the model have an empty Mark? This script only counts them, without changing the model.</span></li><li><strong>Slide 2 — پورا Script • The whole script:</strong> یہ پورا اسکرپٹ ہے، دس نوڈز، سب نمبر کے ساتھ۔ ڈیٹا بائیں سے دائیں چلتا ہے۔ اب ہر نوڈ الگ سلائیڈ پر سمجھیں گے۔<span class="en">Here is the whole script: ten nodes, all numbered. Data flows from left to right. Now we will understand each node on its own slide.</span></li><li><strong>Slide 3 — اصول • The rule:</strong> پہلا اصول: رن ہمیشہ مینوئل رکھیں۔ آٹومیٹک پر گراف خود چل پڑتا ہے، اور یہ خطرناک ہے۔<span class="en">First rule: always keep Run on Manual. On Automatic the graph runs by itself, and that is dangerous.</span></li><li><strong>Slide 4 — Node 1:</strong> نوڈ نمبر ایک، کیٹیگریز۔ یہاں ڈراپ ڈاؤن سے ڈورز منتخب ہے۔ ابھی صرف قسم چنی گئی ہے۔<span class="en">Node one, Categories. Doors is selected from the dropdown. So far, only the type is chosen.</span></li><li><strong>Slide 5 — Node 2:</strong> نوڈ نمبر دو، آل ایلیمنٹس آف کیٹیگری۔ یہ ماڈل کے سارے اصل دروازے لے آتا ہے۔<span class="en">Node two, All Elements of Category. This brings all the real doors from the model.</span></li><li><strong>Slide 6 — Node 3:</strong> نوڈ نمبر تین، کوڈ بلاک۔ اس میں صرف پیرامیٹر کا نام مارک لکھا ہے، کوٹس کے ساتھ۔<span class="en">Node three, Code Block. It holds only the parameter name Mark, in quotes.</span></li><li><strong>Slide 7 — Node 4:</strong> نوڈ نمبر چار، گیٹ پیرامیٹر ویلیو بائی نیم۔ یہ ہر دروازے کا مارک پڑھتا ہے، بدلتا نہیں۔<span class="en">Node four, Get Parameter Value By Name. It reads every door's Mark; it does not change it.</span></li><li><strong>Slide 8 — Node 5:</strong> نوڈ نمبر پانچ، دوسرا کوڈ بلاک۔ شرط ہے: کیا مارک خالی ہے؟ جواب ٹرو یا فالس آتا ہے۔<span class="en">Node five, the second Code Block. The test asks: is the Mark empty? The answer is true or false.</span></li><li><strong>Slide 9 — Node 6:</strong> نوڈ نمبر چھ، فلٹر بائی بول ماسک۔ یہ خالی مارک والے دروازے الگ فہرست میں رکھ دیتا ہے۔<span class="en">Node six, Filter By Bool Mask. It puts the empty-Mark doors into a separate list.</span></li><li><strong>Slide 10 — Node 7:</strong> نوڈ نمبر سات، لسٹ کاؤنٹ۔ یہ خالی مارک والے دروازے گن لیتا ہے۔<span class="en">Node seven, List Count. It counts the empty-Mark doors.</span></li><li><strong>Slide 11 — Nodes 8–10:</strong> نوڈ آٹھ، نو اور دس، واچ۔ ہر مرحلے کا نتیجہ آنکھ سے دیکھیں: کل، خالی فہرست، اور تعداد۔<span class="en">Nodes eight, nine and ten: Watch. See every step with your eyes: total, empty list, and count.</span></li><li><strong>Slide 12 — متوقع نتیجہ • Expected result:</strong> مثال کے طور پر اڑتالیس دروازے، سات خالی۔ ماڈل میں کوئی تبدیلی نہیں ہوئی، یہ صرف جانچ تھی۔<span class="en">For example: forty-eight doors, seven empty. The model is unchanged; this was only an audit.</span></li><li><strong>Slide 13 — عام غلطیاں • Common mistakes:</strong> چار غلطیاں نہ کریں: آٹومیٹک رن، مارک کی غلط اسپیلنگ، نل کو بھولنا، اور واچ نہ لگانا۔<span class="en">Avoid four mistakes: Automatic run, misspelling Mark, forgetting null, and leaving out the Watch nodes.</span></li><li><strong>Slide 14 — خلاصہ • Summary:</strong> خلاصہ یہ ہے: دروازے چنے، لائے، مارک پڑھا، شرط لگائی، خالی الگ کیے، گنے، اور نتیجہ دیکھا۔ جزاک اللہ خیرا، اگلی ٹپ میں ملیں گے۔<span class="en">In summary: pick the doors, bring them in, read the Mark, test, separate, count, and watch the result. Jazakumullah khairan, see you in the next tip.</span></li>
+<li><strong>Slide 1 — سوال • The question:</strong> السلام علیکم ورحمۃ اللہ وبرکاتہ! آج کا سوال: ماڈل میں کتنے دروازے ہیں اور اس میں سے کتنے دروازوں کا Mark کی value خالی ہے؟<span class="en">Assalamu Alaikum! Today's question: how many doors in the model have an empty Mark? This script only counts them, without changing the model.</span></li><li><strong>Slide 2 — پورا Script • The whole script:</strong> یہ پورا script ہے، دس nodes کے نمبر کے ساتھ۔ Data بائیں سے دائیں طرف چلتا ہے۔<span class="en">Here is the whole script: ten nodes, all numbered. Data flows from left to right. Now we will understand each node on its own slide.</span></li><li><strong>Slide 3 — اصول • The rule:</strong> Slide نمبر تین، پہلا اصول: Run ہمیشہ Manual رکھیں، Automatic نہیں۔ بڑے script کی صورت میں Dynamo crash ہو تو Revit بھی ساتھ crash ہو جاتا ہے۔<span class="en">First rule: always keep Run on Manual. On Automatic the graph runs by itself, and that is dangerous.</span></li><li><strong>Slide 4 — Node 1:</strong> Slide نمبر چار، نمبر ایک Categories select کریں اور Category کے اندر Doors کی Category کو منتخب کریں۔<span class="en">Node one, Categories. Doors is selected from the dropdown. So far, only the type is chosen.</span></li><li><strong>Slide 5 — Node 2:</strong> نمبر دو All Elements of Category، یہ node select کریں اور Category کی output کو All Elements of Category کی input میں جوڑ دیں۔<span class="en">Node two, All Elements of Category. This brings all the real doors from the model.</span></li><li><strong>Slide 6 — Node 3:</strong> نمبر تین Code Block، canvas پر double click کریں اور Code Block کے اندر inverted comma Mark inverted comma لکھ کر cursor کو باہر click کریں۔ یا پھر right click کر کے String کا node search کریں اور جب String سامنے آئے تو اس میں MARK لکھ دیں، inverted comma لگانے کی ضرورت نہیں ہے۔<span class="en">Node three, Code Block. It holds only the parameter name Mark, in quotes.</span></li><li><strong>Slide 7 — Node 4:</strong> یہ node Door elements میں Mark کی value کو read کرے گا، جس سے ہمیں پتہ چلے گا کہ کون سے Door ایسے ہیں جن میں Mark کی value fill نہیں ہے۔<span class="en">Node four, Get Parameter Value By Name. It reads every door's Mark; it does not change it.</span></li><li><strong>Slide 8 — Node 5:</strong> آپ پھر سے double click کریں اور Code Block میں x == ""; کر دیں — یعنی Mark خالی ہے؟<span class="en">Node five, the second Code Block. The test asks: is the Mark empty? The answer is true or false.</span></li><li><strong>Slide 9 — Node 6:</strong> آپ جو Mark والا node ہے اس کو as mask use کریں اور جو All Elements والا node ہے اس کو filter node میں as input دے دیں۔<span class="en">Node six, Filter By Bool Mask. It puts the empty-Mark doors into a separate list.</span></li><li><strong>Slide 10 — Node 7:</strong> اب filter کی output سے نکلنے والے node میں List.Count لگا دیں یا Watch کا node سامنے لگا دیں تو آپ کے سامنے number of elements یا خالی Mark والے Doors نظر آ جائیں گے۔<span class="en">Node seven, List Count. It counts the empty-Mark doors.</span></li><li><strong>Slide 11 — Nodes 8–10:</strong> یہ میں آپ کو پچھلے اس میں بتا چکا ہوں — Watch لگانا، تاکہ ہر مرحلے کا نتیجہ سامنے نظر آئے۔<span class="en">Nodes eight, nine and ten: Watch. See every step with your eyes: total, empty list, and count.</span></li><li><strong>Slide 12 — متوقع نتیجہ • Expected result:</strong> اچھا، اب اگر مثال کے طور پر آپ کے model میں 48 Doors ہیں جن میں سے سات خالی ہیں، اب model نہیں بدلا لیکن آپ نے آسانی سے پتہ لگا لیا کہ سات کون کون سے Doors خالی ہیں۔<span class="en">For example: forty-eight doors, seven empty. The model is unchanged; this was only an audit.</span></li><li><strong>Slide 13 — عام غلطیاں • Common mistakes:</strong> یہ چار غلطیاں ہرگز مت کریں: Automatic Run کرنا غلط ہے، Mark کی spelling کا خاص خیال رکھنا ہے، اور Watch لگانا نہیں بھولنا۔<span class="en">Avoid four mistakes: Automatic run, misspelling Mark, forgetting null, and leaving out the Watch nodes.</span></li><li><strong>Slide 14 — خلاصہ • Summary:</strong> دروازے چنے، لائے، اور Mark پڑھا، شرط لگائی، خالی الگ کیے گئے، نتیجہ دیکھا۔ جزاک اللہ خیرا۔<span class="en">In summary: pick the doors, bring them in, read the Mark, test, separate, count, and watch the result. Jazakumullah khairan, see you in the next tip.</span></li>
 </ul>
 
 <h2>جانچ فہرست</h2>
@@ -420,5 +420,8 @@ deck.addEventListener('touchend',e=>{
 },{passive:true});
 const m=location.hash.match(/slide-(\d+)/);
 show(m?+m[1]-1:0);
+// Autoplay on load: animation starts by itself, no click needed.
+// Any Next/Prev/index/swipe press pauses it (stopPlay above).
+play.click();
 </script>
 <!--search--><script src="../../urdu-guides/search.js" defer></script><!--readaloud--><script src="../../urdu-guides/read-aloud.js?v=urdu2" defer></script></body></html>
