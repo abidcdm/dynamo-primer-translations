@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 6 — Lists اور Dictionaries: ڈیٹا کو ترتیب دینا | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><p><a href="../index.html">فہرستِ مضامین</a></p></header><main><h2>باب 6 — Lists اور Dictionaries: ڈیٹا کو ترتیب دینا</h2>
+<h3>6.1 اس باب کا مقصد</h3>
+<p>سول انجینئرنگ میں ایک قدر کم ہی ہوتی ہے۔ اسٹیشنوں کی فہرست ہوتی ہے، نقاط کی فہرست ہوتی ہے، بلندیوں کی فہرست ہوتی ہے، اور اشیاء کی فہرست ہوتی ہے۔ Dynamo میں یہ سب Lists کی شکل میں سفر کرتا ہے۔ جو شخص Lists کو سمجھ لے، اس کے لیے آدھا Dynamo آسان ہو جاتا ہے؛ جو نہ سمجھے، وہ ہر گراف میں گنتی، ترتیب اور خالی قدروں سے لڑتا رہتا ہے۔</p>
+<p>اس باب میں ہم List کی بنیاد، Code Block میں فہرست لکھنے کا طریقہ، Dictionary کا تصور، List Levels، <code dir="ltr">List.FilterByBoolMask</code> سے چھانٹی، <code dir="ltr">List.Flatten</code> سے فہرست سیدھی کرنا، <code dir="ltr">List.Transpose</code> سے قطار اور کالم بدلنا، اور فہرستوں کو جوڑنے، ترتیب دینے اور سنبھالنے کے اہم طریقے سیکھیں گے۔</p>
+<p>اس باب کے اختتام پر آپ یہ کر سکیں گے:</p>
+<li>فہرست بنانا، اس کی گنتی اور انڈیکس سمجھنا، اور مطلوبہ رکن نکالنا۔</li>
+<li>Code Block میں فہرست اور Dictionary درست علامتوں سے لکھنا۔</li>
+<li>شرط کی بنیاد پر فہرست کو دو حصوں میں بانٹنا۔</li>
+<li>گھنی فہرست کو ضرورت کے مطابق سیدھا کرنا یا اس کی ساخت برقرار رکھنا۔</li>
+<li>کالموں کو قطاروں میں بدل کر جدول تیار کرنا۔</li>
+<li>نام اور قدر کو Dictionary میں جوڑ کر بعد میں نام سے قدر نکالنا۔</li>
+<h3>6.2 List کیا ہے؟</h3>
+<p>List قدروں کا ترتیب وار مجموعہ ہے۔ ترتیب اہم ہے: پہلا رکن پہلا ہی رہتا ہے جب تک آپ اسے بدلیں نہیں۔ ہر رکن کا ایک انڈیکس ہوتا ہے جو صفر سے شروع ہوتا ہے۔ یعنی پانچ اسٹیشنوں کی فہرست میں انڈیکس <code dir="ltr">0</code> پر پہلا اسٹیشن، <code dir="ltr">1</code> پر دوسرا، اور <code dir="ltr">4</code> پر پانچواں اسٹیشن ہو گا۔ یہ صفر سے آغاز شروع میں عجیب لگتا ہے، مگر یہی اصول Excel سے درآمد، نقاط کی جدول اور ہر پروگرامنگ زبان میں ملتا ہے، اس لیے اسے جلد اپنا لینا فائدہ مند ہے۔</p>
+<p>فہرست کے رکن کسی بھی قسم کے ہو سکتے ہیں: اعداد، متن، نقاط، اشیاء، یا خود چھوٹی فہرستیں۔ جب فہرست کے اندر فہرست ہو تو اسے گھنی یا Nested List کہتے ہیں۔ جدول دراصل ایسی ہی فہرست ہے: قطاروں کی فہرست، اور ہر قطار کے اندر کالموں کی فہرست۔</p>
+<p>بنیادی نوڈز یہ ہیں: <code dir="ltr">List.Create</code> الگ الگ قدروں سے فہرست بناتا ہے، <code dir="ltr">List.Count</code> گنتی دیتا ہے، <code dir="ltr">List.FirstItem</code> اور <code dir="ltr">List.LastItem</code> پہلا اور آخری رکن دیتے ہیں، اور <code dir="ltr">List.GetItemAtIndex</code> کسی خاص انڈیکس کی قدر نکالتا ہے۔ ان چار نوڈز سے ہی زیادہ تر جانچ ہو جاتی ہے: گنتی درست ہے؟ پہلی قدر درست ہے؟ آخری قدر درست ہے؟</p>
+<h3>6.3 Code Block میں فہرست لکھنا</h3>
+<p>Code Block میں فہرست مربع بریکٹ میں لکھی جاتی ہے:</p>
+<pre dir="ltr"><code>stations = [0, 25, 50, 75, 100];
+names = [&quot;Road-01&quot;, &quot;Road-02&quot;, &quot;Road-03&quot;];</code></pre>
+<p>یہاں ایک تاریخی بات جاننا ضروری ہے۔ Dynamo کے بہت پرانے ورژنز میں فہرست گھنگھریالے بریکٹ سے بنتی تھی، مگر موجودہ ورژنز میں مربع بریکٹ فہرست کے لیے ہے اور گھنگھریالا بریکٹ Dictionary کے لیے استعمال ہوتا ہے۔ انٹرنیٹ پر پرانی مثالیں دیکھ کر الجھن ہو تو ورژن دیکھیں؛ اس کتاب میں موجودہ طریقہ استعمال ہوا ہے۔</p>
+<p>سلسلہ بنانے کے لیے مختصر لکھائی بھی ہے:</p>
+<pre dir="ltr"><code>stations = 0..500..25;</code></pre>
+<p>اس کا مطلب ہے صفر سے پانچ سو تک، ہر پچیس کے قدم سے۔ نتیجے میں اکیس اسٹیشن بنیں گے، کیونکہ صفر اور پانچ سو دونوں شامل ہیں۔ ایسی لکھائی کے بعد گنتی ہمیشہ <code dir="ltr">List.Count</code> سے جانچیں، کیونکہ آخری قدر شامل ہو گی یا نہیں، یہ قدم پر منحصر ہے اور ذہنی حساب میں غلطی عام ہے۔</p>
+<p>فہرست سے رکن نکالنے کی لکھائی بھی سادہ ہے:</p>
+<pre dir="ltr"><code>stations = [0, 25, 50, 75, 100];
+third = stations[2];</code></pre>
+<p>یہاں <code dir="ltr">third</code> کی قدر <code dir="ltr">50</code> ہو گی، کیونکہ انڈیکس صفر سے شروع ہوتا ہے۔ یہی ایک سطر اس باب کی سب سے اہم عادت سکھاتی ہے: انڈیکس اور ترتیب نمبر ایک چیز نہیں۔</p>
+<h3>6.4 Dictionary: نام سے قدر تلاش کرنا</h3>
+<p>Dictionary میں ہر قدر کے ساتھ ایک نام یعنی Key جڑی ہوتی ہے۔ فہرست میں قدر اس کی جگہ سے ملتی ہے، Dictionary میں قدر اس کے نام سے ملتی ہے۔ مثال کے طور پر کسی Alignment کی معلومات اس طرح رکھی جا سکتی ہیں:</p>
+<pre dir="ltr"><code>road = {&quot;Name&quot;: &quot;Road-01&quot;, &quot;Length&quot;: 1250.5, &quot;Lanes&quot;: 4};
+length = road[&quot;Length&quot;];</code></pre>
+<p>نوڈز کی شکل میں یہی کام <code dir="ltr">Dictionary.ByKeysValues</code> کرتا ہے، جسے Keys کی فہرست اور Values کی فہرست دی جاتی ہے، اور دونوں کی لمبائی برابر ہونی چاہیے۔ قدر نکالنے کے لیے <code dir="ltr">Dictionary.ValueAtKey</code> اور موجود Keys دیکھنے کے لیے <code dir="ltr">Dictionary.Keys</code> استعمال ہوتا ہے۔</p>
+<p>Dictionary کا اصل فائدہ تب ظاہر ہوتا ہے جب ڈیٹا کئی جگہ استعمال ہو۔ مثلاً ہر Layer کے نام کے ساتھ اس کی تفصیل جوڑ دی جائے، یا ہر مرحلے کے نام کے ساتھ اس کا رنگ۔ پھر جہاں تفصیل چاہیے، نام دے کر قدر نکال لی۔ اس سے لمبی شرطوں کی زنجیر ختم ہو جاتی ہے اور گراف پڑھنا آسان ہو جاتا ہے۔</p>
+<p>دو احتیاطیں یاد رکھیں۔ پہلی: Key کا املا بالکل درست ہو؛ <code dir="ltr">Length</code> اور <code dir="ltr">length</code> دو الگ Keys ہیں۔ دوسری: ایک ہی Key دو بار نہ آئے، ورنہ بعد والی قدر پہلی کو دبا سکتی ہے اور غلطی خاموشی سے آگے بڑھ جائے گی۔</p>
+<p>&gt; <strong>[Fig. 6.1 — جگہ برائے تصویر:</strong> Code Block میں بنی ہوئی فہرست اور Dictionary، دونوں کے نتائج <code dir="ltr">Watch</code> میں ساتھ ساتھ۔ انڈیکس صفر سے شروع ہونے کی نشاندہی بھی نظر آئے۔<strong>]</strong></p>
+<h3>6.5 List Levels: نوڈ کس سطح پر کام کرے؟</h3>
+<p>جب فہرست کے اندر فہرست ہو تو سوال پیدا ہوتا ہے کہ نوڈ پورے مجموعے پر کام کرے یا ہر چھوٹی فہرست پر الگ الگ۔ اسی فیصلے کو List Level کہتے ہیں۔ نوڈ کی ان پٹ پر دایاں کلک کر کے Level منتخب کیا جا سکتا ہے، اور Code Block میں یہ <code dir="ltr">@L1</code>، <code dir="ltr">@L2</code> جیسی لکھائی سے ظاہر ہوتا ہے۔</p>
+<p>سادہ مثال لیں۔ آپ کے پاس تین سڑکوں کے اسٹیشن ہیں، یعنی تین چھوٹی فہرستیں ایک بڑی فہرست میں۔ اگر <code dir="ltr">List.Count</code> عام طریقے سے لگایا جائے تو وہ بڑی فہرست کی گنتی دے گا، یعنی تین۔ مگر اگر آپ کو ہر سڑک کے اسٹیشنوں کی گنتی الگ چاہیے تو Level اس طرح رکھنا ہو گا کہ گنتی ہر چھوٹی فہرست پر الگ لگے، اور نتیجہ تین اعداد کی فہرست ہو گا۔</p>
+<p>عملی اصول یہ ہے: جب نتیجے کی شکل توقع سے مختلف ہو — ایک عدد کی جگہ فہرست، یا فہرست کی جگہ ایک عدد — تو سب سے پہلے Level جانچیں۔ اس کے ساتھ <code dir="ltr">Keep list structure</code> کا اختیار بھی دیکھیں، جو یہ طے کرتا ہے کہ نتیجے میں اصل گھنی ساخت برقرار رہے گی یا نہیں۔ ساخت برقرار رکھنا تب ضروری ہے جب آگے کا عمل اسی گروہ بندی پر منحصر ہو، مثلاً ہر سڑک کا ڈیٹا الگ رکھنا ہو۔</p>
+<p>Lacing کا تعلق بھی یہیں سے ہے۔ جب نوڈ کو دو فہرستیں دی جائیں تو Shortest، Longest اور Cross Product یہ طے کرتے ہیں کہ رکن آپس میں کیسے ملیں گے۔ اگر نتیجے کی تعداد توقع سے بہت زیادہ یا کم ہو تو پہلے Lacing اور پھر Level جانچیں؛ اکثر مسئلہ انہی دو میں سے ایک ہوتا ہے۔</p>
+<h3>6.6 شرط سے چھانٹی: List.FilterByBoolMask</h3>
+<p>یہ نوڈ Dynamo کے سب سے مفید نوڈز میں سے ہے۔ اسے دو چیزیں دی جاتی ہیں: اصل فہرست، اور اتنی ہی لمبائی کی <code dir="ltr">true</code> اور <code dir="ltr">false</code> کی فہرست جسے Mask کہتے ہیں۔ جہاں Mask میں <code dir="ltr">true</code> ہو، وہ رکن <code dir="ltr">in</code> آؤٹ پٹ میں جاتا ہے؛ جہاں <code dir="ltr">false</code> ہو، وہ <code dir="ltr">out</code> میں جاتا ہے۔</p>
+<pre dir="ltr"><code>areas = [120.5, 0, 85.0, 0, 240.75];
+mask = areas &gt; 0;
+result = List.FilterByBoolMask(areas, mask);
+valid = result[&quot;in&quot;];
+rejected = result[&quot;out&quot;];</code></pre>
+<p>اس مثال میں صفر رقبے والے رکن الگ ہو گئے۔ یہی طریقہ خالی قدریں الگ کرنے، منظور شدہ اشیاء رکھنے، اور حد سے باہر کے نقاط نکالنے میں استعمال ہوتا ہے۔</p>
+<p>تین اصول ہمیشہ یاد رکھیں۔ پہلا: Mask کی لمبائی اصل فہرست کے برابر ہو؛ اگر کم یا زیادہ ہو تو نتیجہ قابلِ اعتماد نہیں۔ دوسرا: دونوں آؤٹ پٹ دیکھیں، صرف <code dir="ltr">in</code> نہیں؛ <code dir="ltr">out</code> میں جانے والی اشیاء اکثر اصل مسئلے کی خبر دیتی ہیں۔ تیسرا: اگر متوازی فہرستیں ہیں — مثلاً نام اور رقبہ — تو ایک ہی Mask دونوں پر لگائیں، ورنہ نام اور رقبے کا جوڑ ٹوٹ جائے گا۔</p>
+<h3>6.7 فہرست سیدھی کرنا: List.Flatten</h3>
+<p>جب فہرست کے اندر فہرستیں ہوں اور آگے کے نوڈ کو سادہ فہرست چاہیے تو <code dir="ltr">List.Flatten</code> استعمال ہوتا ہے۔ اس کی <code dir="ltr">amount</code> ان پٹ بتاتی ہے کہ کتنی سطحیں ختم کرنی ہیں؛ منفی ایک کا مطلب ہے مکمل طور پر سیدھا کر دو۔</p>
+<p>مگر Flatten سوچے سمجھے بغیر نہ لگائیں۔ گھنی ساخت اکثر معلومات رکھتی ہے: کون سا نقطہ کس سڑک کا ہے، کون سی قطار کس جدول کی ہے۔ مکمل Flatten کے بعد یہ گروہ بندی ختم ہو جاتی ہے اور واپس نہیں آتی۔ اس لیے پہلے پوچھیں: کیا آگے کے عمل کو گروہ بندی چاہیے؟ اگر چاہیے تو صرف ایک سطح ختم کریں یا Level کا استعمال کریں۔ اگر نہیں چاہیے تو Flatten کر کے گنتی جانچیں کہ کل رکن اتنے ہی رہے جتنے پہلے تھے۔</p>
+<h3>6.8 قطار اور کالم بدلنا: List.Transpose</h3>
+<p>جدول بناتے وقت اکثر ڈیٹا کالموں کی شکل میں ہوتا ہے: اسٹیشنوں کی فہرست، Northing کی فہرست، Easting کی فہرست۔ مگر Excel یا جدول کو قطاریں چاہیے ہوتی ہیں، یعنی ہر قطار میں ایک اسٹیشن کی تینوں قدریں۔ <code dir="ltr">List.Transpose</code> یہی تبدیلی کرتا ہے: کالم قطار بن جاتے ہیں اور قطاریں کالم۔</p>
+<pre dir="ltr"><code>station = [0, 25, 50];
+northing = [1000.0, 1024.8, 1049.5];
+easting = [2000.0, 2003.2, 2006.1];
+columns = [station, northing, easting];
+rows = List.Transpose(columns);</code></pre>
+<p>نتیجے کی پہلی قطار <code dir="ltr">[0, 1000.0, 2000.0]</code> ہو گی۔ یہاں سب سے اہم شرط یہ ہے کہ تمام کالموں کی لمبائی برابر ہو۔ اگر ایک کالم چھوٹا ہو تو یا تو غلطی آئے گی یا خالی جگہیں بن جائیں گی، اور جدول دیکھنے میں مکمل لگے گا مگر اندر سے نامکمل ہو گا۔ اس لیے Transpose سے پہلے ہر کالم کی گنتی الگ الگ جانچیں۔</p>
+<p>سرخی والی قطار جوڑنے کے لیے <code dir="ltr">List.AddItemToFront</code> استعمال ہوتا ہے، جس سے جدول کے آغاز میں کالموں کے نام آ جاتے ہیں۔ سرخی میں اکائی اور مطلب واضح لکھیں، مثلاً صرف <code dir="ltr">Elevation</code> کے بجائے <code dir="ltr">Design Level (m)</code>، تاکہ پڑھنے والا زمینی اور ڈیزائن بلندی میں غلطی نہ کرے۔</p>
+<p>&gt; <strong>[Fig. 6.2 — جگہ برائے تصویر:</strong> تین کالموں کی فہرستیں، <code dir="ltr">List.Transpose</code> کے بعد بنی ہوئی قطاریں، اور سرخی سمیت مکمل جدول <code dir="ltr">Watch</code> میں۔ ہر کالم کی گنتی بھی نظر آئے۔<strong>]</strong></p>
+<h3>6.9 فہرستیں جوڑنا، ترتیب دینا اور سنبھالنا</h3>
+<p>روزمرہ کام میں چند اور عمل بار بار آتے ہیں:</p>
+<li><strong>جوڑنا:</strong> <code dir="ltr">List.Join</code> کئی فہرستوں کو ایک فہرست میں ملاتا ہے۔ جوڑنے کے بعد کل گنتی اصل گنتیوں کے مجموعے سے ملائیں۔</li>
+<li><strong>شامل کرنا:</strong> <code dir="ltr">List.AddItemToFront</code> اور <code dir="ltr">List.AddItemToEnd</code> آغاز یا اختتام پر رکن جوڑتے ہیں۔ سرخی کے لیے پہلا اور مجموعے کی قطار کے لیے دوسرا مفید ہے۔</li>
+<li><strong>نکالنا:</strong> <code dir="ltr">List.RemoveItemAtIndex</code> خاص انڈیکس کا رکن نکالتا ہے۔ انڈیکس صفر سے شروع ہونے کی بات یہاں بھی لاگو ہوتی ہے۔</li>
+<li><strong>ترتیب:</strong> <code dir="ltr">List.Sort</code> قدروں کو ترتیب دیتا ہے، جبکہ <code dir="ltr">List.SortByKey</code> ایک فہرست کو دوسری فہرست کی قدر کے مطابق ترتیب دیتا ہے۔ یہی وہ نوڈ ہے جو ناموں کو رقبے کے مطابق یا اشیاء کو اسٹیشن کے مطابق ترتیب دیتا ہے، بغیر جوڑ توڑے۔</li>
+<li><strong>گروہ بندی:</strong> <code dir="ltr">List.GroupByKey</code> مشترکہ قدر کی بنیاد پر گروہ بناتا ہے، مثلاً Layer کے نام کے مطابق اشیاء کے گروہ۔ اس کے نتائج سے Dictionary بنانا ایک طاقتور مجموعہ ہے: گروہوں کی Keys اور گروہ خود <code dir="ltr">Dictionary.ByKeysValues</code> میں دے دیں، پھر نام سے گروہ نکالیں۔</li>
+<li><strong>منفرد قدریں:</strong> <code dir="ltr">List.UniqueItems</code> دہرائی ہوئی قدریں ختم کر کے منفرد فہرست دیتا ہے، مثلاً ڈرائنگ میں موجود تمام منفرد Layer نام۔</li>
+<li><strong>حصے کرنا:</strong> <code dir="ltr">List.Chop</code> لمبی فہرست کو مقررہ لمبائی کے حصوں میں بانٹتا ہے، اور <code dir="ltr">List.Slice</code> کسی حصے کو الگ کرتا ہے۔</li>
+<li><strong>الٹا کرنا:</strong> <code dir="ltr">List.Reverse</code> ترتیب الٹ دیتا ہے، جو بعض اوقات سمت درست کرنے میں کام آتا ہے۔</li>
+<li><strong>صفائی:</strong> خالی قدریں اور <code dir="ltr">null</code> الگ کرنے کے لیے شرط بنا کر <code dir="ltr">List.FilterByBoolMask</code> استعمال کریں، تاکہ آپ کو معلوم ہو کہ کیا نکالا گیا ہے۔ خودکار صفائی والے نوڈز استعمال کریں تو پہلے اور بعد کی گنتی ضرور موازنہ کریں۔</li>
+<p>ان سب میں مشترکہ اصول ایک ہی ہے: عمل سے پہلے گنتی، عمل کے بعد گنتی، اور ایک قدر کی ہاتھ سے جانچ۔</p>
+<h3>6.10 نوڈز کی جدول — باب 6</h3>
+<table>
+<tr><th>نوڈ</th><th>کام</th><th>اہم ان پٹ / آؤٹ پٹ</th></tr>
+<tr><td><code dir="ltr">List.Create</code></td><td>الگ قدروں سے فہرست بنانا</td><td>آؤٹ پٹ: فہرست</td></tr>
+<tr><td>_اردو: بکھری قدروں کو ایک ترتیب وار مجموعے میں لانا۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">List.Count</code></td><td>رکنوں کی گنتی</td><td>آؤٹ پٹ: عدد</td></tr>
+<tr><td>_اردو: ہر عمل سے پہلے اور بعد میں گنتی ملانے کے لیے۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">List.GetItemAtIndex</code></td><td>خاص انڈیکس کی قدر</td><td>ان پٹ: فہرست، انڈیکس</td></tr>
+<tr><td>_اردو: انڈیکس صفر سے شروع ہوتا ہے؛ تیسرا رکن انڈیکس دو پر ہے۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">List.FirstItem</code> / <code dir="ltr">List.LastItem</code></td><td>پہلا اور آخری رکن</td><td>آؤٹ پٹ: ایک قدر</td></tr>
+<tr><td>_اردو: آغاز اور اختتام کی فوری جانچ کے لیے۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">Dictionary.ByKeysValues</code></td><td>Keys اور Values سے Dictionary</td><td>ان پٹ: دو برابر فہرستیں</td></tr>
+<tr><td>_اردو: نام کے ساتھ قدر جوڑنا، تاکہ بعد میں نام سے مل سکے۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">Dictionary.ValueAtKey</code></td><td>نام سے قدر نکالنا</td><td>ان پٹ: Dictionary، Key</td></tr>
+<tr><td>_اردو: Key کا املا بالکل درست ہو، بڑے چھوٹے حروف سمیت۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">Dictionary.Keys</code></td><td>تمام Keys کی فہرست</td><td>آؤٹ پٹ: ناموں کی فہرست</td></tr>
+<tr><td>_اردو: یہ دیکھنے کے لیے کہ Dictionary میں ہے کیا۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">List.FilterByBoolMask</code></td><td>شرط سے چھانٹی</td><td>آؤٹ پٹ: <code dir="ltr">in</code> اور <code dir="ltr">out</code></td></tr>
+<tr><td>_اردو: Mask کی لمبائی اصل فہرست کے برابر ہو؛ دونوں حصے دیکھیں۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">List.Flatten</code></td><td>گھنی فہرست سیدھی کرنا</td><td>ان پٹ: فہرست، <code dir="ltr">amount</code></td></tr>
+<tr><td>_اردو: گروہ بندی ختم ہو جاتی ہے؛ سوچ کر استعمال کریں۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">List.Transpose</code></td><td>قطار اور کالم بدلنا</td><td>آؤٹ پٹ: الٹی ہوئی جدول</td></tr>
+<tr><td>_اردو: کالموں کو قطاروں میں بدل کر جدول بنانے کے لیے۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">List.Join</code></td><td>فہرستیں جوڑنا</td><td>آؤٹ پٹ: ایک فہرست</td></tr>
+<tr><td>_اردو: جوڑنے کے بعد کل گنتی اصل مجموعے سے ملائیں۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">List.AddItemToFront</code></td><td>آغاز میں رکن جوڑنا</td><td>ان پٹ: فہرست، رکن</td></tr>
+<tr><td>_اردو: جدول کی سرخی والی قطار جوڑنے کے لیے۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">List.SortByKey</code></td><td>دوسری قدر کے مطابق ترتیب</td><td>ان پٹ: فہرست، Keys</td></tr>
+<tr><td>_اردو: نام اور قدر کا جوڑ توڑے بغیر ترتیب دینا۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">List.GroupByKey</code></td><td>مشترکہ قدر پر گروہ بندی</td><td>آؤٹ پٹ: گروہ اور Keys</td></tr>
+<tr><td>_اردو: Layer یا مرحلے کے مطابق اشیاء الگ کرنے کے لیے۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">List.UniqueItems</code></td><td>منفرد قدریں</td><td>آؤٹ پٹ: بغیر نقل فہرست</td></tr>
+<tr><td>_اردو: دہرائی ہوئی قدریں ختم کر کے اصل اقسام دیکھنا۔_</td><td></td><td></td></tr>
+<tr><td><code dir="ltr">List.Chop</code></td><td>حصوں میں بانٹنا</td><td>ان پٹ: فہرست، لمبائی</td></tr>
+<tr><td>_اردو: لمبی فہرست کو مقررہ سائز کے حصوں میں تقسیم کرنا۔_</td><td></td><td></td></tr>
+</table>
+<h3>6.11 عملی مثال: اسٹیشن جدول کی صفائی اور ترتیب</h3>
+<p>مقصد: اسٹیشن، بلندی اور حالت کی تین متوازی فہرستوں سے صرف درست اور منظور شدہ قطاروں کی جدول بنانا۔ یہ مثال Code Block میں مکمل لکھی گئی ہے تاکہ آپ اسے نقل کر کے چلا سکیں اور ہر مرحلہ <code dir="ltr">Watch</code> میں دیکھ سکیں۔</p>
+<pre dir="ltr"><code>station = [0, 25, 50, 75, 100, 125];
+level = [512.40, 512.85, null, 513.60, 514.05, 514.50];
+status = [&quot;Approved&quot;, &quot;Approved&quot;, &quot;Approved&quot;, &quot;Pending&quot;, &quot;Approved&quot;, &quot;Approved&quot;];
+
+hasLevel = level != null;
+isApproved = status == &quot;Approved&quot;;
+keep = hasLevel &amp;&amp; isApproved;
+
+cleanStation = List.FilterByBoolMask(station, keep)[&quot;in&quot;];
+cleanLevel = List.FilterByBoolMask(level, keep)[&quot;in&quot;];
+rows = List.Transpose([cleanStation, cleanLevel]);
+table = List.AddItemToFront(rows, [&quot;Station (m)&quot;, &quot;Design Level (m)&quot;]);</code></pre>
+<p>قدم بہ قدم سمجھیں:</p>
+<li>تینوں فہرستوں کی لمبائی برابر ہے: چھ، چھ اور چھ۔ یہ متوازی فہرستوں کی بنیادی شرط ہے۔</li>
+<li><code dir="ltr">hasLevel</code> اس جگہ <code dir="ltr">false</code> ہو گا جہاں بلندی خالی ہے، یعنی تیسرے رکن پر۔</li>
+<li><code dir="ltr">isApproved</code> اس جگہ <code dir="ltr">false</code> ہو گا جہاں حالت <code dir="ltr">Pending</code> ہے، یعنی چوتھے رکن پر۔</li>
+<li>دونوں شرطیں مل کر <code dir="ltr">keep</code> بنتی ہیں، جو صرف اسی جگہ <code dir="ltr">true</code> ہے جہاں دونوں درست ہوں۔</li>
+<li>ایک ہی Mask دونوں فہرستوں پر لگا، اس لیے اسٹیشن اور بلندی کا جوڑ برقرار رہا۔ نتیجے میں چار قطاریں بچیں گی۔</li>
+<li><code dir="ltr">List.Transpose</code> نے کالموں کو قطاروں میں بدلا اور سرخی جوڑ دی گئی۔</li>
+<p>جانچ: نتیجے کی گنتی چار ہونی چاہیے، پہلی قطار اسٹیشن صفر اور آخری قطار اسٹیشن ایک سو پچیس کی ہونی چاہیے۔ اگر گنتی مختلف آئے تو پہلے Mask کو <code dir="ltr">Watch</code> میں دیکھیں؛ غلطی عموماً وہیں نظر آ جاتی ہے۔</p>
+<p>اب اسی مثال کو Dictionary سے بڑھائیں۔ فرض کریں ہر حالت کے ساتھ ایک رنگ یا عمل جڑا ہے:</p>
+<pre dir="ltr"><code>action = {&quot;Approved&quot;: &quot;Issue&quot;, &quot;Pending&quot;: &quot;Hold&quot;, &quot;Rejected&quot;: &quot;Revise&quot;};
+nextStep = action[&quot;Pending&quot;];</code></pre>
+<p>یہاں <code dir="ltr">nextStep</code> کی قدر <code dir="ltr">Hold</code> ہو گی۔ یہی طریقہ بڑے گراف میں لمبی شرطوں کی جگہ لے لیتا ہے۔</p>
+<p>&gt; <strong>[Fig. 6.3 — جگہ برائے تصویر:</strong> اوپر والی مثال کا Code Block اور اس کے ساتھ <code dir="ltr">keep</code> Mask اور حتمی جدول کے <code dir="ltr">Watch</code> نتائج۔ چار قطاروں کی گنتی واضح نظر آئے۔<strong>]</strong></p>
+<h3>6.12 عام غلطیاں</h3>
+<li>انڈیکس کو ترتیب نمبر سمجھنا اور ایک رکن آگے پیچھے ہو جانا۔</li>
+<li>پرانی مثال دیکھ کر فہرست گھنگھریالے بریکٹ میں لکھنا۔</li>
+<li>Mask کی لمبائی اصل فہرست سے مختلف رکھنا۔</li>
+<li>صرف <code dir="ltr">in</code> دیکھنا اور <code dir="ltr">out</code> میں گئی اشیاء کو نظر انداز کرنا۔</li>
+<li>متوازی فہرستوں میں سے صرف ایک کو چھانٹنا اور جوڑ توڑ دینا۔</li>
+<li>ضرورت کے بغیر مکمل <code dir="ltr">List.Flatten</code> لگا کر گروہ بندی ختم کر دینا۔</li>
+<li>کالموں کی لمبائی جانچے بغیر <code dir="ltr">List.Transpose</code> لگانا۔</li>
+<li>Dictionary کی Key میں بڑے چھوٹے حروف کا فرق نظر انداز کرنا۔</li>
+<li>نتیجے کی شکل بدلنے پر Level اور Lacing جانچنے کے بجائے نوڈ بدلتے رہنا۔</li>
+<h3>مشق — باب 6</h3>
+<li><code dir="ltr">0..1000..50;</code> سے اسٹیشن بنائیں، گنتی پہلے کاغذ پر حساب کریں، پھر <code dir="ltr">List.Count</code> سے ملائیں۔</li>
+<li>پانچ ناموں کی فہرست بنا کر تیسرا نام انڈیکس سے نکالیں اور لکھیں کہ انڈیکس دو کیوں استعمال ہوا۔</li>
+<li>اعداد کی فہرست میں سے صرف سو سے بڑے اعداد <code dir="ltr">List.FilterByBoolMask</code> سے الگ کریں اور دونوں آؤٹ پٹ کی گنتی لکھیں۔</li>
+<li>تین کالموں کی چھوٹی جدول بنا کر <code dir="ltr">List.Transpose</code> کریں، پھر ایک کالم چھوٹا کر کے دیکھیں کہ کیا ہوتا ہے۔</li>
+<li>اپنے پروجیکٹ کے تین Layers کے نام اور ان کی تفصیل Dictionary میں رکھیں اور نام دے کر تفصیل نکالیں۔</li>
+<li>تین چھوٹی فہرستوں کی بڑی فہرست بنا کر پہلے عام گنتی اور پھر Level بدل کر ہر چھوٹی فہرست کی گنتی نکالیں؛ فرق اپنے الفاظ میں لکھیں۔</li>
+<li>اوپر والی عملی مثال میں ایک اور قطار شامل کریں جس کی حالت <code dir="ltr">Rejected</code> ہو، اور نتیجے کی گنتی پہلے سوچ کر پھر جانچیں۔</li>
+<h3>جانچ فہرست — باب 6</h3>
+<li>[ ] فہرست مربع بریکٹ میں اور Dictionary گھنگھریالے بریکٹ میں لکھی۔</li>
+<li>[ ] انڈیکس صفر سے شروع ہونے کا خیال رکھا۔</li>
+<li>[ ] متوازی فہرستوں کی لمبائی برابر جانچی۔</li>
+<li>[ ] Mask کی لمبائی اصل فہرست کے برابر ہے۔</li>
+<li>[ ] چھانٹی کے دونوں حصے، <code dir="ltr">in</code> اور <code dir="ltr">out</code>، دیکھے۔</li>
+<li>[ ] Flatten سے پہلے گروہ بندی کی ضرورت سوچی۔</li>
+<li>[ ] Transpose سے پہلے ہر کالم کی گنتی جانچی۔</li>
+<li>[ ] Dictionary کی Keys کا املا اور نقل جانچی۔</li>
+<li>[ ] نتیجے کی شکل مختلف ہونے پر Level اور Lacing جانچے۔</li>
+<li>[ ] پہلی اور آخری قدر ہاتھ سے ملائی۔</li>
+<hr><nav><a href="chapter-05.html">پچھلا باب</a> <a href="chapter-07.html">اگلا باب</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، AI کی مدد سے، Autodesk کی سرکاری اشاعت نہیں۔ AI ✓ | عابد کی جانچ ✗</footer></body></html>
