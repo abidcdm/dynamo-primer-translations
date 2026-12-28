@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 02 — IFC کیا ہے؟ Versions اور فائل کی اقسام | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a></div><header class="hero"><div class="hero-inner"><div class="hero-badge">ASK once, build smarter forever.</div><div class="hero-kicker">COBie، IFC اور buildingSMART — اردو گائیڈ</div><h1>باب 02 — IFC کیا ہے؟ Versions اور فائل کی اقسام</h1><p class="hero-sub">ماڈل کا کھلا format: geometry، تعلق اور properties ایک ساتھ</p><div class="hero-meta"><span>عابد سرفراز خان (Abid Sarfraz Khan)</span><span class="tag">#abidcdm</span><span>Driven by Sharing — Let's Learn Together ❤️</span></div></div></header>
+<main>
+<p>IFC (Industry Foundation Classes) عمارت اور infrastructure کے ماڈل کا کھلا data معیار ہے: دیوار، بیم، duct، pipe، space — ہر object کی geometry، دوسرے objects سے تعلق، اور properties ایک ہی schema میں۔ عام فائل .ifc ہوتی ہے (STEP text format)، اس کے علاوہ .ifczip اور ifcXML بھی ملتے ہیں۔ عملی versions: IFC2x3 (اب بھی بہت عام)، IFC4 (ISO 16739-1:2018)، اور IFC 4.3 (ISO 16739-1:2024) جس میں سڑک، ریل، پل اور بندرگاہ جیسے infrastructure شامل ہوئے۔ کون سا version استعمال ہوگا یہ contract اور وصول کرنے والے software پر منحصر ہے — نام لینے سے پہلے تصدیق کریں۔</p>
+<h2>اہم اصطلاحات</h2>
+<table>
+<tr><th>اصطلاح</th><th>اردو وضاحت</th></tr>
+<tr><td dir="ltr">IFC2x3 / IFC4 / IFC 4.3</td><td>IFC کے عملی versions؛ 4.3 میں infrastructure شامل</td></tr>
+<tr><td dir="ltr">.ifc (STEP/SPF)</td><td>عام IFC فائل، text format</td></tr>
+<tr><td dir="ltr">MVD</td><td>Model View Definition — کسی مقصد کے لیے schema کا منتخب حصہ</td></tr>
+<tr><td dir="ltr">Reference View / Design Transfer View</td><td>IFC4 کے عام MVD: حوالے کے لیے یا آگے کام کے لیے</td></tr>
+<tr><td dir="ltr">IfcWall / IfcSpace</td><td>IFC classes: دیوار، جگہ/کمرہ</td></tr>
+</table>
+<h2>قدم بہ قدم</h2>
+<ol><li>وصول کرنے والے سے پوچھیں: کون سا IFC version اور MVD چاہیے؟</li><li>اپنے software کی IFC export settings میں وہی version منتخب کریں۔</li><li>چھوٹا نمونہ export کر کے مفت IFC viewer میں کھولیں۔</li><li>Geometry کے ساتھ properties بھی دیکھیں، صرف شکل نہیں۔</li></ol>
+<p><strong>متوقع نتیجہ:</strong> آپ IFC فائل کو صرف '3D تصویر' نہیں، data سمیت ماڈل سمجھ کر جانچ سکیں گے۔</p>
+<h2>عام غلطیاں</h2>
+<ul><li>Version طے کیے بغیر export کرنا۔</li><li>IFC کو واپس native model بنانے کی توقع رکھنا — یہ تبادلے کا format ہے، اصل authoring فائل نہیں۔</li><li>صرف geometry دیکھ کر properties کی جانچ چھوڑ دینا۔</li></ul>
+<h2>مشق</h2>
+<p>ایک چھوٹی IFC فائل viewer میں کھولیں اور ایک دیوار کی class، material اور properties نوٹ کریں۔</p>
+<h2>جانچ فہرست</h2>
+<ul><li>Version/MVD طے ہے؟</li><li>Viewer میں properties نظر آئیں؟</li></ul>
+<nav><a href="chapter-01.html">← پچھلا باب</a><a href="chapter-03.html">اگلا باب →</a></nav>
+<p><a href="../">← COBie، IFC اور buildingSMART — اردو گائیڈ کے مرکزی صفحے پر واپس</a></p>
+</main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، قانونی مفت ذرائع کی بنیاد پر اپنے الفاظ میں؛ کسی ادا شدہ کتاب یا معیار کا متن نقل نہیں، Autodesk یا buildingSMART کی سرکاری اشاعت نہیں۔</footer><!--search--><script src="../../urdu-guides/search.js" defer></script><!--readaloud--><script src="../../urdu-guides/read-aloud.js?v=urdu2" defer></script></body></html>

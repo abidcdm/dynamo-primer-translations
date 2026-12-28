@@ -18,7 +18,7 @@ function norm(s){
   return s.replace(/\s+/g," ").trim();
 }
 /* Arabic word -> Urdu/English equivalents found in the guides */
-var SYN={"تصنيف":["classification","درجہ بندی","code"],"بيانات":["data","معلومات"],"مزامنة":["sync","ہم آہنگی"],"كمية":["مقدار","quantity"],"كميات":["مقدار","quantity"],"جدار":["دیوار","wall"],
+var SYN={"تسليم":["handover","حوالے"],"معيار":["standard","معیار"],"نموذج":["model","ماڈل"],"اصول":["asset","assets"],"تصنيف":["classification","درجہ بندی","code"],"بيانات":["data","معلومات"],"مزامنة":["sync","ہم آہنگی"],"كمية":["مقدار","quantity"],"كميات":["مقدار","quantity"],"جدار":["دیوار","wall"],
 "سطح":["رقبہ","area","surface"],"حجم":["حجم","volume"],"طول":["لمبائی","length"],
 "نقطة":["نقطہ","point"],"خط":["لائن","line","curve"],"منحنى":["curve","لائن"],
 "قائمة":["فہرست","list"],"جدول":["جدول","table","excel"],"ملف":["فائل","file"],

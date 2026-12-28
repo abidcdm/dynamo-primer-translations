@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 04 — COBie، IFC اور Classification کا فرق اور Mapping | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a></div><header class="hero"><div class="hero-inner"><div class="hero-badge">ASK once, build smarter forever.</div><div class="hero-kicker">COBie، IFC اور buildingSMART — اردو گائیڈ</div><h1>باب 04 — COBie، IFC اور Classification کا فرق اور Mapping</h1><p class="hero-sub">تینوں الگ کام، ایک ہی ماڈل سے</p><div class="hero-meta"><span>عابد سرفراز خان (Abid Sarfraz Khan)</span><span class="tag">#abidcdm</span><span>Driven by Sharing — Let's Learn Together ❤️</span></div></div></header>
+<main>
+<p>تینوں کو ملا دینا عام غلطی ہے۔ IFC پورا ماڈل لے جاتا ہے: geometry، تعلق، properties۔ COBie اس میں سے facility کے کام کا data نکال کر منظم فہرست بناتا ہے۔ Classification (Uniclass، OmniClass وغیرہ) ہر element کو معیاری code دیتا ہے تاکہ تلاش، گنتی اور رپورٹ یکساں ہو۔ Mapping کا مطلب ہے ان کا آپس میں ربط طے کرنا: Revit category/type کس IFC class میں جائے گی، کون سے parameters COBie کی کس sheet/column میں جائیں گے، اور classification code کہاں محفوظ ہوگا۔ buildingSMART forum پر COBie اور IFC mapping کی بحث (عابد کا بھیجا ہوا لنک ضمیمے میں ہے) اسی ربط کی عملی مثال ہے۔</p>
+<h2>اہم اصطلاحات</h2>
+<table>
+<tr><th>اصطلاح</th><th>اردو وضاحت</th></tr>
+<tr><td dir="ltr">Mapping</td><td>ایک نظام کی چیز کا دوسرے نظام میں مقام طے کرنا</td></tr>
+<tr><td dir="ltr">Classification code</td><td>Uniclass/OmniClass جیسا معیاری شناختی code</td></tr>
+<tr><td dir="ltr">FM Handover view</td><td>IFC کا وہ حصہ جو COBie data لے جاتا ہے</td></tr>
+<tr><td dir="ltr">Parameter mapping</td><td>Revit parameter کا IFC property/COBie column سے ربط</td></tr>
+</table>
+<h2>قدم بہ قدم</h2>
+<ol><li>جدول بنائیں: Revit category ← IFC class ← COBie sheet۔</li><li>ہر اہم parameter کے سامنے اس کا IFC/COBie مقام لکھیں۔</li><li>Classification نظام اور code کا parameter طے کریں۔</li><li>یہ mapping جدول BEP کے ساتھ محفوظ کریں تاکہ سب ایک ہی ربط استعمال کریں۔</li></ol>
+<p><strong>متوقع نتیجہ:</strong> ایک ہی ماڈل سے IFC، COBie اور classification رپورٹ تینوں درست نکل سکیں گے۔</p>
+<h2>عام غلطیاں</h2>
+<ul><li>Classification code کو COBie سمجھ لینا۔</li><li>Mapping ہر شخص کا الگ رکھنا۔</li><li>IFC class خود بخود درست فرض کرنا بغیر جانچے۔</li></ul>
+<h2>مشق</h2>
+<p>پانچ categories کے لیے mapping جدول بنائیں: Revit، IFC class، COBie sheet، classification code۔</p>
+<h2>جانچ فہرست</h2>
+<ul><li>Mapping جدول لکھا ہوا ہے؟</li><li>سب ٹیم اسی کو استعمال کرتی ہے؟</li></ul>
+<nav><a href="chapter-03.html">← پچھلا باب</a><a href="chapter-05.html">اگلا باب →</a></nav>
+<p><a href="../">← COBie، IFC اور buildingSMART — اردو گائیڈ کے مرکزی صفحے پر واپس</a></p>
+</main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، قانونی مفت ذرائع کی بنیاد پر اپنے الفاظ میں؛ کسی ادا شدہ کتاب یا معیار کا متن نقل نہیں، Autodesk یا buildingSMART کی سرکاری اشاعت نہیں۔</footer><!--search--><script src="../../urdu-guides/search.js" defer></script><!--readaloud--><script src="../../urdu-guides/read-aloud.js?v=urdu2" defer></script></body></html>

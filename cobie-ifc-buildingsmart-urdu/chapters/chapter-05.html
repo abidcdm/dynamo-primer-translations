@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 05 — Revit Parameters: COBie اور IFC والے | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a></div><header class="hero"><div class="hero-inner"><div class="hero-badge">ASK once, build smarter forever.</div><div class="hero-kicker">COBie، IFC اور buildingSMART — اردو گائیڈ</div><h1>باب 05 — Revit Parameters: COBie اور IFC والے</h1><p class="hero-sub">Code اور data کہاں محفوظ ہوتا ہے؟</p><div class="hero-meta"><span>عابد سرفراز خان (Abid Sarfraz Khan)</span><span class="tag">#abidcdm</span><span>Driven by Sharing — Let's Learn Together ❤️</span></div></div></header>
+<main>
+<p>Revit میں یہ data parameters میں رہتا ہے۔ COBie کے لیے عام طور پر COBie سے شروع ہونے والے shared parameters استعمال ہوتے ہیں (مثلاً قسم، جگہ اور asset سے متعلق معلومات کے لیے — اصل نام آپ کے COBie Extension setup اور project معیار کے مطابق ہوں گے)۔ IFC کے لیے IfcExportAs بتاتا ہے کہ element کس IFC class میں جائے، اور IfcGUID اس کی مستقل شناخت ہے جو export کے بعد بھی وہی رہتی ہے۔ Classification code کے لیے Standardized Data Tool (SDT) سے لگایا گیا parameter استعمال ہوتا ہے۔ اصول ایک ہے: نام یکساں، قسم درست، اور خالی خانہ جانچ میں پکڑا جائے۔</p>
+<h2>اہم اصطلاحات</h2>
+<table>
+<tr><th>اصطلاح</th><th>اردو وضاحت</th></tr>
+<tr><td dir="ltr">COBie.* parameters</td><td>COBie data کے لیے shared parameters (نام setup کے مطابق)</td></tr>
+<tr><td dir="ltr">IfcExportAs</td><td>element کی IFC class طے کرنے والا parameter</td></tr>
+<tr><td dir="ltr">IfcGUID</td><td>IFC میں مستقل شناخت</td></tr>
+<tr><td dir="ltr">Shared parameter</td><td>schedule/tag/export میں جانے والا parameter</td></tr>
+</table>
+<h2>قدم بہ قدم</h2>
+<ol><li>Project کے parameter ناموں کی فہرست ایک جگہ لکھیں۔</li><li>Shared Parameters Tool سے درست parameters بنائیں/لگائیں۔</li><li>Schedule بنا کر خالی خانے دیکھیں۔</li><li>ایک element کا IfcExportAs اور code آنکھ سے تصدیق کریں۔</li></ol>
+<p><strong>متوقع نتیجہ:</strong> Data صحیح جگہ محفوظ ہوگا اور export میں گم نہیں ہوگا۔</p>
+<h2>عام غلطیاں</h2>
+<ul><li>ہر model میں الگ parameter نام۔</li><li>IfcGUID ہاتھ سے بدلنا۔</li><li>Code ایسے parameter میں رکھنا جو schedule/export میں نہ آئے۔</li></ul>
+<h2>مشق</h2>
+<p>اپنے model کے COBie/IFC/classification parameters کی فہرست بنائیں اور ہر ایک کا مقصد لکھیں۔</p>
+<h2>جانچ فہرست</h2>
+<ul><li>نام یکساں ہیں؟</li><li>Schedule میں خالی خانے معلوم ہیں؟</li></ul>
+<nav><a href="chapter-04.html">← پچھلا باب</a><a href="chapter-06.html">اگلا باب →</a></nav>
+<p><a href="../">← COBie، IFC اور buildingSMART — اردو گائیڈ کے مرکزی صفحے پر واپس</a></p>
+</main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، قانونی مفت ذرائع کی بنیاد پر اپنے الفاظ میں؛ کسی ادا شدہ کتاب یا معیار کا متن نقل نہیں، Autodesk یا buildingSMART کی سرکاری اشاعت نہیں۔</footer><!--search--><script src="../../urdu-guides/search.js" defer></script><!--readaloud--><script src="../../urdu-guides/read-aloud.js?v=urdu2" defer></script></body></html>
