@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 12 — QA &amp; Checking (جانچ) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><h1>Dynamo for Quantity Surveyors — اردو گائیڈ</h1><p>Revit سے مقدار، Excel میں BOQ — Quantity Surveyors کے لیے عملی کتاب</p><p>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span></p><p>Driven by Sharing — Let's Learn Together ❤️</p></header><main><h2>باب 12 — QA &amp; Checking (جانچ)</h2>
+<h3>مقصد</h3>
+<p>ہر مقدار کو BOQ میں جانے سے پہلے ثابت کرنا۔ QS کا اصل کام یہی ہے؛ Dynamo صرف گنتی تیز کرتا ہے۔</p>
+<h3>جانچ کی پانچ سطحیں</h3>
+<p>1. <strong>اکائی جانچ:</strong> ایک معلوم قدر Schedule سے ملائیں۔ اکائی غلط تو سب غلط۔</p>
+<p>2. <strong>کل جمع جانچ:</strong> گروپوں کی جمع = اصل فہرست کا کل = Schedule کا کل۔ تینوں ملائیں۔</p>
+<p>3. <strong>صفر اور null رپورٹ:</strong> صفر مقدار، خالی نام، unplaced Rooms الگ فہرست میں؛ خاموشی سے حذف کبھی نہیں۔</p>
+<p>4. <strong>نمونہ جانچ:</strong> ایک آئٹم ہاتھ سے ناپیں — ایک دیوار، ایک کمرہ، ایک بیم کا سریا۔</p>
+<p>5. <strong>dry-run:</strong> نیا اسکرپٹ پہلے چھوٹے ماڈل یا ایک منزل پر چلائیں، پھر پورے ماڈل پر۔</p>
+<h3>نوڈ جدول</h3>
+<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>List.Count</td></tr><tr><td>↳ اردو: فہرستوں کی لمبائی ملانا</td></tr><tr><td>List.FilterByBoolMask</td></tr><tr><td>↳ اردو: صفر/null الگ کرنا</td></tr><tr><td>Math.Sum</td></tr><tr><td>↳ اردو: کل جمع کی جانچ</td></tr><tr><td>Watch</td></tr><tr><td>↳ اردو: ہر مرحلے پر نتیجہ دیکھنا</td></tr></table>
+<h3>عام غلطیاں</h3>
+<p>• صرف آخری نتیجہ دیکھنا، درمیانی فہرستیں نہ دیکھنا۔</p>
+<p>• فرق آئے تو Schedule کو غلط فرض کرنا؛ پہلے اپنی اکائی اور filter جانچیں۔</p>
+<p>• جانچ کا نتیجہ نہ لکھنا؛ اگلی بار وہی بحث دوبارہ ہوگی۔ تاریخ، ماڈل ورژن اور ملان کا نتیجہ فائل میں لکھیں۔</p>
+<h3>مشق</h3>
+<p>اپنی ایک پرانی BOQ مقدار Dynamo سے دوبارہ نکالیں اور فرق کی وجہ تین سطروں میں لکھیں۔</p><nav><a href="chapter-11.html">← پچھلا باب</a><a href="../index.html">فہرستِ مضامین</a><a href="chapter-13.html">اگلا باب →</a></nav></main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، AI کی مدد سے تیار کردہ، کسی ادا شدہ کتاب کا ترجمہ یا نقل نہیں، Autodesk کی سرکاری اشاعت نہیں۔ حیثیت: AI ✓ | عابد کی جانچ ✗</footer></body></html>

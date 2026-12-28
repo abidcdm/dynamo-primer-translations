@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 04 — Lengths (لمبائی) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><h1>Dynamo for Quantity Surveyors — اردو گائیڈ</h1><p>Revit سے مقدار، Excel میں BOQ — Quantity Surveyors کے لیے عملی کتاب</p><p>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span></p><p>Driven by Sharing — Let's Learn Together ❤️</p></header><main><h2>باب 04 — Lengths (لمبائی)</h2>
+<h3>مقصد</h3>
+<p>دیوار، بیم، پائپ، ڈکٹ اور ریلنگ کی لمبائی میٹر میں — BOQ کی m والی آئٹمز، اور اسکرٹنگ جیسی حساب والی لمبائی۔</p>
+<h3>نوڈ جدول</h3>
+<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>Element.GetParameterValueByName (<code>&quot;Length&quot;</code>)</td></tr><tr><td>↳ اردو: ہر Element کی لمبائی پڑھیں</td></tr><tr><td>Math.Sum</td></tr><tr><td>↳ اردو: کل لمبائی جمع کریں</td></tr><tr><td>List.GroupByKey</td></tr><tr><td>↳ اردو: Type یا Level کے حساب سے گروپ</td></tr><tr><td>Code Block (<code>x * 0.3048</code>)</td></tr><tr><td>↳ اردو: feet سے میٹر تبدیلی، اگر اکائی feet ہو</td></tr></table>
+<h3>قدم بہ قدم</h3>
+<p>1. Walls لائیں، <code>&quot;Length&quot;</code> پڑھیں، Watch میں پہلی قدر کسی ایک دیوار کی Properties سے ملائیں۔</p>
+<p>2. اگر قدر feet میں ہے تو 0.3048 سے ضرب دے کر میٹر بنائیں؛ اگر پہلے ہی میٹر ہے تو تبدیلی نہ کریں۔</p>
+<p>3. Type کے حساب سے گروپ کر کے ہر گروپ پر Math.Sum لگائیں۔</p>
+<p>4. اسکرٹنگ کے لیے Rooms کا <code>&quot;Perimeter&quot;</code> پڑھیں اور دروازوں کی چوڑائی گھٹانے کا اصول QS خود طے کرے — Dynamo صرف جمع گھٹاؤ کرتا ہے۔</p>
+<h3>متوقع نتیجہ</h3>
+<p>ہر Wall Type کی کل لمبائی میٹر میں، دو اعشاریہ تک، Schedule کی لمبائی سے قابلِ ملان۔</p>
+<h3>عام غلطیاں</h3>
+<p>• دوہری تبدیلی: میٹر کو دوبارہ 0.3048 سے ضرب دینا۔</p>
+<p>• دیوار کی لمبائی centerline سے ناپی جاتی ہے؛ کونوں پر overlap کا اصول پہلے طے کریں۔</p>
+<p>• صفر لمبائی والے Elements چھپا دینا؛ انہیں الگ رپورٹ کریں، حذف نہ کریں۔</p>
+<h3>مشق</h3>
+<p>ایک منزل کی دیواروں کی کل لمبائی Type وار نکالیں اور ہاتھ کے ایک نمونے سے جانچیں۔</p><nav><a href="chapter-03.html">← پچھلا باب</a><a href="../index.html">فہرستِ مضامین</a><a href="chapter-05.html">اگلا باب →</a></nav></main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، AI کی مدد سے تیار کردہ، کسی ادا شدہ کتاب کا ترجمہ یا نقل نہیں، Autodesk کی سرکاری اشاعت نہیں۔ حیثیت: AI ✓ | عابد کی جانچ ✗</footer></body></html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 02 — What Data Revit Gives (Revit سے کون سا ڈیٹا ملتا ہے؟) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><h1>Dynamo for Quantity Surveyors — اردو گائیڈ</h1><p>Revit سے مقدار، Excel میں BOQ — Quantity Surveyors کے لیے عملی کتاب</p><p>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span></p><p>Driven by Sharing — Let's Learn Together ❤️</p></header><main><h2>باب 02 — What Data Revit Gives (Revit سے کون سا ڈیٹا ملتا ہے؟)</h2>
+<h3>مقصد</h3>
+<p>BOQ سے پہلے یہ جاننا کہ Revit کے ہر Element کے ساتھ کون سا ڈیٹا جڑا ہے: Category، Type، Instance Parameters، Level اور Material۔ یہی ڈیٹا آگے ہر باب کی بنیاد ہے۔</p>
+<h3>نوڈ جدول — اصل نوڈ نام استعمال کریں</h3>
+<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>Categories</td></tr><tr><td>↳ اردو: زمرہ چنیں، مثلاً Doors، Walls، Rooms</td></tr><tr><td>All Elements of Category</td></tr><tr><td>↳ اردو: اس زمرے کے تمام Elements لائیں</td></tr><tr><td>Element.GetParameterValueByName</td></tr><tr><td>↳ اردو: نام دے کر parameter کی قیمت پڑھیں، مثلاً <code>&quot;Area&quot;</code></td></tr><tr><td>Element.Type</td></tr><tr><td>↳ اردو: Element کی Type معلوم کریں، مثلاً Wall 200mm</td></tr><tr><td>Watch</td></tr><tr><td>↳ اردو: نتیجہ دیکھیں، اندازہ نہ لگائیں</td></tr></table>
+<h3>قدم بہ قدم</h3>
+<p>1. Categories میں Doors چنیں، All Elements of Category سے جوڑیں، Watch لگائیں — گنتی نظر آئے گی۔</p>
+<p>2. Element.Type جوڑیں؛ ہر دروازے کی Type دیکھیں۔</p>
+<p>3. Element.GetParameterValueByName میں Code Block سے <code>&quot;Mark&quot;</code> دیں؛ ہر دروازے کا Mark پڑھیں۔</p>
+<p>4. یہی عمل Walls پر <code>&quot;Length&quot;</code>، <code>&quot;Area&quot;</code>، <code>&quot;Volume&quot;</code> کے ساتھ دہرائیں اور قدریں Properties palette سے ملائیں۔</p>
+<h3>متوقع نتیجہ</h3>
+<p>آپ بتا سکیں گے کہ کون سی مقدار Instance parameter ہے، کون سی Type سے آتی ہے، اور کون سی Schedule میں نظر آتی ہے مگر parameter کے طور پر موجود نہیں — ایسی مقدار حساب سے نکالنی پڑتی ہے (باب 07)۔</p>
+<h3>عام غلطیاں</h3>
+<p>• parameter کا نام غلط لکھنا: <code>&quot;area&quot;</code> نہیں، <code>&quot;Area&quot;</code>۔ بڑے چھوٹے حروف کا فرق پڑتا ہے۔</p>
+<p>• Type parameter کو Instance پر تلاش کرنا اور null دیکھ کر گھبرانا۔</p>
+<p>• اکائی فرض کر لینا۔ Dynamo کی اندرونی اکائی اکثر feet ہوتی ہے؛ ایک معلوم قدر Schedule سے ضرور ملائیں۔</p>
+<h3>مشق</h3>
+<p>اپنے ماڈل کی پانچ Categories کی فہرست بنائیں اور ہر ایک کے سامنے لکھیں: گنتی، لمبائی، رقبہ یا حجم — BOQ میں کون سی اکائی جائے گی؟</p><nav><a href="chapter-01.html">← پچھلا باب</a><a href="../index.html">فہرستِ مضامین</a><a href="chapter-03.html">اگلا باب →</a></nav></main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، AI کی مدد سے تیار کردہ، کسی ادا شدہ کتاب کا ترجمہ یا نقل نہیں، Autodesk کی سرکاری اشاعت نہیں۔ حیثیت: AI ✓ | عابد کی جانچ ✗</footer></body></html>

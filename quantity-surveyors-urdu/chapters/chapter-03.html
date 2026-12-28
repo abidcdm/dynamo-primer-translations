@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 03 — Counting Elements (گنتی) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><h1>Dynamo for Quantity Surveyors — اردو گائیڈ</h1><p>Revit سے مقدار، Excel میں BOQ — Quantity Surveyors کے لیے عملی کتاب</p><p>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span></p><p>Driven by Sharing — Let's Learn Together ❤️</p></header><main><h2>باب 03 — Counting Elements (گنتی)</h2>
+<h3>مقصد</h3>
+<p>دروازے، کھڑکیاں، فکسچرز اور لائٹس کی گنتی Type اور Level کے حساب سے — BOQ کی nos والی آئٹمز۔</p>
+<h3>نوڈ جدول</h3>
+<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>Categories / All Elements of Category</td></tr><tr><td>↳ اردو: Elements لائیں</td></tr><tr><td>Element.Type</td></tr><tr><td>↳ اردو: ہر Element کی Type</td></tr><tr><td>List.GroupByKey</td></tr><tr><td>↳ اردو: ایک جیسی Type والے ایک گروپ میں</td></tr><tr><td>List.Count</td></tr><tr><td>↳ اردو: ہر گروپ کی گنتی</td></tr><tr><td>List.UniqueItems</td></tr><tr><td>↳ اردو: منفرد Type ناموں کی فہرست</td></tr></table>
+<h3>قدم بہ قدم</h3>
+<p>1. Doors کے تمام Elements لائیں۔</p>
+<p>2. Element.Type سے Type فہرست بنائیں؛ یہی List.GroupByKey کی key ہوگی، اور Elements خود list ہوں گے۔</p>
+<p>3. groups پر List.Count لگائیں؛ keys پر Type نام پڑھیں۔</p>
+<p>4. نتیجہ: ہر Type کے سامنے اس کی گنتی — یہی BOQ کی قطار بنتی ہے۔</p>
+<h3>متوقع نتیجہ</h3>
+<p>مثال: Door 900×2100 — 14 nos، Door 1000×2100 — 6 nos۔ کل جمع Revit Door Schedule کی کل گنتی سے ملنی چاہیے۔</p>
+<h3>عام غلطیاں</h3>
+<p>• Curtain wall کے اندر کے دروازے Doors category میں نہیں آتے؛ Schedule سے ملان اسی لیے ضروری ہے۔</p>
+<p>• Design Options یا phases کے Elements بھی گن لیے جاتے ہیں؛ ضرورت ہو تو پہلے filter کریں۔</p>
+<p>• گروپ کی ترتیب اور keys کی ترتیب الٹ سمجھ لینا — دونوں کو ساتھ Watch کریں۔</p>
+<h3>مشق</h3>
+<p>Windows کی گنتی Type کے حساب سے نکالیں اور Window Schedule سے ملائیں؛ فرق ہو تو وجہ لکھیں۔</p><nav><a href="chapter-02.html">← پچھلا باب</a><a href="../index.html">فہرستِ مضامین</a><a href="chapter-04.html">اگلا باب →</a></nav></main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، AI کی مدد سے تیار کردہ، کسی ادا شدہ کتاب کا ترجمہ یا نقل نہیں، Autodesk کی سرکاری اشاعت نہیں۔ حیثیت: AI ✓ | عابد کی جانچ ✗</footer></body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 10 — Excel Export (Excel میں بھیجنا) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><h1>Dynamo for Quantity Surveyors — اردو گائیڈ</h1><p>Revit سے مقدار، Excel میں BOQ — Quantity Surveyors کے لیے عملی کتاب</p><p>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span></p><p>Driven by Sharing — Let's Learn Together ❤️</p></header><main><h2>باب 10 — Excel Export (Excel میں بھیجنا)</h2>
+<h3>مقصد</h3>
+<p>Dynamo کی جدول کو صاف Excel فائل بنانا جس پر QS نرخ لگا سکے — header، اکائی، اور واپس ملان کے لیے Element Id۔</p>
+<h3>نوڈ جدول</h3>
+<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>List.Create / List.Transpose</td></tr><tr><td>↳ اردو: کالم سے قطار</td></tr><tr><td>List.AddItemToFront</td></tr><tr><td>↳ اردو: header قطار</td></tr><tr><td>Data.ExportExcel</td></tr><tr><td>↳ اردو: فائل لکھنا؛ filePath، sheetName، startRow، startCol، data، overWrite</td></tr><tr><td>Data.ImportExcel</td></tr><tr><td>↳ اردو: نرخ والی فائل واپس پڑھنا (باب 11)</td></tr></table>
+<h3>قدم بہ قدم</h3>
+<p>1. کالم طے کریں: Code، Description، Unit، Quantity — اور جانچ کے لیے Element Id یا Type۔</p>
+<p>2. ہر کالم ایک فہرست؛ سب کی لمبائی برابر ثابت کریں۔</p>
+<p>3. List.Create → List.Transpose → header اوپر → Data.ExportExcel۔</p>
+<p>4. فائل کھول کر دیکھیں: header پہلی قطار میں، مقدار عدد کے طور پر (text نہیں)، اکائی الگ کالم میں۔</p>
+<p>5. فائل کا نام تاریخ کے ساتھ رکھیں، مثلاً BOQ-2026-12-28.xlsx، تاکہ پرانی اور نئی مقدار نہ ملے۔</p>
+<h3>متوقع نتیجہ</h3>
+<p>ایک صاف شیٹ جس میں ہر قطار ایک BOQ آئٹم ہے اور مقدار پر Excel فارمولا چل سکتا ہے۔</p>
+<h3>عام غلطیاں</h3>
+<p>• مقدار text بن کر جانا؛ Excel میں جمع صفر آئے تو یہی وجہ ہے۔</p>
+<p>• Transpose بھول جانا اور کالم قطار بن جانا۔</p>
+<p>• کھلی ہوئی فائل پر overWrite کی کوشش؛ فائل بند کریں۔</p>
+<p>• Element Id نہ رکھنا؛ پھر Excel کی قطار واپس ماڈل سے نہیں ملتی۔ ملان ہمیشہ Id سے، قطار نمبر سے نہیں۔</p>
+<h3>مشق</h3>
+<p>باب 03 کی دروازوں والی جدول Excel میں بھیجیں اور Excel میں کل گنتی کا فارمولا لگا کر ملائیں۔</p><nav><a href="chapter-09.html">← پچھلا باب</a><a href="../index.html">فہرستِ مضامین</a><a href="chapter-11.html">اگلا باب →</a></nav></main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، AI کی مدد سے تیار کردہ، کسی ادا شدہ کتاب کا ترجمہ یا نقل نہیں، Autodesk کی سرکاری اشاعت نہیں۔ حیثیت: AI ✓ | عابد کی جانچ ✗</footer></body></html>

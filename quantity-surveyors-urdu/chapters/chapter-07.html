@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 07 — Material Takeoff (میٹریل کی تہیں) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><h1>Dynamo for Quantity Surveyors — اردو گائیڈ</h1><p>Revit سے مقدار، Excel میں BOQ — Quantity Surveyors کے لیے عملی کتاب</p><p>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span></p><p>Driven by Sharing — Let's Learn Together ❤️</p></header><main><h2>باب 07 — Material Takeoff (میٹریل کی تہیں)</h2>
+<h3>مقصد</h3>
+<p>دیوار کی تہیں — بلاک، پلاسٹر، پینٹ، انسولیشن — الگ الگ مقدار میں۔ یہ وہ جگہ ہے جہاں Dynamo Schedule سے آگے جاتا ہے، اور جہاں احتیاط سب سے زیادہ چاہیے۔</p>
+<h3>اصول پہلے، نوڈ بعد میں</h3>
+<p>Revit Material Takeoff Schedule ہر Material کا Area/Volume دیتا ہے۔ Dynamo میں یہی ڈیٹا پڑھنے کے طریقے ورژن اور package کے حساب سے بدلتے ہیں، اس لیے اس باب کا اصول یہ ہے: پہلے Material Takeoff Schedule میں درست مقدار ثابت کریں، پھر Dynamo سے وہی مقدار دوبارہ نکال کر ملائیں۔ جو مقدار Schedule میں ثابت نہ ہو، اسے BOQ میں نہ ڈالیں۔</p>
+<h3>نوڈ جدول</h3>
+<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>Categories (Walls) / All Elements of Category</td></tr><tr><td>↳ اردو: دیواریں لائیں</td></tr><tr><td>Element.Type</td></tr><tr><td>↳ اردو: دیوار کی Type، جس میں تہیں تعریف شدہ ہیں</td></tr><tr><td>Element.GetParameterValueByName (<code>&quot;Area&quot;</code>)</td></tr><tr><td>↳ اردو: دیوار کا رقبہ — تہہ کے رقبے کا اندازہ</td></tr><tr><td>List.GroupByKey / Math.Sum</td></tr><tr><td>↳ اردو: Type وار جمع</td></tr></table>
+<h3>قدم بہ قدم</h3>
+<p>1. Wall Type کی تہیں Edit Type میں دیکھیں: ہر تہہ کا Material اور موٹائی لکھیں۔</p>
+<p>2. Material Takeoff Schedule بنائیں: Material Name، Material Area، Material Volume۔</p>
+<p>3. Dynamo میں دیواروں کا Area Type وار جمع کریں؛ پلاسٹر جیسی تہہ کا رقبہ دیوار کے رقبے کے قریب ہونا چاہیے — بڑا فرق ہو تو وجہ تلاش کریں۔</p>
+<p>4. تہہ کا حجم چاہیے تو رقبہ × موٹائی کا حساب واضح لکھیں، اور Schedule کے Material Volume سے ملائیں۔</p>
+<h3>متوقع نتیجہ</h3>
+<p>ہر Material کی مقدار Schedule اور Dynamo دونوں سے ایک جیسی، یا فرق کی لکھی ہوئی وجہ۔</p>
+<h3>عام غلطیاں</h3>
+<p>• Paint جیسی تہہ کی موٹائی صفر ہوتی ہے؛ اس کا Volume صفر آئے گا، Area استعمال کریں۔</p>
+<p>• ایک ہی Material کئی Types میں ہو تو جمع Material کے نام پر کریں، Type پر نہیں۔</p>
+<p>• Package کے نوڈ کا نام دیکھ کر بغیر جانچے بھروسا کرنا۔</p>
+<h3>مشق</h3>
+<p>ایک دیوار Type کی تمام تہوں کی فہرست بنائیں اور ہر تہہ کے سامنے BOQ اکائی لکھیں: m² یا m³۔</p><nav><a href="chapter-06.html">← پچھلا باب</a><a href="../index.html">فہرستِ مضامین</a><a href="chapter-08.html">اگلا باب →</a></nav></main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، AI کی مدد سے تیار کردہ، کسی ادا شدہ کتاب کا ترجمہ یا نقل نہیں، Autodesk کی سرکاری اشاعت نہیں۔ حیثیت: AI ✓ | عابد کی جانچ ✗</footer></body></html>

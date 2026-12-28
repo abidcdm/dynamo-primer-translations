@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 08 — Rebar &amp; Steel Weight (سریا اور اسٹیل وزن) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><h1>Dynamo for Quantity Surveyors — اردو گائیڈ</h1><p>Revit سے مقدار، Excel میں BOQ — Quantity Surveyors کے لیے عملی کتاب</p><p>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span></p><p>Driven by Sharing — Let's Learn Together ❤️</p></header><main><h2>باب 08 — Rebar &amp; Steel Weight (سریا اور اسٹیل وزن)</h2>
+<h3>مقصد</h3>
+<p>سریے کا وزن kg/ton میں، قطر کے حساب سے — BBS اور اسٹیل BOQ کی بنیاد۔</p>
+<h3>فارمولا</h3>
+<p>سریے کا وزن فی میٹر (kg/m) = d² ÷ 162، جہاں d قطر ملی میٹر میں ہے۔ مثال: 12mm سریا = 144 ÷ 162 = 0.888 kg/m۔</p>
+<h3>نوڈ جدول</h3>
+<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>Categories (Structural Rebar) / All Elements of Category</td></tr><tr><td>↳ اردو: تمام سریے لائیں</td></tr><tr><td>Element.GetParameterValueByName</td></tr><tr><td>↳ اردو: قطر اور لمبائی کے parameters پڑھیں — نام اپنے ورژن میں Properties سے ثابت کریں</td></tr><tr><td>Code Block (<code>d*d/162 * L</code>)</td></tr><tr><td>↳ اردو: وزن کا حساب</td></tr><tr><td>List.GroupByKey / Math.Sum</td></tr><tr><td>↳ اردو: قطر وار کل وزن</td></tr></table>
+<h3>قدم بہ قدم</h3>
+<p>1. ایک سریا منتخب کر کے Properties میں قطر اور کل لمبائی کے parameter نام نوٹ کریں؛ نام ورژن کے حساب سے بدل سکتے ہیں۔</p>
+<p>2. تمام سریوں کا قطر اور لمبائی پڑھیں؛ اکائیاں (mm، m) ایک نمونے سے ثابت کریں۔</p>
+<p>3. ہر سریے کا وزن فارمولے سے نکالیں، قطر کے حساب سے گروپ کر کے جمع کریں۔</p>
+<p>4. نتیجہ Rebar Schedule کے وزن سے ملائیں؛ lap اور wastage کا فیصد QS الگ سطر میں لکھے، مقدار میں چھپائے نہیں۔</p>
+<h3>متوقع نتیجہ</h3>
+<p>قطر وار جدول: 10mm — 1,250 kg، 12mm — 2,480 kg، 16mm — 3,900 kg (مثال)۔</p>
+<h3>عام غلطیاں</h3>
+<p>• لمبائی feet میں اور فارمولا میٹر سمجھ کر لگانا۔</p>
+<p>• Area Reinforcement کے سریے الگ category میں ہو سکتے ہیں؛ Schedule سے ملان لازمی۔</p>
+<p>• Hook اور bend کی لمبائی شامل ہے یا نہیں — ایک سریے سے جانچ کر لکھیں۔</p>
+<h3>مشق</h3>
+<p>ایک بیم کے سریوں کا وزن ہاتھ کے حساب سے اور Dynamo سے نکال کر ملائیں۔</p><nav><a href="chapter-07.html">← پچھلا باب</a><a href="../index.html">فہرستِ مضامین</a><a href="chapter-09.html">اگلا باب →</a></nav></main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، AI کی مدد سے تیار کردہ، کسی ادا شدہ کتاب کا ترجمہ یا نقل نہیں، Autodesk کی سرکاری اشاعت نہیں۔ حیثیت: AI ✓ | عابد کی جانچ ✗</footer></body></html>

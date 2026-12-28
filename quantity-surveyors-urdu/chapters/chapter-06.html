@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 06 — Volumes (حجم) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><h1>Dynamo for Quantity Surveyors — اردو گائیڈ</h1><p>Revit سے مقدار، Excel میں BOQ — Quantity Surveyors کے لیے عملی کتاب</p><p>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span></p><p>Driven by Sharing — Let's Learn Together ❤️</p></header><main><h2>باب 06 — Volumes (حجم)</h2>
+<h3>مقصد</h3>
+<p>کنکریٹ، میسنری اور مٹی کا حجم m³ میں — سلیب، بیم، کالم اور فاؤنڈیشن کی BOQ آئٹمز۔</p>
+<h3>نوڈ جدول</h3>
+<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>Element.GetParameterValueByName (<code>&quot;Volume&quot;</code>)</td></tr><tr><td>↳ اردو: ہر Element کا حجم</td></tr><tr><td>Element.Type / List.GroupByKey</td></tr><tr><td>↳ اردو: Type کے حساب سے گروپ</td></tr><tr><td>Math.Sum</td></tr><tr><td>↳ اردو: گروپ کا کل حجم</td></tr><tr><td>Code Block (تبدیلی)</td></tr><tr><td>↳ اردو: ft³ سے m³ ہو تو 0.0283168 سے ضرب</td></tr></table>
+<h3>قدم بہ قدم</h3>
+<p>1. Structural Framing یا Floors لائیں، <code>&quot;Volume&quot;</code> پڑھیں۔</p>
+<p>2. ایک Element کا حجم Properties/Schedule سے ملا کر اکائی ثابت کریں۔</p>
+<p>3. Type کے حساب سے گروپ، ہر گروپ کا Math.Sum۔</p>
+<p>4. کنکریٹ گریڈ Type نام یا Material میں ہو تو وہی BOQ تفصیل بنے گی؛ گریڈ ماڈل میں نہ ہو تو QS الگ سے لکھے، Dynamo ایجاد نہ کرے۔</p>
+<h3>متوقع نتیجہ</h3>
+<p>مثال: Slab 200mm — 145.60 m³، Beams — 38.25 m³۔ کل کنکریٹ Schedule سے ملے۔</p>
+<h3>عام غلطیاں</h3>
+<p>• Join ہوئے Elements میں overlap کا حجم دو بار گننا؛ ماڈلنگ کا اصول پہلے طے کریں۔</p>
+<p>• Rebar کا حجم کنکریٹ سے گھٹانا ہے یا نہیں — یہ معاہدے کا اصول ہے، اسکرپٹ کا نہیں؛ فیصلہ لکھ کر رکھیں۔</p>
+<p>• کھدائی کا حجم Toposurface سے آتا ہے، عام Volume parameter سے نہیں؛ اسے الگ طریقے سے جانچیں۔</p>
+<h3>مشق</h3>
+<p>ایک منزل کے کالموں کا حجم Type وار نکالیں اور Schedule سے ملائیں۔</p><nav><a href="chapter-05.html">← پچھلا باب</a><a href="../index.html">فہرستِ مضامین</a><a href="chapter-07.html">اگلا باب →</a></nav></main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، AI کی مدد سے تیار کردہ، کسی ادا شدہ کتاب کا ترجمہ یا نقل نہیں، Autodesk کی سرکاری اشاعت نہیں۔ حیثیت: AI ✓ | عابد کی جانچ ✗</footer></body></html>

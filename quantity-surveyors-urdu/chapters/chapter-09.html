@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 09 — Grouping &amp; Totals (گروپ بندی اور جمع) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><h1>Dynamo for Quantity Surveyors — اردو گائیڈ</h1><p>Revit سے مقدار، Excel میں BOQ — Quantity Surveyors کے لیے عملی کتاب</p><p>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span></p><p>Driven by Sharing — Let's Learn Together ❤️</p></header><main><h2>باب 09 — Grouping &amp; Totals (گروپ بندی اور جمع)</h2>
+<h3>مقصد</h3>
+<p>کچی فہرست کو BOQ جیسی جدول بنانا: Type، Level یا Material کے حساب سے گروپ، ہر گروپ کی جمع، اور ترتیب۔</p>
+<h3>نوڈ جدول</h3>
+<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>List.GroupByKey</td></tr><tr><td>↳ اردو: key کے حساب سے گروپ؛ keys اور groups الگ آؤٹ پٹ</td></tr><tr><td>List.UniqueItems</td></tr><tr><td>↳ اردو: منفرد keys</td></tr><tr><td>Math.Sum / List.Count</td></tr><tr><td>↳ اردو: ہر گروپ کی جمع یا گنتی</td></tr><tr><td>List.SortByKey</td></tr><tr><td>↳ اردو: نام یا مقدار کے حساب سے ترتیب</td></tr><tr><td>List.FilterByBoolMask</td></tr><tr><td>↳ اردو: شرط پر چھانٹی، مثلاً صفر مقدار الگ</td></tr></table>
+<h3>قدم بہ قدم</h3>
+<p>1. فیصلہ کریں گروپ کس پر ہوگا: Type، Level، Material یا BOQ کوڈ۔ ایک وقت میں ایک key رکھیں؛ دو keys چاہئیں تو پہلے ایک پر گروپ، پھر ہر گروپ کے اندر دوسری۔</p>
+<p>2. مقدار والی فہرست اور key والی فہرست کی لمبائی برابر ثابت کریں (List.Count دونوں پر)۔</p>
+<p>3. گروپ کر کے ہر گروپ پر Math.Sum؛ keys کو تفصیل بنائیں۔</p>
+<p>4. کل جمع الگ سے نکال کر گروپوں کی جمع سے ملائیں — دونوں برابر ہوں تو جدول قابلِ بھروسا ہے۔</p>
+<h3>متوقع نتیجہ</h3>
+<p>منزل وار کنکریٹ، Type وار دروازے، Material وار پلاسٹر — ہر جدول کا کل اصل فہرست کے کل سے ملتا ہوا۔</p>
+<h3>عام غلطیاں</h3>
+<p>• key میں خالی (null) قدر: وہ گروپ گم ہو جاتا ہے؛ پہلے null الگ رپورٹ کریں۔</p>
+<p>• ناموں میں معمولی فرق (Wall 200 اور Wall 200 ) دو گروپ بنا دیتا ہے؛ نام صاف کریں۔</p>
+<p>• ترتیب بدلنے کے بعد keys اور مقدار کا جوڑ بگڑ جانا؛ SortByKey ہمیشہ جوڑ کے ساتھ کریں۔</p>
+<h3>مشق</h3>
+<p>دیواروں کا رقبہ پہلے Level، پھر Type کے حساب سے گروپ کریں اور دونوں جدولوں کا کل ملائیں۔</p><nav><a href="chapter-08.html">← پچھلا باب</a><a href="../index.html">فہرستِ مضامین</a><a href="chapter-10.html">اگلا باب →</a></nav></main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، AI کی مدد سے تیار کردہ، کسی ادا شدہ کتاب کا ترجمہ یا نقل نہیں، Autodesk کی سرکاری اشاعت نہیں۔ حیثیت: AI ✓ | عابد کی جانچ ✗</footer></body></html>

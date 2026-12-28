@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باب 11 — Building the BOQ (BOQ بنانا) | #abidcdm</title><link rel="stylesheet" href="../style.css"></head><body><header><div class="ask">ASK once, build smarter forever.</div><h1>Dynamo for Quantity Surveyors — اردو گائیڈ</h1><p>Revit سے مقدار، Excel میں BOQ — Quantity Surveyors کے لیے عملی کتاب</p><p>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span></p><p>Driven by Sharing — Let's Learn Together ❤️</p></header><main><h2>باب 11 — Building the BOQ (BOQ بنانا)</h2>
+<h3>مقصد</h3>
+<p>مقدار والی جدول کو اصل BOQ بنانا: کوڈ، تفصیل، اکائی، مقدار، نرخ، رقم — اور ماڈل بدلنے پر مقدار تازہ، نرخ محفوظ۔</p>
+<h3>اصول</h3>
+<p>مقدار Dynamo سے آتی ہے، نرخ QS لگاتا ہے۔ دونوں کو ایک ہی فائل میں اس طرح رکھیں کہ دوبارہ Export سے نرخ نہ مٹے: مقدار والی شیٹ الگ، BOQ شیٹ میں فارمولے سے مقدار کھینچیں، نرخ ہاتھ سے لکھیں۔</p>
+<h3>قدم بہ قدم</h3>
+<p>1. ہر آئٹم کو مستقل کوڈ دیں (Keynote/Assembly Code ماڈل میں ہو تو وہی، ورنہ Excel میں کوڈ جدول)۔</p>
+<p>2. BOQ شیٹ کے کالم: Code، Description، Unit، Quantity، Rate، Amount۔ Amount = Quantity × Rate فارمولا۔</p>
+<p>3. Quantity کالم مقدار والی شیٹ سے کوڈ کے ذریعے کھینچیں (VLOOKUP/XLOOKUP)، قطار نمبر سے نہیں۔</p>
+<p>4. ماڈل بدلے تو Dynamo دوبارہ Run، مقدار تازہ، نرخ وہی، رقم خود تازہ۔</p>
+<p>5. نئی آئٹم آئے تو وہ BOQ میں نظر آئے بغیر نرخ کے — یہی انتباہ ہے کہ نرخ لگانا باقی ہے۔</p>
+<h3>متوقع نتیجہ</h3>
+<p>ایک BOQ جو ماڈل کی تبدیلی کے ساتھ تازہ ہو، اور ہر رقم کا سراغ مقدار اور نرخ تک جائے۔</p>
+<h3>عام غلطیاں</h3>
+<p>• نرخ مقدار والی شیٹ میں لکھنا اور اگلے Export میں مٹ جانا۔</p>
+<p>• کوڈ بدل دینا اور پرانا نرخ نئی آئٹم پر لگ جانا۔</p>
+<p>• اکائی بدلے بغیر نرخ پرانا رکھنا: m² کا نرخ m³ پر لگ جانا سب سے مہنگی غلطی ہے۔</p>
+<h3>مشق</h3>
+<p>باب 10 کی فائل میں Rate اور Amount کالم لگائیں، پھر ماڈل میں ایک دروازہ بڑھا کر دوبارہ Export کریں اور دیکھیں رقم خود بدلی یا نہیں۔</p><nav><a href="chapter-10.html">← پچھلا باب</a><a href="../index.html">فہرستِ مضامین</a><a href="chapter-12.html">اگلا باب →</a></nav></main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔<br>اصل اردو گائیڈ، AI کی مدد سے تیار کردہ، کسی ادا شدہ کتاب کا ترجمہ یا نقل نہیں، Autodesk کی سرکاری اشاعت نہیں۔ حیثیت: AI ✓ | عابد کی جانچ ✗</footer></body></html>
