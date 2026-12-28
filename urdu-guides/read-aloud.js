@@ -30,30 +30,74 @@ var main=document.querySelector("main");
 if(main&&main.parentNode)main.parentNode.insertBefore(wrap,main);
 else document.body.insertBefore(wrap,document.body.firstChild);
 var playBtn=wrap.querySelector("#ug-ra-play"),stopBtn=wrap.querySelector("#ug-ra-stop"),
-    rateSel=wrap.querySelector("#ug-ra-rate"),status=wrap.querySelector("#ug-ra-status");
+    rateSel=wrap.querySelector("#ug-ra-rate"),voiceSel=wrap.querySelector("#ug-ra-voice"),status=wrap.querySelector("#ug-ra-status");
 var queue=[],idx=0,playing=false,paused=false,currentEl=null,keepAlive=null;
 
+function normLang(v){return (v.lang||"").toLowerCase().replace(/_/g,"-");}
+function urduVoices(){
+  /* STRICT: Urdu voices only (ur-PK / ur / name says Urdu).
+     NEVER fall back to Arabic (ar-*) or Hindi (hi-*) for Urdu text:
+     an Arabic voice reading Urdu script sounds Arabic — that was the bug. */
+  return (synth.getVoices()||[]).filter(function(v){
+    var l=normLang(v);
+    return l==="ur-pk"||l.indexOf("ur-")===0||l==="ur"||/urdu/i.test(v.name||"");
+  }).sort(function(a,b){
+    var score=function(v){var l=normLang(v);return l==="ur-pk"?0:(l.indexOf("ur")===0?1:2);};
+    return score(a)-score(b);
+  });
+}
 function pickVoice(lang){
   var voices=synth.getVoices()||[];
-  var pref=lang==="ur"?["ur-pk","ur","ar-pk","ar","hi-in","hi"]:["en-us","en-gb","en"];
-  for(var i=0;i<pref.length;i++){
-    for(var j=0;j<voices.length;j++){
-      if((voices[j].lang||"").toLowerCase().replace("_","-").indexOf(pref[i])===0)return voices[j];
+  if(lang==="ur"){
+    var ur=urduVoices();
+    if(voiceSel&&voiceSel.value){
+      for(var i=0;i<ur.length;i++)if(ur[i].name===voiceSel.value)return ur[i];
     }
+    return ur.length?ur[0]:null; /* null => no voice assigned, lang=ur-PK only */
   }
+  var pref=["en-us","en-gb","en"];
+  for(var i=0;i<pref.length;i++)
+    for(var j=0;j<voices.length;j++)
+      if(normLang(voices[j]).indexOf(pref[i])===0)return voices[j];
   return null;
 }
-function hasUrduVoice(){
-  return (synth.getVoices()||[]).some(function(v){
-    return (v.lang||"").toLowerCase().indexOf("ur")===0;});
+function hasUrduVoice(){return urduVoices().length>0;}
+function refreshVoiceList(){
+  var ur=urduVoices(),keep=voiceSel.value;
+  voiceSel.innerHTML="";
+  if(!ur.length){
+    var o=document.createElement("option");o.value="";
+    o.textContent="اردو آواز نہیں ملی (ur-PK)";voiceSel.appendChild(o);return;
+  }
+  ur.forEach(function(v){
+    var o=document.createElement("option");o.value=v.name;
+    o.textContent=v.name+" ("+(v.lang||"ur-PK")+")";voiceSel.appendChild(o);
+  });
+  if(keep)voiceSel.value=keep;
 }
 function noteVoices(){
-  if(!playing&&!hasUrduVoice()&&(synth.getVoices()||[]).length){
-    status.textContent="نوٹ: اس browser میں اردو آواز نہیں ملی، اس لیے قریب ترین آواز استعمال ہوگی۔ Chrome/Edge میں اردو آواز عام طور پر موجود ہوتی ہے۔ پورا صفحہ سنیں یا متن منتخب کر کے سنیں۔";
+  refreshVoiceList();
+  if(playing)return;
+  if(hasUrduVoice()){
+    var v=urduVoices()[0];
+    status.textContent="اردو آواز: "+v.name+" ("+(v.lang||"ur-PK")+") — پورا صفحہ سنیں، یا پہلے کوئی متن منتخب (select) کر کے سنیں۔";
+  }else if((synth.getVoices()||[]).length){
+    status.textContent="نوٹ: اس browser میں اردو (ur-PK) آواز نہیں ملی، اس لیے عربی آواز استعمال نہیں کی جائے گی۔ بہتر اردو آواز کے لیے یہ صفحہ Microsoft Edge میں کھولیں، یا Windows Settings ← Speech میں Urdu voice شامل کر کے صفحہ دوبارہ لوڈ کریں۔";
   }
 }
 if(synth.onvoiceschanged!==undefined)synth.onvoiceschanged=noteVoices;
 noteVoices();
+/* Chrome loads voices asynchronously; wait briefly so an Urdu voice
+   that exists is not missed (missing it made the browser pick Arabic). */
+function ensureVoices(done){
+  if((synth.getVoices()||[]).length){done();return;}
+  var fired=false,timer=setTimeout(function(){if(!fired){fired=true;done();}},1500);
+  var prev=synth.onvoiceschanged;
+  synth.onvoiceschanged=function(){
+    noteVoices();
+    if((synth.getVoices()||[]).length&&!fired){fired=true;clearTimeout(timer);done();}
+  };
+}
 
 /* Split a block of text into speakable chunks, tagging Urdu vs English. */
 function chunksOf(text){
@@ -112,11 +156,15 @@ function speakNext(){
   if(idx>=queue.length){finish();return;}
   var item=queue[idx];
   var u=new SpeechSynthesisUtterance(item.text);
+  /* Force Urdu: lang is always ur-PK for Urdu text and the voice, when
+     assigned, is an Urdu voice only — never Arabic. */
   u.lang=item.lang==="ur"?"ur-PK":"en-US";
   var voice=pickVoice(item.lang);if(voice)u.voice=voice;
   u.rate=parseFloat(rateSel.value)||0.9;
   highlight(item.el);
-  status.textContent="سنایا جا رہا ہے… ("+(idx+1)+" / "+queue.length+")";
+  status.textContent="سنایا جا رہا ہے… ("+(idx+1)+" / "+queue.length+")"+
+    (item.lang==="ur"?(voice?" — اردو آواز: "+voice.name+" ("+(voice.lang||"ur-PK")+")"
+                           :" — اردو آواز نہیں ملی، ur-PK لگا دیا ہے؛ عربی آواز استعمال نہیں ہو رہی"):"");
   u.onend=function(){if(playing&&!paused){idx++;speakNext();}};
   u.onerror=function(e){
     if(e.error==="canceled"||e.error==="interrupted")return;
@@ -139,6 +187,10 @@ playBtn.addEventListener("click",function(){
   }
   queue=collect();idx=0;
   if(!queue.length){status.textContent="پڑھنے کے لیے متن نہیں ملا۔";return;}
+  status.textContent="اردو آواز تلاش کی جا رہی ہے…";
+  ensureVoices(startSpeaking);
+});
+function startSpeaking(){
   synth.cancel();
   playing=true;paused=false;
   playBtn.textContent="⏸ روکیں";stopBtn.disabled=false;
@@ -147,7 +199,7 @@ playBtn.addEventListener("click",function(){
     if(playing&&!paused&&synth.speaking&&!synth.paused){synth.pause();synth.resume();}
   },10000);
   speakNext();
-});
+}
 stopBtn.addEventListener("click",function(){
   synth.cancel();finish("بند کر دیا گیا۔");
 });
