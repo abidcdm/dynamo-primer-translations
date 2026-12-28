@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamo Tip of the Day — Tip 01 Manual Run Safe Audit | #abidcdm</title><link rel="stylesheet" href="../style.css">
+<style>
+.tip-stage{background:linear-gradient(160deg,#071f3d,#0b3b78);border:3px solid #c9a227;border-radius:18px;padding:18px;margin:18px 0;color:#fff}
+.tip-stage h3{color:#ffd95e;background:none;border:none}
+.node-flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;direction:ltr}
+.node-box{background:#fff;color:#0b2f5e;border-radius:12px;padding:12px;flex:1 1 150px;opacity:.25;transform:translateY(14px);transition:all .6s ease;position:relative}
+.node-box.on{opacity:1;transform:none;box-shadow:0 0 0 3px #c9a227}
+.node-box .num{position:absolute;top:-12px;left:-8px;background:#c9a227;color:#071f3d;font-weight:bold;border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center}
+.node-box b{display:block;font-size:15px;word-break:break-word}
+.node-box span{font-size:13px}
+.tip-controls{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.tip-controls button{background:#c9a227;color:#071f3d;border:none;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:bold;cursor:pointer}
+.tip-controls button:disabled{opacity:.4;cursor:default}
+#tipCaption{font-size:18px;line-height:1.9;min-height:64px}
+.arrow-structure{direction:ltr;text-align:left;background:#071f3d;color:#fff;border-radius:14px;padding:16px;overflow-x:auto;line-height:1.7}
+.en{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body><!--topnav--><div class="topnav"><a href="../../urdu-guides/">🏠 اردو گائیڈز ہوم</a><a href="../../">مرکزی ہوم پیج</a></div>
+<header class="hero"><div class="hero-inner"><div class="hero-badge">ASK once, build smarter forever.</div><div class="hero-kicker">#abidcdm • Driven by Sharing • Useful Scripts</div><h1>Dynamo Tip of the Day</h1><p class="hero-sub">Useful Scripts — Tip 01: Manual Run Safe Audit — خالی Mark والے Doors گنیں، model بدلے بغیر</p><div class="hero-meta"><span>عابد سرفراز خان (Abid Sarfraz Khan)</span><span class="tag">#abidcdm</span><span>Driven by Sharing — Let's Learn Together ❤️</span></div></div></header>
+<main>
+<p>حیثیت: AI جانچ ✓ | عابد کی Revit جانچ ✗ — یہ script صرف پڑھتا ہے، model میں کوئی تبدیلی نہیں کرتا۔</p>
+<h2>پہلے صفر سے: Dynamo کیا ہے؟</h2>
+<p>Dynamo Revit کے اندر visual programming tool ہے۔ چھوٹے ڈبے <strong>Node</strong> کہلاتے ہیں، انہیں تاروں یعنی <strong>Wire</strong> سے جوڑتے ہیں۔ Node ایک چھوٹا کام ہے، Wire data کا راستہ ہے، Input بائیں طرف آتا ہے، Output دائیں طرف نکلتا ہے، اور data بائیں سے دائیں چلتا ہے۔ <strong>Manual</strong> run میں graph صرف تب چلتا ہے جب آپ خود Run دبائیں؛ Automatic پر ہر تبدیلی پر خود چل پڑتا ہے — تبدیلی والے graph کے لیے خطرناک۔ یہی اس Tip کا اصول ہے: <strong>Manual Run</strong>۔</p>
+<h2>اس Graph کا کام کیا ہے؟</h2>
+<p>سوال: <strong>Model میں کتنے Doors ایسے ہیں جن کا Mark خالی ہے؟</strong> Mark ہر Door کی پہچان کا نمبر ہے؛ خالی ہو تو schedule اور drawing میں پہچانا نہیں جاتا۔ یہ audit model بدلے بغیر صرف گنتی نکالتا ہے۔ پہلے audit، پھر فیصلہ، پھر Manual run سے تبدیلی۔</p>
+<div class="tip-stage"><h3>🎬 Animated Presentation — Node by Node</h3>
+<div class="node-flow"><div class="node-box" data-step="1"><span class="num">1</span><b>Categories</b><span>→ Doors</span></div><div class="node-box" data-step="2"><span class="num">2</span><b>All Elements of Category</b><span>→ Doors category</span></div><div class="node-box" data-step="3"><span class="num">3</span><b>Element.GetParameterValueByName</b><span>→ "Mark"</span></div><div class="node-box" data-step="4"><span class="num">4</span><b>Code Block × 2</b><span>→ "Mark" اور x == "";</span></div><div class="node-box" data-step="5"><span class="num">5</span><b>List.FilterByBoolMask</b><span>→ list + mask</span></div><div class="node-box" data-step="6"><span class="num">6</span><b>List.Count</b><span>→ خالی Mark والے Doors</span></div><div class="node-box" data-step="7"><span class="num">7</span><b>Watch × 3</b><span>→ کل / خالی فہرست / تعداد</span></div></div>
+<p id="tipCaption">اگلا دبائیں، graph ایک ایک node کر کے بنے گا۔</p>
+<div class="tip-controls"><button id="tipPrev" disabled>→ پچھلا</button><button id="tipNext">اگلا ←</button><button id="tipPlay">▶ خود چلائیں</button></div></div>
+<h2>پورا Graph — Arrow Structure</h2>
+<pre class="arrow-structure">1. Categories
+   → Doors
+   Output: Doors category selected
+   ↓
+2. All Elements of Category
+   → Doors category
+   Output: model کے سارے Door elements
+   ↓
+3. Element.GetParameterValueByName
+   → element: سارے Doors
+   → parameterName: "Mark"
+   Output: ہر Door کے Mark کی value
+   ↓
+4. Code Block
+   → x == "";
+   Output: true / false — true یعنی Mark خالی ہے
+   ↓
+5. List.FilterByBoolMask
+   → list: سارے Doors
+   → mask: true / false والی فہرست
+   Output in: خالی Mark والے Doors
+   Output out: باقی Doors
+   ↓
+6. List.Count
+   → list: خالی Mark والے Doors
+   Output: ایک عدد — خالی Mark والے Doors کی تعداد
+   ↓
+7. Watch
+   → input: تعداد اور فہرست
+   Output: نتیجہ screen پر نظر آتا ہے</pre>
+<h2>Node by Node — ہر Node کا کام</h2>
+<h3>1. <span class="en">Categories</span></h3><p class="en">→ Doors</p>
+<p>یہ کیا ہے: Categories کا node Revit میں موجود مختلف categories کو select کرنے کے لیے استعمال ہوتا ہے؛ یہاں Doors منتخب ہے۔</p><ul><li>Input: کوئی wire نہیں؛ dropdown سے انتخاب</li><li>Output: Doors category selected</li><li>اردو مختصر: دروازوں کی قسم چنیں۔</li></ul><h3>2. <span class="en">All Elements of Category</span></h3><p class="en">→ Doors category</p>
+<p>یہ کیا ہے: منتخب category کے تمام elements model سے لے کر آتا ہے۔</p><ul><li>Input: category — Doors</li><li>Output: model کے سارے Door elements</li><li>اردو مختصر: ماڈل کے سارے دروازے لے آئیں۔</li></ul><h3>3. <span class="en">Element.GetParameterValueByName</span></h3><p class="en">→ "Mark"</p>
+<p>یہ کیا ہے: ہر element کے parameter کی موجودہ value پڑھتا ہے، بدلتا نہیں۔ یہاں ہر Door کا Mark پڑھ رہے ہیں۔</p><ul><li>Input: element — Doors؛ parameterName — "Mark"</li><li>Output: ہر Door کے Mark کی value</li><li>اردو مختصر: ہر دروازے کا Mark پڑھیں، بدلیں نہیں۔</li></ul><h3>4. <span class="en">Code Block × 2</span></h3><p class="en">→ "Mark" اور x == "";</p>
+<p>یہ کیا ہے: چھوٹا code لکھنے کی جگہ۔ پہلے میں parameter کا نام، دوسرے میں شرط: کیا Mark خالی ہے؟ جواب true/false۔</p><ul><li>Input: x — Mark values</li><li>Output: true/false کی فہرست</li><li>اردو مختصر: ایک میں نام، دوسرے میں خالی ہونے کی شرط۔</li></ul><h3>5. <span class="en">List.FilterByBoolMask</span></h3><p class="en">→ list + mask</p>
+<p>یہ کیا ہے: فہرست کو true/false شرط سے دو حصوں میں بانٹتا ہے۔</p><ul><li>Input: list — سارے Doors؛ mask — true/false</li><li>Output: in: خالی Mark والے؛ out: باقی</li><li>اردو مختصر: شرط سچ والے دروازے الگ رکھیں۔</li></ul><h3>6. <span class="en">List.Count</span></h3><p class="en">→ خالی Mark والے Doors</p>
+<p>یہ کیا ہے: فہرست میں موجود چیزوں کی تعداد گنتا ہے۔</p><ul><li>Input: list — خالی Mark والے Doors</li><li>Output: ایک عدد — تعداد</li><li>اردو مختصر: کتنے دروازے خالی ہیں، گن لیں۔</li></ul><h3>7. <span class="en">Watch × 3</span></h3><p class="en">→ کل / خالی فہرست / تعداد</p>
+<p>یہ کیا ہے: جو data آئے اسے screen پر دکھا دیتا ہے تاکہ آنکھ سے تصدیق ہو۔ Model نہیں بدلتا۔</p><ul><li>Input: input — تعداد اور فہرست</li><li>Output: نتیجہ screen پر</li><li>اردو مختصر: ہر مرحلے کا نتیجہ آنکھ سے دیکھیں۔</li></ul>
+<h2>قدم بہ قدم — خود بنائیں</h2>
+<ol><li>Revit میں Dynamo کھولیں، Run کے پاس <strong>Manual</strong> منتخب کریں۔</li>
+<li><span class="en">Categories</span> رکھیں اور <strong>Doors</strong> چنیں۔</li>
+<li><span class="en">All Elements of Category</span> جوڑیں، Watch سے کل تعداد نوٹ کریں۔</li>
+<li>Code Block میں <span class="en">"Mark"</span> لکھیں۔</li>
+<li><span class="en">Element.GetParameterValueByName</span> میں Doors اور "Mark" جوڑیں۔</li>
+<li>دوسرے Code Block میں <span class="en">x == "";</span> لکھیں۔</li>
+<li><span class="en">List.FilterByBoolMask</span> میں list اور mask دیں۔</li>
+<li><span class="en">in</span> output پر <span class="en">List.Count</span> اور Watch لگائیں۔</li>
+<li>Run خود دبائیں — ایک بار — نتیجہ Watch میں دیکھیں۔</li></ol>
+<h2>متوقع نتیجہ</h2>
+<ul><li>Watch 1: کل Doors، مثلاً 48۔</li><li>Watch 2: صرف خالی Mark والے Doors۔</li><li>Watch 3: ان کی تعداد، مثلاً 7۔</li><li>Model میں کوئی تبدیلی نہیں — یہ صرف audit تھا۔</li></ul>
+<h2>عام غلطیاں</h2>
+<ul><li>Graph Automatic پر چھوڑ دینا۔</li><li>"Mark" کی spelling یا space غلط لکھنا — value null آئے گی۔</li><li>خالی Mark کی جگہ null آنا — دونوں کو audit میں شامل سمجھیں، 2–3 Doors خود کھول کر ملائیں۔</li><li>Watch نہ لگانا — پتا نہیں چلتا data کہاں رکا۔</li></ul>
+<h2>جانچ فہرست</h2>
+<ul><li>Run = Manual ہے</li><li>کل Doors schedule سے ملتے ہیں</li><li>خالی Mark والے 2–3 Doors Revit میں تصدیق کی</li><li>Model میں کوئی تبدیلی نہیں ہوئی</li></ul>
+<h2>خلاصہ</h2>
+<p>Categories سے Doors چنے، All Elements سے سارے Doors لائے، GetParameter سے Mark پڑھا، Code Block سے خالی ہونے کی شرط لگائی، FilterByBoolMask سے خالی والے الگ کیے، List.Count سے گنے، Watch سے نتیجہ دیکھا — سب Manual run پر، model بدلے بغیر۔</p>
+<p><a href="../">→ Dynamo Tip of the Day — مرکزی صفحہ</a></p>
+</main><footer>عابد سرفراز خان (Abid Sarfraz Khan) • <span class="tag">#abidcdm</span><br><span class="ask">ASK once, build smarter forever.</span><br>Driven by Sharing — علم بانٹنا صدقۂ جاریہ ہے۔</footer>
+<script>
+const caps=["1. Categories — Categories کا node Revit میں موجود مختلف categories کو select کرنے کے لیے استعمال ہوتا ہے؛ یہاں Doors منتخب ہے۔ Output: Doors category selected", "2. All Elements of Category — منتخب category کے تمام elements model سے لے کر آتا ہے۔ Output: model کے سارے Door elements", "3. Element.GetParameterValueByName — ہر element کے parameter کی موجودہ value پڑھتا ہے، بدلتا نہیں۔ یہاں ہر Door کا Mark پڑھ رہے ہیں۔ Output: ہر Door کے Mark کی value", "4. Code Block × 2 — چھوٹا code لکھنے کی جگہ۔ پہلے میں parameter کا نام، دوسرے میں شرط: کیا Mark خالی ہے؟ جواب true/false۔ Output: true/false کی فہرست", "5. List.FilterByBoolMask — فہرست کو true/false شرط سے دو حصوں میں بانٹتا ہے۔ Output: in: خالی Mark والے؛ out: باقی", "6. List.Count — فہرست میں موجود چیزوں کی تعداد گنتا ہے۔ Output: ایک عدد — تعداد", "7. Watch × 3 — جو data آئے اسے screen پر دکھا دیتا ہے تاکہ آنکھ سے تصدیق ہو۔ Model نہیں بدلتا۔ Output: نتیجہ screen پر"];
+let step=0,timer=null;
+const boxes=[...document.querySelectorAll('.node-box')],cap=document.getElementById('tipCaption'),
+prev=document.getElementById('tipPrev'),next=document.getElementById('tipNext'),play=document.getElementById('tipPlay');
+function show(){boxes.forEach((b,i)=>b.classList.toggle('on',i<step));
+cap.textContent=step?caps[step-1]:'اگلا دبائیں، graph ایک ایک node کر کے بنے گا۔';
+prev.disabled=step===0;next.disabled=step===caps.length;}
+next.onclick=()=>{if(step<caps.length)step++;show();};
+prev.onclick=()=>{if(step>0)step--;show();};
+play.onclick=()=>{if(timer){clearInterval(timer);timer=null;play.textContent='▶ خود چلائیں';return;}
+if(step>=caps.length)step=0;play.textContent='⏸ روکیں';
+timer=setInterval(()=>{step++;show();if(step>=caps.length){clearInterval(timer);timer=null;play.textContent='▶ خود چلائیں';}},2200);show();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')next.click();if(e.key==='ArrowRight')prev.click();});
+show();
+</script>
+<!--search--><script src="../../urdu-guides/search.js" defer></script><!--readaloud--><script src="../../urdu-guides/read-aloud.js?v=urdu2" defer></script></body></html>
