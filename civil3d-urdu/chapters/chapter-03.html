@@ -44,7 +44,7 @@
 <h3>3.4 CAD آبجیکٹ اور Civil آبجیکٹ</h3>
 <p>ڈرائنگ میں دو خاندان کے آبجیکٹ رہتے ہیں، اور دونوں کے نوڈز الگ الگ جگہ ملتے ہیں:</p>
 <li><strong>AutoCAD آبجیکٹ</strong> — Line، Polyline، Polyline3D، Circle، Arc، Block Reference، Text/MText، Hatch وغیرہ۔ یہ سادہ ہندسی یا تشریحی چیزیں ہیں۔ ان کے نوڈز عام طور پر <strong>AutoCAD</strong> زمرے میں ملتے ہیں۔</li>
-<li><strong>Civil 3D آبجیکٹ</strong> — Alignment، Profile، Profile View، Surface (TIN Surface)، Corridor، Assembly، Pipe Network، Structure، Parcel، Feature Line، COGO Point وغیرہ۔ یہ انجینئرنگ کا مفہوم رکھتے ہیں: alignment کے ساتھ stationing جڑی ہے، surface کے ساتھ بلندی کا ماڈل ہے، corridor کے ساتھ assemblies اور targets ہیں۔ ان کے نوڈز <strong>Civil3D</strong> زمرے میں ملتے ہیں۔</li>
+<li><strong>Civil 3D آبجیکٹ</strong> — Alignment، Profile، Profile View، Surface (TIN Surface)، Corridor، Assembly، Pipe Network، Structure، Parcel، Feature Line، COGO Point وغیرہ۔ یہ انجینئرنگ کا مفہوم رکھتے ہیں: alignment کے ساتھ stationing جڑی ہے، surface کے ساتھ بلندی کا ماڈل ہے، corridor کے ساتھ assemblies اور targets ہیں۔ ان کے نوڈز <strong>Civil 3D</strong> زمرے میں ملتے ہیں۔</li>
 <p>فرق کیوں اہم ہے؟ اس لیے کہ Civil آبجیکٹ صرف شکل نہیں، رویّہ بھی رکھتا ہے۔ Alignment کو Dynamo geometry (curve) میں بدل کر اس کی لمبائی ناپنا ایک بات ہے، مگر alignment کی اصل طاقت اس کے station، offset اور profile سے تعلق میں ہے — اور وہ معلومات صرف Civil نوڈز سے ملتی ہیں۔ اسی طرح surface کو Dynamo کی سطح میں بدلنے سے آپ بلندی پڑھ سکتے ہیں، مگر surface کی تعریف (boundaries، breaklines، edits) ڈرائنگ کے اصل آبجیکٹ میں ہی رہتی ہے۔</p>
 <p>عملی اصول یہ رکھیں: <strong>حساب کے لیے geometry نکالیں، مگر انجینئرنگ کی معلومات اصل Civil آبجیکٹ سے لیں۔</strong> اور جب نیا Civil آبجیکٹ بنانا ہو — مثلاً polyline سے alignment — تو اس کے لیے مخصوص Civil نوڈ استعمال کریں، عام geometry لکھنے والا نوڈ نہیں، کیونکہ عام نوڈ صرف CAD شکل بنائے گا، Civil آبجیکٹ نہیں۔</p>
 <p>ایک اور بات: ہر قسم کا آبجیکٹ ہر ورژن میں Dynamo سے دستیاب نہیں ہوتا۔ شروع کے ورژنز میں کئی اقسام کے نوڈز موجود ہی نہیں تھے، اور یہی کمی پوری کرنے کے لیے اضافی packages بنے، جن کا ذکر اگلے باب میں ہے۔ اگر کوئی آبجیکٹ قسم انتخابی فہرست میں نظر نہ آئے تو اس کا مطلب یہ نہیں کہ کام ناممکن ہے — ہو سکتا ہے اس کے لیے package یا Python درکار ہو۔</p>
@@ -63,6 +63,7 @@
 <li><strong>کوئی یادداشت نہیں (No binding)</strong> — ہر بار نیا آبجیکٹ بنتا ہے۔ یہ رویّہ اس وقت چاہیے جب گراف ایک حکم (command) کی طرح ہو: چلایا، چیز بنی، بات ختم۔ مگر غلطی سے دوبارہ چلانے پر نقلیں بنیں گی، اس لیے اس صورت میں layer یا نام سے پہچان رکھنا ضروری ہے تاکہ پرانی چیزیں صاف کی جا سکیں۔</li>
 <li><strong>گراف میں محفوظ (Store in Graph)</strong> — یادداشت .dyn فائل کے اندر رہتی ہے۔ وہی گراف اسی ڈرائنگ پر دوبارہ چلے تو آبجیکٹ تازہ ہو جاتے ہیں۔ مگر گراف کسی اور ڈرائنگ پر چلائیں تو یادداشت وہاں کے آبجیکٹ نہیں پہچانتی۔</li>
 <li><strong>ڈرائنگ میں محفوظ (Store in Drawing)</strong> — یادداشت .dwg فائل کے اندر رہتی ہے۔ اس صورت میں گراف اور ڈرائنگ کا تعلق ڈرائنگ کے ساتھ سفر کرتا ہے، جو ٹیم کے کام میں مفید ہو سکتا ہے۔</li>
+<li><strong>Dynamo Player کے لیے ڈرائنگ میں محفوظ (Store in Drawing For Dynamo Player)</strong> — یہ اضافی صورت خاص طور پر Dynamo Player سے بار بار چلانے کے لیے ہے: اس کے بغیر Player کا ہر Run نئی نقل بنا سکتا ہے، جبکہ اس صورت میں وہی آبجیکٹ تازہ (update) ہوتا ہے۔</li>
 <p>کون سی صورت درست ہے، اس کا کوئی ایک جواب نہیں — یہ گراف کے مقصد پر منحصر ہے۔ مگر تین اصول ہمیشہ لاگو ہوتے ہیں:</p>
 <li>جو صورت منتخب کریں، اسے گراف کے نوٹ میں لکھ دیں، تاکہ اگلا شخص جان سکے کہ دوبارہ چلانے سے کیا ہوگا۔</li>
 <li>Dynamo Player سے چلنے والے گرافوں میں binding کا رویّہ خاص طور پر آزما کر دیکھیں، کیونکہ وہاں گراف کھلا نہیں ہوتا اور صارف کو نقلیں بنتی نظر نہیں آتیں۔</li>
@@ -86,7 +87,7 @@
 <p><strong>Fig. 3-2</strong> — *تفصیل: ایک ہی گراف کی دو صورتیں — بائیں طرف background preview میں نوڈز کے پیچھے دائرے، دائیں طرف Ctrl+B کے بعد foreground (3D) preview میں صرف دائرے۔ (اصل اسکرین شاٹ بعد میں لگایا جائے گا۔)*</p>
 <h3>3.9 اکائیاں اور بڑے Coordinates (Geometry Scaling)</h3>
 <p>سول انجینئرنگ کے منصوبے اکثر بڑے coordinates پر ہوتے ہیں — مشرق (easting) اور شمال (northing) کی قیمتیں لاکھوں میں ہو سکتی ہیں۔ Dynamo کی geometry اندرونی طور پر محدود درستگی رکھتی ہے، اس لیے بہت بڑی قیمتوں کے ساتھ چھوٹی تفصیلات کا حساب بگڑ سکتا ہے: لکیریں ٹھیک نہ جڑیں، تقاطع غلط آئے، یا شکل جھلک میں کٹی پھٹی نظر آئے۔</p>
-<p>اس کے لیے Dynamo کی ترتیبات میں <strong>Geometry Scaling</strong> کا اختیار ہوتا ہے (Settings &gt; Preferences میں)، جس سے آپ بتاتے ہیں کہ آپ کے coordinates کس پیمانے کے ہیں — چھوٹے، درمیانے، بڑے یا بہت بڑے۔ Civil 3D کے کام میں عام طور پر بڑے پیمانے کی ترتیب مناسب رہتی ہے۔ اگر geometry عجیب برتاؤ کرے اور coordinates بڑے ہوں تو یہ ترتیب جانچنا پہلے اقدامات میں شامل کریں۔</p>
+<p>اس کے لیے Dynamo کی ترتیبات میں <strong>Geometry Scaling</strong> کا اختیار ہوتا ہے (Dynamo &gt; Preferences میں؛ پرانے ورژنوں میں Settings &gt; Preferences)، جس سے آپ بتاتے ہیں کہ آپ کے coordinates کس پیمانے کے ہیں — چھوٹے، درمیانے، بڑے یا بہت بڑے۔ Autodesk کی سرکاری رہنمائی یہ ہے کہ Dynamo for Civil 3D میں Medium ترتیب ہی بہترین نتیجہ دیتی ہے — بڑے coordinates کی وارننگ آئے تب بھی عام طور پر Medium ہی رکھیں، کیونکہ Large یا Extra Large پر چھوٹی قدریں ضائع ہو کر geometry کی درستگی بگڑ سکتی ہے۔ اگر geometry عجیب برتاؤ کرے تو پہلے یہی ترتیب جانچیں کہ کہیں Large تو نہیں لگی ہوئی۔</p>
 <p>اکائیوں (units) کا بھی یہی معاملہ ہے۔ ڈرائنگ میٹر میں ہے یا فٹ میں، یہ گراف کو خود معلوم نہیں ہوتا — نوڈز صرف عدد دیکھتے ہیں۔ اس لیے:</p>
 <li>گراف کے نوٹ میں لکھیں کہ یہ گراف کس اکائی کی ڈرائنگ کے لیے بنا ہے۔</li>
 <li>Input نوڈز کے نام میں اکائی شامل کریں، مثلاً ”وقفہ (میٹر)“۔</li>
@@ -180,7 +181,7 @@
 <h3>3.15 خلاصہ اور مفت حوالے</h3>
 <p>اس باب کا نچوڑ ایک جملے میں یہ ہے: <strong>Dynamo حساب کی دنیا ہے، ڈرائنگ اصل کام کی دنیا ہے، اور اچھا گراف ان دونوں کے درمیان صاف پل بناتا ہے</strong> — پہلے پڑھنا، پھر حساب، پھر لکھنا، اور ہر مرحلے پر تعداد اور نتیجے کی جانچ۔</p>
 <p>مزید مطالعے کے لیے صرف مفت اور قانونی وسائل استعمال کریں:</p>
-<li>Autodesk Civil 3D Help — Dynamo کے نوڈز اور ان کی تبدیلیوں کی سرکاری فہرست: https://help.autodesk.com/view/CIV3D/2025/ENU?guid=Civil3D_Dynamo_Node_Changes_html</li>
+<li>Autodesk Civil 3D Help — Dynamo کے نوڈز اور ان کی تبدیلیوں کی سرکاری فہرست: https://help.autodesk.com/view/CIV3D/2027/ENU/?guid=Civil3D_Dynamo_Node_Changes_html</li>
 <li>Autodesk Support — geometry ڈرائنگ میں نہ بنے تو Document.Current، Document.ModelSpace اور Object.ByGeometry جانچنے کی رہنمائی: https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Dynamo-for-Civil-3D-does-not-create-geometry-in-the-current-document.html</li>
 <li>Autodesk University — Dynamo for Civil 3D کا تعارفی مضمون: https://www.autodesk.com/autodesk-university/article/Getting-Started-Dynamo-Civil-3D-Beginners-Guide-2022</li>
 <li>Dynamo Primer (Apache 2.0) — بنیادی تصورات کے لیے: https://primer.dynamobim.org/</li>

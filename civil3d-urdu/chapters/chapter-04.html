@@ -11,13 +11,13 @@
 <h3>4.2 Package Manager سے لگانا</h3>
 <p>Packages لگانے کا سرکاری راستہ Dynamo کے اندر موجود <strong>Package Manager</strong> ہے۔ عام طریقہ یہ ہے:</p>
 <li>Civil 3D میں Dynamo کھولیں اور نیا یا کوئی بھی workspace کھول لیں۔</li>
-<li>اوپر والے مینو میں <strong>Packages</strong> پر جائیں اور <strong>Search for a Package</strong> منتخب کریں۔ اس کے لیے انٹرنیٹ درکار ہوتا ہے، کیونکہ فہرست آن لائن ذخیرے (repository) سے آتی ہے۔</li>
+<li>اوپر والے مینو میں <strong>Packages &gt; Package Manager</strong> کھولیں اور وہاں تلاش (Search) میں package کا نام لکھیں۔ (Civil 3D 2025 سے پہلے کے ورژنوں میں یہی کام <strong>Search for a Package</strong> کے نام سے الگ ملتا تھا؛ نئے ورژنوں میں تلاش، تفصیل اور لگے ہوئے packages ایک ہی Package Manager میں ہیں۔) اس کے لیے انٹرنیٹ درکار ہوتا ہے، کیونکہ فہرست آن لائن ذخیرے (repository) سے آتی ہے۔</li>
 <li>تلاش کے خانے میں package کا نام لکھیں، مثلاً <code dir="ltr">Camber</code> یا <code dir="ltr">Civil3DToolkit</code>۔ Civil 3D سے متعلق چھانٹی (filter) لگانے سے نتائج کم ہو جاتے ہیں، مگر یاد رکھیں کہ ہر مصنف اپنی package پر درست نشان نہیں لگاتا، اس لیے کبھی چھانٹی ہٹا کر بھی تلاش کرنا پڑتا ہے۔</li>
 <li>مطلوبہ package پر کلک کر کے اس کی تفصیل کھولیں: مصنف، تفصیل، downloads کی تعداد، آخری تازہ کاری کی تاریخ، اور <strong>Version History</strong> یعنی تمام ورژنز کی فہرست۔</li>
 <li>درست ورژن منتخب کر کے <strong>Install</strong> دبائیں۔ اگر Dynamo کسی انتباہی پیغام میں تیسرے فریق کے code کی اجازت مانگے تو اسے پڑھ کر فیصلہ کریں — یہ پیغام رسمی کارروائی نہیں، اصل تنبیہ ہے۔</li>
 <li>لگ جانے کے بعد Library کے <strong>Add-ons</strong> حصے میں package کا نام نظر آنا چاہیے۔ اسے کھول کر نوڈز دیکھیں اور ایک نوڈ canvas پر رکھ کر جانچیں۔</li>
 <li>بعض packages کے لیے Dynamo یا Civil 3D دوبارہ کھولنا پڑ سکتا ہے، خاص طور پر جب اندر DLL فائلیں ہوں۔ اگر نوڈز نظر نہ آئیں تو پہلے یہی آزمائیں۔</li>
-<p>لگے ہوئے packages دیکھنے، ان کا ورژن جاننے اور انہیں ہٹانے کے لیے <strong>Packages &gt; Manage Packages</strong> کا راستہ استعمال ہوتا ہے۔ یہاں سے آپ دیکھ سکتے ہیں کہ اس وقت کون سا package کس ورژن میں لگا ہے — یہ معلومات کسی مسئلے کی تحقیق میں سب سے پہلے درکار ہوتی ہے۔</p>
+<p>لگے ہوئے packages دیکھنے، ان کا ورژن جاننے اور انہیں ہٹانے کے لیے بھی اسی <strong>Packages &gt; Package Manager</strong> میں Installed فہرست دیکھیں (پرانے ورژنوں میں یہ حصہ Packages &gt; Manage Packages کہلاتا تھا)۔ یہاں سے آپ دیکھ سکتے ہیں کہ اس وقت کون سا package کس ورژن میں لگا ہے — یہ معلومات کسی مسئلے کی تحقیق میں سب سے پہلے درکار ہوتی ہے۔</p>
 <p><strong>Fig. 4-1</strong> — *تفصیل: Package Manager کی ونڈو — تلاش کا خانہ، نتائج کی فہرست، اور ایک package کی تفصیل جس میں Version History اور Install بٹن نمایاں ہوں۔ (اصل اسکرین شاٹ بعد میں لگایا جائے گا۔)*</p>
 <h3>4.3 لگانے سے پہلے کی جانچ</h3>
 <p>Package Manager میں ہزاروں packages ہیں، مگر ہر package ہر کام کے لیے موزوں نہیں۔ لگانے سے پہلے یہ جانچ کر لیں:</p>
@@ -74,7 +74,7 @@
 </table>
 <p>عملی اصول یہ ہیں:</p>
 <li><strong>تازہ ترین ورژن ہمیشہ درست نہیں ہوتا۔</strong> اگر آپ پرانے Civil 3D پر ہیں تو package کا پرانا ورژن ہی آپ کے لیے درست ہو سکتا ہے۔ Version History میں تاریخ اور تفصیل دیکھ کر اپنے Civil 3D کے زمانے سے ملتا ورژن منتخب کریں۔</li>
-<li><strong>نامکمل (unresolved) نوڈ دیکھیں تو پہلے package جانچیں۔</strong> اگر گراف کھولنے پر کچھ نوڈز سرخ یا نامکمل نظر آئیں تو عام وجہ یہی ہوتی ہے کہ متعلقہ package لگا ہی نہیں، یا اس کا ورژن اس گراف سے پرانا ہے۔ Packages &gt; Manage Packages میں جا کر تصدیق کریں۔</li>
+<li><strong>نامکمل (unresolved) نوڈ دیکھیں تو پہلے package جانچیں۔</strong> اگر گراف کھولنے پر کچھ نوڈز سرخ یا نامکمل نظر آئیں تو عام وجہ یہی ہوتی ہے کہ متعلقہ package لگا ہی نہیں، یا اس کا ورژن اس گراف سے پرانا ہے۔ Package Manager کی Installed فہرست میں جا کر تصدیق کریں۔</li>
 <li><strong>منصوبے کے درمیان package نہ بدلیں۔</strong> چلتے منصوبے میں package تازہ کرنا خطرناک ہے: نوڈ کا رویّہ بدل سکتا ہے اور چلتا گراف ٹوٹ سکتا ہے۔ تازہ کاری آزمائشی ماحول میں، نقل شدہ گرافوں پر جانچ کر، اور ٹیم کو اطلاع دے کر کریں۔</li>
 <li><strong>ٹیم میں ایک ہی صورت رکھیں۔</strong> سب کے کمپیوٹر پر Civil 3D، Dynamo اور packages کے ورژن ایک جیسے ہوں تو گراف ہر جگہ یکساں چلتے ہیں۔ ورژنوں کی فہرست لکھ کر ٹیم میں بانٹیں۔</li>
 <li><strong>گراف کے نوٹ میں ورژن لکھیں۔</strong> ہر گراف کے شروع میں نوٹ رکھیں: کس Civil 3D ورژن میں بنا، کون سے packages کس ورژن میں درکار ہیں۔ یہ ایک سطر مستقبل کی گھنٹوں کی تحقیق بچا لیتی ہے۔</li>
@@ -83,23 +83,23 @@
 <p>Package لگانا کسی اور کا code اپنے کمپیوٹر پر چلانا ہے۔ یہ بات خوف کے لیے نہیں، احتیاط کے لیے یاد رکھیں:</p>
 <li>Packages صرف سرکاری Package Manager یا مصنف کے معروف عوامی صفحے سے لیں۔ کسی اجنبی ویب سائٹ سے ملی DLL فائل ہرگز نہ لگائیں۔</li>
 <li>کمپنی کے کمپیوٹر پر کمپنی کی پالیسی کی پابندی کریں؛ کئی اداروں میں اضافی software لگانے کے لیے اجازت درکار ہوتی ہے۔</li>
-<li>Dynamo کی ترتیبات میں <strong>Trusted Paths</strong> کا تصور ہوتا ہے — جن جگہوں سے آئی فائلوں کو Dynamo بھروسے کے قابل سمجھتا ہے۔ اجنبی جگہ سے آئی فائل پر انتباہ آئے تو اسے پڑھ کر فیصلہ کریں، عادتاً بند نہ کریں۔</li>
+<li>Dynamo کی ترتیبات میں <strong>Trusted Locations</strong> (قابلِ بھروسا جگہیں) کا تصور ہوتا ہے — جن جگہوں سے آئی فائلوں کو Dynamo بھروسے کے قابل سمجھتا ہے۔ اجنبی جگہ سے آئی فائل پر انتباہ آئے تو اسے پڑھ کر فیصلہ کریں، عادتاً بند نہ کریں۔</li>
 <li>نیا package لگانے کے بعد پہلی آزمائش ہمیشہ نقل شدہ ڈرائنگ پر کریں۔</li>
 <li>اگر کوئی package انٹرنیٹ سے کچھ منگوانے، فائلیں حذف کرنے یا غیر متوقع جگہ لکھنے کی کوشش کرے اور وجہ سمجھ نہ آئے تو رک کر تحقیق کریں۔</li>
 <h3>4.9 Packages کا انتظام</h3>
 <p>روزمرہ کے انتظام کے لیے یہ عادتیں کافی ہیں:</p>
 <li><strong>فہرست رکھیں۔</strong> اپنے لگے ہوئے packages اور ان کے ورژن کی ایک سادہ فہرست رکھیں۔ نیا کمپیوٹر ملے یا Civil 3D تازہ ہو تو یہی فہرست کام آئے گی۔</li>
 <li><strong>مشترکہ فولڈر کا سوچیں۔</strong> ٹیم کے لیے packages ایک مشترکہ جگہ رکھنے اور Dynamo کی ترتیبات میں اس کا راستہ (path) دینے سے سب کو ایک جیسی صورت ملتی ہے۔ یہ ترتیب Settings &gt; Preferences میں package paths کے حصے میں ہوتی ہے۔ البتہ مشترکہ فولڈر کی ذمہ داری کسی ایک شخص کے پاس ہونی چاہیے، ورنہ ہر کوئی اپنی مرضی سے بدلتا رہے گا۔</li>
-<li><strong>ہٹانا بھی سیکھیں۔</strong> جو package استعمال نہیں ہو رہا، اسے Manage Packages سے ہٹا دیں۔ کم packages کا مطلب ہے کم الجھن اور تیز آغاز۔</li>
+<li><strong>ہٹانا بھی سیکھیں۔</strong> جو package استعمال نہیں ہو رہا، اسے Package Manager سے ہٹا دیں۔ کم packages کا مطلب ہے کم الجھن اور تیز آغاز۔</li>
 <li><strong>ایک ہی کام کے دو packages سے بچیں۔</strong> اگر دو packages ایک ہی کام کے نوڈز دیتے ہیں تو ایک منتخب کریں اور اسی پر قائم رہیں، ورنہ گرافوں میں ملے جلے نوڈز آ جائیں گے اور ٹیم کے لیے انحصار بڑھ جائے گا۔</li>
 <li><strong>بنیادی نوڈ کو ترجیح دیں۔</strong> جہاں بنیادی نوڈ سے کام ہو جائے، وہاں package کا نوڈ نہ لگائیں۔ بنیادی نوڈ ہر کمپیوٹر پر موجود ہوتا ہے اور ورژن بدلنے پر اس کی دیکھ بھال Autodesk کرتا ہے۔</li>
 <h3>4.10 اس باب کے اہم نوڈز اور حکم</h3>
 <p>اس باب میں نوڈز کے ساتھ ساتھ وہ حکم بھی شامل ہیں جو Package Manager میں استعمال ہوتے ہیں۔ Package کے نوڈز کے نام ورژن کے ساتھ بدل سکتے ہیں؛ اصل نام اسکرین پر دیکھ کر تصدیق کریں۔</p>
 <table>
 <tr><th>Node / حکم</th><th>کام</th></tr>
-<tr><td>Packages &gt; Search for a Package</td><td>Package Manager کھول کر package تلاش کرنا</td></tr>
+<tr><td>Packages &gt; Package Manager</td><td>Package تلاش کرنا، تفصیل دیکھنا اور نصب کرنا (پرانے ورژن: Search for a Package)</td></tr>
 <tr><td></td><td>*انٹرنیٹ درکار ہوتا ہے*</td></tr>
-<tr><td>Packages &gt; Manage Packages</td><td>لگے ہوئے packages اور ان کے ورژن دیکھنا یا ہٹانا</td></tr>
+<tr><td>Package Manager &gt; Installed</td><td>لگے ہوئے packages اور ان کے ورژن دیکھنا یا ہٹانا (پرانے ورژن: Manage Packages)</td></tr>
 <tr><td></td><td>*مسئلہ ہو تو پہلے یہیں دیکھیں*</td></tr>
 <tr><td>Version History</td><td>package کے تمام ورژنز کی فہرست</td></tr>
 <tr><td></td><td>*اپنے Civil 3D ورژن سے ملتا ورژن چنیں*</td></tr>
@@ -126,12 +126,12 @@
 <li>فیصلہ کریں کہ آپ کے ورژن کے لیے کون سا package مناسب ہے:</li>
 <li>Civil 3D 2025.1 سے پہلے: Civil 3D Toolkit، Camber یا Arkance Systems Node Library میں سے اپنے ورژن سے ملتی صورت۔</li>
 <li>Civil 3D 2025.1 یا نیا: پہلے بنیادی نوڈز دیکھیں؛ اضافی ضرورت ہو تو The Civil Nodes (اپنے ذیلی ورژن کے مطابق صورت) یا Camber کی نئی صورت۔</li>
-<li>آزمائشی ڈرائنگ کھولیں، Dynamo کھولیں، اور Packages &gt; Search for a Package میں جا کر package کا نام لکھیں۔</li>
+<li>آزمائشی ڈرائنگ کھولیں، Dynamo کھولیں، اور Packages &gt; Package Manager میں جا کر package کا نام لکھیں۔</li>
 <li>package کی تفصیل کھولیں۔ مصنف، آخری تازہ کاری اور Version History دیکھیں۔ اپنے Civil 3D ورژن سے ملتا ورژن منتخب کریں — ضروری نہیں کہ وہ سب سے اوپر والا ہو۔</li>
 <li>Install دبائیں اور آنے والے پیغامات پڑھ کر آگے بڑھیں۔ لگ جانے کے بعد Library کے Add-ons حصے میں package کا نام تلاش کریں۔ نظر نہ آئے تو Dynamo بند کر کے دوبارہ کھولیں۔</li>
 <li>package کا کوئی سادہ سا نوڈ canvas پر رکھیں — مثلاً کوئی انتخابی یا layer سے متعلق نوڈ — اور اس کے آگے Watch لگائیں۔ Run mode Manual رکھ کر چلائیں اور نتیجہ دیکھیں۔</li>
 <li>نوڈ پر right-click کر کے اس کی Help کھولیں، اگر موجود ہو۔ مصنف کی دی ہوئی مثال اور وضاحت پڑھنا package سیکھنے کا تیز ترین راستہ ہے۔</li>
-<li>Packages &gt; Manage Packages میں جا کر لگے ہوئے package کا اصل ورژن دیکھیں اور اپنی فہرست میں لکھیں: package کا نام، ورژن، تاریخ، اور کس Civil 3D ورژن کے ساتھ آزمایا۔</li>
+<li>Package Manager کی Installed فہرست میں جا کر لگے ہوئے package کا اصل ورژن دیکھیں اور اپنی فہرست میں لکھیں: package کا نام، ورژن، تاریخ، اور کس Civil 3D ورژن کے ساتھ آزمایا۔</li>
 <li>آخر میں ایک چھوٹا سا گراف بنا کر محفوظ کریں جس میں اس package کا ایک نوڈ ہو، اور اس کے نوٹ میں لکھیں کہ اس گراف کے لیے کون سا package کس ورژن میں درکار ہے۔ یہی عادت آگے چل کر آپ کی ٹیم کا وقت بچائے گی۔</li>
 <p><strong>Fig. 4-2</strong> — *تفصیل: Library کا Add-ons حصہ جس میں لگا ہوا package کھلا نظر آ رہا ہے، اور canvas پر اس package کا ایک نوڈ Watch کے ساتھ جڑا ہوا ہے۔ (اصل اسکرین شاٹ بعد میں لگایا جائے گا۔)*</p>
 <h3>4.12 عام غلطیاں</h3>
@@ -153,7 +153,7 @@
 <tr><td></td><td>*ایک سطر، گھنٹوں کی بچت*</td><td></td></tr>
 </table>
 <h3>4.13 مشق</h3>
-<li>اپنے Civil 3D اور Dynamo کا مکمل ورژن معلوم کر کے لکھیں۔ پھر Manage Packages میں دیکھیں کہ اس وقت کون سے packages کس ورژن میں لگے ہیں۔ یہ فہرست محفوظ کر لیں۔</li>
+<li>اپنے Civil 3D اور Dynamo کا مکمل ورژن معلوم کر کے لکھیں۔ پھر Package Manager کی Installed فہرست میں دیکھیں کہ اس وقت کون سے packages کس ورژن میں لگے ہیں۔ یہ فہرست محفوظ کر لیں۔</li>
 <li>Package Manager میں تینوں معروف packages — Civil3DToolkit، Camber اور Arkance (یا The Civil Nodes) — تلاش کریں۔ ہر ایک کی آخری تازہ کاری کی تاریخ اور تازہ ترین ورژن لکھیں، اور فیصلہ کریں کہ آپ کے ورژن کے لیے کون سا مناسب ہے اور کیوں۔</li>
 <li>دفعہ 4.11 کی مثال مکمل کریں: ایک package لگائیں، اس کا ایک نوڈ Watch کے ساتھ آزمائیں، اور نتیجہ اپنی کاپی میں لکھیں۔</li>
 <li>ایک ایسا کام سوچیں جو آپ پہلے package سے کرتے تھے یا کرنے کا سوچ رہے تھے۔ اب تلاش کریں کہ آیا اس کا بنیادی نوڈ آپ کے ورژن میں موجود ہے۔ نتیجہ لکھیں: بنیادی نوڈ ملا یا package ہی درکار ہے؟</li>
@@ -176,7 +176,7 @@
 <li>Dynamo forum — Camber کا تعارفی دھاگا: https://forum.dynamobim.com/t/camber-a-new-package-for-civil-3d/68941</li>
 <li>Dynamo forum — Arkance Systems Node Library کا دھاگا: https://forum.dynamobim.com/t/arkance-systems-node-library-feedback-thread/75681</li>
 <li>Dynamo forum — The Civil Nodes کا دھاگا (2025.1 اور اس سے نئے ورژن کے لیے): https://forum.dynamobim.com/t/the-civil-nodes-feedback-thread/105165</li>
-<li>Autodesk Civil 3D Help — نوڈز کی تبدیلیوں کی سرکاری فہرست: https://help.autodesk.com/view/CIV3D/2025/ENU?guid=Civil3D_Dynamo_Node_Changes_html</li>
+<li>Autodesk Civil 3D Help — نوڈز کی تبدیلیوں کی سرکاری فہرست: https://help.autodesk.com/view/CIV3D/2027/ENU/?guid=Civil3D_Dynamo_Node_Changes_html</li>
 <p>اب آپ کے پاس بنیادیں مکمل ہیں: Dynamo کا انداز، گراف کی ترتیب، ڈرائنگ سے تعلق، اور اضافی اوزاروں کا انتظام۔ آگے کے ابواب میں ہم انہی بنیادوں پر Civil 3D کے اصل آبجیکٹ — alignment، profile، surface اور corridor — کے ساتھ کام کریں گے۔</p>
 <hr>
 <hr><nav><a href="chapter-03.html">→ پچھلا باب</a> <a href="chapter-05.html">اگلا باب ←</a></nav></main><footer>عابد سرفراز خان • #abidcdm<br>اصل اردو گائیڈ، Autodesk کی سرکاری اشاعت نہیں۔</footer><!--search--><script src="../../urdu-guides/search.js" defer></script><!--readaloud--><script src="../../urdu-guides/read-aloud.js?v=urdu2" defer></script></body></html>

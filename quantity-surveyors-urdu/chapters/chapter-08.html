@@ -5,11 +5,11 @@
 <h3>فارمولا</h3>
 <p>سریے کا وزن فی میٹر (kg/m) ≈ d² ÷ 162، جہاں d قطر ملی میٹر میں ہے۔ یہ تقریبی فارمولا ہے (اسٹیل کثافت تقریباً 7,850 kg/m³ پر مبنی)؛ مثال: 12mm سریا = 144 ÷ 162 ≈ 0.888 kg/m۔ معاہدے میں منظور شدہ جدول/معیار ہو تو وہی استعمال کریں۔</p>
 <h3>نوڈ جدول</h3>
-<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>Categories (Structural Rebar) / All Elements of Category</td></tr><tr><td>↳ اردو: تمام سریے لائیں</td></tr><tr><td>Element.GetParameterValueByName</td></tr><tr><td>↳ اردو: قطر اور لمبائی کے parameters پڑھیں — نام اپنے ورژن میں Properties سے ثابت کریں</td></tr><tr><td>Code Block (<code>d*d/162 * L</code>)</td></tr><tr><td>↳ اردو: وزن کا حساب</td></tr><tr><td>List.GroupByKey / Math.Sum</td></tr><tr><td>↳ اردو: قطر وار کل وزن</td></tr></table>
+<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>Categories (Structural Rebar) / All Elements of Category</td></tr><tr><td>↳ اردو: تمام سریے لائیں</td></tr><tr><td>Element.GetParameterValueByName</td></tr><tr><td>↳ اردو: لمبائی instance سے (Total Bar Length) اور قطر Type سے پڑھیں — Bar Diameter type parameter ہے، اس لیے Element.Type کے بعد یہی نوڈ لگائیں</td></tr><tr><td>Code Block (<code>d*d/162 * L</code>)</td></tr><tr><td>↳ اردو: وزن کا حساب</td></tr><tr><td>List.GroupByKey / Math.Sum</td></tr><tr><td>↳ اردو: قطر وار کل وزن</td></tr></table>
 <h3>قدم بہ قدم</h3>
-<p>1. ایک سریا منتخب کر کے Properties میں قطر اور کل لمبائی کے parameter نام نوٹ کریں؛ نام ورژن کے حساب سے بدل سکتے ہیں۔</p>
-<p>2. تمام سریوں کا قطر اور لمبائی پڑھیں؛ اکائیاں (mm، m) ایک نمونے سے ثابت کریں۔</p>
-<p>3. ہر سریے کا وزن فارمولے سے نکالیں، قطر کے حساب سے گروپ کر کے جمع کریں۔</p>
+<p>1. ایک سریا منتخب کر کے Properties میں Total Bar Length اور Quantity نوٹ کریں۔ قطر (Bar Diameter) instance میں نہیں ملے گا — یہ type parameter ہے، اس لیے Edit Type میں دیکھیں؛ Dynamo میں Element.Type کے بعد Element.GetParameterValueByName سے "Bar Diameter" پڑھیں۔</p>
+<p>2. تمام سریوں کا قطر (Type سے) اور Total Bar Length پڑھیں۔ یاد رکھیں: ایک Structural Rebar element اکثر پورا set ہوتا ہے جس میں کئی سریے ہوتے ہیں — صرف Bar Length (ایک سریے کی لمبائی) لینے سے وزن بہت کم آئے گا؛ Total Bar Length پورے set کی کل لمبائی ہے (یا Bar Length × Quantity)۔ اکائیاں (mm، m) ایک نمونے سے ثابت کریں۔</p>
+<p>3. ہر element کا وزن فارمولے سے نکالیں (d²/162 × Total Bar Length میٹر میں)، قطر کے حساب سے گروپ کر کے جمع کریں۔</p>
 <p>4. نتیجہ Rebar Schedule کے وزن سے ملائیں؛ lap اور wastage کا فیصد QS الگ سطر میں لکھے، مقدار میں چھپائے نہیں۔</p>
 <h3>متوقع نتیجہ</h3>
 <p>قطر وار جدول: 10mm — 1,250 kg، 12mm — 2,480 kg، 16mm — 3,900 kg (مثال)۔</p>
