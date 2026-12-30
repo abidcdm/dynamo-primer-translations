@@ -96,10 +96,10 @@
 <tr><td>Manual</td><td>قدر انسان یا گراف لکھتا ہے</td><td>مالک کا نام، اثاثہ نمبر، مواد</td></tr>
 <tr><td>Automatic</td><td>قدر شے کی اصل خصوصیت سے خود آتی ہے</td><td>پائپ کی لمبائی، ڈھلوان، Handle</td></tr>
 <tr><td>Formula</td><td>دوسری خصوصیات سے حساب لگا کر بنتی ہے</td><td>لمبائی × شرح = تخمینی لاگت</td></tr>
-<tr><td>List</td><td>قدر پہلے سے طے شدہ فہرست سے چنی جاتی ہے</td><td>حالت: اچھی، درمیانی، خراب</td></tr>
+<tr><td>Manual — List قسم</td><td>دستی خصوصیت جس کی قدر پہلے سے طے شدہ فہرست (List Definition) سے چنی جاتی ہے</td><td>حالت: اچھی، درمیانی، خراب</td></tr>
 <tr><td>Classification وغیرہ</td><td>درجہ بندی کے نظام سے جڑی خصوصیات</td><td>معیاری کوڈ</td></tr>
 </table>
-<p>سب سے زیادہ غلطی یہاں ہوتی ہے: Automatic یا Formula خصوصیت پر قدر لکھنے کی کوشش کی جاتی ہے اور گراف غلطی دیتا ہے، یا خاموشی سے کچھ نہیں کرتا۔ اصول یاد رکھیں: <strong>جو خصوصیت خود بنتی ہے، اسے پڑھا جاتا ہے، لکھا نہیں جاتا۔</strong> لکھنا صرف Manual (اور List) خصوصیات پر ہوتا ہے۔</p>
+<p>سب سے زیادہ غلطی یہاں ہوتی ہے: Automatic یا Formula خصوصیت پر قدر لکھنے کی کوشش کی جاتی ہے اور گراف غلطی دیتا ہے، یا خاموشی سے کچھ نہیں کرتا۔ اصول یاد رکھیں: <strong>جو خصوصیت خود بنتی ہے، اسے پڑھا جاتا ہے، لکھا نہیں جاتا۔</strong> لکھنا صرف Manual خصوصیات پر ہوتا ہے، جن میں List قسم بھی شامل ہے۔</p>
 <h4>Dynamo کے نوڈز</h4>
 <p>Property Sets کے لیے Civil 3D میں بلٹ اِن نوڈز موجود ہیں۔ ورژن بدلنے پر بعض نام بدلے ہیں، اس لیے پرانا نام نہ ملے تو نیا نام تلاش کریں۔</p>
 <table>
@@ -107,7 +107,8 @@
 <tr><td><code dir="ltr">PropertySetDefinition.GetPropertySetDefinitions</code></td><td>ڈرائنگ کی تمام تعریفیں لانا</td><td>پرانے ورژن میں <code dir="ltr">Document.PropertySetDefinitions</code></td></tr>
 <tr><td><code dir="ltr">PropertySetDefinition.GetPropertySetDefinitionByName</code></td><td>نام سے ایک تعریف لانا</td><td>پرانے ورژن میں <code dir="ltr">Document.PropertySetDefinitionByName</code></td></tr>
 <tr><td><code dir="ltr">PropertySetDefinition.AddManualPropertyDefinition</code></td><td>تعریف میں دستی خصوصیت شامل کرنا</td><td>قسم اور طے شدہ قدر بھی دی جاتی ہے</td></tr>
-<tr><td><code dir="ltr">Object.PropertySetByDefinition</code></td><td>شے پر مخصوص تعریف کا Property Set لانا یا لاگو کرنا</td><td>تعریف لاگو نہ ہو تو یہی قدم اسے جوڑتا ہے</td></tr>
+<tr><td><code dir="ltr">Object.AddPropertySet</code></td><td>شے پر نام دے کر Property Set لاگو کرنا</td><td>تعریف کا نام متن کی شکل میں دیا جاتا ہے؛ یہی قدم سیٹ کو شے سے جوڑتا ہے</td></tr>
+<tr><td><code dir="ltr">Object.PropertySetByDefinition</code></td><td>شے پر پہلے سے لاگو Property Set کو اس کی تعریف کے ذریعے لانا</td><td>یہ صرف پڑھنے کے لیے ہے، نیا سیٹ نہیں جوڑتا</td></tr>
 <tr><td><code dir="ltr">Object.PropertySets</code></td><td>شے پر لاگو تمام Property Sets لانا</td><td>جانچ کے لیے مفید</td></tr>
 <tr><td><code dir="ltr">PropertySet.Properties</code></td><td>کسی Property Set کی خصوصیات لانا</td><td>نام اور قدر جاننے کے لیے</td></tr>
 <tr><td><code dir="ltr">Property.Value</code></td><td>خصوصیت کی قدر پڑھنا</td><td>Automatic پر بھی چلتا ہے</td></tr>
@@ -121,7 +122,7 @@
 <li>Excel پڑھیں اور ناموں و قدروں کی فہرستیں الگ کریں۔</li>
 <li>ڈرائنگ سے پائپ حاصل کریں اور نام کے ذریعے Excel کی قطار سے ملائیں۔</li>
 <li><code dir="ltr">PropertySetDefinition.GetPropertySetDefinitionByName</code> سے <code dir="ltr">PIPE_ASSET</code> تعریف لائیں۔</li>
-<li>ہر پائپ پر <code dir="ltr">Object.PropertySetByDefinition</code> سے یہ تعریف لاگو کریں۔</li>
+<li>ہر پائپ پر <code dir="ltr">Object.AddPropertySet</code> سے PIPE_ASSET نام دے کر یہ تعریف لاگو کریں۔</li>
 <li>خصوصیات کے ناموں اور قدروں کی فہرست بنا کر <code dir="ltr">Object.UpdateProperty</code> سے قدریں لکھیں۔</li>
 <li>ایک پائپ منتخب کر کے Properties پینل میں Extended Data دیکھیں اور قدروں کی تصدیق کریں۔</li>
 <p>یہاں ناموں اور قدروں کی فہرست کی ساخت اہم ہے۔ عموماً ہر شے کے لیے ناموں کی ایک ذیلی فہرست اور قدروں کی ایک ذیلی فہرست بنانی پڑتی ہے، یعنی فہرست کے اندر فہرست۔ اگر ساخت چپٹی (flat) رہ جائے تو یا تو صرف پہلی شے پر قدر لگے گی یا تمام اشیاء پر ایک ہی قدر چھپ جائے گی۔ <code dir="ltr">Watch</code> میں ساخت دیکھ کر آگے بڑھیں۔</p>
@@ -171,7 +172,7 @@ ASK1|STR|3A92  MH-02      (خالی)</code></pre>
 <tr><td><code dir="ltr">PropertySetDefinition.GetPropertySetDefinitions</code></td><td>بلٹ اِن</td><td>تمام تعریفیں لانا</td></tr>
 <tr><td><code dir="ltr">PropertySetDefinition.GetPropertySetDefinitionByName</code></td><td>بلٹ اِن</td><td>نام سے تعریف لانا</td></tr>
 <tr><td><code dir="ltr">PropertySetDefinition.AddManualPropertyDefinition</code></td><td>بلٹ اِن</td><td>تعریف میں دستی خصوصیت شامل کرنا</td></tr>
-<tr><td><code dir="ltr">Object.PropertySetByDefinition</code></td><td>بلٹ اِن</td><td>شے پر تعریف لاگو کرنا / اس کا سیٹ لانا</td></tr>
+<tr><td><code dir="ltr">Object.AddPropertySet</code> / <code dir="ltr">Object.PropertySetByDefinition</code></td><td>بلٹ اِن</td><td>نام دے کر سیٹ لاگو کرنا / لاگو سیٹ لانا</td></tr>
 <tr><td><code dir="ltr">Object.PropertySets</code></td><td>بلٹ اِن</td><td>شے کے تمام سیٹ لانا</td></tr>
 <tr><td><code dir="ltr">PropertySet.Properties</code></td><td>بلٹ اِن</td><td>سیٹ کی خصوصیات لانا</td></tr>
 <tr><td><code dir="ltr">Property.Value</code></td><td>بلٹ اِن</td><td>قدر پڑھنا</td></tr>
@@ -190,7 +191,7 @@ ASK1|STR|3A92  MH-02      (خالی)</code></pre>
 <li><strong>ریکارڈ بنا کر قدر نہ لکھنا۔</strong> Object Data میں خالی ریکارڈ چھوڑ دینا۔</li>
 <li><strong>خالی قدر کو فہرست سے حذف کرنا۔</strong> اس سے تمام اگلی قدریں کھسک جاتی ہیں اور غلط اشیاء کو مل جاتی ہیں۔</li>
 <li><strong>Automatic خصوصیت پر لکھنے کی کوشش۔</strong> خودکار اور Formula خصوصیات صرف پڑھی جاتی ہیں۔</li>
-<li><strong>تعریف لاگو کیے بغیر قدر لکھنا۔</strong> پہلے <code dir="ltr">Object.PropertySetByDefinition</code> سے سیٹ جوڑیں، پھر قدریں لکھیں۔</li>
+<li><strong>تعریف لاگو کیے بغیر قدر لکھنا۔</strong> پہلے <code dir="ltr">Object.AddPropertySet</code> سے سیٹ جوڑیں، پھر قدریں لکھیں۔</li>
 <li><strong>ناموں اور قدروں کی ساخت غلط رکھنا۔</strong> چپٹی فہرست دینے سے یا ایک شے پر سب کچھ لگتا ہے یا سب پر ایک ہی قدر۔</li>
 <li><strong>ObjectId محفوظ کرنا۔</strong> سیشن ختم ہوتے ہی یہ شناخت بے معنی ہو جاتی ہے۔</li>
 <li><strong>Handle کو دوسری ڈرائنگ میں استعمال کرنا۔</strong> Handle صرف اپنی ڈرائنگ کے اندر معنی رکھتا ہے۔</li>
