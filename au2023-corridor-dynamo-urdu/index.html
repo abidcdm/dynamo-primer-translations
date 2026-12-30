@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>AU2023 — Corridor Workflows اردو میں</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#081426; --navy2:#0d2140; --panel:#10294e; --panel2:#0b1d38;
+  --gold:#d9a441; --gold2:#f2c96b; --ink:#f4ecd9; --muted:#b9c4d8;
+  --teal:#3ec6b8; --line:rgba(217,164,65,.35); --card:rgba(255,255,255,.045);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 480px at 85% -5%,rgba(217,164,65,.16),transparent 60%),
+  radial-gradient(800px 500px at 0% 30%,rgba(62,198,184,.10),transparent 60%),
+  linear-gradient(180deg,var(--navy2),var(--navy) 340px);
+  color:var(--ink);font-family:"Noto Naskh Arabic",serif;font-size:18px;line-height:2;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"IBM Plex Mono",monospace;font-size:.86em;color:var(--gold2);overflow-wrap:break-word}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 18px 40px}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+a{color:var(--gold2)}
+/* ---------- header ---------- */
+.brand{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 2px 14px}
+.ask{font-family:"IBM Plex Mono",monospace;direction:ltr;text-align:left;line-height:1.5}
+.ask b{font-size:26px;letter-spacing:3px;color:var(--gold)}
+.ask span{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.4px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 16px;color:var(--gold2);font-size:15px;background:rgba(217,164,65,.08)}
+h1{font-family:"Noto Nastaliq Urdu",serif;font-weight:700;font-size:clamp(27px,5.4vw,46px);line-height:1.9;margin:4px 0 2px}
+h1 .en{font-family:"IBM Plex Mono",monospace;font-size:.52em;vertical-align:middle}
+.sub{color:var(--muted);margin:0 0 6px;font-size:17px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
+.meta span{background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:1px 14px;font-size:15.5px;color:var(--muted)}
+.meta b{color:var(--ink)}
+/* ---------- player ---------- */
+.player{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+  border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.segments{display:flex;gap:6px;padding:14px 16px 4px;direction:ltr}
+.seg{flex:1;height:26px;background:none;border:0;padding:10px 0;min-height:26px}
+.seg i{display:block;height:5px;border-radius:99px;background:rgba(255,255,255,.16);position:relative;overflow:hidden}
+.seg i::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+.seg.done i::after{transform:scaleX(1)}
+.seg.now i::after{transform:scaleX(var(--fill,0))}
+.slide{display:none;padding:18px clamp(16px,4vw,42px) 8px;min-height:520px}
+.slide.active{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(18px,4vw,44px);align-items:center;animation:in .55s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{color:var(--teal);font-weight:700;font-size:15.5px;letter-spacing:.2px}
+.slide h2{font-family:"Noto Nastaliq Urdu",serif;font-size:clamp(23px,3.6vw,34px);line-height:1.95;margin:2px 0 6px;font-weight:700}
+.slide p{margin:0 0 10px;color:#e7dfca}
+.slide ul{margin:6px 0;padding-inline-start:22px;color:#e7dfca}
+.slide li{margin:2px 0}
+.slide li::marker{color:var(--gold)}
+.note{border-inline-start:3px solid var(--gold);background:rgba(217,164,65,.08);border-radius:0 12px 12px 0;
+  padding:6px 16px;font-size:16px;color:var(--muted);margin-top:12px}
+.note b{color:var(--gold2)}
+.fig{background:rgba(4,12,26,.55);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px 14px 8px}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{text-align:center;color:var(--muted);font-size:14px;line-height:1.8;padding-top:4px}
+figure{margin:0}
+/* controls */
+.controls{display:flex;align-items:center;gap:10px;padding:12px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.ctl{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;padding:4px 20px;font-size:17px;font-weight:700;line-height:1.9}
+.ctl:hover{border-color:var(--gold);color:var(--gold2)}
+.ctl.primary{background:var(--gold);color:#1a1206;border-color:var(--gold);min-width:118px}
+.ctl.primary:hover{background:var(--gold2)}
+.count{margin-inline-start:auto;color:var(--muted);font-size:15.5px}
+.count b{color:var(--gold2)}
+
+.steps{margin:6px 0;padding-inline-start:24px;color:#e7dfca}
+.steps li{margin:3px 0}.steps li::marker{color:var(--gold);font-weight:700}
+.nodes{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.nodes span{direction:ltr;unicode-bidi:isolate;font-family:"IBM Plex Mono",monospace;font-size:13px;background:rgba(62,198,184,.12);border:1px solid rgba(62,198,184,.45);color:#bff3ec;border-radius:999px;padding:1px 12px;line-height:1.9}
+pre.code{direction:ltr;text-align:left;background:#06101f;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.75;color:#cfe0f5;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+pre.code b{color:var(--gold2)}
+.flow{display:grid;gap:8px;direction:ltr}
+.flow div{background:#16305a;border:1px solid rgba(217,164,65,.5);border-radius:12px;padding:8px 14px;font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:1.6;color:#eaf1ff;text-align:center}
+.flow div small{display:block;color:var(--muted);font-size:12px}
+.flow i{justify-self:center;color:var(--gold);font-style:normal;line-height:1}
+.flow .hot{background:var(--gold);color:#1a1206;font-weight:700}
+table.mini{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.8;margin:8px 0}
+table.mini th,table.mini td{border:1px solid rgba(255,255,255,.14);padding:4px 10px;text-align:right}
+table.mini th{background:rgba(217,164,65,.14);color:var(--gold2)}
+/* ---------- below deck ---------- */
+h3.sec{font-family:"Noto Nastaliq Urdu",serif;font-size:26px;line-height:2;margin:36px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px}
+.wcard{text-align:right;background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:16px;
+  padding:14px 18px;color:var(--ink);line-height:1.95;font-size:16.5px;transition:border-color .2s,transform .2s}
+.wcard:hover{border-color:var(--gold);transform:translateY(-2px)}
+.wcard .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background:var(--gold);color:#1a1206;font-weight:700;font-family:"IBM Plex Mono",monospace;margin-bottom:6px}
+.wcard b{display:block;font-size:18px}
+.wcard span{color:var(--muted);font-size:15px}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.learn div{background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:12px 18px}
+.learn b{color:var(--gold2)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:16px}
+footer .hash{color:var(--gold);font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate}
+/* ---------- SVG animation (runs only on active slide) ---------- */
+svg text{font-family:"IBM Plex Mono",monospace;fill:#cfe0f5;font-size:13px}
+svg .lbl{fill:var(--gold2);font-weight:600}
+.slide.active .dash{stroke-dasharray:14 12;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.slide.active .pop{opacity:0;transform-origin:center;transform-box:fill-box;animation:pop .6s ease forwards}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.slide.active .rise{transform-origin:bottom;transform-box:fill-box;animation:rise 1.1s ease both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.slide.active .draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.slide.active .pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.slide.active .spin{transform-origin:center;transform-box:fill-box;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slide.active .sweep{animation:sweep 3.4s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(300px)}}
+.slide.active .blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.slide.active .rowhi{animation:rowhi 3.2s ease-in-out infinite}
+@keyframes rowhi{0%,100%{opacity:.15}50%{opacity:.85}}
+.d1{animation-delay:.35s!important}.d2{animation-delay:.8s!important}.d3{animation-delay:1.25s!important}
+.d4{animation-delay:1.7s!important}.d5{animation-delay:2.15s!important}
+/* ---------- materials ---------- */
+.mat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mcard{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 18px;font-size:16px}
+.mcard h4{margin:0 0 4px;font-size:18px;line-height:1.9;color:var(--gold2)}
+.mcard p{margin:0 0 8px;color:#e7dfca}
+.mcard ul{margin:4px 0;padding-inline-start:20px;color:#e7dfca}
+.mcard .stat{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.mcard .stat span{background:rgba(62,198,184,.1);border:1px solid rgba(62,198,184,.4);border-radius:999px;padding:0 12px;font-size:14.5px;color:#bff3ec}
+.tblwrap{overflow-x:auto;border:1px solid rgba(255,255,255,.12);border-radius:14px;margin:10px 0}
+.tblwrap table.mini{margin:0;min-width:560px}
+details.matdet{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:8px 18px;margin:10px 0}
+details.matdet summary{cursor:pointer;font-weight:700;color:var(--gold2);min-height:44px;line-height:2}
+details.matdet ol{margin:6px 0;padding-inline-start:24px;color:#e7dfca}
+@media(max-width:820px){
+  .slide.active{grid-template-columns:1fr;min-height:0}
+  .fig{order:-1}
+  body{font-size:17px}
+  .count{margin-inline-start:0;width:100%;text-align:center}
+  .ctl{flex:1;padding:4px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .slide.active{animation:none}
+  .slide.active *{animation:none!important}
+  .slide.active .pop{opacity:1}
+  .slide.active .draw{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="ask"><b>ASK</b><span>ASK once, build smarter forever.</span></div>
+    <span class="tag">تفصیلی اردو رہنما · 22 سلائیڈز</span>
+  </div>
+
+  <h1><bdi class="en">Corridor Workflows</bdi> کو <bdi class="en">Dynamo</bdi> سے تیز بنانا</h1>
+  <p class="sub">کلاس <bdi class="en">Streamlining Corridor Workflows with Dynamo for Civil 3D</bdi> کی تفصیلی اردو رہنمائی — پانچ ورک فلو قدم بہ قدم، نوڈز، <bdi class="en">Python/API</bdi>، مثالیں اور اینیمیٹڈ خاکے۔</p>
+  <div class="meta">
+    <span>مقرر: <b>Elliot Grubb</b>، <bdi class="en">AtkinsRéalis</bdi></span>
+    <span>کوڈ: <bdi class="en">CES602153</bdi> · <bdi class="en">Autodesk University 2023</bdi></span>
+    <span>دورانیہ: تقریباً <b>1 گھنٹہ 3 منٹ</b></span>
+    <span>مواد: <b>7 گراف + Excel + Power BI + .pkt</b>، ہینڈ آؤٹ <b>67 صفحات</b>، پریزنٹیشن <b>40 سلائیڈز</b> — تفصیل نیچے</span>
+  </div>
+
+  <section class="player" id="player" aria-label="اینیمیٹڈ سلائیڈ شو">
+    <div class="segments" id="segments"></div>
+    <div id="deck">
+<!-- 1 -->
+<article class="slide"><div>
+<div class="kicker">تعارف · سلائیڈ 1</div><h2>مسئلہ: کوریڈور بنانا، بدلنا، سنبھالنا</h2>
+<p>مقرر <bdi class="en">Elliot Grubb</bdi>، <bdi class="en">AtkinsRéalis</bdi> میں <bdi class="en">BIM Development Lead</bdi> اور <bdi class="en">Civil 3D SME</bdi> ہیں۔ برطانیہ کے ٹرانسپورٹ کاروبار میں ٹیمپلیٹ، معیار، رہنمائی اور تربیت ان کی ذمہ داری ہے، اور <bdi class="en">Dynamo + .NET</bdi> آٹومیشن ان کا شوق ہے۔</p>
+<p>کوریڈور ہر <bdi class="en">Civil 3D</bdi> ماڈل کا اہم حصہ ہے مگر بنانے، بدلنے اور سنبھالنے میں وقت لیتا ہے۔ یہ کلاس دکھاتی ہے کہ <bdi class="en">Dynamo for Civil 3D</bdi> سے تخلیق، جیومیٹری، <bdi class="en">Subassembly</bdi> انتظام، مقدار اور اسٹائل — سب تیز کیسے ہوں۔</p>
+<div class="note">جہاں عام نوڈز کافی نہ ہوں، وہاں <bdi class="en">Python</bdi> نوڈ سے <bdi class="en">Civil 3D .NET API</bdi> استعمال ہوتی ہے۔</div></div>
+<figure class="fig"><svg viewBox="0 0 440 300" role="img" aria-label="کوریڈور خاکہ"><polygon points="60,270 190,90 250,90 380,270" fill="#16305a"/><polygon points="95,270 205,90 235,90 345,270" fill="#1d4076"/><line class="dash" x1="220" y1="95" x2="220" y2="268" stroke="#f2c96b" stroke-width="5"/><line x1="60" y1="270" x2="190" y2="90" stroke="#3ec6b8" stroke-width="3"/><line x1="380" y1="270" x2="250" y2="90" stroke="#3ec6b8" stroke-width="3"/><g class="sweep"><rect x="62" y="238" width="10" height="34" rx="3" fill="#d9a441"/></g><text x="220" y="60" text-anchor="middle" class="lbl">Corridor</text><text x="70" y="292">Baseline</text><text x="318" y="292">Assembly</text></svg><figcaption>اصل خاکہ — اسکرین شاٹ نہیں</figcaption></figure></article>
+
+<!-- 2 -->
+<article class="slide"><div>
+<div class="kicker">تعارف · سلائیڈ 2</div><h2>مقاصد، شرائط اور پیکیجز</h2>
+<ul><li><bdi class="en">Dynamo</bdi> سے <bdi class="en">Subassemblies</bdi> اور کوریڈور کو کنٹرول کرنا</li>
+<li><bdi class="en">Python</bdi> نوڈ سے <bdi class="en">.NET API</bdi> کے ذریعے کوریڈور سے رابطہ</li>
+<li><bdi class="en">Corridor Transitions</bdi> بنانا</li><li>روزمرہ ورک فلو مؤثر بنانا</li></ul>
+<p><b>شامل نہیں:</b> <bdi class="en">Dynamo</bdi> کی بنیادی تعلیم، <bdi class="en">API</bdi> کی مکمل تفصیل، غیر کوریڈور ورک فلو۔ فرض ہے کہ بنیادی سمجھ پہلے سے ہے۔</p>
+<div class="nodes"><span>Civil 3D 2024.0</span><span>Dynamo Core 2.17</span><span>Camber</span><span>Civil 3D Toolkit</span><span>Monocle</span></div></div>
+<figure class="fig"><div class="flow"><div>Civil 3D 2024.0<small>demonstrations</small></div><i>↓</i><div>Dynamo for Civil 3D<small>Core 2.17.0.3472</small></div><i>↓</i><div>Camber + Civil 3D Toolkit<small>packages</small></div><i>↓</i><div class="hot">Monocle<small>graph tidying</small></div></div><figcaption>مظاہرے کا ماحول</figcaption></figure></article>
+
+<!-- 3 -->
+<article class="slide"><div>
+<div class="kicker">جائزہ · سلائیڈ 3</div><h2>پانچ ورک فلو، ایک مقصد</h2>
+<ol class="steps"><li><bdi class="en">Baselines</bdi> اور کوریڈور بنانا</li>
+<li><bdi class="en">Python + .NET API</bdi> سے <bdi class="en">Transition Sets</bdi></li>
+<li>شکل بدلتی <bdi class="en">Morphing Transition</bdi> کنٹرول کرنا</li>
+<li><bdi class="en">Power BI</bdi> میں مقداروں کا تجزیہ</li>
+<li><bdi class="en">Excel</bdi> میں <bdi class="en">Code Set Styles</bdi> کا انتظام</li></ol>
+<div class="note">ہر ورک فلو آگے کئی سلائیڈز میں قدم بہ قدم سمجھایا گیا ہے۔ نیچے والے کارڈز سے براہِ راست کسی ورک فلو پر جائیں۔</div></div>
+<figure class="fig"><svg viewBox="0 0 440 300" role="img" aria-label="پانچ ورک فلو"><path class="draw" d="M60 240 C140 120 200 260 260 150 S370 90 392 70" fill="none" stroke="#3ec6b8" stroke-width="4"/><g font-size="15" font-weight="700"><g class="pop"><circle cx="60" cy="240" r="21" fill="#d9a441"/><text x="60" y="246" text-anchor="middle" fill="#1a1206">1</text></g><g class="pop d1"><circle cx="150" cy="185" r="21" fill="#d9a441"/><text x="150" y="191" text-anchor="middle" fill="#1a1206">2</text></g><g class="pop d2"><circle cx="228" cy="212" r="21" fill="#d9a441"/><text x="228" y="218" text-anchor="middle" fill="#1a1206">3</text></g><g class="pop d3"><circle cx="308" cy="128" r="21" fill="#d9a441"/><text x="308" y="134" text-anchor="middle" fill="#1a1206">4</text></g><g class="pop d4"><circle cx="392" cy="70" r="21" fill="#f2c96b"/><text x="392" y="76" text-anchor="middle" fill="#1a1206">5</text></g></g><text x="60" y="282" text-anchor="middle">Create</text><text x="228" y="262" text-anchor="middle">Morph</text><text x="392" y="34" text-anchor="middle" class="lbl">Styles</text></svg><figcaption>اصل خاکہ — اسکرین شاٹ نہیں</figcaption></figure></article>
+
+<!-- 4 WF1 why -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 1 · کیوں؟</div><h2>روایتی طریقہ: 20 کلک، 3 کمانڈز</h2>
+<p><bdi class="en">Polyline</bdi> یا <bdi class="en">Feature Line</bdi> سے <bdi class="en">Baseline</bdi> اور کوریڈور بنانے میں کم از کم <b>20 کلک</b> اور <b>3 الگ کمانڈز</b> لگتی ہیں۔ کئی کوریڈور ایک ساتھ نہیں بن سکتے، اور کئی <bdi class="en">Feature Lines</bdi> کو <bdi class="en">Baselines</bdi> کے طور پر شامل کرنے کی سہولت بھی نہیں۔</p>
+<p><b>بہترین استعمال:</b></p><ul>
+<li>کرب والے جزیرے — پارکنگ یا چوراہا (<bdi class="en">Roundabout</b>)</li>
+<li>بیریئر، ڈکٹ، خندق، نالی (<bdi class="en">Ditch</b>)</li>
+<li>موجودہ سڑک جہاں تیز جیومیٹری چاہیے</li></ul>
+<div class="note">یہ نئی شاہراہ کی پیچیدہ جیومیٹری کے لیے نہیں؛ سادہ، دہرائے جانے والے کوریڈورز کے لیے ہے۔</div></div>
+<figure class="fig"><div class="flow"><div>Manual: 20+ clicks<small>3 separate commands</small></div><i>↓</i><div>One corridor at a time<small>no bulk baselines</small></div><i>↓</i><div class="hot">Dynamo graph<small>select → run → done</small></div></div><figcaption>مسئلہ اور حل</figcaption></figure></article>
+
+<!-- 5 WF1 inputs -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 1 · ان پٹ</div><h2>گراف کے ان پٹ کیا ہیں؟</h2>
+<table class="mini"><tr><th>ان پٹ</th><th>کام</th></tr>
+<tr><td><bdi class="en">Polylines / Feature Lines</bdi></td><td>جن سے کوریڈور بنے</td></tr>
+<tr><td><bdi class="en">Alignment</bdi> نام کا سابقہ</td><td>خودکار نام سازی</td></tr>
+<tr><td><bdi class="en">Layer</bdi> کا سابقہ</td><td>نئی <bdi class="en">Alignments</bdi> کی تہہ</td></tr>
+<tr><td><bdi class="en">Profile / Alignment / Label Style</bdi></td><td>ظاہری شکل</td></tr>
+<tr><td><bdi class="en">Multiple Corridors?</bdi></td><td>کئی کوریڈور یا ایک میں کئی <bdi class="en">Baselines</bdi></td></tr>
+<tr><td><bdi class="en">Surface + Assembly</bdi></td><td>سطح اور کراس سیکشن</td></tr></table>
+<div class="note">ایک اور انتخاب: <bdi class="en">Surface Profile</bdi> استعمال ہو یا شروع و آخر کی بلندی جوڑ کر <bdi class="en">Design Profile</bdi> بنے۔</div></div>
+<figure class="fig"><div class="flow"><div>Select lines</div><i>↓</i><div>Prefix + Styles</div><i>↓</i><div>Surface + Assembly</div><i>↓</i><div class="hot">Run in Dynamo Player</div></div><figcaption>ان پٹ کی ترتیب</figcaption></figure></article>
+
+<!-- 6 WF1 steps a -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 1 · قدم 1 تا 4</div><h2><bdi class="en">Alignment</bdi> اور <bdi class="en">Profile</bdi> بنانا</h2>
+<ol class="steps">
+<li>جانچیں منتخب شے <bdi class="en">Polyline</bdi> ہے یا <bdi class="en">Feature Line</bdi> — قسم چیک کرنے والا نوڈ استعمال ہو۔</li>
+<li><bdi class="en">Feature Line</bdi> ہو تو اس کی <bdi class="en">Dynamo</bdi> جیومیٹری لیں، <bdi class="en">DWG</bdi> میں <bdi class="en">Polyline</bdi> بنائیں، <bdi class="en">Handle</b> سے شے کو <bdi class="en">Polyline</bdi> میں بدلیں۔ پہلے سے <bdi class="en">Polyline</bdi> ہو تو سیدھا <bdi class="en">If</bdi> نوڈ کے <bdi class="en">false</bdi> ان پٹ میں جائے۔</li>
+<li>تمام <bdi class="en">Polylines</bdi> سے <bdi class="en">Alignments</bdi> بنائیں؛ نام اور <bdi class="en">Layer</bdi> نام <bdi class="en">Code Blocks</bdi> اور سابقے سے بنیں۔</li>
+<li>ہر <bdi class="en">Alignment</bdi> کی پوری لمبائی پر <bdi class="en">Surface Profile</bdi> بنائیں، پھر خالی <bdi class="en">Profile</bdi> میں شروع و آخر کے <bdi class="en">Station + Elevation</bdi> پر <bdi class="en">PVIs</bdi> ڈال کر سیدھی ڈیزائن لائن بنائیں۔</li></ol>
+<div class="nodes"><span>If</span><span>Code Block</span><span>Alignment from Polyline</span><span>Surface Profile</span><span>Add PVI</span></div></div>
+<figure class="fig"><div class="flow"><div>Feature Line?<small>check object type</small></div><i>↓</i><div>Polyline geometry</div><i>↓</i><div>Alignment + name/layer</div><i>↓</i><div class="hot">Surface Profile → PVIs</div></div><figcaption>قدم 1 تا 4</figcaption></figure></article>
+
+<!-- 7 WF1 steps b -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 1 · قدم 5 تا 8</div><h2>کوریڈور، <bdi class="en">Baseline</bdi> اور <bdi class="en">Region</bdi></h2>
+<ol class="steps">
+<li><bdi class="en">Multiple Corridors = true</bdi> ہو تو <bdi class="en">Baselines</bdi> گن کر <bdi class="en">Range</bdi> نوڈ اور <bdi class="en">Code Block</bdi> سے منفرد نام بنائیں؛ <bdi class="en">false</bdi> ہو تو ایک ہی نام <bdi class="en">If</bdi> سے گزرے۔</li>
+<li><bdi class="en">Use Design Profile</bdi> کے مطابق عمودی <bdi class="en">Baseline</bdi> چنیں۔</li>
+<li>خالی کوریڈور بنائیں، <bdi class="en">Baselines</bdi> شامل کریں — ایک کوریڈور میں کئی <bdi class="en">Baselines</bdi> کے لیے <bdi class="en">List Lacing</bdi> کام آتی ہے۔</li>
+<li><bdi class="en">CodeSetStyleName</bdi> پیرامیٹر سیٹ کریں اور پوری <bdi class="en">Baseline</bdi> لمبائی کا <bdi class="en">Region</bdi> شامل کریں۔</li></ol>
+<div class="note"><b>مثال:</b> پارکنگ کے 12 جزیرے منتخب کریں، سابقہ <bdi class="en">ISL-</bdi> دیں، چلائیں — 12 نام زد کوریڈور تیار۔</div></div>
+<figure class="fig"><svg viewBox="0 0 440 300" role="img" aria-label="ایک کلک کوریڈور"><path class="draw" d="M40 230 L140 150 L230 205 L330 105 L405 140" fill="none" stroke="#3ec6b8" stroke-width="4"/><g class="pop d2"><rect x="118" y="128" width="118" height="34" rx="9" fill="#16305a" stroke="#d9a441"/><text x="177" y="150" text-anchor="middle">Alignment</text></g><g class="pop d3"><rect x="196" y="182" width="108" height="34" rx="9" fill="#16305a" stroke="#d9a441"/><text x="250" y="204" text-anchor="middle">Baseline</text></g><g class="pop d4"><rect x="286" y="58" width="118" height="34" rx="9" fill="#d9a441"/><text x="345" y="80" text-anchor="middle" fill="#1a1206" font-weight="700">Corridor ✓</text></g><text x="40" y="272">Polyline / Feature Line</text></svg><figcaption>اصل خاکہ — اسکرین شاٹ نہیں</figcaption></figure></article>
+
+<!-- 8 WF2 concept -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 2 · تصور</div><h2><bdi class="en">Transition Sets</bdi> کیا ہیں؟</h2>
+<p><bdi class="en">Civil 3D 2023</bdi> میں نیا طریقہ آیا: اسٹیشن کی حد میں <bdi class="en">Subassembly</bdi> کے پیرامیٹر بدل کر ٹرانزیشن بنائیں — نہ <bdi class="en">Targets</bdi> چاہئیں، نہ <bdi class="en">Regions</bdi> کاٹنے پڑیں۔ <bdi class="en">2024</bdi> میں اس کی <bdi class="en">API</bdi> آئی، تبھی <bdi class="en">Dynamo</bdi> سے یہ ممکن ہوا۔</p>
+<p><b>استعمال:</b> گری ہوئی کرب / <bdi class="en">Curb Ramps</bdi>، چوڑائی بڑھانا — بس اسٹاپ، <bdi class="en">Laybys</bdi>۔ معیاری گراف مقامی ڈیزائن معیار پر سیٹ کر کے ٹیم میں بانٹیں؛ یکسانیت بڑھے گی۔</p>
+<div class="note"><b>مثال:</b> برطانیہ میں پیدل کراسنگ پر گری کرب کا ڈھال <bdi class="en">1:12</b> اور کم از کم چوڑائی <b>1.2 میٹر</b> — گراف میں صرف اسٹیشن دیں، باقی خود۔</div></div>
+<figure class="fig"><svg viewBox="0 0 440 300" role="img" aria-label="کرب ٹرانزیشن"><path d="M30 252 H410" stroke="#5b7db1" stroke-width="4"/><path class="draw" d="M30 252 H150 L210 226 H330 L380 252 H410" fill="none" stroke="#3ec6b8" stroke-width="6"/><g class="pop d2"><line x1="150" y1="252" x2="150" y2="212" stroke="#d9a441" stroke-dasharray="5 5"/><text x="150" y="202" text-anchor="middle">Sta. A</text></g><g class="pop d3"><line x1="380" y1="252" x2="380" y2="212" stroke="#d9a441" stroke-dasharray="5 5"/><text x="380" y="202" text-anchor="middle">Sta. B</text></g><text x="220" y="120" text-anchor="middle" class="lbl">Parameter changes</text><text x="220" y="148" text-anchor="middle">over station range</text><text x="265" y="282" text-anchor="middle">Kerb drops between stations</text></svg><figcaption>اصل خاکہ — اسکرین شاٹ نہیں</figcaption></figure></article>
+
+<!-- 9 WF2 python setup -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 2 · Python تیاری</div><h2><bdi class="en">Python</bdi> نوڈ کا ڈھانچہ</h2>
+<ol class="steps">
+<li>شروع کی لائنیں <bdi class="en">Python Engine</bdi>، <bdi class="en">CLR</bdi> اور <bdi class="en">Traceback</bdi> درآمد کرتی ہیں۔</li>
+<li>پھر <bdi class="en">AutoCAD + Civil 3D API</bdi> کے حوالے (<bdi class="en">.dll</bdi> فائلیں، <bdi class="en">C:\Program Files\Autodesk\AutoCAD 2024</bdi>) شامل ہوں۔</li>
+<li><bdi class="en">Namespaces</bdi> درآمد کریں؛ فعال ڈرائنگ اور <bdi class="en">Editor</bdi> حاصل کریں۔</li>
+<li><bdi class="en">Try / Except</bdi> لگائیں تاکہ غلطی نوڈ کے آؤٹ پٹ میں نظر آئے۔</li>
+<li>ان پٹ <bdi class="en">IN</bdi> میں آتے ہیں؛ <bdi class="en">IN[0], IN[1]…</bdi> سے متغیرات میں ڈالیں۔</li></ol>
+<pre class="code">corridor   = IN[0]
+transetname= IN[1]
+subName    = IN[2]
+paramName  = IN[3]</pre></div>
+<figure class="fig"><div class="flow"><div>import clr + traceback</div><i>↓</i><div>Add API references (.dll)</div><i>↓</i><div>Import namespaces</div><i>↓</i><div>Active document + editor</div><i>↓</i><div class="hot">try: … except: OUT = error</div></div><figcaption>Python نوڈ کا ڈھانچہ</figcaption></figure></article>
+
+<!-- 10 WF2 transaction -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 2 · Transaction</div><h2>فنکشن، تالا اور <bdi class="en">Unwrap</bdi></h2>
+<p>اصل کوڈ <bdi class="en">CreateCorridorTransition</bdi> فنکشن میں رکھیں — دوبارہ قابلِ استعمال، اور فہرست ان پٹ بہتر سنبھلتا ہے۔ فنکشن کے پیرامیٹر وہی ہیں جو بعد میں دیے جائیں گے۔</p>
+<ol class="steps">
+<li>دستاویز <bdi class="en">Lock</bdi> کریں تاکہ کوڈ چلتے وقت کوئی اور تبدیلی نہ ہو۔</li>
+<li>ڈیٹا بیس لیں، <bdi class="en">Transaction Manager</bdi> سے ٹرانزیکشن شروع کریں۔</li>
+<li><bdi class="en">Select Object</bdi> سے آیا کوریڈور لپٹا ہوا ہے؛ <bdi class="en">InternalObjectId</bdi> سے اصل <bdi class="en">ObjectId</bdi> لے کر لکھنے کے لیے کھولیں۔</li></ol>
+<div class="note"><b>اہم ٹپ:</b> <bdi class="en">InternalObjectId</bdi> صرف کوریڈور نہیں، بہت سی اشیا پر کام کرتا ہے۔ بغیر <bdi class="en">Unwrap</bdi> کے <bdi class="en">API</bdi> کی خصوصیات نہیں ملیں گی۔</div></div>
+<figure class="fig"><div class="flow"><div>Lock document</div><i>↓</i><div>db = database</div><i>↓</i><div>t = StartTransaction()</div><i>↓</i><div class="hot">corr = Open(InternalObjectId, Write)</div></div><figcaption>محفوظ تبدیلی کی ترتیب</figcaption></figure></article>
+
+<!-- 11 WF2 create -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 2 · بنانا اور لاگو کرنا</div><h2><bdi class="en">Transition Set</bdi> قدم بہ قدم</h2>
+<ol class="steps">
+<li>پہلی <bdi class="en">Baseline</bdi> اور اس کا پہلا <bdi class="en">Region</bdi> لیں (سادگی کے لیے؛ عملی طور پر مطلوبہ <bdi class="en">Baseline/Region</bdi> ان پٹ سے دیں)۔</li>
+<li>موجودہ ٹرانزیشنز دیکھیں؛ اسی نام کا سیٹ پہلے سے ہو تو وہی استعمال کریں، ورنہ <bdi class="en">CorridorTransitionSet</bdi> بنائیں — نام، ریجن، <bdi class="en">Subassembly</bdi> نام اور نام کی قسم دیں۔</li>
+<li>ٹرانزیشن شامل کریں: پیرامیٹر نام، شروع و آخر اسٹیشن، شروع و آخر قدر، قسم — <bdi class="en">Linear / BayTaper / Parabolic</bdi>۔</li>
+<li>سیٹ کو فہرست میں ڈال کر <bdi class="en">Baseline</bdi> پر لاگو کریں، <bdi class="en">Commit</bdi> کریں، نام واپس کریں۔</li>
+<li><bdi class="en">While</bdi> لوپ سے فنکشن ہر اسٹیشن جوڑے کے لیے بلائیں۔</li></ol>
+<div class="note">بعد میں کوریڈور منتخب کر کے <bdi class="en">Edit Corridor Transitions</bdi> سے <bdi class="en">Panorama</bdi> میں سب بدل سکتے ہیں۔ گراف: <bdi class="en">02a…Kerb</bdi>، <bdi class="en">02b…LayBy</bdi>۔</div></div>
+<figure class="fig"><div class="flow"><div>Baseline → Region</div><i>↓</i><div>Existing set? reuse : create</div><i>↓</i><div>Add transition info</div><i>↓</i><div>Apply to baseline</div><i>↓</i><div class="hot">Commit ✓</div></div><figcaption>ٹرانزیشن بنانے کی ترتیب</figcaption></figure></article>
+
+<!-- 12 WF3 concept -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 3 · تصور</div><h2><bdi class="en">Morphing Subassembly</bdi> کیا ہے؟</h2>
+<p>یہ <bdi class="en">Jowenn Lua</bdi> کی <bdi class="en">Multi-Link-Transition</bdi> کا ارتقا ہے، فرق یہ کہ نقطے پچھلے نقطے سے نہیں، <bdi class="en">Subassembly Origin</bdi> سے <bdi class="en">Offset</bdi> پر بنتے ہیں۔ کرب اور بیریئر جیسی پیچیدہ شکلوں کے لیے مفید ہے؛ <bdi class="en">.pkt</bdi> میں پیچیدہ منطق بنانے کی ضرورت نہیں۔</p>
+<p>ہر نقطے کے لیے ابتدائی اور آخری <bdi class="en">X, Y</bdi> پیرامیٹر ہیں۔ درمیانی قدر فارمولے سے نکلتی ہے:</p>
+<pre class="code">x = x1i + (x1f - x1i) * (station ratio)</pre>
+<p>نقطے <bdi class="en">Links</bdi> سے جڑ کر شکل بناتے ہیں، جس سے کوریڈور <bdi class="en">Solids</bdi> بھی نکل سکتے ہیں۔ فائل <bdi class="en">MorphTransition.pkt</bdi> مواد میں شامل ہے۔</p></div>
+<figure class="fig"><svg viewBox="0 0 440 300" role="img" aria-label="شکل بدلتی کرب"><line x1="24" y1="238" x2="416" y2="238" stroke="#5b7db1" stroke-width="4"/><path fill="#1d4076" stroke="#3ec6b8" stroke-width="3" d="M60 238 L60 120 L120 120 L140 238 Z"><animate attributeName="d" dur="3.6s" repeatCount="indefinite" values="M60 238 L60 120 L120 120 L140 238 Z;M190 238 L190 168 L258 168 L282 238 Z;M320 238 L320 202 L392 202 L410 238 Z;M190 238 L190 168 L258 168 L282 238 Z;M60 238 L60 120 L120 120 L140 238 Z"/></path><text x="100" y="272" text-anchor="middle">High kerb</text><text x="356" y="272" text-anchor="middle">Normal HB</text><text x="220" y="60" text-anchor="middle" class="lbl">Station → shape morphs</text></svg><figcaption>اصل خاکہ — اسکرین شاٹ نہیں</figcaption></figure></article>
+
+<!-- 13 WF3 process -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 3 · طریقہ</div><h2>چھ قدم، سات ان پٹ</h2>
+<ol class="steps">
+<li>ٹرانزیشن والا <bdi class="en">Region</bdi> داخل کریں۔</li>
+<li>پچھلے ریجن کے آخری اسٹیشن پر ہر نقطے کا <bdi class="en">X, Y Offset</bdi> پڑھیں۔</li>
+<li>وہ قدریں ابتدائی پیرامیٹرز میں ڈالیں۔</li>
+<li>اگلے ریجن کے پہلے اسٹیشن سے آخری شکل پڑھیں۔</li>
+<li>آخری پیرامیٹرز بھریں۔</li>
+<li>کوریڈور <bdi class="en">Rebuild</bdi> کریں۔</li></ol>
+<div class="nodes"><span>Corridor</span><span>Transition Region</span><span>Baseline</span><span>From Subassembly</span><span>To Subassembly</span><span>Assembly</span><span>Morphing Subassembly</span></div>
+<div class="note">شروع میں تمام پیرامیٹر صفر کر دیں تاکہ پرانی قدریں نہ رہیں؛ ناموں کی فہرست <bdi class="en">Code Block</bdi> میں بنے۔</div></div>
+<figure class="fig"><div class="flow"><div>Region before<small>last station</small></div><i>↓</i><div>Morphing region</div><i>↓</i><div>Region after<small>first station</small></div><i>↓</i><div class="hot">Rebuild corridor</div></div><figcaption>تین ریجنز کی ترتیب</figcaption></figure></article>
+
+<!-- 14 WF3 python -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 3 · Python</div><h2>نقطوں کے <bdi class="en">Offset</bdi> پڑھنا</h2>
+<ol class="steps">
+<li>ان پٹ متغیرات میں ڈالیں، خالی فہرستیں بنائیں، دستاویز لاک کر کے ٹرانزیکشن شروع کریں، کوریڈور <bdi class="en">Unwrap</bdi> کریں۔</li>
+<li>نام سے <bdi class="en">Baseline</bdi> اور اس کے <bdi class="en">Regions</bdi> لیں؛ لوپ میں ٹرانزیشن ریجن تلاش کریں، اس سے پہلے اور بعد والا ریجن یاد رکھیں۔</li>
+<li>پچھلے ریجن کی آخری <bdi class="en">Applied Assembly</bdi> سے مطلوبہ <bdi class="en">Applied Subassembly</bdi> نام سے تلاش کریں۔</li>
+<li>اس کے نقطے لیں؛ ہر نقطے سے <bdi class="en">X Offset</bdi> اور <bdi class="en">Y Offset</bdi> نکال کر فہرستوں اور <bdi class="en">Dictionary</bdi> میں رکھیں۔ یہی عمل اگلے ریجن کے لیے دہرائیں۔</li></ol>
+<div class="note"><b>عجیب مگر اہم:</b> واپس آنے والے نقطے میں <bdi class="en">X</bdi> جز اسٹیشن ہے، <bdi class="en">Y</bdi> جز اصل <bdi class="en">X Offset</bdi> اور <bdi class="en">Z</bdi> جز اصل <bdi class="en">Y Offset</bdi>۔ ترتیب <bdi class="en">P1, P2, P3…</bdi> ہی رہتی ہے۔</div></div>
+<figure class="fig"><div class="flow"><div>Applied Assembly</div><i>↓</i><div>Applied Subassembly (by name)</div><i>↓</i><div>Points P1…P10</div><i>↓</i><div class="hot">Dictionary {x:[…], y:[…]}</div></div><figcaption>ڈیٹا کا بہاؤ</figcaption></figure></article>
+
+<!-- 15 WF3 set -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 3 · پیرامیٹر سیٹ کرنا</div><h2>قدریں صاف کر کے لگانا</h2>
+<ul>
+<li><bdi class="en">Dictionary</bdi> سے ابتدائی و آخری <bdi class="en">X, Y</bdi> کی الگ فہرستیں نکالیں۔</li>
+<li>بائیں طرف کی <bdi class="en">Subassembly</bdi> پر <bdi class="en">X</bdi> منفی آتا ہے؛ پیرامیٹر مثبت چاہتا ہے، اس لیے ہر قدر کو <bdi class="en">-1</b> سے ضرب دیں۔</li>
+<li>پیرامیٹر نام اور قدریں دے کر <bdi class="en">Morphing Subassembly</bdi> پر سیٹ کریں۔</li>
+<li>دونوں فہرستیں گنیں: مثال میں شکل <b>8 نقطوں</b> سے <b>6 نقطوں</b> پر جاتی ہے، اس لیے آخری 2 نام چھوڑ دیں ورنہ غیر متوقع رویہ ہوگا۔</li>
+<li>آخر میں دستی یا نوڈ سے کوریڈور <bdi class="en">Rebuild</bdi> کریں۔</li></ul>
+<div class="note"><b>مثال:</b> اونچی حفاظتی کرب سے عام <bdi class="en">HB Kerb</bdi> تک ہموار تبدیلی — ہاتھ سے ہر قدر لکھنے کی ضرورت نہیں۔</div></div>
+<figure class="fig"><div class="flow"><div>X list × (-1)<small>left side fix</small></div><i>↓</i><div>Count points<small>8 → 6, drop last 2 names</small></div><i>↓</i><div>Set parameters</div><i>↓</i><div class="hot">Rebuild ✓</div></div><figcaption>آخری مراحل</figcaption></figure></article>
+
+<!-- 16 WF4 codes -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 4 · بنیاد</div><h2>کوڈز ہی مقدار کی کنجی ہیں</h2>
+<p><bdi class="en">Dynamo</bdi> کا فائدہ: نہ <bdi class="en">QTO</bdi> سیٹ اپ، نہ <bdi class="en">Pay Items</bdi>، نہ مواد، نہ <bdi class="en">Sample Lines</bdi>۔ ڈیٹا سیدھا کوریڈور سے آتا ہے، بشرطیکہ <bdi class="en">Subassembly</bdi> کے کوڈز سوچ کر رکھے ہوں۔</p>
+<table class="mini"><tr><th>کوڈ</th><th>استعمال</th></tr>
+<tr><td><bdi class="en">Shape Code</bdi></td><td>فرش کی تہہ، قسم اور <bdi class="en">PSV</bdi> شامل کریں — حجم الگ الگ نکلے</td></tr>
+<tr><td><bdi class="en">Point Code</bdi></td><td>کرب کی قسم لکھیں — ہر قسم کی لمبائی ملے</td></tr>
+<tr><td><bdi class="en">Output Parameter</bdi></td><td><bdi class="en">OutCrossfall</bdi> میں لین کا ڈھال رکھیں</td></tr></table>
+<div class="note">ان پٹ صرف دو: کوریڈور، اور ڈھال کے لیے <bdi class="en">Baseline</bdi>۔ پھر کوریڈور کے تمام کوڈ حاصل کریں۔</div></div>
+<figure class="fig"><div class="flow"><div>Shape codes → volumes</div><i>↓</i><div>Point codes → lengths</div><i>↓</i><div>Output param → crossfall</div><i>↓</i><div class="hot">No QTO setup needed</div></div><figcaption>کوڈز کا کردار</figcaption></figure></article>
+
+<!-- 17 WF4 extract -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 4 · ڈیٹا نکالنا</div><h2>چار قسم کا ڈیٹا، قدم بہ قدم</h2>
+<ol class="steps">
+<li><b>لمبائیاں:</b> ہر <bdi class="en">Point Code</bdi> کی <bdi class="en">Feature Lines</bdi> لیں، <bdi class="en">Polycurve</bdi> بنائیں، منحنیوں کی لمبائی جوڑیں، کوڈ کے حساب سے مجموعہ <bdi class="en">Dictionary</bdi> میں رکھیں۔</li>
+<li><b>حجم:</b> ہر <bdi class="en">Shape Code</bdi> کے <bdi class="en">Solids</bdi> لیں (پہلے نکالے ہوئے ہوں)، جیومیٹری سے حجم لے کر کوڈ وار جوڑیں۔</li>
+<li><b>ڈھال:</b> ہر اسٹیشن کی <bdi class="en">Applied Subassemblies</bdi> میں سے مطلوبہ (مثال <bdi class="en">ATK_Pavement</bdi>) چھانٹیں، بائیں/دائیں الگ کریں، <bdi class="en">Crossfall</bdi> قدر کو <bdi class="en">100</bdi> سے ضرب دے کر فیصد بنائیں۔</li>
+<li><b>کٹ/فل:</b> کوریڈور سطح اور <bdi class="en">Volume Surface</bdi> سے بنیادی موازنہ۔</li></ol></div>
+<figure class="fig"><svg viewBox="0 0 440 300" role="img" aria-label="مقدار چارٹ"><rect x="24" y="26" width="392" height="248" rx="14" fill="#0a1830" stroke="rgba(255,255,255,.2)"/><rect x="24" y="26" width="392" height="36" rx="14" fill="#16305a"/><text x="44" y="50" class="lbl">Corridor Quantities</text><line x1="52" y1="238" x2="252" y2="238" stroke="#5b7db1" stroke-width="3"/><rect class="rise" x="66" y="168" width="34" height="70" rx="5" fill="#3ec6b8"/><rect class="rise d1" x="116" y="128" width="34" height="110" rx="5" fill="#d9a441"/><rect class="rise d2" x="166" y="188" width="34" height="50" rx="5" fill="#5b7db1"/><rect class="rise d3" x="216" y="104" width="34" height="134" rx="5" fill="#f2c96b"/><text x="83" y="260" text-anchor="middle">Cut</text><text x="233" y="260" text-anchor="middle">Fill</text><circle cx="338" cy="152" r="46" fill="none" stroke="#16305a" stroke-width="20"/><circle class="pulse" cx="338" cy="152" r="46" fill="none" stroke="#d9a441" stroke-width="20" stroke-dasharray="180 289" transform="rotate(-90 338 152)"/><text x="338" y="232" text-anchor="middle">Balance</text></svg><figcaption>اصل خاکہ — اعداد مثالی ہیں</figcaption></figure></article>
+
+<!-- 18 WF4 excel powerbi -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 4 · Excel تا Power BI</div><h2>رپورٹ سے ڈیش بورڈ تک</h2>
+<ol class="steps">
+<li>ڈیٹا صاف کر کے <bdi class="en">Excel</bdi> میں لکھیں؛ <bdi class="en">Overwrite = true</bdi> رکھیں تاکہ پرانا ڈیٹا گراف بگاڑ نہ دے۔</li>
+<li>چونکہ اوپر لکھا جاتا ہے، ہر کالم کا عنوان فہرست کے شروع میں شامل کریں۔</li>
+<li>چار شیٹس بنیں گی: <bdi class="en">Featurelines, Shapes, Surface Volumes, Lane Slope</bdi>۔</li>
+<li><bdi class="en">Power BI</bdi> میں <bdi class="en">Transform Data</bdi> سے ترتیب دیں اور بصری خاکے بنائیں — مثلاً فرش کی ترکیب حجم کے حساب سے۔</li></ol>
+<div class="note">مزید بھی نکل سکتا ہے: <bdi class="en">Offsets</bdi>، سیکشنز کی تعداد، اسٹائل معلومات، سطح کے نقطے — فہرست لمبی ہے۔</div></div>
+<figure class="fig"><div class="flow"><div>Dynamo report</div><i>↓</i><div>Excel (4 sheets)<small>overwrite = true</small></div><i>↓</i><div>Power BI Transform</div><i>↓</i><div class="hot">Dashboard visuals</div></div><figcaption>ڈیٹا کا سفر</figcaption></figure></article>
+
+<!-- 19 WF5 problem -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 5 · مسئلہ</div><h2>600 کوڈز، 19 اسٹائلز</h2>
+<p>عام <bdi class="en">Code Set Style</bdi> ونڈو میں نہ چھانٹنے (<bdi class="en">Sort/Filter</bdi>) کی سہولت ہے، نہ <bdi class="en">Excel</bdi> یا دوسری <bdi class="en">DWG</bdi> سے درآمد کی۔ <bdi class="en">Subassembly</bdi> سے کوڈ لانا بھی وقت لیتا ہے، خاص کر جب کوڈ کئی پیرامیٹرز سے بنتا ہو۔</p>
+<p>مقرر کے ٹیمپلیٹ میں ہر اسٹائل میں <b>600 سے زیادہ کوڈز</b> اور کل <b>19 اسٹائلز</b> ہیں۔ مقصد یہ ہے کہ کوریڈور ہی تمام نتائج چلائے — ڈرائنگ، سیٹنگ آؤٹ، <bdi class="en">GIS</bdi> — الگ <bdi class="en">Xref</bdi> نہ بنانے پڑیں۔</p>
+<div class="note">حل دو گراف ہیں: ایک <bdi class="en">Excel</bdi> میں لکھے، دوسرا واپس پڑھے۔ <bdi class="en">Camber</bdi> کے اسٹائل نوڈز + مختصر <bdi class="en">Python</bdi>۔</div></div>
+<figure class="fig"><div class="flow"><div>No sort / filter / import</div><i>↓</i><div>600+ codes × 19 styles</div><i>↓</i><div class="hot">Excel round-trip via Dynamo</div></div><figcaption>مسئلہ اور حل</figcaption></figure></article>
+
+<!-- 20 WF5 write -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 5 · Excel میں لکھنا</div><h2>پہلا گراف: برآمد</h2>
+<ol class="steps">
+<li>ان پٹ صرف ایک: کون سا <bdi class="en">Code Set Style</bdi> برآمد کرنا ہے۔</li>
+<li>ہر آئٹم اور اس کی قسم لیں — <bdi class="en">Point, Link</bdi> یا <bdi class="en">Shape</bdi>۔</li>
+<li><bdi class="en">Point</bdi> کوڈز (<bdi class="en">Marker</bdi> قسم) چھانٹیں؛ ہر کوڈ کی تفصیل، کوڈ اسٹائل، لیبل اسٹائل، <bdi class="en">Feature Line Style</bdi>، <bdi class="en">Pay Items</bdi> اور درجہ بندی حاصل کریں۔</li>
+<li><bdi class="en">Point</bdi> شیٹ میں لکھیں؛ یہی عمل <bdi class="en">Link</bdi> اور <bdi class="en">Shape</bdi> شیٹس کے لیے دہرائیں۔</li>
+<li><bdi class="en">Excel</bdi> میں تلاش، چھانٹی، نئے کوڈ شامل اور اسٹائل تبدیل کریں — مثال میں 2 نئے <bdi class="en">Point</bdi> کوڈ شامل اور 2 کے اسٹائل بدلے گئے۔</li></ol></div>
+<figure class="fig"><svg viewBox="0 0 440 300" role="img" aria-label="Excel اسٹائل"><rect x="24" y="52" width="176" height="196" rx="10" fill="#0a1830" stroke="#3ec6b8"/><rect x="24" y="52" width="176" height="34" rx="10" fill="#14532d"/><text x="40" y="75" fill="#a7f3c9">Excel</text><g stroke="rgba(255,255,255,.18)"><line x1="24" y1="120" x2="200" y2="120"/><line x1="24" y1="154" x2="200" y2="154"/><line x1="24" y1="188" x2="200" y2="188"/><line x1="112" y1="86" x2="112" y2="248"/></g><rect class="rowhi" x="26" y="122" width="172" height="30" fill="#d9a441"/><text x="40" y="111">Crown</text><text x="126" y="111">Style A</text><text x="40" y="145">Kerb</text><text x="126" y="145">Style B</text><text x="40" y="179">Shoulder</text><text x="126" y="179">Style C</text><path class="dash" d="M212 128 H268" stroke="#d9a441" stroke-width="5"/><polygon points="268,118 288,128 268,138" fill="#d9a441"/><path class="dash" d="M268 186 H212" stroke="#3ec6b8" stroke-width="5"/><polygon points="212,176 192,186 212,196" fill="#3ec6b8"/><text x="240" y="106" text-anchor="middle" class="lbl">Sync</text><g class="pop d3"><rect x="300" y="120" width="118" height="36" rx="18" fill="#d9a441"/><text x="359" y="143" text-anchor="middle" fill="#1a1206" font-weight="700">Civil 3D ✓</text></g></svg><figcaption>اصل خاکہ — اسکرین شاٹ نہیں</figcaption></figure></article>
+
+<!-- 21 WF5 read -->
+<article class="slide"><div>
+<div class="kicker">ورک فلو 5 · واپس پڑھنا</div><h2>دوسرا گراف: درآمد اور <bdi class="en">Python</bdi></h2>
+<ol class="steps">
+<li><bdi class="en">Point</bdi> کوڈز پڑھیں؛ نئے کوڈ پہلے شامل کریں (طے شدہ <bdi class="en">Marker Style</bdi> کے ساتھ)۔</li>
+<li><bdi class="en">Code Block</bdi> میں <bdi class="en">[passthrough,waitfor][0]</bdi> لکھیں — یہ <bdi class="en">Dynamo</bdi> کو کہتا ہے: پہلے نئے کوڈ شامل ہونے کا انتظار کرو، پھر آگے بڑھو۔</li>
+<li>جو کوڈ <bdi class="en">Excel</bdi> میں نہیں، انہیں چھانٹ کر الگ کریں؛ پھر تفصیل، لیبل اسٹائل اور <bdi class="en">Pay Items</bdi> سیٹ کریں۔ خالی خانوں پر غلطی متوقع ہے — وہ <bdi class="en">null</bdi> دیں گے، باقی درست لگیں گے۔</li>
+<li><bdi class="en">Feature Line Style</bdi> اور <bdi class="en">Marker Style</bdi> مختصر <bdi class="en">Python</bdi> سے لگیں: اسٹائل مجموعہ لیں، نام ملائیں، کوڈ سے آئٹم لیں، اسٹائل سیٹ کریں۔ <bdi class="en">Marker</bdi> کے لیے <bdi class="en">CodeStyleName</bdi> خاصیت استعمال ہو۔</li>
+<li>یہی عمل <bdi class="en">Link</bdi> اور <bdi class="en">Shape</bdi> کے لیے دہرائیں۔</li></ol></div>
+<figure class="fig"><div class="flow"><div>Add new codes first</div><i>↓</i><div>[passthrough,waitfor][0]<small>wait, then continue</small></div><i>↓</i><div>Set description / label / pay items</div><i>↓</i><div class="hot">Python: feature-line + marker style</div></div><figcaption>ترتیب کیوں اہم ہے</figcaption></figure></article>
+
+<!-- 22 summary -->
+<article class="slide"><div>
+<div class="kicker">خلاصہ · سلائیڈ 22</div><h2>یاد رکھنے کی پانچ باتیں</h2>
+<ol class="steps">
+<li>ایک کلک میں کوریڈور تخلیق — جزیرے، پارکنگ، خندقیں۔</li>
+<li>جہاں نوڈ نہ ہو، وہاں <bdi class="en">Python + .NET API</bdi> — <bdi class="en">Lock, Transaction, Unwrap, Commit</bdi>۔</li>
+<li><bdi class="en">Morphing</bdi> شکل فارمولے سے؛ قدریں پڑھ کر خود بھریں۔</li>
+<li>کوڈز اچھے رکھیں تو مقدار <bdi class="en">Power BI</bdi> تک خود جائے۔</li>
+<li><bdi class="en">Excel</bdi> سے <bdi class="en">Code Set Styles</bdi> سنبھالیں — <bdi class="en">waitfor</bdi> نہ بھولیں۔</li></ol>
+<p>مواد میں 40 صفحات کی پریزنٹیشن، 67 صفحات کا ہینڈ آؤٹ، 7 عدد <bdi class="en">.dyn</bdi> گراف، <bdi class="en">Excel</bdi>، <bdi class="en">Power BI</bdi> اور <bdi class="en">.pkt</bdi> فائل شامل ہے۔</p>
+<div class="note">اگلا قدم: ایک ورک فلو چنیں، مواد ڈاؤن لوڈ کریں، اپنے چھوٹے ماڈل پر آزمائیں۔</div></div>
+<figure class="fig"><svg viewBox="0 0 440 300" role="img" aria-label="خلاصہ"><rect x="110" y="24" width="220" height="252" rx="16" fill="#0a1830" stroke="rgba(255,255,255,.2)"/><g stroke-linecap="round"><path class="draw" d="M142 74 l12 12 l22-26" fill="none" stroke="#3ec6b8" stroke-width="6"/><path class="draw d1" d="M142 122 l12 12 l22-26" fill="none" stroke="#3ec6b8" stroke-width="6"/><path class="draw d2" d="M142 170 l12 12 l22-26" fill="none" stroke="#3ec6b8" stroke-width="6"/><path class="draw d3" d="M142 218 l12 12 l22-26" fill="none" stroke="#3ec6b8" stroke-width="6"/></g><g fill="#cfe0f5"><rect class="pop d1" x="196" y="66" width="104" height="13" rx="6"/><rect class="pop d2" x="196" y="114" width="84" height="13" rx="6"/><rect class="pop d3" x="196" y="162" width="112" height="13" rx="6"/><rect class="pop d4" x="196" y="210" width="72" height="13" rx="6"/></g><g class="pop d5"><circle cx="330" cy="248" r="30" fill="#d9a441"/><path d="M316 248 l10 10 l20-22" fill="none" stroke="#1a1206" stroke-width="6" stroke-linecap="round"/></g></svg><figcaption>اصل خاکہ — اسکرین شاٹ نہیں</figcaption></figure></article>
+
+    </div>
+
+    <div class="controls">
+      <button class="ctl primary" id="playBtn" type="button">⏸ روکیں</button>
+      <button class="ctl" id="prevBtn" type="button">پچھلا →</button>
+      <button class="ctl" id="nextBtn" type="button">اگلا ←</button>
+      <span class="count">سلائیڈ <b id="cur">1</b> از <b id="total">22</b> · <span id="slideName">تعارف</span></span>
+    </div>
+  </section>
+
+  <h3 class="sec">تمام ورک فلو ایک نظر میں</h3>
+  <div class="grid">
+    <button class="wcard" type="button" data-go="3"><span class="num">1</span><b>ایک کلک کوریڈور</b><span><bdi class="en">Baselines</bdi> اور کوریڈور خودکار تخلیق</span></button>
+    <button class="wcard" type="button" data-go="7"><span class="num">2</span><b><bdi class="en">Transition Sets</bdi></b><span><bdi class="en">Python</bdi> اور <bdi class="en">.NET API</bdi> کے ذریعے</span></button>
+    <button class="wcard" type="button" data-go="11"><span class="num">3</span><b><bdi class="en">Morphing</bdi> شکل</b><span>کرب کی شکل اسٹیشن کے ساتھ بتدریج بدلے</span></button>
+    <button class="wcard" type="button" data-go="15"><span class="num">4</span><b>مقداروں کا تجزیہ</b><span><bdi class="en">Power BI</bdi> ڈیش بورڈ میں <bdi class="en">Cut / Fill</bdi></span></button>
+    <button class="wcard" type="button" data-go="18"><span class="num">5</span><b><bdi class="en">Code Set Styles</bdi></b><span><bdi class="en">Excel</bdi> جدول سے ہم آہنگی</span></button>
+  </div>
+
+  <h3 class="sec">اس کلاس سے آپ کیا سیکھیں گے؟</h3>
+  <div class="learn">
+    <div><b>کنٹرول</b><br><bdi class="en">Dynamo</bdi> سے <bdi class="en">Subassemblies</bdi> اور کوریڈور کو کنٹرول کرنا۔</div>
+    <div><b>کوڈ</b><br><bdi class="en">Python</bdi> نوڈ سے <bdi class="en">Civil 3D .NET API</bdi> استعمال کرنا۔</div>
+    <div><b>ٹرانزیشن</b><br><bdi class="en">Dynamo</bdi> سے کوریڈور ٹرانزیشن بنانا اور بدلنا۔</div>
+    <div><b>رفتار</b><br>روزمرہ کے کوریڈور ورک فلو کو زیادہ مؤثر بنانا۔</div>
+  </div>
+
+  <h3 class="sec">کلاس کا مواد — <bdi class="en">CES602153</bdi> مکمل تفصیل</h3>
+  <p class="sub">مواد کی <bdi class="en">ZIP</bdi> فائل (<b>2.5 MB</b>) میں کل <b>10 فائلیں</b> ہیں: 7 عدد <bdi class="en">Dynamo (.dyn)</bdi> گراف، ایک <bdi class="en">Excel</bdi>، ایک <bdi class="en">Power BI (.pbix)</bdi> اور ایک <bdi class="en">Subassembly (.pkt)</bdi>۔ اس کے علاوہ الگ سے 67 صفحات کا ہینڈ آؤٹ اور 40 سلائیڈز کی پریزنٹیشن ہے۔ نیچے ہر فائل کے اندر کی اصل تفصیل دی گئی ہے۔</p>
+
+  <div class="tblwrap"><table class="mini">
+    <tr><th>فائل</th><th>سائز</th><th>کام</th></tr>
+    <tr><td><bdi class="en">01_CreateCorridors.dyn</bdi></td><td>151 KB</td><td>ورک فلو 1 — کوریڈور تخلیق</td></tr>
+    <tr><td><bdi class="en">02a_CorridorTransitionsKerb.dyn</bdi></td><td>57 KB</td><td>ورک فلو 2 — گری کرب ٹرانزیشن</td></tr>
+    <tr><td><bdi class="en">02b_CorridorTransitionsLayBy.dyn</bdi></td><td>56 KB</td><td>ورک فلو 2 — <bdi class="en">LayBy</bdi> چوڑائی ٹرانزیشن</td></tr>
+    <tr><td><bdi class="en">03_Morph Transition.dyn</bdi></td><td>134 KB</td><td>ورک فلو 3 — شکل بدلتی ٹرانزیشن</td></tr>
+    <tr><td><bdi class="en">04_CorridorQuantitiesExtraction.dyn</bdi></td><td>235 KB</td><td>ورک فلو 4 — مقدار نکالنا</td></tr>
+    <tr><td><bdi class="en">05a_WriteCodeSetStyleToExcel.dyn</bdi></td><td>118 KB</td><td>ورک فلو 5 — اسٹائل <bdi class="en">Excel</bdi> میں لکھنا</td></tr>
+    <tr><td><bdi class="en">05b_CodeSetStylesViaExcel.dyn</bdi></td><td>223 KB</td><td>ورک فلو 5 — اسٹائل واپس پڑھنا</td></tr>
+    <tr><td><bdi class="en">CorridorQuantification.xlsx</bdi></td><td>14 KB</td><td>ورک فلو 4 کی تیار مثال رپورٹ</td></tr>
+    <tr><td><bdi class="en">PowerBI Dashboard.pbix</bdi></td><td>2.3 MB</td><td>مقداروں کا ڈیش بورڈ</td></tr>
+    <tr><td><bdi class="en">MorphTransition.pkt</bdi></td><td>12 KB</td><td><bdi class="en">AU2023MorphTransition Subassembly</bdi></td></tr>
+    <tr><td><bdi class="en">ClassHandout-CES602153…pdf</bdi></td><td>4.9 MB · 67 صفحات</td><td>قدم بہ قدم ہینڈ آؤٹ</td></tr>
+    <tr><td><bdi class="en">ClassPresentation-CES602153…pdf</bdi></td><td>3.5 MB · 40 سلائیڈز</td><td>کلاس کی پریزنٹیشن</td></tr>
+  </table></div>
+
+  <h3 class="sec">سات <bdi class="en">Dynamo</bdi> گراف — اندر کیا ہے؟</h3>
+  <div class="mat">
+    <div class="mcard"><h4><bdi class="en">01_CreateCorridors.dyn</bdi></h4>
+      <div class="stat"><span>78 نوڈز</span><span>102 کنیکٹرز</span><span>22 Code Blocks</span><span>Python نہیں</span></div>
+      <p>منتخب <bdi class="en">Polylines / Feature Lines</bdi> سے <bdi class="en">Alignments، Profiles، Baselines، Regions</bdi> اور کوریڈور بناتا ہے۔</p>
+      <ul><li>محفوظ قدریں: سابقہ <bdi class="en">Z-Zz3510-M-AlignHoriz</bdi>، تہیں <bdi class="en">M-HLG / C-HLG</bdi></li>
+      <li>اسٹائلز: <bdi class="en">ATK_Design_Plan View</bdi> اور <bdi class="en">ATK_Corridor Modelling</bdi></li>
+      <li>نام سازی: <bdi class="en">BL- / BLR-</bdi> (<bdi class="en">Baseline/Region</bdi>)، <bdi class="en">V- / Vsurf-</bdi> (<bdi class="en">Profile</bdi>)، عارضی تہہ <bdi class="en">FL_TEMP</bdi></li>
+      <li>اہم نوڈز: <bdi class="en">CreateAlignmentByPolyline, AddProfileBySurface, AddPVI, AddBaseline, AddRegion</bdi></li></ul></div>
+
+    <div class="mcard"><h4><bdi class="en">02a_CorridorTransitionsKerb.dyn</bdi></h4>
+      <div class="stat"><span>20 نوڈز</span><span>28 کنیکٹرز</span><span>Python 96 لائنیں</span></div>
+      <p>گری کرب کے لیے <bdi class="en">Transition Set</bdi> بناتا ہے۔</p>
+      <ul><li>سیٹ کا نام: <bdi class="en">Dropped Kerb</bdi> · <bdi class="en">Subassembly: ATK_KerbFootway</bdi></li>
+      <li>پیرامیٹر: <bdi class="en">CustomUpstand</bdi> (کرب کی اونچائی)</li>
+      <li>محفوظ اعداد: <bdi class="en">225, 2.5, 1, 1, 0.125, 0.125, 0.006</bdi> — اسٹیشن، فاصلے اور اونچائی کی قدریں</li>
+      <li><bdi class="en">Python</bdi> فنکشن <bdi class="en">CreateCorridorTransition</bdi>، قسم <bdi class="en">Linear</bdi></li></ul></div>
+
+    <div class="mcard"><h4><bdi class="en">02b_CorridorTransitionsLayBy.dyn</bdi></h4>
+      <div class="stat"><span>20 نوڈز</span><span>27 کنیکٹرز</span><span>Python 96 لائنیں</span></div>
+      <p>وہی <bdi class="en">Python</bdi> انجن، مگر بس <bdi class="en">LayBy</bdi> کے لیے چوڑائی بڑھاتا ہے۔</p>
+      <ul><li>سیٹ کا نام: <bdi class="en">Widening 1</bdi> · <bdi class="en">Subassembly: ATK_Pavement</bdi></li>
+      <li>پیرامیٹر: <bdi class="en">Width</bdi> — <b>3.65 میٹر</b> سے بڑھ کر <b>7.3 میٹر</b></li>
+      <li>اسٹیشنز: <bdi class="en">25 → 45 → 50</bdi> (چوڑا ہونا، پھر واپس)</li></ul></div>
+
+    <div class="mcard"><h4><bdi class="en">03_Morph Transition.dyn</bdi></h4>
+      <div class="stat"><span>66 نوڈز</span><span>77 کنیکٹرز</span><span>Python 128 لائنیں</span></div>
+      <p>پچھلے اور اگلے ریجن کی شکل پڑھ کر <bdi class="en">Morphing Subassembly</bdi> کے پیرامیٹر خود بھرتا ہے۔</p>
+      <ul><li>محفوظ نام: ریجن <bdi class="en">RG - A03-MorphTransition</bdi>، <bdi class="en">Baseline: BL - M001-MorphTransitionKerb</bdi></li>
+      <li><bdi class="en">Assembly: A03-MorphTransition</bdi>، دونوں طرف <bdi class="en">Au2023Kerbs</bdi></li>
+      <li>نقطے <bdi class="en">P1–P6</bdi> اور اضافی <bdi class="en">P1001, P1002</bdi> — ہر ایک کے <bdi class="en">X/Y Initial</bdi> اور <bdi class="en">X/Y Final</bdi></li>
+      <li>بائیں طرف کے لیے <bdi class="en">x = y × -1</bdi> چار جگہ؛ <bdi class="en">SetParameterValueByName</bdi> پانچ بار</li></ul></div>
+
+    <div class="mcard"><h4><bdi class="en">04_CorridorQuantitiesExtraction.dyn</bdi></h4>
+      <div class="stat"><span>126 نوڈز — سب سے بڑا</span><span>148 کنیکٹرز</span><span>44 Code Blocks</span></div>
+      <p>کوڈز سے لمبائی، حجم، ڈھال اور <bdi class="en">Cut/Fill</bdi> نکال کر <bdi class="en">Excel</bdi> میں لکھتا ہے۔</p>
+      <ul><li>محفوظ نام: کوریڈور سطح <bdi class="en">S001-CORR-Dynamo</bdi> (لنک کوڈ <bdi class="en">Top</bdi>)، حجم سطح <bdi class="en">S001-VOL-CutFill</bdi></li>
+      <li><bdi class="en">Baseline: BL - M001-Mainline</bdi> · ڈھال کے لیے <bdi class="en">ATK_Pavement</bdi> کا <bdi class="en">Crossfall (Output)</bdi></li>
+      <li>چار شیٹس لکھتا ہے: <bdi class="en">Featurelines, Shapes, SurfaceVolumes, LaneSlope</bdi></li>
+      <li><bdi class="en">Camber</bdi> نوڈز: <bdi class="en">AddCorridorSurface, TinVolumeSurface, UnadjustedCut/FillVolume</bdi></li></ul></div>
+
+    <div class="mcard"><h4><bdi class="en">05a_WriteCodeSetStyleToExcel.dyn</bdi></h4>
+      <div class="stat"><span>57 نوڈز</span><span>79 کنیکٹرز</span><span>Python نہیں</span></div>
+      <p>منتخب <bdi class="en">Code Set Style</bdi> کو <bdi class="en">Excel</bdi> کی تین شیٹس میں برآمد کرتا ہے۔</p>
+      <ul><li>قسمیں چھانٹتا ہے: <bdi class="en">MarkerType → Point</bdi>، <bdi class="en">LinkType → Link</bdi>، <bdi class="en">ShapeType → Shape</bdi></li>
+      <li>ہر کوڈ کے ساتھ: تفصیل، کوڈ اسٹائل، لیبل اسٹائل، درجہ بندی، <bdi class="en">Pay Items</bdi>؛ <bdi class="en">Point</bdi> کے لیے <bdi class="en">Feature Line Style</bdi>، <bdi class="en">Shape</bdi> کے لیے <bdi class="en">Render Material + Material Area Fill</bdi></li>
+      <li>دلچسپ بات: تین <bdi class="en">Code Blocks</bdi> میں <bdi class="en">false</bdi> کی جگہ غلطی سے <bdi class="en">fakse</bdi> لکھا ہے — اپنے گراف میں درست لکھیں</li></ul></div>
+
+    <div class="mcard"><h4><bdi class="en">05b_CodeSetStylesViaExcel.dyn</bdi></h4>
+      <div class="stat"><span>96 نوڈز</span><span>133 کنیکٹرز</span><span>4 Python نوڈز</span></div>
+      <p>ترمیم شدہ <bdi class="en">Excel</bdi> واپس پڑھ کر اسٹائل اپڈیٹ کرتا ہے؛ نئے کوڈ پہلے شامل ہوتے ہیں۔</p>
+      <ul><li>چار <bdi class="en">Python</bdi> فنکشن (ہر ایک تقریباً 61 لائنیں): <bdi class="en">SetFLStyle, SetMarkerStyle, SetLinkStyle, SetShapeStyle</bdi></li>
+      <li><bdi class="en">[passthrough,waitfor][0]</bdi> سولہ جگہ — ترتیب برقرار رکھنے کے لیے</li>
+      <li><bdi class="en">Camber</bdi> نوڈز: <bdi class="en">AddPointItem, AddLinkItem, AddShapeItem, SetDescription, SetLabelStyle, SetPayItems</bdi></li></ul></div>
+  </div>
+
+  <h3 class="sec"><bdi class="en">Excel</bdi> فائل — <bdi class="en">CorridorQuantification.xlsx</bdi></h3>
+  <p class="sub">یہ ورک فلو 4 کے گراف کی تیار مثال آؤٹ پٹ ہے — چار شیٹس، اصل اعداد کے ساتھ:</p>
+  <div class="tblwrap"><table class="mini">
+    <tr><th>شیٹ</th><th>کالم</th><th>قطاریں</th><th>نمایاں اعداد</th></tr>
+    <tr><td><bdi class="en">Shapes</bdi></td><td><bdi class="en">Shape Code, Volume</bdi></td><td>24</td><td>کل حجم تقریباً <b>2,419 m³</b>؛ سب سے بڑا <bdi class="en">PavementCapping TypeB PSV60</bdi> = <b>414.4 m³</b>، پھر <bdi class="en">SubBase TypeB</bdi> = <b>346.7 m³</b>؛ کرب <bdi class="en">SP2/SP3</bdi> اور <bdi class="en">KerbBacking</bdi> بھی شامل</td></tr>
+    <tr><td><bdi class="en">Featurelines</bdi></td><td><bdi class="en">Point Code, Length</bdi></td><td>15</td><td>کل لمبائی تقریباً <b>4,042 m</b>؛ <bdi class="en">LeftCarriagewayEdge</bdi> = <b>259.1 m</b>، <bdi class="en">LeftKerbTop</bdi> = <b>259.1 m</b>، <bdi class="en">NoDisplay</bdi> = <b>1,216.7 m</b></td></tr>
+    <tr><td><bdi class="en">LaneSlope</bdi></td><td><bdi class="en">Station, Left/Right Lane Slope</bdi></td><td>50</td><td>اسٹیشن <b>0</b> سے <b>276.47</b> تک؛ بائیں ڈھال <b>-2.5%</b>، دائیں <b>+2.5%</b></td></tr>
+    <tr><td><bdi class="en">SurfaceVolumes</bdi></td><td><bdi class="en">Volume Surface, Cut, Fill</bdi></td><td>1</td><td><bdi class="en">S001-VOL-CutFill</bdi>: <bdi class="en">Cut</bdi> = <b>1,073.9 m³</b>، <bdi class="en">Fill</bdi> = <b>1,437.6 m³</b></td></tr>
+  </table></div>
+  <div class="note">کوڈ کے نام خود بتاتے ہیں کہ تہہ، قسم اور <bdi class="en">PSV</bdi> کوڈ میں شامل کرنے سے حجم الگ الگ کیسے نکلتا ہے — مثلاً <bdi class="en">CH-Ef3060-M-PavementBinder_TypeB_PSV60</bdi>۔</div>
+
+  <h3 class="sec"><bdi class="en">Power BI</bdi> ڈیش بورڈ — <bdi class="en">PowerBI Dashboard.pbix</bdi></h3>
+  <div class="mat">
+    <div class="mcard"><h4>ایک صفحہ: <bdi class="en">AU 2023 Corridor Quantities</bdi></h4>
+      <p>ڈیش بورڈ اوپر والی <bdi class="en">Excel</bdi> فائل سے جڑا ہے؛ گراف دوبارہ چلا کر <bdi class="en">Excel</bdi> تازہ کریں تو اعداد خود بدل جائیں گے۔</p>
+      <ul><li>بصری خاکے: <bdi class="en">Bar Chart</bdi>، <bdi class="en">Pie Chart</bdi>، <bdi class="en">Donut Chart</bdi> (کسٹم <bdi class="en">Advanced Pie/Donut</bdi> ویژول شامل) اور <bdi class="en">Table</bdi></li>
+      <li>فرش کی ترکیب حجم کے حساب سے، کرب و کناروں کی لمبائیاں، اور <bdi class="en">Cut/Fill</bdi> کا موازنہ ایک نظر میں</li>
+      <li>تھیم: <bdi class="en">Accessible Tidal</bdi>؛ فائل سائز <b>2.3 MB</b> (کسٹم ویژول کی وجہ سے)</li></ul></div>
+    <div class="mcard"><h4><bdi class="en">MorphTransition.pkt</bdi> — اندر کیا ہے؟</h4>
+      <p><bdi class="en">Subassembly Composer</bdi> میں بنی <bdi class="en">AU2023MorphTransition</bdi>؛ اندر <bdi class="en">.dll, .xaml</bdi> اور پیرامیٹر فائلیں ہیں۔ آٹھ نقطے (<bdi class="en">P1–P6, P1001, P1002</b>)، آٹھ لنکس (<bdi class="en">L1–L8</b>) اور ایک شکل (<bdi class="en">S1</b>)، جس کا طے شدہ <bdi class="en">Shape Code = Kerb</bdi> ہے۔ نقطہ کوڈز: <bdi class="en">P1 = Channel</bdi>، <bdi class="en">P4 = BackOfKerb</bdi>، باقی خالی۔</p></div>
+  </div>
+  <div class="tblwrap"><table class="mini">
+    <tr><th>نقطہ</th><th><bdi class="en">Initial X, Y</bdi> (اونچی کرب)</th><th><bdi class="en">Final X, Y</bdi> (عام کرب)</th></tr>
+    <tr><td><bdi class="en">P1</bdi></td><td><bdi class="en">0, 0</bdi></td><td><bdi class="en">0, 0</bdi></td></tr>
+    <tr><td><bdi class="en">P2</bdi></td><td><bdi class="en">0, 0.025</bdi></td><td><bdi class="en">0, 0</bdi></td></tr>
+    <tr><td><bdi class="en">P3</bdi></td><td><bdi class="en">0.23, 0.325</bdi></td><td><bdi class="en">0.023, 0.1</bdi></td></tr>
+    <tr><td><bdi class="en">P4</bdi></td><td><bdi class="en">0.38, 0.325</bdi></td><td><bdi class="en">0.125, 0.1</bdi></td></tr>
+    <tr><td><bdi class="en">P5</bdi></td><td><bdi class="en">0.38, -0.045</bdi></td><td><bdi class="en">0.125, -0.155</bdi></td></tr>
+    <tr><td><bdi class="en">P6</bdi></td><td><bdi class="en">0, -0.045</bdi></td><td><bdi class="en">0, -0.155</bdi></td></tr>
+    <tr><td><bdi class="en">P1001 / P1002</bdi></td><td><bdi class="en">0.201, 0.275 / 0.197, 0.094</bdi></td><td><bdi class="en">0, 0</bdi> (بند)</td></tr>
+  </table></div>
+  <div class="note">یہ طے شدہ قدریں میٹر میں ہیں۔ گراف 03 چلانے پر یہی پیرامیٹر آپ کے ماڈل کی اصل شکلوں سے خود بھر جاتے ہیں؛ درمیانی اسٹیشن پر ہر نقطہ <bdi class="en">Initial</bdi> سے <bdi class="en">Final</bdi> کی طرف تناسب سے سرکتا ہے۔</div>
+
+  <h3 class="sec">ہینڈ آؤٹ (67 صفحات) اور پریزنٹیشن (40 سلائیڈز)</h3>
+  <details class="matdet"><summary>ہینڈ آؤٹ میں کیا کیا ہے؟</summary>
+    <ol>
+      <li><b>مقاصد، تفصیل اور مقرر کا تعارف</b> — چار سیکھنے کے مقاصد اور <bdi class="en">Elliot Grubb</bdi> کا پس منظر (<bdi class="en">ISO 19650</bdi>، ٹیمپلیٹ و معیار، <bdi class="en">Civil 3D / InfraWorks / Navisworks</bdi>)۔</li>
+      <li><b>شروع کرنے سے پہلے</b> — کیا شامل ہے، کیا نہیں (<bdi class="en">Dynamo</bdi> کی بنیادیات اور مکمل <bdi class="en">API</bdi> شامل نہیں)، اور مزید سیکھنے کے لنکس (<bdi class="en">Dynamo Primer</bdi> وغیرہ)۔</li>
+      <li><b>شرائط</b> — <bdi class="en">Civil 3D 2024.0</b>، <bdi class="en">Dynamo Core 2.17.0.3472</b>، <bdi class="en">Dynamo for Civil 3D 2.17.0.342</b>، پیکیجز <bdi class="en">Camber</bdi> اور <bdi class="en">Civil 3D Toolkit</bdi>۔</li>
+      <li><b>پانچوں ورک فلو قدم بہ قدم</b> — ہر گراف کے ان پٹ کی تصویری وضاحت، نوڈ بہ نوڈ مراحل، <bdi class="en">Python</bdi> کوڈ کی تشریح اور اسکرین شاٹس۔ یہی اس صفحے کی 22 سلائیڈز کی بنیاد ہے۔</li>
+      <li><b>حوالے اور دیگر باتیں</b> — آخر میں <bdi class="en">References &amp; Other Stuff</bdi> کا حصہ۔</li>
+    </ol></details>
+  <details class="matdet"><summary>پریزنٹیشن کی 40 سلائیڈز کی ترتیب</summary>
+    <ol>
+      <li><b>سلائیڈ 1–5:</b> عنوان، مقرر کا تعارف، مقاصد، ایجنڈا (کیا شامل ہے / کیا نہیں)۔</li>
+      <li><b>سلائیڈ 6–10:</b> ورک فلو 1 — کیوں، استعمال کے مواقع، جائزہ خاکہ، <bdi class="en">Live Demo</bdi>۔</li>
+      <li><b>سلائیڈ 11–17:</b> ورک فلو 2 — ٹرانزیشن کا تصور، مواقع (گری کرب، <bdi class="en">ADA</bdi> ریمپ)، <bdi class="en">Python</bdi> کی تین سلائیڈز، <bdi class="en">Live Demo</bdi>۔</li>
+      <li><b>سلائیڈ 18–26:</b> ورک فلو 3 — <bdi class="en">Morphing</bdi> کیسے کام کرتا ہے، تین ریجنز، آفسیٹ پڑھنا، پیرامیٹر سیٹ کرنا، <bdi class="en">Live Demo</bdi>۔</li>
+      <li><b>سلائیڈ 27–31:</b> ورک فلو 4 — مقداروں کی بصری پیشکش، سطح و حجم سطح، طریقہ، <bdi class="en">Live Demo</bdi>۔</li>
+      <li><b>سلائیڈ 32–38:</b> ورک فلو 5 — مسئلہ، حل، <bdi class="en">Excel</bdi> لکھنا/پڑھنا، <bdi class="en">Live Demo</bdi>۔</li>
+      <li><b>سلائیڈ 39–40:</b> دیگر اہم ٹپس (پیکیجز وغیرہ) اور اختتامی سلائیڈ۔</li>
+    </ol></details>
+  <div class="note">عملی ترتیب: پہلے ہینڈ آؤٹ کے ساتھ گراف 01 آزمائیں، پھر 02a/02b، پھر <bdi class="en">.pkt</bdi> درآمد کر کے گراف 03، اور آخر میں 04 → <bdi class="en">Excel → Power BI</bdi> اور 05a/05b۔ مواد اصل کلاس کے صفحے سے ڈاؤن لوڈ کریں — لنک نیچے ہے۔</div>
+
+  <footer>
+    <p>اصل کلاس: <a href="https://www.autodesk.com/autodesk-university/class/Streamlining-Corridor-Workflows-with-Dynamo-for-Civil-3D-2023" target="_blank" rel="noopener"><bdi class="en">Streamlining Corridor Workflows with Dynamo for Civil 3D — CES602153</bdi></a>
+    · <a href="https://www.autodesk.com/autodesk-university/class/Streamlining-Corridor-Workflows-with-Dynamo-for-Civil-3D-2023#downloads" target="_blank" rel="noopener">مواد ڈاؤن لوڈ کریں</a></p>
+    <p>یہ صفحہ مقرر <bdi class="en">Elliot Grubb</bdi> اور <bdi class="en">Autodesk University</bdi> کی کلاس کی تفصیلی اردو رہنمائی ہے، لفظ بہ لفظ ترجمہ نہیں۔ تمام خاکے اصل اور اسی صفحے کے لیے بنائے گئے ہیں — کوئی اسکرین شاٹ نقل نہیں کیا گیا۔ اصل کلاس اور مواد کے حقوق ان کے مالکان کے پاس ہیں۔</p>
+    <p><span class="hash">#abidcdm</span> · <bdi class="en">ASK once, build smarter forever.</bdi></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var names=['تعارف','مقاصد و شرائط','جائزہ','ورک فلو 1: کیوں','ورک فلو 1: ان پٹ','ورک فلو 1: Alignment','ورک فلو 1: کوریڈور','ورک فلو 2: تصور','ورک فلو 2: Python','ورک فلو 2: Transaction','ورک فلو 2: بنانا','ورک فلو 3: تصور','ورک فلو 3: طریقہ','ورک فلو 3: Python','ورک فلو 3: پیرامیٹر','ورک فلو 4: کوڈز','ورک فلو 4: ڈیٹا','ورک فلو 4: Power BI','ورک فلو 5: مسئلہ','ورک فلو 5: لکھنا','ورک فلو 5: پڑھنا','خلاصہ'];
+  var segBox=document.getElementById('segments'), segs=[];
+  slides.forEach(function(_,i){
+    var b=document.createElement('button'); b.type='button'; b.className='seg';
+    b.setAttribute('aria-label','سلائیڈ '+(i+1)+': '+names[i]);
+    b.innerHTML='<i></i>';
+    b.addEventListener('click',function(){go(i);restart();});
+    segBox.appendChild(b); segs.push(b);
+  });
+  document.getElementById('total').textContent=slides.length;
+  var idx=0, playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DUR=15000, start=performance.now(), raf=null;
+  var playBtn=document.getElementById('playBtn');
+
+  function render(){
+    slides.forEach(function(s,i){s.classList.toggle('active',i===idx);});
+    segs.forEach(function(s,i){
+      s.classList.toggle('done',i<idx);
+      s.classList.toggle('now',i===idx);
+      if(i!==idx)s.style.setProperty('--fill',i<idx?1:0);
+    });
+    document.getElementById('cur').textContent=idx+1;
+    document.getElementById('slideName').textContent=names[idx];
+    playBtn.textContent=playing?'⏸ روکیں':'▶ چلائیں';
+  }
+  function tick(now){
+    if(!playing)return;
+    var f=(now-start)/DUR;
+    if(f>=1){ go(idx+1>=slides.length?0:idx+1); start=now; }
+    else segs[idx].style.setProperty('--fill',f);
+    raf=requestAnimationFrame(tick);
+  }
+  function restart(){ start=performance.now(); segs[idx].style.setProperty('--fill',0);
+    if(playing&&!raf)raf=requestAnimationFrame(tick); }
+  function go(i){ idx=(i+slides.length)%slides.length; render(); }
+  function step(d){ go(idx+d); restart(); }
+
+  playBtn.addEventListener('click',function(){
+    playing=!playing;
+    if(playing){restart();}else{cancelAnimationFrame(raf);raf=null;}
+    render();
+  });
+  document.getElementById('nextBtn').addEventListener('click',function(){step(1);});
+  document.getElementById('prevBtn').addEventListener('click',function(){step(-1);});
+  document.querySelectorAll('[data-go]').forEach(function(el){
+    el.addEventListener('click',function(){
+      go(+el.getAttribute('data-go')); restart();
+      document.getElementById('player').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft')step(1);       /* RTL: آگے بائیں طرف */
+    else if(e.key==='ArrowRight')step(-1);
+    else if(e.key===' '){e.preventDefault();playBtn.click();}
+  });
+  var x0=null, deck=document.getElementById('deck');
+  deck.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  deck.addEventListener('touchend',function(e){
+    if(x0===null)return;
+    var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(dx>55)step(1); else if(dx<-55)step(-1);   /* RTL سوائپ */
+  },{passive:true});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){cancelAnimationFrame(raf);raf=null;}
+    else if(playing){restart();}
+  });
+
+  render(); restart();
+  if(!playing)segs[0].style.setProperty('--fill',0);
+})();
+</script>
+</body>
+</html>
