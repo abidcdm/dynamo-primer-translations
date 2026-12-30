@@ -102,6 +102,16 @@ h3.sec{font-family:"Noto Nastaliq Urdu",serif;font-size:26px;line-height:2;margi
 .learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .learn div{background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:12px 18px}
 .learn b{color:var(--gold2)}
+
+/* downloadable animated Dynamo graph diagrams */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:10px}
+.dcard{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;transition:transform .25s,border-color .25s}
+.dcard:hover{border-color:var(--gold);transform:translateY(-2px)}
+.dcard h4{margin:0 0 2px;font-size:17px;line-height:1.9;color:var(--gold2)}
+.dcard p{margin:0 0 8px;color:var(--muted);font-size:15px}
+.dcard img{width:100%;height:auto;display:block;border-radius:12px;background:#081426}
+.dcard .dl{display:inline-block;margin-top:10px;background:var(--gold);color:#1a1206;font-weight:700;border-radius:12px;padding:2px 18px;text-decoration:none;line-height:2}
+.dcard .dl:hover{background:var(--gold2)}
 footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:16px}
 footer .hash{color:var(--gold);font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate}
 /* ---------- SVG animation (runs only on active slide) ---------- */
@@ -669,6 +679,18 @@ paramName  = IN[3]</pre></div>
     </ol></details>
   <div class="note">عملی ترتیب: پہلے ہینڈ آؤٹ کے ساتھ گراف 01 آزمائیں، پھر 02a/02b، پھر <bdi class="en">.pkt</bdi> درآمد کر کے گراف 03، اور آخر میں 04 → <bdi class="en">Excel → Power BI</bdi> اور 05a/05b۔ مواد اصل کلاس کے صفحے سے ڈاؤن لوڈ کریں — لنک نیچے ہے۔</div>
 
+  <h3 class="sec" id="animated-graph-diagrams">اینیمیٹڈ Dynamo گراف خاکے — ڈاؤن لوڈ کریں</h3>
+  <p class="sub">ساتوں کلاس گراف کے اینیمیٹڈ خاکے یہیں چلتے ہیں اور ہر خاکہ الگ <bdi class="en">SVG</bdi> فائل کے طور پر ڈاؤن لوڈ بھی ہو سکتا ہے — اینیمیشن فائل کے اندر ہے، ڈاؤن لوڈ کے بعد بھی چلے گی۔ یہ اصل خاکے ہیں، اسکرین شاٹ نہیں۔ تمام خاکے ایک ساتھ دیکھنے کے لیے <a href="diagrams/">گیلری صفحہ</a> کھولیں۔</p>
+  <div class="dgrid">
+    <article class="dcard"><h4><bdi class="en">01_CreateCorridors.dyn</bdi></h4><p>ایک کلک کوریڈور تخلیق · 78 nodes · 102 connectors</p><img loading="lazy" src="diagrams/01-create-corridors.svg" alt="01_CreateCorridors.dyn animated Dynamo graph diagram"><a class="dl" download href="diagrams/01-create-corridors.svg">⬇ Download animated SVG</a></article>
+    <article class="dcard"><h4><bdi class="en">02a_CorridorTransitionsKerb.dyn</bdi></h4><p>گری کرب ٹرانزیشن · 20 nodes · Python 96 lines</p><img loading="lazy" src="diagrams/02a-transitions-kerb.svg" alt="02a_CorridorTransitionsKerb.dyn animated Dynamo graph diagram"><a class="dl" download href="diagrams/02a-transitions-kerb.svg">⬇ Download animated SVG</a></article>
+    <article class="dcard"><h4><bdi class="en">02b_CorridorTransitionsLayBy.dyn</bdi></h4><p>LayBy چوڑائی ٹرانزیشن · 20 nodes · Width 3.65 → 7.3 m</p><img loading="lazy" src="diagrams/02b-transitions-layby.svg" alt="02b_CorridorTransitionsLayBy.dyn animated Dynamo graph diagram"><a class="dl" download href="diagrams/02b-transitions-layby.svg">⬇ Download animated SVG</a></article>
+    <article class="dcard"><h4><bdi class="en">03_Morph Transition.dyn</bdi></h4><p>شکل بدلتی Morphing ٹرانزیشن · 66 nodes · Python 128 lines</p><img loading="lazy" src="diagrams/03-morph-transition.svg" alt="03_Morph Transition.dyn animated Dynamo graph diagram"><a class="dl" download href="diagrams/03-morph-transition.svg">⬇ Download animated SVG</a></article>
+    <article class="dcard"><h4><bdi class="en">04_CorridorQuantitiesExtraction.dyn</bdi></h4><p>مقدار نکالنا — Excel تا Power BI · 126 nodes · 148 connectors</p><img loading="lazy" src="diagrams/04-quantities.svg" alt="04_CorridorQuantitiesExtraction.dyn animated Dynamo graph diagram"><a class="dl" download href="diagrams/04-quantities.svg">⬇ Download animated SVG</a></article>
+    <article class="dcard"><h4><bdi class="en">05a_WriteCodeSetStyleToExcel.dyn</bdi></h4><p>Code Set Style — Excel میں لکھنا · 57 nodes · 79 connectors</p><img loading="lazy" src="diagrams/05a-write-excel.svg" alt="05a_WriteCodeSetStyleToExcel.dyn animated Dynamo graph diagram"><a class="dl" download href="diagrams/05a-write-excel.svg">⬇ Download animated SVG</a></article>
+    <article class="dcard"><h4><bdi class="en">05b_CodeSetStylesViaExcel.dyn</bdi></h4><p>Code Set Style — Excel سے واپس پڑھنا · 96 nodes · 4 Python nodes</p><img loading="lazy" src="diagrams/05b-via-excel.svg" alt="05b_CodeSetStylesViaExcel.dyn animated Dynamo graph diagram"><a class="dl" download href="diagrams/05b-via-excel.svg">⬇ Download animated SVG</a></article>
+  </div>
+
   <footer>
     <p>اصل کلاس: <a href="https://www.autodesk.com/autodesk-university/class/Streamlining-Corridor-Workflows-with-Dynamo-for-Civil-3D-2023" target="_blank" rel="noopener"><bdi class="en">Streamlining Corridor Workflows with Dynamo for Civil 3D — CES602153</bdi></a>
     · <a href="https://www.autodesk.com/autodesk-university/class/Streamlining-Corridor-Workflows-with-Dynamo-for-Civil-3D-2023#video" target="_blank" rel="noopener">▶ اصل ویڈیو دیکھیں</a>
@@ -753,7 +775,7 @@ paramName  = IN[3]</pre></div>
   (function(){
     var player=document.getElementById('player');
     var els=[].slice.call(document.querySelectorAll(
-      '.below-anim, h3.sec, .grid .wcard, .learn>div, .mat .mcard, .tblwrap, details.matdet, .note, footer'
+      '.below-anim, h3.sec, .dgrid .dcard, .grid .wcard, .learn>div, .mat .mcard, .tblwrap, details.matdet, .note, footer'
     )).filter(function(el){
       return player && (player.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
     });
