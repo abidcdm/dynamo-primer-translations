@@ -779,7 +779,7 @@ paramName  = IN[3]</pre></div>
     )).filter(function(el){
       return player && (player.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
     });
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)){ els.forEach(function(el){el.classList.add('in');}); return; }
     els.forEach(function(el,i){
       el.classList.add('reveal');
       el.style.setProperty('--rd', ((i%5)*0.09)+'s');
