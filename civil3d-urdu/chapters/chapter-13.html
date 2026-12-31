@@ -56,7 +56,7 @@ label = &quot;STA &quot; + station;</code></pre>
 <tr><td>String</td><td><code dir="ltr">&quot;Road-01&quot;</code></td><td>نام، لیبل، پیغام</td></tr>
 <tr><td>Boolean</td><td><code dir="ltr">true</code>، <code dir="ltr">false</code></td><td>ہاں/نہیں، شرط کا نتیجہ</td></tr>
 <tr><td>Null</td><td><code dir="ltr">null</code></td><td>قدر موجود نہیں</td></tr>
-<tr><td>List</td><td><code dir="ltr">{0, 25, 50}</code></td><td>کئی قدروں کا مجموعہ</td></tr>
+<tr><td>List</td><td><code dir="ltr">[0, 25, 50]</code></td><td>کئی قدروں کا مجموعہ</td></tr>
 <tr><td>Dictionary</td><td>بعد کے ابواب کا موضوع</td><td>نام کے ساتھ قدریں رکھنا</td></tr>
 <tr><td>Geometry/Object</td><td><code dir="ltr">Point</code>، <code dir="ltr">Line</code>، Civil object</td><td>جیومیٹری یا ڈرائنگ کی شے</td></tr>
 </table>
@@ -69,8 +69,8 @@ difference = 10 - 5;   // 5
 product = 10 * 5;      // 50
 quotient = 10 / 4;     // 2.5
 remainder = 10 % 4;    // 2
-powerValue = 2 ^ 3;    // بعض صورتوں میں طاقت کے لیے دستیاب عمل جانچیں</code></pre>
-<p>آخری سطر کے بارے میں احتیاط رکھیں: اپنے Dynamo ورژن میں طاقت کے لیے دستیاب نوڈ یا عمل پہلے آزمائیں۔ عام اور واضح طریقہ <code dir="ltr">Math.Pow(2, 3)</code> ہے۔</p>
+powerValue = Math.Pow(2, 3);    // 8</code></pre>
+<p>نوٹ: DesignScript میں طاقت کے لیے <code dir="ltr">^</code> کا نشان نہیں ہوتا (وہ Revit فارمولوں کی زبان ہے)؛ طاقت کے لیے ہمیشہ <code dir="ltr">Math.Pow(2, 3)</code> لکھیں۔</p>
 <pre dir="ltr"><code>area = Math.Pow(5, 2);       // 25
 root = Math.Sqrt(81);        // 9
 absolute = Math.Abs(-12.5);  // 12.5
@@ -152,16 +152,16 @@ label = &quot;STA &quot; + stationValue
       + &quot; | EL &quot; + Math.Round(elevationValue, 3);</code></pre>
 <p>لمبی سطر کو مناسب جگہ سے توڑنا پڑھنے میں آسان رہتا ہے، بشرطیکہ بیان کے آخر میں سیمی کولن موجود ہو۔</p>
 <h3>13.7 فہرستیں (Lists) بنانا اور پڑھنا</h3>
-<p>سول کام میں ایک قدر کم ہی ہوتی ہے۔ اسٹیشنوں، بلندیوں، ناموں اور نقاط کی فہرستیں عام ہیں۔ DesignScript میں فہرست گھنگھریالے بریکٹ <code dir="ltr">{ }</code> میں بنتی ہے:</p>
-<pre dir="ltr"><code>stations = {0, 25, 50, 75, 100};
-offsets = {-3.5, 0, 3.5};
-names = {&quot;Road-01&quot;, &quot;Road-02&quot;, &quot;Road-03&quot;};
-emptyList = {};
-mixedExample = {100, &quot;Road&quot;, true};</code></pre>
+<p>سول کام میں ایک قدر کم ہی ہوتی ہے۔ اسٹیشنوں، بلندیوں، ناموں اور نقاط کی فہرستیں عام ہیں۔ DesignScript میں فہرست مربع بریکٹ <code dir="ltr">[ ]</code> میں بنتی ہے (Dynamo 2.0 سے؛ پرانے Dynamo 1.x میں <code dir="ltr">{ }</code> استعمال ہوتا تھا، اب <code dir="ltr">{ }</code> Dictionary کے لیے ہے):</p>
+<pre dir="ltr"><code>stations = [0, 25, 50, 75, 100];
+offsets = [-3.5, 0, 3.5];
+names = [&quot;Road-01&quot;, &quot;Road-02&quot;, &quot;Road-03&quot;];
+emptyList = [];
+mixedExample = [100, &quot;Road&quot;, true];</code></pre>
 <p>آخری مثال صرف سمجھنے کے لیے ہے۔ اصل کام میں ایک فہرست میں ایک ہی قسم کی قدریں رکھنا بہتر ہے، ورنہ بعد کے نوڈز غلطی دے سکتے ہیں۔</p>
 <h4>انڈیکس (Index)</h4>
 <p>فہرست کی گنتی صفر سے شروع ہوتی ہے:</p>
-<pre dir="ltr"><code>stations = {0, 25, 50, 75, 100};
+<pre dir="ltr"><code>stations = [0, 25, 50, 75, 100];
 first = stations[0];       // 0
 second = stations[1];      // 25
 third = stations[2];       // 50
@@ -179,13 +179,14 @@ countA = List.Count(stationsA);</code></pre>
 <li><code dir="ltr">0..200..25</code> کا مطلب ہے: 0 سے 200 تک، ہر قدم 25۔</li>
 <li><code dir="ltr">0..#5..25</code> کا مطلب ہے: 0 سے شروع کر کے کل پانچ قدریں، ہر قدم 25۔</li>
 <li>الٹا سلسلہ بناتے وقت قدم منفی رکھنا پڑ سکتا ہے۔</li>
+<li><code dir="ltr">0..200..#5</code> الگ صورت ہے: 0 سے 200 کے درمیان کل پانچ قدریں پھیلائی جاتی ہیں۔ <code dir="ltr">#</code> کی جگہ دیکھ کر فرق کریں۔</li>
 <p>نتیجہ ہمیشہ <code dir="ltr">Watch</code> میں دیکھیں۔ خاص طور پر یہ جانچیں کہ آخری قدر شامل ہے یا نہیں، کیونکہ قدم اور حد کے ملاپ سے نتیجہ بدل سکتا ہے۔</p>
 <h4>Nested List</h4>
 <p>فہرست کے اندر فہرست ہو تو اسے nested list کہتے ہیں:</p>
-<pre dir="ltr"><code>roads = {
-    {0, 25, 50, 75},
-    {0, 30, 60}
-};
+<pre dir="ltr"><code>roads = [
+    [0, 25, 50, 75],
+    [0, 30, 60]
+];
 
 firstRoad = roads[0];
 secondRoadFirstStation = roads[1][0];
@@ -204,15 +205,15 @@ totalCount = List.Count(allStations);</code></pre>
 <p>جب کسی عمل کو ایک قدر کے بجائے فہرست دی جائے تو Dynamo وہ عمل ہر رکن پر دہرا سکتا ہے۔ اسے <strong>replication</strong> کہتے ہیں۔</p>
 <pre dir="ltr"><code>stations = 0..100..25;
 labels = &quot;STA &quot; + stations;
-roundedElevations = Math.Round({102.456, 98.1, 100.0}, 2);</code></pre>
+roundedElevations = Math.Round([102.456, 98.1, 100.0], 2);</code></pre>
 <p>یہاں <code dir="ltr">labels</code> میں ہر اسٹیشن کا الگ لیبل بنے گا۔ اسی طرح <code dir="ltr">Math.Round</code> ہر بلندی پر الگ چلے گا۔</p>
 <p>یہ طاقت بہت مفید ہے، مگر اسی سے غیر متوقع نتیجہ بھی بن سکتا ہے۔ اگر آپ سمجھ رہے تھے کہ پوری فہرست ایک چیز کے طور پر جائے گی، مگر عمل ہر رکن پر چل گیا، تو نتیجے کی ساخت بدل جائے گی۔ اس لیے ہر اہم مرحلے پر گنتی اور ساخت دیکھیں۔</p>
 <h3>13.9 Lacing: دو فہرستیں کیسے ملیں؟</h3>
 <p>جب دو فہرستیں ایک عمل میں آئیں تو سوال پیدا ہوتا ہے کہ پہلی فہرست کا کون سا رکن دوسری کے کس رکن سے ملے گا۔ نوڈز میں یہ اصول <strong>Lacing</strong> سے طے ہوتا ہے۔</p>
 <h4>Shortest Lacing</h4>
 <p>دونوں فہرستوں کے رکن جوڑوں میں ملتے ہیں۔ چھوٹی فہرست ختم ہوتے ہی عمل رک جاتا ہے۔</p>
-<pre dir="ltr"><code>xs = {0, 25, 50, 75};
-ys = {0, 10, 20};
+<pre dir="ltr"><code>xs = [0, 25, 50, 75];
+ys = [0, 10, 20];
 pointsShortest = Point.ByCoordinates(xs, ys, 0);</code></pre>
 <p>عام جوڑوں والی صورت میں تین نقاط بنیں گے، کیونکہ <code dir="ltr">ys</code> میں تین قدریں ہیں۔ چوتھا X استعمال نہیں ہو گا۔</p>
 <h4>Longest Lacing</h4>
@@ -221,7 +222,7 @@ pointsShortest = Point.ByCoordinates(xs, ys, 0);</code></pre>
 <h4>Cross Product Lacing</h4>
 <p>پہلی فہرست کا ہر رکن دوسری فہرست کے ہر رکن سے ملتا ہے۔ Code Block میں اس کے لیے replication guides لکھے جاتے ہیں:</p>
 <pre dir="ltr"><code>stations = 0..100..25;
-offsets = {-3.5, 0, 3.5};
+offsets = [-3.5, 0, 3.5];
 gridPoints = Point.ByCoordinates(stations&lt;1&gt;, offsets&lt;2&gt;, 0);
 totalPoints = List.Count(List.Flatten(gridPoints, -1));</code></pre>
 <p>یہاں:</p>
@@ -237,14 +238,14 @@ totalPoints = List.Count(List.Flatten(gridPoints, -1));</code></pre>
 <h3>13.10 List@Level: فہرست کی سطح پر قابو</h3>
 <p>Nested list میں یہ طے کرنا پڑتا ہے کہ نوڈ پوری باہر والی فہرست پر چلے، ہر اندرونی فہرست پر الگ چلے، یا سب سے اندرونی ارکان پر چلے۔ اس قابو کو <strong>List@Level</strong> کہتے ہیں۔</p>
 <p>مثال:</p>
-<pre dir="ltr"><code>roads = {
-    {0, 25, 50, 75},
-    {0, 30, 60}
-};</code></pre>
-<p>اگر <code dir="ltr">List.Count</code> کو عام طریقے سے جوڑا جائے تو جواب <code dir="ltr">2</code> آئے گا، کیونکہ باہر دو گروپ ہیں۔ اگر <code dir="ltr">List.Count</code> کی ان پٹ پر <strong>@L2</strong> منتخب کیا جائے تو عمل ہر اندرونی فہرست پر الگ چلے گا اور جواب <code dir="ltr">{4, 3}</code> آئے گا۔</p>
+<pre dir="ltr"><code>roads = [
+    [0, 25, 50, 75],
+    [0, 30, 60]
+];</code></pre>
+<p>اگر <code dir="ltr">List.Count</code> کو عام طریقے سے جوڑا جائے تو جواب <code dir="ltr">2</code> آئے گا، کیونکہ باہر دو گروپ ہیں۔ اگر <code dir="ltr">List.Count</code> کی ان پٹ پر <strong>@L2</strong> منتخب کیا جائے تو عمل ہر اندرونی فہرست پر الگ چلے گا اور جواب <code dir="ltr">[4, 3]</code> آئے گا۔</p>
 <p>یاد رکھنے کا آسان طریقہ:</p>
 <li><strong>@L1:</strong> سب سے اندرونی رکن کی سطح۔</li>
-<li><strong>@L2:</strong> ایک سطح اوپر، یعنی گروپ کی سطح۔</li>
+<li><strong>@L2:</strong> ایک سطح اوپر — اس مثال میں گروپ کی سطح، مگر گہری فہرست میں @L2 ہمیشہ سب سے باہر والا گروپ نہیں ہوتا۔</li>
 <li><strong>@L3:</strong> اس سے بھی اوپر کی سطح۔</li>
 <li><strong>Keep list structure:</strong> نتیجے کی گروپ بندی اصل ساخت جیسی رکھنے کی کوشش۔</li>
 <p>نوڈ کی ان پٹ کے ساتھ موجود چھوٹے تیر سے یہ اختیارات کھلتے ہیں۔ ہر نوڈ اور ہر ان پٹ پر سطح کا اثر ایک جیسا نہیں ہوتا، اس لیے چھوٹی مثال سے آزمائیں۔</p>
@@ -253,7 +254,7 @@ totalPoints = List.Count(List.Flatten(gridPoints, -1));</code></pre>
 <li><code dir="ltr">List.Count</code> نوڈ رکھیں اور فہرست اس سے جوڑیں۔</li>
 <li><code dir="ltr">Watch</code> میں نتیجہ دیکھیں۔ عام حالت میں <code dir="ltr">2</code> آنا چاہیے۔</li>
 <li><code dir="ltr">List.Count</code> کی ان پٹ پر List@Level کھولیں اور <strong>@L2</strong> منتخب کریں۔</li>
-<li>دوبارہ Run کریں۔ نتیجہ <code dir="ltr">{4, 3}</code> ہونا چاہیے۔</li>
+<li>دوبارہ Run کریں۔ نتیجہ <code dir="ltr">[4, 3]</code> ہونا چاہیے۔</li>
 <li><strong>Keep list structure</strong> آن اور آف کر کے ساخت کا فرق نوٹ کریں۔</li>
 <li>اپنے الفاظ میں لکھیں کہ @L2 نے عمل کو کس سطح پر چلایا۔</li>
 <p>Excel میں رپورٹ بھیجتے وقت یہ فرق بہت اہم ہوتا ہے۔ اگر ہر سڑک کی ایک قطار چاہیے تو گروپ برقرار رکھنا ہو گا۔ اگر ہر اسٹیشن کی الگ قطار چاہیے تو فہرست کو مناسب سطح پر کھولنا ہو گا۔</p>
@@ -284,7 +285,7 @@ totalPoints = List.Count(List.Flatten(gridPoints, -1));</code></pre>
 status = elevation &gt; 100 ? &quot;اوپر&quot; : &quot;نیچے&quot;;</code></pre>
 <p>اسے یوں پڑھیں: اگر بلندی 100 سے زیادہ ہے تو <code dir="ltr">&quot;اوپر&quot;</code>، ورنہ <code dir="ltr">&quot;نیچے&quot;</code>۔</p>
 <p>فہرست پر بھی یہی اصول چلتا ہے:</p>
-<pre dir="ltr"><code>elevations = {98.2, 101.5, 100.0, 103.7};
+<pre dir="ltr"><code>elevations = [98.2, 101.5, 100.0, 103.7];
 flags = elevations &gt; 100 ? &quot;OK&quot; : &quot;Check&quot;;
 // نتیجہ: Check, OK, Check, OK</code></pre>
 <p>نوٹ کریں کہ <code dir="ltr">100.0</code> پر جواب <code dir="ltr">&quot;Check&quot;</code> آیا، کیونکہ شرط ”100 سے زیادہ“ ہے۔ اگر اصول ”100 یا زیادہ“ ہے تو <code dir="ltr">&gt;=</code> لکھنا ہو گا۔ حد والی قدر ہمیشہ الگ سے آزمائیں۔</p>
@@ -298,7 +299,7 @@ flags = elevations &gt; 100 ? &quot;OK&quot; : &quot;Check&quot;;
 <tr><td><code dir="ltr">&gt;=</code></td><td>بڑا یا برابر ہے</td></tr>
 <tr><td><code dir="ltr">&lt;=</code></td><td>چھوٹا یا برابر ہے</td></tr>
 <tr><td><code dir="ltr">&amp;&amp;</code></td><td>اور — دونوں شرطیں درست ہوں</td></tr>
-<tr><td><code dir="ltr"></code></td><td></td><td><code dir="ltr"></code></td><td>یا — کم از کم ایک شرط درست ہو</td></tr>
+<tr><td><code dir="ltr">||</code></td><td>یا — کم از کم ایک شرط درست ہو</td></tr>
 <tr><td><code dir="ltr">!</code></td><td>نہیں — نتیجہ الٹ دیتا ہے</td></tr>
 </table>
 <p>مثال:</p>
@@ -331,7 +332,7 @@ message = distance == 0 ? &quot;فاصلہ صفر ہے&quot; : &quot;حساب م
 <pre dir="ltr"><code>total = [Imperative]
 {
     sum = 0;
-    for (value in {10, 20, 30, 40})
+    for (value in [10, 20, 30, 40])
     {
         sum = sum + value;
     }
@@ -380,7 +381,7 @@ message = distance == 0 ? &quot;فاصلہ صفر ہے&quot; : &quot;حساب م
     return = &quot;STA &quot; + Math.Round(station, 2);
 };
 
-labels = StationLabel({0, 25.5, 50.125});
+labels = StationLabel([0, 25.5, 50.125]);
 // نتیجہ: STA 0, STA 25.5, STA 50.13</code></pre>
 <p>ساخت سمجھیں:</p>
 <li><code dir="ltr">def</code> کے بعد فنکشن کا نام۔</li>
@@ -395,7 +396,7 @@ labels = StationLabel({0, 25.5, 50.125});
     return = &quot;EL &quot; + Math.Round(elevation, digits);
 };
 
-texts = ElevationText({102.456, 98.1, 100.0}, 2);
+texts = ElevationText([102.456, 98.1, 100.0], 2);
 // نتیجہ: EL 102.46, EL 98.1, EL 100</code></pre>
 <p>نوٹ کریں کہ <code dir="ltr">98.1</code> کے آخر میں صفر نہیں آیا اور <code dir="ltr">100</code> بھی <code dir="ltr">100.00</code> نہیں بنا۔ گول کرنا اور متن کی صورت بندی ایک چیز نہیں ہیں۔ اگر رپورٹ میں ہمیشہ دو اعشاریہ مقامات چاہئیں تو Python کی formatting یا کوئی مخصوص formatting عمل استعمال کرنا پڑے گا۔</p>
 <h4>زیادہ عملی فنکشن: اسٹیشن اور بلندی کی سطر</h4>
@@ -407,8 +408,8 @@ texts = ElevationText({102.456, 98.1, 100.0}, 2);
 };
 
 lines = StationElevationLine(
-    {0, 25, 50},
-    {100.0, 100.456, 101.2}
+    [0, 25, 50],
+    [100.0, 100.456, 101.2]
 );</code></pre>
 <p>یہاں دونوں فہرستوں کے رکن جوڑوں میں ملیں گے۔ اگر ایک فہرست چھوٹی ہو تو Lacing اور replication کا اثر جانچنا ہو گا۔</p>
 <h4>فنکشن لکھتے وقت اصول</h4>
@@ -428,7 +429,7 @@ newName = String.Replace(oldName, &quot;Existing&quot;, &quot;Proposed&quot;);
 cleanName = String.Replace(oldName, &quot;-&quot;, &quot;_&quot;);
 // نتیجہ: Road_01_Existing</code></pre>
 <p>فہرست پر بھی یہی عمل چلتا ہے:</p>
-<pre dir="ltr"><code>names = {&quot;AL-01&quot;, &quot;AL-02&quot;, &quot;AL-03&quot;};
+<pre dir="ltr"><code>names = [&quot;AL-01&quot;, &quot;AL-02&quot;, &quot;AL-03&quot;];
 renamed = String.Replace(names, &quot;AL-&quot;, &quot;Alignment-&quot;);
 nameCountBefore = List.Count(names);
 nameCountAfter = List.Count(renamed);</code></pre>
@@ -438,7 +439,7 @@ nameCountAfter = List.Count(renamed);</code></pre>
 length = String.Length(text);
 hasBridge = String.Contains(text, &quot;Bridge&quot;);
 parts = String.Split(&quot;STA-125-Left&quot;, &quot;-&quot;);
-joined = String.Join(&quot;-&quot;, {&quot;STA&quot;, &quot;125&quot;, &quot;Left&quot;});
+joined = String.Join(&quot;-&quot;, [&quot;STA&quot;, &quot;125&quot;, &quot;Left&quot;]);
 upperText = String.ToUpper(&quot;Road-01&quot;);
 lowerText = String.ToLower(&quot;Road-01&quot;);</code></pre>
 <li><code dir="ltr">String.Length</code> خالی جگہ سمیت حروف گنتا ہے۔</li>
@@ -446,14 +447,14 @@ lowerText = String.ToLower(&quot;Road-01&quot;);</code></pre>
 <li><code dir="ltr">String.Split</code> متن کو نشان سے توڑ کر فہرست بناتا ہے۔</li>
 <li><code dir="ltr">String.Join</code> حصوں کو نشان سے جوڑتا ہے۔</li>
 <li>بڑے اور چھوٹے حروف میں تبدیلی موازنے سے پہلے مفید ہو سکتی ہے۔</li>
-<p>احتیاط: <code dir="ltr">String.Replace</code> اور <code dir="ltr">String.Contains</code> میں بڑے اور چھوٹے حروف کا فرق اہم ہو سکتا ہے۔ <code dir="ltr">&quot;existing&quot;</code> تلاش کرنے سے <code dir="ltr">&quot;Existing&quot;</code> نہیں ملے گا۔ اصل نام پہلے <code dir="ltr">Watch</code> میں دیکھیں، پھر تبدیلی کریں، پھر نتیجہ دوبارہ دیکھیں۔</p>
+<p>احتیاط: <code dir="ltr">String.Replace</code> اور <code dir="ltr">String.Contains</code> میں بڑے اور چھوٹے حروف کا فرق اہم ہو سکتا ہے (<code dir="ltr">String.Contains</code> میں تیسری اختیاری ان پٹ <code dir="ltr">ignoreCase</code> سے یہ فرق ختم کیا جا سکتا ہے، طے شدہ حالت میں فرق برقرار رہتا ہے)۔ <code dir="ltr">&quot;existing&quot;</code> تلاش کرنے سے <code dir="ltr">&quot;Existing&quot;</code> نہیں ملے گا۔ اصل نام پہلے <code dir="ltr">Watch</code> میں دیکھیں، پھر تبدیلی کریں، پھر نتیجہ دوبارہ دیکھیں۔</p>
 <h4>قدم بہ قدم مثال 13.4 — ناموں کی صفائی</h4>
 <li>Code Block میں پرانے ناموں کی فہرست لکھیں:</li>
-<pre dir="ltr"><code>oldNames = {
+<pre dir="ltr"><code>oldNames = [
     &quot;AL-01-Existing&quot;,
     &quot;AL-02-Existing&quot;,
     &quot;AL-03-Proposed&quot;
-};
+];
 step1 = String.Replace(oldNames, &quot;Existing&quot;, &quot;Proposed&quot;);
 step2 = String.Replace(step1, &quot;-&quot;, &quot;_&quot;);
 countBefore = List.Count(oldNames);
@@ -465,9 +466,9 @@ countAfter = List.Count(step2);</code></pre>
 <p>یہی جانچ اصل ڈرائنگ کے نام بدلنے سے پہلے کرنی چاہیے۔ پہلے رپورٹ بنائیں، پھر تبدیلی لاگو کریں۔</p>
 <h3>13.16 Civil 3D کے عملی نمونے</h3>
 <h4>نمونہ 1: اسٹیشن، آف سیٹ اور بلندی کی رپورٹ سطر</h4>
-<pre dir="ltr"><code>stations = {0, 25, 50, 75};
-offsets = {-3.5, -3.5, 3.5, 3.5};
-elevations = {100.0, 100.25, 100.5, 100.75};
+<pre dir="ltr"><code>stations = [0, 25, 50, 75];
+offsets = [-3.5, -3.5, 3.5, 3.5];
+elevations = [100.0, 100.25, 100.5, 100.75];
 
 reportLines =
     &quot;STA &quot; + stations
@@ -488,14 +489,14 @@ midElevation = InterpolateElevation(0, 100, 50, 102, 20);
 // نتیجہ: 100.8</code></pre>
 <p>یہ سادہ خطی حساب ہے۔ اصل Profile یا Surface کی بلندی کے لیے Civil 3D کے متعلقہ نوڈز استعمال کریں؛ یہ فنکشن صرف اس وقت مناسب ہے جب خطی تبدیلی کا مفروضہ درست ہو۔</p>
 <h4>نمونہ 3: شرط سے جانچ کا پیغام</h4>
-<pre dir="ltr"><code>designElevations = {100.0, 100.4, 99.8, 101.2};
-existingElevations = {99.9, 100.5, 99.8, 100.0};
+<pre dir="ltr"><code>designElevations = [100.0, 100.4, 99.8, 101.2];
+existingElevations = [99.9, 100.5, 99.8, 100.0];
 differences = designElevations - existingElevations;
 status = differences &gt; 0 ? &quot;Fill&quot; : differences &lt; 0 ? &quot;Cut&quot; : &quot;Same&quot;;</code></pre>
 <p>یہاں مثبت فرق کو <code dir="ltr">Fill</code> اور منفی کو <code dir="ltr">Cut</code> کہا گیا ہے، مگر اصل منصوبے میں یہ تعریف پہلے طے کرنی چاہیے۔ کوڈ میں لکھا لفظ خود بخود انجینئرنگ اصول نہیں بن جاتا۔</p>
 <h4>نمونہ 4: ہر اسٹیشن پر تین آف سیٹ</h4>
 <pre dir="ltr"><code>stations = 0..200..50;
-offsets = {-7, 0, 7};
+offsets = [-7, 0, 7];
 points = Point.ByCoordinates(stations&lt;1&gt;, offsets&lt;2&gt;, 0);
 pointCount = List.Count(List.Flatten(points, -1));</code></pre>
 <p>اسٹیشن پانچ اور آف سیٹ تین ہیں، اس لیے نقاط پندرہ ہوں گے۔ یہ صرف مقامی نقاط ہیں؛ اصل Alignment پر اسٹیشن اور آف سیٹ سے مقام لینے کے لیے Civil 3D کے متعلقہ نوڈز استعمال ہوں گے۔</p>
@@ -543,7 +544,7 @@ pointCount = List.Count(List.Flatten(points, -1));</code></pre>
 </table>
 <h3>مشق — باب 13</h3>
 <li><code dir="ltr">0..500..50</code> سے اسٹیشن بنائیں، گنتی نکالیں اور ہر اسٹیشن کا لیبل <code dir="ltr">&quot;STA &quot;</code> جوڑ کر بنائیں۔</li>
-<li>پانچ اسٹیشنوں اور تین آف سیٹ <code dir="ltr">{-7, 0, 7}</code> کا Cross Product بنائیں۔ پہلے کاغذ پر نقاط کی تعداد لکھیں، پھر <code dir="ltr">Watch</code> میں ملائیں۔</li>
+<li>پانچ اسٹیشنوں اور تین آف سیٹ <code dir="ltr">[-7, 0, 7]</code> کا Cross Product بنائیں۔ پہلے کاغذ پر نقاط کی تعداد لکھیں، پھر <code dir="ltr">Watch</code> میں ملائیں۔</li>
 <li>دو گروپوں والی nested list بنا کر <code dir="ltr">List.Count</code> کو عام حالت اور @L2 دونوں میں چلائیں۔ فرق اپنے الفاظ میں لکھیں۔</li>
 <li>نوڈز سے چھوٹا گراف بنائیں، Node to Code استعمال کریں اور متغیرات کے نام بہتر کریں۔</li>
 <li>بلندیوں کی فہرست پر شرط لکھیں: 100 سے بڑی ہو تو <code dir="ltr">&quot;OK&quot;</code>، ورنہ <code dir="ltr">&quot;Check&quot;</code>۔ قدر 100 کو خاص طور پر جانچیں۔</li>

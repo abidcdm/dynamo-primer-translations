@@ -43,17 +43,17 @@ area = length * width
 
 OUT = area</code></pre>
 <p>یہاں ایک اہم عادت نظر آ رہی ہے: <code dir="ltr">IN[0]</code> کو فوراً ایک واضح نام دے دیا گیا ہے۔ اس سے کوڈ پڑھنا آسان ہو جاتا ہے اور بعد میں یہ یاد نہیں رکھنا پڑتا کہ کون سا ان پٹ کس کام کا تھا۔</p>
-<h3>15.3 انجن (Engine) کا انتخاب: IronPython اور CPython3</h3>
-<p>ڈائنامو کے نئے ورژنز میں Python Script نوڈ کے اندر انجن منتخب کرنے کا اختیار مل سکتا ہے، جیسے <strong>IronPython2</strong> یا <strong>CPython3</strong>۔ دونوں میں بنیادی پائتھن تقریباً ایک جیسی ہے، مگر کچھ فرق اہم ہیں:</p>
+<h3>15.3 انجن (Engine) کا انتخاب: IronPython، CPython3 اور PythonNet3</h3>
+<p>ڈائنامو کے نئے ورژنز میں Python Script نوڈ کے اندر انجن منتخب کرنے کا اختیار مل سکتا ہے۔ اب چار انجن سامنے آ سکتے ہیں: <strong>IronPython2</strong> (پرانی Python 2.7، ختم شدہ)، <strong>IronPython3</strong> (Python 3.4)، <strong>CPython3</strong> (Python.NET 2.5، اب پرانا) اور <strong>PythonNet3</strong> (Python.NET v3، CPython 3.11 پر مبنی نیا انجن؛ Civil 3D 2026 میں پیکیج کے طور پر آیا اور Civil 3D 2027 میں طے شدہ انجن ہے)۔ بنیادی پائتھن تقریباً ایک جیسی ہے، مگر کچھ فرق اہم ہیں:</p>
 <table>
 <tr><th>بات</th><th>IronPython2</th><th>CPython3</th></tr>
 <tr><td>پائتھن کا انداز</td><td>پرانی پائتھن 2 کے قریب</td><td>جدید پائتھن 3</td></tr>
-<tr><td>f-string</td><td>استعمال نہ کریں</td><td>استعمال ہو سکتی ہے</td></tr>
+<tr><td>f-string</td><td>استعمال نہ کریں (IronPython3 میں بھی نہیں، کیونکہ f-string Python 3.6 سے آئی)</td><td>CPython3/PythonNet3 میں استعمال ہو سکتی ہے</td></tr>
 <tr><td><code dir="ltr">print</code></td><td>پرانے انداز کی پابندی ہو سکتی ہے</td><td>فنکشن کے طور پر لکھا جاتا ہے</td></tr>
 <tr><td>پرانی اسکرپٹس</td><td>اکثر اسی میں بنی ہوتی ہیں</td><td>پرانی اسکرپٹ کو جانچنا پڑ سکتا ہے</td></tr>
-<tr><td>نئی اسکرپٹ</td><td>صرف ضرورت پر</td><td>عام طور پر بہتر انتخاب، اگر دستیاب ہو</td></tr>
+<tr><td>نئی اسکرپٹ</td><td>صرف ضرورت پر</td><td>جہاں دستیاب ہو PythonNet3 کو ترجیح دیں؛ CPython3 اب پرانا انجن ہے</td></tr>
 </table>
-<p>اس کتاب کے کوڈ میں جان بوجھ کر سادہ انداز رکھا گیا ہے اور f-string استعمال نہیں کی گئی، تاکہ زیادہ تر مثالیں دونوں انجنوں میں چل سکیں۔ مثال کے طور پر یہ انداز محفوظ ہے:</p>
+<p>اس کتاب کے کوڈ میں جان بوجھ کر سادہ انداز رکھا گیا ہے اور f-string استعمال نہیں کی گئی، تاکہ زیادہ تر مثالیں مختلف انجنوں میں چل سکیں۔ پھر بھی ہر مثال اپنے Civil 3D/Dynamo ورژن اور انجن میں جانچیں؛ خاص طور پر PythonNet3 میں Dynamo سے آئی فہرست پر <code dir="ltr">isinstance(..., list)</code> کا نتیجہ پرانے انجن سے مختلف ہو سکتا ہے۔ مثال کے طور پر یہ انداز محفوظ ہے:</p>
 <pre dir="ltr"><code>name = &quot;Alignment-01&quot;
 message = &quot;Name = &quot; + name
 OUT = message</code></pre>
@@ -230,8 +230,9 @@ if interval &lt;= 0:
 else:
     station = start
     while station &lt;= end + 0.0001:
-        whole = int(station // 1000)
-        part = int(round(station - whole * 1000))
+        total = int(round(station))
+        whole = total // 1000
+        part = total - whole * 1000
         label = &quot;CH {0}+{1:03d}&quot;.format(whole, part)
         stations.append(station)
         labels.append(label)
@@ -277,8 +278,9 @@ P3,99.875</code></pre>
 <pre dir="ltr"><code># IN[0] = اسٹیشنز کی فہرست
 
 def station_label(station):
-    whole = int(station // 1000)
-    part = int(round(station - whole * 1000))
+    total = int(round(station))
+    whole = total // 1000
+    part = total - whole * 1000
     return &quot;CH {0}+{1:03d}&quot;.format(whole, part)
 
 stations = IN[0]
@@ -300,10 +302,10 @@ OUT = labels</code></pre>
 <tr><td>Code Block</td><td>فوری قدر یا فہرست لکھنا</td><td>متن</td><td>قدر / فہرست</td><td>آخر میں <code dir="ltr">;</code> کا خیال رکھیں</td></tr>
 <tr><td>Number / Integer Slider</td><td>عدد دینا</td><td>صارف کی قدر</td><td>عدد</td><td>حد اور قدم درست رکھیں</td></tr>
 <tr><td>String</td><td>متن دینا</td><td>صارف کا متن</td><td>متن</td><td>خالی متن بھی ایک قدر ہے</td></tr>
-<tr><td>Watch</td><td>نتیجہ دیکھنا</td><td>کوئی بھی ڈیٹا</td><td>وہی ڈیٹا</td><td>قسم اور ساخت دیکھنے کے لیے لازمی</td></tr>
+<tr><td>Watch</td><td>نتیجہ دیکھنا</td><td>کوئی بھی ڈیٹا</td><td>— (صرف دکھاتا ہے، آگے نہیں بھیجتا)</td><td>قسم اور ساخت دیکھنے کے لیے لازمی</td></tr>
 <tr><td>List.GetItemAtIndex</td><td>فہرست سے ایک شے نکالنا</td><td>فہرست، انڈیکس</td><td>منتخب شے</td><td>انڈیکس صفر سے شروع ہوتا ہے</td></tr>
-<tr><td>List.Flatten</td><td>اندرونی فہرستیں کھولنا</td><td>گہری فہرست</td><td>سادہ فہرست</td><td>اصل گروہ بندی ختم ہو سکتی ہے</td></tr>
-<tr><td>List.Clean</td><td>null نکالنا</td><td>فہرست</td><td>صاف فہرست</td><td>انڈیکس بدل جاتے ہیں، سوچ کر استعمال کریں</td></tr>
+<tr><td>List.Flatten</td><td>اندرونی فہرستیں کھولنا</td><td>گہری فہرست اور amount</td><td>سادہ فہرست</td><td>amount سے گہرائی طے ہوتی ہے؛ اصل گروہ بندی ختم ہو سکتی ہے</td></tr>
+<tr><td>List.Clean</td><td>null اور خالی فہرستیں نکالنا</td><td>فہرست اور preserveIndices</td><td>صاف فہرست</td><td>preserveIndices بند ہو تو انڈیکس بدل جاتے ہیں، سوچ کر استعمال کریں</td></tr>
 <tr><td>Object.Type</td><td>آبجیکٹ کی قسم دیکھنا</td><td>آبجیکٹ</td><td>قسم کا نام</td><td>کوڈ لکھنے سے پہلے جانچیں</td></tr>
 </table>
 <h3>15.13 عام غلطیاں — باب 15</h3>

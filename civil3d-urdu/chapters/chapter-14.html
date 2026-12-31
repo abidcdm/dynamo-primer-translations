@@ -50,7 +50,7 @@ nestedItems:var[]..[]</code></pre>
 prefix:string = &quot;STA&quot;
 digits:int = 2
 isEnabled:bool = true</code></pre>
-<p>اس کا فائدہ یہ ہے کہ صارف وہ پورٹ خالی چھوڑ دے تو بھی نوڈ چلتا ہے۔ مگر default سوچ کر دیں۔ اگر غلط default خاموشی سے غلط رپورٹ بنا دے تو بہتر ہے کہ ان پٹ لازمی رہے اور صارف کو قدر دینی پڑے۔</p>
+<p>اس کا فائدہ یہ ہے کہ صارف وہ پورٹ خالی چھوڑ دے تو بھی نوڈ چلتا ہے — بشرطیکہ اس پورٹ پر <strong>Use Default Value</strong> آن ہو؛ اگر یہ بند ہو تو نوڈ نہیں چلے گا اور function حالت میں رہے گا۔ مگر default سوچ کر دیں۔ اگر غلط default خاموشی سے غلط رپورٹ بنا دے تو بہتر ہے کہ ان پٹ لازمی رہے اور صارف کو قدر دینی پڑے۔</p>
 <p>اصول یہ رکھیں:</p>
 <li>جو قدر نوے فیصد صورتوں میں ایک ہی رہتی ہے، اسے default بنا دیں۔</li>
 <li>جو قدر منصوبے کے مطابق بدلتی ہے، اسے لازمی رکھیں۔</li>
@@ -80,9 +80,9 @@ isEnabled:bool = true</code></pre>
 <li>اندرونی گراف کو صاف ترتیب دیں: Input بائیں طرف، حساب درمیان میں، Output دائیں طرف۔</li>
 <li>فائل محفوظ کریں۔ Dynamo اسے <code dir="ltr">.dyf</code> فائل کی صورت میں مقررہ جگہ رکھے گا۔</li>
 <li>عام گراف میں واپس آئیں، لائبریری کی تلاش میں <code dir="ltr">StationLabel</code> لکھیں اور نوڈ کینوس پر رکھیں۔</li>
-<li>اسٹیشن میں <code dir="ltr">125.5</code> دیں، <code dir="ltr">prefix</code> خالی چھوڑیں اور <code dir="ltr">Watch</code> میں نتیجہ دیکھیں۔</li>
+<li>اسٹیشن میں <code dir="ltr">125.5</code> دیں، <code dir="ltr">prefix</code> خالی چھوڑیں اور <code dir="ltr">Watch</code> میں نتیجہ دیکھیں۔ نوٹ: <code dir="ltr">Math.Round</code> عدد گول کرتا ہے، متن کی صورت نہیں بناتا؛ بعض ورژن میں نتیجہ <code dir="ltr">STA 125.500000</code> جیسا آ سکتا ہے — اپنے ورژن میں جانچ کر ضرورت ہو تو متن کی صورت بندی الگ سے کریں۔</li>
 <li>اب <code dir="ltr">prefix</code> میں <code dir="ltr">&quot;CH&quot;</code> دے کر دوبارہ جانچیں۔</li>
-<p>اگر نوڈ لائبریری میں نظر نہ آئے تو Dynamo دوبارہ چلائیں، لائبریری تازہ کریں اور یہ جانچیں کہ <code dir="ltr">.dyf</code> فائل اس فولڈر میں ہے جسے Dynamo پڑھتا ہے۔ راستوں کی ترتیبات عام طور پر <strong>Settings → Manage Node and Package Paths</strong> میں دیکھی جا سکتی ہیں۔</p>
+<p>اگر نوڈ لائبریری میں نظر نہ آئے تو Dynamo دوبارہ چلائیں، لائبریری تازہ کریں اور یہ جانچیں کہ <code dir="ltr">.dyf</code> فائل اس فولڈر میں ہے جسے Dynamo پڑھتا ہے۔ راستوں کی ترتیبات موجودہ ورژن میں <strong>Dynamo &gt; Preferences &gt; Package Settings</strong> میں دیکھی جا سکتی ہیں (پرانے ورژن میں یہ <strong>Settings → Manage Node and Package Paths</strong> تھا)۔</p>
 <h3>14.7 موجودہ نوڈز سے Custom Node بنانا</h3>
 <p>ضروری نہیں کہ Custom Node خالی کینوس سے شروع کیا جائے۔ اگر کسی گراف میں نوڈز کا گروپ پہلے سے درست کام کر رہا ہے تو اسی کو Custom Node میں بدلا جا سکتا ہے۔</p>
 <li>پہلے گراف کی نقل محفوظ کریں۔</li>
@@ -118,7 +118,7 @@ isEnabled:bool = true</code></pre>
 <li>Default ان پٹ خالی چھوڑ کر۔</li>
 <h4>قدم بہ قدم مثال 14.2 — <code dir="ltr">StationLabel</code> کی جانچ</h4>
 <li>اسٹیشن میں <code dir="ltr">125.5</code> دیں۔ نتیجہ <code dir="ltr">STA 125.5</code> ہونا چاہیے۔</li>
-<li>اسٹیشن میں <code dir="ltr">{0, 25, 50.125}</code> دیں۔ تین لیبل ملنے چاہئیں۔</li>
+<li>اسٹیشن میں <code dir="ltr">[0, 25, 50.125]</code> دیں۔ تین لیبل ملنے چاہئیں۔</li>
 <li><code dir="ltr">prefix</code> خالی چھوڑیں۔ default <code dir="ltr">&quot;STA&quot;</code> استعمال ہونا چاہیے۔</li>
 <li><code dir="ltr">prefix</code> میں <code dir="ltr">&quot;CH&quot;</code> دیں۔ لیبل بدل جانا چاہیے۔</li>
 <li>اسٹیشن میں متن <code dir="ltr">&quot;abc&quot;</code> دیں۔ غلطی کا پیغام سمجھ آنا چاہیے۔</li>
@@ -126,7 +126,7 @@ isEnabled:bool = true</code></pre>
 <li>ہر حالت کا نتیجہ مختصر نوٹ میں لکھیں۔ یہی نوٹ بعد میں وضاحت اور مشق بن سکتا ہے۔</li>
 <p>اگر نوڈ کو پوری فہرست ایک ساتھ چاہیے، مثلاً اوسط نکالنا ہے، تو اندرونی گراف اسی کے مطابق بنائیں اور Input کی قسم فہرست ظاہر کرے۔ اگر ہر رکن پر الگ عمل چاہیے تو replication کو آزمائیں۔ دونوں رویے ایک ہی نوڈ میں بغیر وضاحت کے نہ ملائیں۔</p>
 <h3>14.10 عملی مثال 14.3 — <code dir="ltr">CleanName</code> Custom Node</h3>
-<p>مقصد: نام میں ہائفن کو انڈر اسکور سے بدلنا اور پرانا سابقہ نئے سے بدلنا۔</p>
+<p>مقصد: نام میں ہائفن کو انڈر اسکور سے بدلنا اور پرانا سابقہ نئے سے بدلنا۔ نوٹ: <code dir="ltr">String.Replace</code> تلاش والا حصہ نام میں جہاں بھی آئے بدل دیتا ہے، صرف شروع میں نہیں؛ اس لیے ایسا سابقہ چنیں جو نام کے درمیان نہ آتا ہو۔</p>
 <p>Input:</p>
 <pre dir="ltr"><code>name:string
 oldPrefix:string = &quot;AL-&quot;
@@ -232,7 +232,7 @@ Example: 125.5 -&gt; STA 125.5</code></pre>
 <tr><td><code dir="ltr">List.Count</code></td><td>آؤٹ پٹ کی گنتی جانچنا</td><td>فہرست پر نوڈ آزماتے وقت مفید ہے۔</td></tr>
 <tr><td><code dir="ltr">Create Custom Node</code></td><td>منتخب نوڈز کو Custom Node بنانا</td><td>موجودہ گروپ سے آغاز کرنے کا تیز طریقہ۔</td></tr>
 <tr><td><code dir="ltr">Edit Custom Node</code></td><td>اندرونی گراف کھولنا</td><td>ترمیم سے پہلے نقل رکھیں۔</td></tr>
-<tr><td><code dir="ltr">Manage Node and Package Paths</code></td><td>فولڈر کے راستے مقرر کرنا</td><td>Dynamo کو بتاتا ہے کہ نوڈز کہاں تلاش کرے۔</td></tr>
+<tr><td><code dir="ltr">Dynamo &gt; Preferences &gt; Package Settings</code></td><td>فولڈر کے راستے مقرر کرنا</td><td>Dynamo کو بتاتا ہے کہ نوڈز کہاں تلاش کرے (پرانے ورژن میں Manage Node and Package Paths)۔</td></tr>
 <tr><td><code dir="ltr">Group</code></td><td>اندرونی مراحل کو گروپ کرنا</td><td>بڑے اندرونی گراف کو پڑھنے کے قابل بناتا ہے۔</td></tr>
 <tr><td><code dir="ltr">Note</code></td><td>وضاحتی نوٹ لکھنا</td><td>مقصد اور احتیاط اندر بھی لکھیں۔</td></tr>
 </table>
