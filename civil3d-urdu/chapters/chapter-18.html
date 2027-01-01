@@ -54,7 +54,7 @@
 <h3>18.4 مقامی Package بنانا (Publish Locally)</h3>
 <p>سب سے پہلے Package اپنے کمپیوٹر پر بنائیں اور آزمائیں۔ Dynamo خود اس کام میں مدد کرتا ہے۔ مینو کے الفاظ ورژن کے مطابق تھوڑے مختلف ہو سکتے ہیں۔</p>
 <h4>قدم بہ قدم</h4>
-<li>Dynamo میں <strong>Packages → Publish New Package</strong> کھولیں۔ بعض ورژن میں یہ <strong>Publish Package</strong> کے نام سے ہو سکتا ہے۔</li>
+<li>Dynamo میں <strong>Packages → Publish New Package</strong> کھولیں۔ Dynamo 3.0 اور بعد کے ورژن میں یہ کام <strong>Packages → Package Manager</strong> کے ایک ہی dialog میں آ گیا ہے، جہاں تلاش، تنصیب، اشاعت اور <strong>My Packages</strong> میں نیا ورژن شائع کرنا سب موجود ہے؛ اپنے ورژن کا مینو دیکھ کر آگے بڑھیں۔</li>
 <li>Package کا نام لکھیں، مثلاً <code dir="ltr">RoadTools</code>۔</li>
 <li>تفصیل لکھیں: مقصد، اہم نوڈز، مطابقت اور انحصار۔</li>
 <li>ورژن لکھیں، مثلاً <code dir="ltr">1.0.0</code>۔</li>
@@ -146,7 +146,7 @@ Note: Layers.Rename changes the drawing. Test on a copy first.</code></pre>
 <h3>18.8 Folder کے ذریعے تقسیم</h3>
 <p>ہر Package کو عوامی طور پر شائع کرنا ضروری نہیں۔ ٹیم کے اندر تقسیم کے لیے مشترکہ folder والا طریقہ سادہ اور مؤثر ہے۔</p>
 <li>Package کا فولڈر کسی مستقل مشترکہ جگہ پر رکھیں، مثلاً کمپنی کے server یا منظور شدہ مشترکہ drive پر۔</li>
-<li>ہر صارف Dynamo میں <strong>Settings → Manage Node and Package Paths</strong> میں جا کر اس فولڈر کا راستہ شامل کرے۔</li>
+<li>ہر صارف Dynamo میں <strong>Dynamo &gt; Preferences &gt; Package Settings &gt; Node and Package File Locations</strong> میں جا کر راستہ شامل کرے (پرانے ورژن میں یہ <strong>Settings → Manage Node and Package Paths</strong> تھا)۔ اہم: راستہ اس فولڈر کا دیں جس کے اندر Package کا فولڈر رکھا ہے، خود Package کے فولڈر کا نہیں؛ مثلاً Package <code dir="ltr">D:\DynamoPackages\RoadTools</code> میں ہے تو راستہ <code dir="ltr">D:\DynamoPackages</code> شامل کریں۔</li>
 <li>Dynamo دوبارہ شروع کرنے پر Package کے نوڈز لائبریری میں آنے چاہئیں۔</li>
 <li>ٹیم کو ایک صفحے کی ہدایت دیں: راستہ کیا ہے، کہاں شامل کرنا ہے، Dynamo کب دوبارہ چلانا ہے اور مسئلہ ہو تو کس سے رابطہ کرنا ہے۔</li>
 <p>اس طریقے میں الگ تنصیب نہیں ہوتی؛ Dynamo براہِ راست اسی فولڈر سے پڑھتا ہے۔ فائدہ یہ ہے کہ ذمہ دار شخص نئی DLL رکھے تو اگلی بار Dynamo کھلنے پر سب کو نیا ورژن مل جاتا ہے۔ نقصان یہ ہے کہ راستہ بدل جائے یا صارف راستہ شامل کرنا بھول جائے تو نوڈز غائب ہو جاتے ہیں اور گراف میں ”node نہیں ملا“ کی warnings آتی ہیں۔</p>
@@ -225,7 +225,8 @@ Note: Layers.Rename changes the drawing. Test on a copy first.</code></pre>
 
 ## تنصیب
 Package Manager سے نصب کریں یا مشترکہ فولڈر کا راستہ
-Manage Node and Package Paths میں شامل کریں۔
+Dynamo > Preferences > Package Settings میں شامل کریں
+(راستہ Package رکھنے والے فولڈر کا ہو، خود Package کا نہیں)۔
 
 ## مطابقت
 Tested with: یہاں آزمایا ہوا Civil 3D اور Dynamo ورژن لکھیں
@@ -291,7 +292,7 @@ extra/examples/RoadTools_Example.dyn
 <tr><td><code dir="ltr">Publish Locally</code></td><td>اپنے کمپیوٹر پر Package بنانا</td><td>پہلی جانچ کے لیے بہترین قدم۔</td></tr>
 <tr><td><code dir="ltr">Publish Online</code></td><td>Package Manager پر شائع کرنا</td><td>عوامی تقسیم کے لیے۔</td></tr>
 <tr><td><code dir="ltr">Package Manager</code></td><td>Package تلاش اور نصب کرنا</td><td>صارف Dynamo کے اندر سے Package لیتا ہے۔</td></tr>
-<tr><td><code dir="ltr">Manage Node and Package Paths</code></td><td>فولڈر کے راستے مقرر کرنا</td><td>مشترکہ فولڈر والی تقسیم کے لیے۔</td></tr>
+<tr><td><code dir="ltr">Dynamo &gt; Preferences &gt; Package Settings</code> (پرانا: Manage Node and Package Paths)</td><td>فولڈر کے راستے مقرر کرنا</td><td>مشترکہ فولڈر والی تقسیم کے لیے۔</td></tr>
 <tr><td><code dir="ltr">pkg.json</code></td><td>Package کی شناخت</td><td>نام، ورژن، تفصیل اور انحصار۔</td></tr>
 <tr><td><code dir="ltr">bin/</code></td><td>DLLs کی جگہ</td><td>صرف اپنی DLL رکھیں۔</td></tr>
 <tr><td><code dir="ltr">dyf/</code></td><td>Custom Nodes کی جگہ</td><td><code dir="ltr">.dyf</code> فائلیں یہاں رکھیں۔</td></tr>

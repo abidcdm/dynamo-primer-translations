@@ -46,7 +46,7 @@
 <li>پہلی public static class لکھیں، مثلاً <code dir="ltr">Chainage</code>۔</li>
 <li>اس میں پہلا public static method لکھیں۔</li>
 <li>XML comments لکھیں تاکہ نوڈ کی وضاحت نظر آئے۔</li>
-<li>Project کی ترتیبات میں XML documentation file بنانا فعال کریں، اگر آپ کے project کی قسم میں یہ اختیار موجود ہو۔</li>
+<li>Project کی ترتیبات میں XML documentation file بنانا فعال کریں، اگر آپ کے project کی قسم میں یہ اختیار موجود ہو؛ بنی ہوئی XML فائل DLL کے ساتھ اسی فولڈر میں اور اسی بنیادی نام سے رکھیں، ورنہ وضاحتیں نوڈ پر نظر نہیں آئیں گی۔</li>
 <li><strong>Build</strong> کریں اور بننے والی <code dir="ltr">.dll</code> تلاش کریں۔</li>
 <li>Dynamo میں <strong>File → Import Library</strong> سے DLL شامل کریں، یا اسے اپنے Package کی <code dir="ltr">bin</code> فولڈر میں رکھیں۔</li>
 <li>لائبریری میں اپنے namespace اور class کی category کھولیں۔</li>
@@ -61,7 +61,9 @@
 <tr><td><code dir="ltr">DynamoServices.dll</code></td><td>Dynamo attributes اور خدمات، جیسے نوڈ چھپانا، MultiReturn، DefaultArgument</td><td>attribute استعمال کرنے کے لیے ضروری ہو سکتا ہے۔</td></tr>
 <tr><td><code dir="ltr">AcMgd.dll</code></td><td>AutoCAD managed API، Document اور Editor وغیرہ</td><td>ورژن نصب شدہ AutoCAD/Civil 3D سے ملائیں۔</td></tr>
 <tr><td><code dir="ltr">AcDbMgd.dll</code></td><td>AutoCAD database API، entities اور transactions</td><td>ڈرائنگ پڑھنے/بدلنے کے لیے۔</td></tr>
-<tr><td><code dir="ltr">AeccDbMgd.dll</code></td><td>Civil 3D API، جیسے Alignment، Profile، Surface</td><td>صرف Civil مخصوص کام کے لیے۔</td></tr>
+<tr><td><code dir="ltr">AcCoreMgd.dll</code></td><td>AutoCAD core API، Editor اور command سے متعلق بنیادیں</td><td>ضرورت پڑنے پر؛ سرکاری بنیادی لائبریریوں میں شامل ہے۔</td></tr>
+<tr><td><code dir="ltr">AecBaseMgd.dll</code></td><td>AEC بنیادی classes (ACA فولڈر میں)</td><td>Civil 3D API کے ساتھ اکثر درکار ہوتی ہے۔</td></tr>
+<tr><td><code dir="ltr">AeccDbMgd.dll</code></td><td>Civil 3D API، جیسے Alignment، Profile، Surface (C3D فولڈر میں)</td><td>صرف Civil مخصوص کام کے لیے۔</td></tr>
 </table>
 <p>دو اصول ہمیشہ یاد رکھیں:</p>
 <li><strong>Copy Local = False رکھیں۔</strong> یہ DLLs پہلے سے Civil 3D کے ساتھ نصب ہوتی ہیں۔ ان کی نقل اپنے Package میں ڈالنے سے ورژن کا ٹکراؤ اور عجیب غلطیاں پیدا ہو سکتی ہیں۔</li>
@@ -98,9 +100,12 @@ namespace RoadTools
             if (metres &lt; 0)
                 throw new ArgumentException(&quot;Chainage منفی نہیں ہو سکتی۔ قدر جانچیں۔&quot;);
 
-            int km = (int)(metres / 1000.0);
-            double rest = metres - km * 1000.0;
-            return string.Format(&quot;{0}+{1:000.000}&quot;, km, rest);
+            double rounded = Math.Round(metres, 3);
+            int km = (int)(rounded / 1000.0);
+            double rest = rounded - km * 1000.0;
+            return string.Format(
+                System.Globalization.CultureInfo.InvariantCulture,
+                &quot;{0}+{1:000.000}&quot;, km, rest);
         }
 
         /// &lt;summary&gt;
@@ -117,10 +122,13 @@ namespace RoadTools
             if (parts.Length != 2)
                 throw new ArgumentException(&quot;Chainage کی صورت 1+234.500 جیسی ہونی چاہیے۔&quot;);
 
-            double km;
+            int km;
             double rest;
-            if (!double.TryParse(parts[0], out km) ||
-                !double.TryParse(parts[1], out rest))
+            if (!int.TryParse(parts[0].Trim(), out km) ||
+                !double.TryParse(parts[1].Trim(),
+                    System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    out rest))
             {
                 throw new ArgumentException(&quot;Chainage میں صرف عدد اور + کا نشان ہونا چاہیے۔&quot;);
             }
@@ -320,7 +328,7 @@ namespace RoadTools
     }
 }</code></pre>
 <p>یہاں اگر <code dir="ltr">prefix</code> نہ دیا جائے تو <code dir="ltr">&quot;CH &quot;</code> استعمال ہو گا۔ Attribute کے اندر متن کو DesignScript کی صورت میں لکھنا پڑتا ہے، اس لیے واوین کے اندر واوین کا خیال رکھیں۔</p>
-<p>C# کے اپنے default parameters بھی بعض صورتوں میں کام کرتے ہیں، مگر Dynamo کے لیے attribute زیادہ واضح ہے، خاص طور پر جب default قدر متن، فہرست یا خاص عبارت ہو۔ اپنے ورژن میں نوڈ بنا کر default ضرور آزمائیں؛ صرف کوڈ دیکھ کر مطمئن نہ ہوں۔</p>
+<p>سرکاری Dynamo رہنمائی میں عام طریقہ C# کا اپنا optional parameter ہے، مثلاً <code dir="ltr">string prefix = &quot;CH &quot;</code>۔ <code dir="ltr">DefaultArgument</code> اس وقت مفید ہے جب default قدر کوئی خاص DesignScript عبارت ہو یا parameter کی ترتیب عام اصول سے ہٹ کر رکھنی ہو۔ دونوں صورتوں میں اپنے ورژن میں نوڈ بنا کر default ضرور آزمائیں؛ صرف کوڈ دیکھ کر مطمئن نہ ہوں۔</p>
 <h3>17.12 Multiple Outputs دینا</h3>
 <p>بعض اوقات ایک حساب سے کئی نتائج نکلتے ہیں۔ مثال کے طور پر آغاز کے coordinates، bearing، chainage اور offset سے northing اور easting دونوں چاہئیں۔ اس کے لیے method dictionary واپس کرے اور <code dir="ltr">MultiReturn</code> attribute سے ہر آؤٹ پٹ کا نام بتائے۔</p>
 <pre dir="ltr"><code>using System;
@@ -430,6 +438,7 @@ namespace RoadTools
 <li><strong><code dir="ltr">Commit</code> صرف آخر میں</strong> کریں، جب سارا کام کامیاب ہو جائے۔</li>
 <li><strong>Object درست mode میں کھولیں:</strong> پڑھنا ہے تو <code dir="ltr">ForRead</code>، بدلنا ہے تو <code dir="ltr">ForWrite</code>۔</li>
 <li><strong>پہلے جانچ، پھر تبدیلی:</strong> نام موجود ہے یا نہیں، نیا نام پہلے سے ہے یا نہیں، یہ تبدیلی سے پہلے دیکھیں۔</li>
+<li>خاص ناموں کا خیال رکھیں: <code dir="ltr">0</code> اور <code dir="ltr">Defpoints</code> جیسے layers کا نام نہیں بدلا جا سکتا، xref سے آئے layer کے نام میں <code dir="ltr">|</code> ہوتا ہے، اور نئے نام میں <code dir="ltr">&lt; &gt; / \ &quot; : ; ? * | = `</code> جیسے نشانات نہیں چلتے؛ ایسی صورت میں AutoCAD غلطی دے گا، اس لیے نام پہلے جانچیں۔</li>
 <p>Dynamo خود بھی گراف چلتے وقت اپنے transactions سنبھال سکتا ہے، خاص طور پر جب Civil 3D کے تیار نوڈز استعمال ہو رہے ہوں۔ اپنے Zero Touch نوڈ کے اندر الگ transaction تب بنائیں جب آپ براہِ راست .NET API سے database بدل رہے ہوں۔ دونوں کو بے سوچے ملانے سے ”object پہلے سے کھلا ہے“ جیسی غلطیاں آ سکتی ہیں۔ چھوٹے نمونے سے شروع کریں اور نقل ڈرائنگ میں آزمائیں۔</p>
 <h4>دوبارہ چلانے پر نقل بننے کا مسئلہ</h4>
 <p>جو نوڈ ڈرائنگ میں object بناتا ہے، اسے دوبارہ چلانے پر دوسرا object بھی بن سکتا ہے۔ اسے پہلے سے سوچیں:</p>
