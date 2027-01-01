@@ -3,12 +3,12 @@
 <h3>مقصد</h3>
 <p>کمرے، فرش، دیوار اور چھت کا رقبہ m² میں — پینٹ، ٹائل، پلاسٹر اور فلورنگ کی بنیاد۔ باب 01 کی Room Area مثال یہاں مکمل ہوتی ہے۔</p>
 <h3>نوڈ جدول</h3>
-<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>Categories (Rooms) / All Elements of Category</td></tr><tr><td>↳ اردو: تمام کمرے لائیں</td></tr><tr><td>Element.GetParameterValueByName ×3</td></tr><tr><td>↳ اردو: <code>&quot;Number&quot;</code>، <code>&quot;Name&quot;</code>، <code>&quot;Area&quot;</code> پڑھیں</td></tr><tr><td>List.Create / List.Transpose</td></tr><tr><td>↳ اردو: کالموں کو قطاروں میں بدلیں</td></tr><tr><td>List.AddItemToFront</td></tr><tr><td>↳ اردو: header قطار اوپر لگائیں</td></tr><tr><td>Data.ExportExcel</td></tr><tr><td>↳ اردو: Excel فائل میں لکھیں</td></tr><tr><td>Math.Sum</td></tr><tr><td>↳ اردو: کل رقبہ</td></tr></table>
+<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>Categories (Rooms) / All Elements of Category</td></tr><tr><td>↳ اردو: تمام کمرے لائیں</td></tr><tr><td>Element.GetParameterValueByName ×3</td></tr><tr><td>↳ اردو: <code>&quot;Number&quot;</code>، <code>&quot;Name&quot;</code>، <code>&quot;Area&quot;</code> پڑھیں</td></tr><tr><td>List.Create / List.Transpose</td></tr><tr><td>↳ اردو: کالموں کو قطاروں میں بدلیں</td></tr><tr><td>List.AddItemToFront</td></tr><tr><td>↳ اردو: header قطار اوپر لگائیں</td></tr><tr><td>Data.OpenXMLExportExcel (پرانا: Data.ExportToExcel)</td></tr><tr><td>↳ اردو: Excel فائل میں لکھیں</td></tr><tr><td>Math.Sum</td></tr><tr><td>↳ اردو: کل رقبہ</td></tr></table>
 <h3>قدم بہ قدم</h3>
 <p>1. Rooms لائیں؛ Number، Name، Area تینوں پڑھیں۔</p>
 <p>2. Area کی اکائی ایک کمرے کے Schedule رقبے سے ملائیں؛ ضرورت ہو تو تبدیلی کریں (1 m² = 10.7639 ft²)۔</p>
-<p>3. List.Create میں تینوں فہرستیں، پھر List.Transpose، پھر header <code>{&quot;Number&quot;,&quot;Name&quot;,&quot;Area&quot;}</code> List.AddItemToFront سے۔</p>
-<p>4. Data.ExportExcel: filePath، sheetName <code>&quot;Room Areas&quot;</code>، startRow 0، startCol 0، overWrite true۔</p>
+<p>3. List.Create میں تینوں فہرستیں، پھر List.Transpose، پھر header <code>[&quot;Number&quot;,&quot;Name&quot;,&quot;Area&quot;]</code> (Dynamo 2.0 اور بعد میں فہرست کے لیے [ ] ہیں؛ { } Dictionary بناتا ہے) List.AddItemToFront سے۔</p>
+<p>4. Data.OpenXMLExportExcel (پرانے ورژن میں Data.ExportToExcel): filePath، sheetName <code>&quot;Room Areas&quot;</code>، startRow 0، startCol 0، data میں header سمیت جدول، overWrite true۔ Excel فائل بند رکھیں، ورنہ لکھنا ناکام ہو سکتا ہے۔</p>
 <p>5. Math.Sum سے کل رقبہ؛ Room Schedule کے کل سے ملائیں۔</p>
 <h3>متوقع نتیجہ</h3>
 <p>مثال جدول: 101 Office 24.50، 102 Meeting 18.25، 103 Store 9.75 — کل 52.50 m² (مثال صرف سمجھنے کے لیے)۔</p>

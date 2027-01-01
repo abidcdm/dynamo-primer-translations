@@ -3,11 +3,11 @@
 <h3>مقصد</h3>
 <p>Dynamo کی جدول کو صاف Excel فائل بنانا جس پر QS نرخ لگا سکے — header، اکائی، اور واپس ملان کے لیے Element Id۔</p>
 <h3>نوڈ جدول</h3>
-<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>List.Create / List.Transpose</td></tr><tr><td>↳ اردو: کالم سے قطار</td></tr><tr><td>List.AddItemToFront</td></tr><tr><td>↳ اردو: header قطار</td></tr><tr><td>Data.ExportExcel</td></tr><tr><td>↳ اردو: فائل لکھنا؛ filePath، sheetName، startRow، startCol، data، overWrite</td></tr><tr><td>Data.ImportExcel</td></tr><tr><td>↳ اردو: Excel فائل واپس Dynamo میں پڑھنا — اس کتاب میں نرخ Excel ہی میں لگتے ہیں (باب 11)، یہ نوڈ صرف تعارف کے لیے ہے</td></tr></table>
+<table><tr><th>نوڈ</th><th>کام</th></tr><tr><td>List.Create / List.Transpose</td></tr><tr><td>↳ اردو: کالم سے قطار</td></tr><tr><td>List.AddItemToFront</td></tr><tr><td>↳ اردو: header قطار</td></tr><tr><td>Data.OpenXMLExportExcel (پرانا: Data.ExportToExcel)</td></tr><tr><td>↳ اردو: فائل لکھنا؛ filePath، sheetName، startRow، startCol، data، overWrite</td></tr><tr><td>Data.OpenXMLImportExcel (پرانا: Data.ImportExcel)</td></tr><tr><td>↳ اردو: Excel فائل واپس Dynamo میں پڑھنا — اس کتاب میں نرخ Excel ہی میں لگتے ہیں (باب 11)، یہ نوڈ صرف تعارف کے لیے ہے</td></tr></table>
 <h3>قدم بہ قدم</h3>
 <p>1. کالم طے کریں: Code، Description، Unit، Quantity — اور جانچ کے لیے Element Id یا Type۔</p>
 <p>2. ہر کالم ایک فہرست؛ سب کی لمبائی برابر ثابت کریں۔</p>
-<p>3. List.Create → List.Transpose → header اوپر → Data.ExportExcel۔</p>
+<p>3. List.Create → List.Transpose → header اوپر → Data.OpenXMLExportExcel (پرانے ورژن میں Data.ExportToExcel)۔</p>
 <p>4. فائل کھول کر دیکھیں: header پہلی قطار میں، مقدار عدد کے طور پر (text نہیں)، اکائی الگ کالم میں۔</p>
 <p>5. فائل کا نام تاریخ کے ساتھ رکھیں، مثلاً BOQ-2026-12-28.xlsx، تاکہ پرانی اور نئی مقدار نہ ملے۔</p>
 <h3>متوقع نتیجہ</h3>
