@@ -15,7 +15,7 @@ h2{margin:0;font-size:21px;line-height:1.9;text-align:right;flex:1}
 .player.en{background:#eef3fb;border-color:#c9d8f2}.player label{display:block;font-weight:700;margin-bottom:8px}
 audio{width:100%}
 .progress{height:6px;background:#e8ebf0;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:#d9a441}
-.text{max-height:300px;overflow-y:auto;padding:6px 14px;margin-top:12px;border-right:3px solid #d9a441;line-height:2.2;font-size:18px;scroll-behavior:smooth}
+.text{padding:6px 2px;margin-top:12px;line-height:2.2;font-size:18px}
 .text p{margin:0 0 14px;word-break:break-word}.next-hint{color:#667085;font-size:14px;text-align:center;margin:10px 0 0}
 .lang-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.5px;border-radius:6px;padding:2px 7px;vertical-align:2px;margin-inline-end:6px}
 .ur-b{background:#101828;color:#f2cd7e}.en-b{background:#1d4ed8;color:#fff}
@@ -30,9 +30,9 @@ audio{width:100%}
 .arrowBtn{width:52px;height:52px;border-radius:50%;background:#101828;color:#f2cd7e;border:2px solid #d9a441;font-size:24px;font-weight:800;box-shadow:0 10px 28px rgba(16,24,40,.35);cursor:pointer;line-height:1}
 .arrowBtn.on{background:#d9a441;color:#101828}
 footer{text-align:center;color:#667085;padding:20px;font-size:14px}
-@media(max-width:640px){.players{grid-template-columns:1fr}.text{max-height:240px;font-size:17px}header h1{font-size:21px}#floatCtl{bottom:40vh}}
+@media(max-width:640px){.players{grid-template-columns:1fr}.text{font-size:17px}header h1{font-size:21px}#floatCtl{bottom:40vh}}
 </style></head><body>
-<header><span class="sample">باب 1 — آواز کے ساتھ آزمائش</span><h1>Dynamo Primer — اردو ترجمہ</h1><p>باب 1: تعارف · اردو اور English آواز الگ الگ · متن آواز کے ساتھ scroll ہوگا</p><p style="margin-top:8px;font-size:13px"><a href="index.html" style="color:#f2cd7e">← اردو فہرست</a> · Last updated: 2 Jan 2027, 9:23 AM Asia/Riyadh</p></header>
+<header><span class="sample">باب 1 — آواز کے ساتھ آزمائش</span><h1>Dynamo Primer — اردو ترجمہ</h1><p>باب 1: تعارف · اردو اور English آواز الگ الگ · متن آواز کے ساتھ scroll ہوگا</p><p style="margin-top:8px;font-size:13px"><a href="index.html" style="color:#f2cd7e">← اردو فہرست</a> · Last updated: 2 Jan 2027, 9:28 AM Asia/Riyadh</p></header>
 <main><section class="note" id="note0">
  <div class="nhead"><span class="num">1</span><h2>باب 1: تعارف (Introduction)</h2></div>
  <div class="players">
@@ -123,7 +123,7 @@ downBtn.addEventListener('click',()=>{ if(autoScroll&&scrollDir>0)setAuto(false)
 upBtn.addEventListener('click',()=>{ if(autoScroll&&scrollDir<0)setAuto(false); else setAuto(true,-1); });
 ['wheel','touchmove'].forEach(ev=>window.addEventListener(ev,()=>{if(autoScroll)setAuto(false)},{passive:true}));
 document.querySelectorAll('.note').forEach((note,i,notes)=>{
- const text=note.querySelector('.text'), bar=note.querySelector('.progress i');
+ const bar=note.querySelector('.progress i');
  note.querySelectorAll('audio').forEach(a=>{
   a.addEventListener('play',()=>{
    currentAudio=a;
@@ -134,10 +134,9 @@ document.querySelectorAll('.note').forEach((note,i,notes)=>{
   a.addEventListener('timeupdate',()=>{
    if(!a.duration)return; const r=a.currentTime/a.duration;
    if(bar)bar.style.width=(r*100)+'%';
-   if(text)text.scrollTop=r*(text.scrollHeight-text.clientHeight);
   });
   a.addEventListener('ended',()=>{
-   if(bar)bar.style.width='100%'; if(text)text.scrollTop=text.scrollHeight;
+   if(bar)bar.style.width='100%'; 
    const next=notes[i+1]; if(!next)return;
    next.scrollIntoView({behavior:'smooth',block:'start'});
    const na=next.querySelector('audio[data-lang="'+a.dataset.lang+'"]');
