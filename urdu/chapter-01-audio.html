@@ -31,8 +31,29 @@ audio{width:100%}
 .arrowBtn.on{background:#d9a441;color:#101828}
 footer{text-align:center;color:#667085;padding:20px;font-size:14px}
 @media(max-width:640px){.players{grid-template-columns:1fr}.text{font-size:17px}header h1{font-size:21px}#floatCtl{bottom:40vh}}
+
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+img,video,audio{max-width:100%}
+#floatCtl{opacity:.38;transition:opacity .25s}
+#floatCtl:hover,#floatCtl:focus-within,#floatCtl.touched{opacity:1}
+#speedBox{background:rgba(255,255,255,.28);backdrop-filter:blur(2px)}
+#floatCtl:hover #speedBox,#floatCtl.touched #speedBox{background:#fff}
+.arrowBtn{background:rgba(16,24,40,.42)}
+#floatCtl:hover .arrowBtn,#floatCtl.touched .arrowBtn{background:#101828}
+.arrowBtn.on{background:rgba(217,164,65,.75);color:#101828}
+#floatCtl:hover .arrowBtn.on,#floatCtl.touched .arrowBtn.on{background:#d9a441}
+#readBtn{background:#d9a441;color:#101828;border:0;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer;font-size:15px;margin-top:10px}
+body.reading{background:#fffdf6}
+body.reading main{max-width:720px}
+body.reading .note{border:0;box-shadow:none;background:transparent;border-top:2px solid #d9a441;border-radius:0}
+body.reading .text{font-size:21px;line-height:2.5}
+body.reading .next-hint,body.reading footer{display:none}
+.chapnav{display:flex;justify-content:space-between;gap:12px;margin:26px 0 6px;flex-wrap:wrap}
+.chapnav a{border:1px solid #d9a441;color:#101828;text-decoration:none;padding:9px 16px;border-radius:12px;font-weight:700;background:#fff}
+.swipehint{text-align:center;color:#667085;font-size:13px;margin:8px 0 0}
+@media(max-width:640px){body.reading .text{font-size:20px}}
 </style></head><body>
-<header><span class="sample">باب 1 — آواز کے ساتھ آزمائش</span><h1>Dynamo Primer — اردو ترجمہ</h1><p>باب 1: تعارف · اردو اور English آواز الگ الگ · متن آواز کے ساتھ scroll ہوگا</p><p style="margin-top:8px;font-size:13px"><a href="index.html" style="color:#f2cd7e">← اردو فہرست</a> · Last updated: 2 Jan 2027, 9:28 AM Asia/Riyadh</p></header>
+<header><span class="sample">باب 1 — آواز کے ساتھ آزمائش</span><h1>Dynamo Primer — اردو ترجمہ</h1><p>باب 1: تعارف · اردو اور English آواز الگ الگ · متن آواز کے ساتھ scroll ہوگا</p><p style="margin-top:8px;font-size:13px"><a href="index.html" style="color:#f2cd7e">← اردو فہرست</a> · Last updated: 2 Jan 2027, 11:20 AM Asia/Riyadh</p><br><button id="readBtn" aria-pressed="false">📖 Reading mode — پڑھنے کا موڈ</button></header>
 <main><section class="note" id="note0">
  <div class="nhead"><span class="num">1</span><h2>باب 1: تعارف (Introduction)</h2></div>
  <div class="players">
@@ -80,10 +101,12 @@ footer{text-align:center;color:#667085;padding:20px;font-size:14px}
  <p class="next-hint">آواز ختم ہونے پر اگلا نوٹ خود آ جائے گا ↓</p>
 </section>
 <section class="note" id="note5"><div class="nhead"><span class="num">✓</span><h2>باب 1 مکمل — اگلا باب یہاں آئے گا</h2></div><p style="text-align:center;color:#667085">باب 1 کی آواز مکمل۔ <a href="index.html">اردو فہرست پر واپس</a></p></section>
+<nav class="chapnav"><a href="index.html">→ پچھلا: تعارف (About)</a><a href="part1-foundations-ch1-4.html#2-dynamo-setup-for-dynamo">اگلا باب 2: Dynamo کی سیٹ اپ ←</a></nav>
+<p class="swipehint">کنارے سے swipe کریں: بائیں ← اگلا باب · دائیں → پچھلا باب</p>
 </main>
 <div id="floatCtl">
- <div id="speedBox" aria-label="Scrolling speed only"><button class="pm" id="speedPlus" aria-label="Scrolling faster">+</button><span id="speedVal">1.0×</span><button class="pm" id="speedMinus" aria-label="Scrolling slower">−</button></div>
  <button class="arrowBtn" id="scrollUp" aria-pressed="false" aria-label="Scroll up">↑</button>
+ <div id="speedBox" aria-label="Scrolling speed only"><button class="pm" id="speedPlus" aria-label="Scrolling faster">+</button><span id="speedVal">1.0×</span><button class="pm" id="speedMinus" aria-label="Scrolling slower">−</button></div>
  <button class="arrowBtn" id="scrollDown" aria-pressed="false" aria-label="Scroll down">↓</button>
 </div>
 <footer>مترجم / مرتب: Abid Sarfraz Khan #abidcdm · AI کی مدد سے تیار · اصل کتاب Autodesk، Apache License 2.0 · یہ سرکاری اشاعت نہیں</footer>
@@ -144,4 +167,15 @@ document.querySelectorAll('.note').forEach((note,i,notes)=>{
   });
  });
 });
+
+// Transparent floating control: highlight on touch/hover, fade back after.
+const floatCtl=document.getElementById('floatCtl');let floatTimer=null;
+['pointerdown','touchstart'].forEach(ev=>floatCtl.addEventListener(ev,()=>{floatCtl.classList.add('touched');clearTimeout(floatTimer);floatTimer=setTimeout(()=>floatCtl.classList.remove('touched'),2500);},{passive:true}));
+// Reading mode (sample)
+const readBtn=document.getElementById('readBtn');
+readBtn.addEventListener('click',()=>{const on=document.body.classList.toggle('reading');readBtn.setAttribute('aria-pressed',on);readBtn.textContent=on?'عام موڈ — Normal mode':'📖 Reading mode — پڑھنے کا موڈ';});
+// Edge swipe: start within 28px of left/right edge; swipe left = next chapter, swipe right = previous.
+let swipeX=null,swipeY=null,swipeEdge=false;
+window.addEventListener('touchstart',e=>{const t=e.touches[0];swipeX=t.clientX;swipeY=t.clientY;swipeEdge=(t.clientX<28||t.clientX>window.innerWidth-28);},{passive:true});
+window.addEventListener('touchend',e=>{if(swipeX===null||!swipeEdge)return;const t=e.changedTouches[0];const dx=t.clientX-swipeX,dy=t.clientY-swipeY;swipeX=null;if(Math.abs(dx)>70&&Math.abs(dy)<60){if(dx<0)location.href='part1-foundations-ch1-4.html#2-dynamo-setup-for-dynamo';else location.href='index.html';}},{passive:true});
 </script></body></html>
