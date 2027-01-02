@@ -1,143 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Abid Sarfraz Khan — Home | Dynamo Primer, Urdu Guides &amp; Lessons #abidcdm</title>
-<style>
-body{font-family:Georgia,'Noto Naskh Arabic','Noto Serif Devanagari','Noto Sans Bengali',serif;font-size:18px;line-height:1.7;max-width:900px;margin:auto;padding:0 20px 40px;color:#1a1a1a;background:#f4fafd}
-header img.profile{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #fff;float:right;margin:24px 0 8px 16px}
-@media(max-width:600px){header img.profile{width:84px;height:84px;margin-top:28px}}
-header{background:linear-gradient(180deg,#0b2a4a,#0b4f6c);margin:0 -20px;padding:0 20px 24px}
-@media(max-width:600px){h1{font-size:32px;line-height:1.25;padding-top:32px}body{font-size:17px}}
-h1{color:#fff;border:none;padding:28px 0 6px;margin:0;font-size:36px}
-h1+p{color:#dbeafe}
-a{color:#0b6fa4;text-decoration:none;font-weight:bold}
-a:hover{text-decoration:underline}
-.cards{display:block;margin:28px 0}
-.card{margin:0 0 18px;border:1px solid #bcd9e8;border-radius:14px;padding:20px 24px;background:#fff;box-shadow:0 4px 14px rgba(11,79,108,.12)}
-.card h2{margin-top:0;color:#0b4f6c}
-.card .big{font-size:22px}
-.note{background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:14px 18px;font-size:16px}
-footer{margin-top:32px;font-size:15px;color:#444;border-top:1px solid #ccc;padding-top:14px}
-.hours{overflow:hidden;box-sizing:border-box;background:#fff7e6;border:2px solid #f0c75e;border-radius:14px;padding:20px 24px;margin:0 0 28px;box-shadow:0 4px 14px rgba(240,199,94,.35)}
-.hours h2{margin-top:0;color:#8a5a00}
-.hours table{width:100%;border-collapse:collapse;font-size:16px;background:#fff}
-.hours th,.hours td{border:1px solid #f0d9a8;padding:10px 12px;text-align:left}
-.hours th{background:#ffedb8;color:#5c3d00}
-.hours tfoot td{font-weight:bold;background:#fff3d6}
-.hours .question{margin:14px 0 0;font-weight:bold;color:#8a5a00}
-
-/* Noon-style layout, same navy/gold theme — approved by Abid 23 Dec 2026 */
-body{max-width:1180px;padding:0 18px 40px;background:#f4fafd}
-.topbar{background:#073b5c;margin:0 -18px;padding:16px 22px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.brand{color:#fff;font-size:30px;font-weight:bold;line-height:1.1}.brand small{display:block;color:#f2c94c;font-size:16px;margin-top:4px}
-.search{flex:1;min-width:240px;display:flex}.search input{width:100%;border:0;border-radius:14px;padding:14px 18px;font-size:17px}
-.top-links{display:flex;align-items:center;gap:18px}.top-links a{color:#fff}.top-links a.gold{color:#f2c94c}
-.topbar img.profile{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff}
-.catnav{display:flex;gap:10px;overflow-x:auto;padding:16px 2px;white-space:nowrap}.catnav a{background:#eef4f8;color:#073b5c;border-radius:12px;padding:8px 14px;font-size:16px}.catnav a.main{background:#073b5c;color:#fff}
-header{margin:0;border-radius:24px;padding:30px 34px 34px;background:linear-gradient(180deg,#0b2a4a,#0b4f6c)}
-header img.profile{display:none}
-.lang-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}.lang-buttons a{background:#fff;color:#073b5c;border-radius:16px;padding:18px 20px;font-size:24px}.lang-buttons a:first-child{background:#f2c94c}.arabic-font{font-family:'Noto Naskh Arabic','Traditional Arabic',serif}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.card{margin:0}
-.quick-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:22px 0}.quick-cards .card{min-height:150px}
-@media(max-width:800px){.lang-buttons{grid-template-columns:repeat(2,1fr)}.cards,.quick-cards{grid-template-columns:1fr}.brand{font-size:26px}header{padding:24px 20px}}
-</style>
-</head>
-<body>
-<div class="topbar"><div class="brand">Abid Sarfraz Khan<small>ASK once, build smarter forever • Driven by Sharing • #AbidCDM</small></div><form class="search" onsubmit="return siteSearch(event)"><input id="site-search" list="search-options" placeholder="Search lessons, nodes, topics..." aria-label="Search lessons, nodes and topics"><datalist id="search-options"><option value="Urdu translation"><option value="Arabic translation"><option value="Hindi translation"><option value="Bengali translation"><option value="Daily Dynamo Lessons"><option value="Lesson 01"><option value="Python"><option value="Master Plan"></datalist></form><div class="top-links"><img class="profile" src="abid-profile.jpg" alt="Abid Sarfraz Khan"></div></div>
-<nav class="catnav" aria-label="Main categories"><a class="main" href="#translations">Translations</a><a class="main" href="lessons/plan.html">Daily Lessons</a><a href="master.html">Master Plan</a><a href="urdu-guides/">Urdu Guides</a><a href="https://www.youtube.com/@RevitDynamoUrduAcademy">YouTube</a><a href="https://www.linkedin.com/in/abidcdm">LinkedIn</a><a href="https://github.com/abidcdm">GitHub</a></nav>
-<header><h1>Dynamo Primer — Translations</h1>
-<p><strong>Complete Urdu, Arabic, Hindi and Bengali translations</strong> — as of December 2026, to the best of the public record, the first complete Urdu and Arabic translations.</p>
-<div class="lang-buttons"><a href="urdu/index.html">Urdu — اردو</a><a href="arabic/index.html">Arabic — <span class="arabic-font" lang="ar" dir="rtl">العربية</span></a><a href="hindi/index.html">Hindi — हिन्दी</a><a href="bengali/index.html">Bengali — বাংলা</a></div></header>
-
-<section id="home-hub" style="margin:28px 0">
-<h2 style="color:#073b5c">🏠 Home — All My Work</h2>
-<p><strong>Abid Sarfraz Khan</strong> • Site BIM Coordinator / Senior BIM Specialist, Saudi Arabia • Revit Structure, BIM Coordination &amp; Dynamo Automation</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
-<div class="card"><h2>📚 Urdu Guides</h2><p>All Urdu guides in one place</p><p><a href="urdu-guides/">Open Urdu Guides →</a></p></div>
-<div class="card"><h2>🛣️ Civil 3D Urdu</h2><p>Dynamo for Civil 3D guide</p><p><a href="civil3d-urdu/">Open Civil 3D →</a></p></div>
-<div class="card"><h2>🧮 QS Urdu</h2><p>Quantity Surveyors guide</p><p><a href="quantity-surveyors-urdu/">Open QS →</a></p></div>
-<div class="card"><h2>🦗 Grasshopper Urdu</h2><p>Grasshopper Primer translation</p><p><a href="grasshopper-urdu/">Open Grasshopper →</a></p></div>
-<div class="card"><h2>🌐 Digital Twin Urdu</h2><p>Digital Twin guide</p><p><a href="digital-twin-urdu/">Open Digital Twin →</a></p></div>
-<div class="card"><h2>🏗️ SDT Civil 3D Urdu</h2><p><a href="sdt-civil3d-urdu/">Open SDT Civil 3D →</a></p></div>
-<div class="card"><h2>🏢 SDT Revit Urdu</h2><p><a href="sdt-revit-urdu/">Open SDT Revit →</a></p></div>
-<div class="card"><h2>🔗 COBie / IFC Urdu</h2><p>buildingSMART guide</p><p><a href="cobie-ifc-buildingsmart-urdu/">Open COBie / IFC →</a></p></div>
-<div class="card"><h2>🎓 AU2023 Corridor</h2><p>Streamlining Corridor Workflows with Dynamo for Civil 3D • CES602153 — detailed Urdu web presentation</p><p><a href="au2023-corridor-dynamo-urdu/">Open AU2023 →</a></p></div>
-<div class="card"><h2>▶️ YouTube</h2><p>Revit Dynamo Urdu Academy</p><p><a href="https://www.youtube.com/@RevitDynamoUrduAcademy">Open YouTube →</a><br><a href="https://www.youtube.com/playlist?list=PLb3757peWIUo">Daily Dynamo Lessons</a><br><a href="https://www.youtube.com/playlist?list=PLIVfmWrAmquE">Revit Structure Playlist</a></p></div>
-<div class="card"><h2>💼 LinkedIn &amp; GitHub</h2><p><a href="https://www.linkedin.com/in/abidcdm">LinkedIn — Abid Sarfraz Khan</a><br><a href="https://github.com/abidcdm">GitHub — abidcdm</a></p></div>
-</div>
-</section>
-<div class="card" style="border-left:6px solid #d4af37">
-<h2>Disclaimer &amp; Copyright</h2>
-<p style="color:#c0392b"><strong>Original Work:</strong> <em>The Dynamo Primer</em> © Autodesk, Inc. The original work is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
-<p>The Urdu, Arabic, Hindi, and Bengali editions are derivative translations of the original work and are distributed under the same license. These translations are independently prepared and maintained, with the help of AI. Translator / compiler: <strong>Abid Sarfraz Khan #AbidCDM</strong>. They are <strong>not official Autodesk publications</strong>, and Autodesk does not sponsor, approve, or endorse them.</p>
-<p>As of December 2026, to the best of the public record, these are the first complete Urdu and Arabic translations of the Dynamo Primer.</p>
-<h2>Available Translations</h2>
-<p>Markdown source files: <a href="urdu/dynamo-primer-urdu.md">Urdu</a> · <a href="arabic/dynamo-primer-arabic.md">Arabic</a> · <a href="hindi/dynamo-primer-hindi.md">Hindi</a> · <a href="bengali/dynamo-primer-bengali.md">Bengali</a></p>
-<h2>Bridging the Language Gap</h2>
-<p>Dynamo software supports 13 languages: English, Czech, German, Spanish, French, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Russian, Simplified Chinese, and Traditional Chinese. However, Urdu, Arabic, Hindi, and Bengali are not currently included. This initiative aims to address that gap by making Dynamo learning resources more accessible to a wider community of learners and BIM professionals.</p>
-<h2>Acknowledgment — Thank You</h2>
-<p>Thank you to all who created Dynamo and helped make <em>The Dynamo Primer</em>:</p>
-<ul>
-<li><strong>Ian Keough</strong> — special thanks for initiating and guiding the Dynamo project</li>
-<li><strong>Matt Jezyk</strong> and the Dynamo Development team at Autodesk — initiated the Dynamo Primer project</li>
-<li><strong>Mode Lab</strong> — wrote the First Edition of the Primer</li>
-<li><strong>John Pierson (Parallax Team)</strong> — updated the Primer for Dynamo 2.0</li>
-<li><strong>Matterlab, Archilizer and Wood Rodgers</strong> — later updates, including Dynamo for Civil 3D</li>
-<li>Thank you to <a href="https://www.linkedin.com/in/mattjezyk/">Matt Jezyk</a>, <a href="https://www.linkedin.com/in/ian-keough-4b1ba91/">Ian Keough</a>, <a href="https://www.linkedin.com/in/zach-kron-1228549/">Zach Kron</a>, <a href="https://www.linkedin.com/in/racelamour/">Racel Amour</a> and <a href="https://www.linkedin.com/in/colinmccrone">Colin McCrone</a> for enthusiastic collaboration on Dynamo projects, and to Autodesk and the Dynamo community.</li>
-</ul>
-<p>Source: <a href="https://primer.dynamobim.org/en/index.html">The Dynamo Primer — Acknowledgments</a>. This translation project exists only because they first created and shared this knowledge.</p>
-
-<h2>About the Translator / Compiler</h2>
-<p><strong><a href="https://www.linkedin.com/in/abidcdm/">Abid Sarfraz Khan</a></strong> is a Site BIM Coordinator and Senior BIM Specialist based in Saudi Arabia, with extensive experience in Building Information Modelling, structural modelling, coordination, and construction documentation. His professional work focuses primarily on building projects, alongside infrastructure developments.</p>
-<p>His core tools include Autodesk Revit and Dynamo, with a particular interest in workflow automation, Excel-driven processes, computational design, and emerging AI technologies. He focuses on identifying repetitive tasks and developing practical solutions that improve productivity, accuracy, and efficiency in BIM workflows.</p>
-<p>Driven by a passion for continuous learning and knowledge sharing, he initiated this translation project to make <em>The Dynamo Primer</em> accessible in Urdu, Arabic, Hindi, and Bengali, helping remove language barriers and create more opportunities for people to learn and explore Dynamo.</p>
-</div>
-<h2 id="translations" style="color:#073b5c">Dynamo Primer Translations</h2>
-<p>About + Chapters 1–15 + Appendix, with the original pictures.</p>
-<div class="cards">
-  <div class="card">
-    <h2>Urdu — اردو</h2>
-    <p class="big"><a href="urdu/index.html">Dynamo Primer — اردو ترجمہ</a></p>
-    <p>مکمل اردو ترجمہ — تمام ابواب اور تصاویر کے ساتھ۔</p>
-  </div>
-  <div class="card">
-    <h2>Arabic — <span class="arabic-font" lang="ar" dir="rtl">العربية</span></h2>
-    <p class="big"><a href="arabic/index.html">Dynamo Primer — الترجمة العربية</a></p>
-    <p>الترجمة العربية الكاملة — جميع الفصول مع الصور الأصلية.</p>
-  </div>
-  <div class="card">
-    <h2>Hindi — हिन्दी</h2>
-    <p class="big"><a href="hindi/index.html">Dynamo Primer — हिंदी अनुवाद</a></p>
-    <p>पूरा हिंदी अनुवाद — सभी अध्याय और मूल तस्वीरों के साथ।</p>
-  </div>
-  <div class="card">
-    <h2>Bengali — বাংলা</h2>
-    <p class="big"><a href="bengali/index.html">Dynamo Primer — বাংলা অনুবাদ</a></p>
-    <p>সম্পূর্ণ বাংলা অনুবাদ — সব অধ্যায় ও মূল ছবিসহ।</p>
-  </div>
-</div>
-
-
-<div class="card" style="background:linear-gradient(135deg,#0b2f4f,#0b4f6c);color:#fff;border-radius:18px;padding:28px;box-shadow:0 8px 24px rgba(11,47,79,.25)">
-  <h2 style="color:#fff;margin-top:0">📘 Daily Dynamo Lessons</h2>
-  <p style="color:#d4af37;font-weight:bold">Free Urdu + English • Real nodes • Python • #abidcdm</p>
-  <p>Learn Dynamo step by step with short daily lessons, clear screenshots and downloadable practice files. 20 lessons, library top to bottom.</p>
-  <p>Lesson 01–02 tested ✓ &nbsp;•&nbsp; String Lessons 21–28 planned after Lesson 20, same format</p>
-  <p><a href="lessons/lesson-01/" style="display:inline-block;background:#d4af37;color:#0b2f4f;font-weight:bold;padding:12px 26px;border-radius:999px;text-decoration:none;margin:6px 8px 6px 0">Start Lesson 01 →</a>
-  <a href="lessons/plan.html" style="display:inline-block;border:2px solid #d4af37;color:#fff;font-weight:bold;padding:10px 24px;border-radius:999px;text-decoration:none;margin:6px 0">All Lessons Plan</a></p>
-</div>
-
-
-<div class="hours">
-  <h2>⏱️ Total hours spent making these lessons</h2>
-  <table style="width:100%;border-collapse:collapse;text-align:center;font-size:12px;table-layout:fixed"><tr><th rowspan="2">Les-<br>son</th><th rowspan="2">Ho-<br>urs</th><th rowspan="2">Abid<br>input</th><th rowspan="2">AI<br>input</th><th rowspan="2">To-<br>tal</th><th colspan="2">Checked / Verified</th></tr><tr><th>AI</th><th>Abid</th></tr><tr><td>Lesson 01</td><td>1.5</td><td>60%</td><td>40%</td><td>100%</td><td>✓</td><td>✗</td></tr><tr><td><b>Total so far</b></td><td><b>1.5 hours</b></td><td colspan="5"></td></tr></table>
-  <p class="question">We took about 1 hour 30 minutes to make Lesson 01 — how long did it take you to learn it? Tell us!</p>
-</div>
-
-
-
-
-<script>function siteSearch(e){e.preventDefault();var q=document.getElementById('site-search').value.toLowerCase();var map=[['urdu','urdu/index.html'],['arabic','arabic/index.html'],['hindi','hindi/index.html'],['bengali','bengali/index.html'],['python','lessons/lesson-18/python.html'],['master','master.html'],['lesson 01','lessons/lesson-01/'],['lesson','lessons/plan.html']];for(var i=0;i<map.length;i++){if(q.indexOf(map[i][0])>-1){location.href=map[i][1];return false;}}location.href='lessons/plan.html';return false;}</script><script data-goatcounter="https://abidcdm.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
-</html>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Abid Sarfraz Khan — Home | Dynamo Primer, Urdu Guides &amp; Lessons #abidcdm</title><meta name="description" content="Abid Sarfraz Khan — Senior BIM Specialist. Dynamo Primer translations in Urdu, Arabic, Hindi and Bengali, Urdu BIM guides, Daily Dynamo Lessons and Revit Dynamo Urdu Academy. #AbidCDM"><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#1c2b3a}img{max-width:100%}a{text-decoration:none;color:inherit}.wrap{max-width:1140px;margin:auto;padding:0 24px}.bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:16px;padding-bottom:16px}.brand{display:flex;gap:12px;align-items:center}.brand b{display:block}.brand small{color:#6b7a8d}.mark{width:44px;height:44px;display:grid;place-items:center;font-weight:800}nav{display:flex;gap:22px;font-weight:600;font-size:14px;flex-wrap:wrap}.eye{letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:800}h1{margin:14px 0;line-height:1.05}h2{font-size:34px;margin:8px 0 24px}.lead{font-size:18px;line-height:1.65;max-width:640px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{padding:13px 22px;font-weight:700}.stats{display:flex;gap:38px;flex-wrap:wrap;margin-top:44px}.stats b{font-size:27px;display:block}.stats span{font-size:13px;opacity:.8}section{padding:64px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{padding:26px;display:flex;flex-direction:column;gap:8px}.card h3{margin:6px 0 0}.card p{color:#5d6d80;line-height:1.55;margin:0}.card b{margin-top:auto;padding-top:14px}.ic{width:46px;height:46px;display:grid;place-items:center;font-weight:800}.yt{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}.yt img{width:100%;height:100%;object-fit:cover;opacity:.92}.yt iframe{width:100%;height:100%;border:0}.play{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;color:#fff;font-size:64px;text-align:center;background:linear-gradient(135deg,#0d2a4d,#173f68)}.play small{font-size:16px;font-weight:700;line-height:1.5}.sub{color:#5d6d80;line-height:1.6}.about p{line-height:1.75;max-width:780px}footer{padding:38px 0;line-height:1.65}@media(max-width:760px){.grid{grid-template-columns:1fr}nav{gap:14px}.bar{align-items:flex-start;flex-direction:column}section{padding:44px 0}h2{font-size:28px}.stats{gap:22px}.btn{flex:1;text-align:center}}
+body{background:#fbfbfc}header{background:#101828;color:#fff}.brand small{color:#b8c2d4}.mark{background:linear-gradient(135deg,#d9a441,#f2cd7e);color:#101828;border-radius:50%}
+.hero{background:radial-gradient(700px 400px at 85% 10%,#2a4a7a,#101828 65%);color:#fff;padding:88px 0}h1{font-size:64px;letter-spacing:-1px}h1 em{color:#f2cd7e;font-style:normal}
+.eye{color:#d9a441}.btn{background:#d9a441;color:#101828;border-radius:999px}.btn.alt{background:transparent;color:#fff;border:1px solid #8fa2bd}
+.card{background:#fff;border-radius:20px;box-shadow:0 8px 28px rgba(16,24,40,.07)}.ic{background:#101828;color:#f2cd7e;border-radius:50%}.card b{color:#b9821e}
+.video{background:#101828;color:#fff}.video .sub{color:#b8c2d4}.yt{border-radius:20px}footer{background:#fff;border-top:1px solid #e7ebf2}</style></head><body>
+<header><div class="wrap bar"><a class="brand" href="#"><span class="mark">A</span><span><b>Abid Sarfraz Khan</b><small>Senior BIM Specialist · Riyadh</small></span></a>
+<nav><a href="#translations">Translations</a><a href="#guides">Guides</a><a href="#video">Lessons</a><a href="#about">About</a><a href="https://www.youtube.com/@RevitDynamoUrduAcademy">YouTube</a><a href="https://www.linkedin.com/in/abidcdm">LinkedIn</a><a href="https://github.com/abidcdm">GitHub</a></nav></div></header>
+<section class="hero"><div class="wrap"><p class="eye">Driven by Sharing · #AbidCDM</p><h1>ASK once,<br>build smarter <em>forever.</em></h1>
+<p class="lead">Revit Structure, BIM coordination and Dynamo automation — accurate, practical work, shared freely in Urdu and English.</p>
+<div class="actions"><a class="btn" href="#guides">Explore Guides</a><a class="btn alt" href="https://www.youtube.com/@RevitDynamoUrduAcademy">Watch on YouTube</a></div>
+<div class="stats"><div><b>4</b><span>Primer languages</span></div><div><b>20</b><span>Daily Dynamo Lessons</span></div><div><b>9+</b><span>Urdu guides</span></div><div><b>17K+</b><span>LinkedIn followers</span></div></div></div></section>
+<section id="guides"><div class="wrap"><p class="eye">Guides</p><h2>Learn, step by step</h2><div class="grid"><a class="card" href="urdu-guides/"><span class="ic">U</span><h3>Urdu Guides</h3><p>All Urdu guides in one place</p><b>Open guide →</b></a>
+<a class="card" href="civil3d-urdu/"><span class="ic">C</span><h3>Civil 3D Urdu</h3><p>Dynamo for Civil 3D, chapter by chapter</p><b>Open guide →</b></a>
+<a class="card" href="grasshopper-urdu/"><span class="ic">G</span><h3>Grasshopper Urdu</h3><p>Word-for-word Urdu translation, non-commercial</p><b>Open guide →</b></a>
+<a class="card" href="quantity-surveyors-urdu/"><span class="ic">Q</span><h3>QS Urdu</h3><p>Quantity surveying with Revit and Excel</p><b>Open guide →</b></a>
+<a class="card" href="au2023-corridor-dynamo-urdu/"><span class="ic">A</span><h3>AU2023 Corridor</h3><p>Corridor workflows with Dynamo, in Urdu</p><b>Open guide →</b></a>
+<a class="card" href="#translations"><span class="ic">D</span><h3>Dynamo Primer</h3><p>Translations in Urdu, Arabic, Hindi and Bengali</p><b>Open guide →</b></a><a class="card" href="digital-twin-urdu/"><span class="ic">🌐</span><h3>Digital Twin Urdu</h3><p>Digital Twin guide in Urdu</p><b>Open guide →</b></a>
+<a class="card" href="sdt-civil3d-urdu/"><span class="ic">🏗</span><h3>SDT Civil 3D Urdu</h3><p>Site development tools for Civil 3D</p><b>Open guide →</b></a>
+<a class="card" href="sdt-revit-urdu/"><span class="ic">🏢</span><h3>SDT Revit Urdu</h3><p>Site development tools for Revit</p><b>Open guide →</b></a>
+<a class="card" href="cobie-ifc-buildingsmart-urdu/"><span class="ic">🔗</span><h3>COBie / IFC Urdu</h3><p>buildingSMART guide in Urdu</p><b>Open guide →</b></a></div></div></section>
+<div id="video">
+<section class="video"><div class="wrap"><p class="eye">Watch & Learn</p><h2>Daily Dynamo Lesson 01</h2>
+<p class="sub">My YouTube lesson, embedded here. It loads only when you press play, so the page stays light and fast.</p>
+<div class="yt" onclick="this.innerHTML='<iframe src=\'https://www.youtube.com/embed/9naGziXGme8?autoplay=1\' title=\'Daily Dynamo Lesson 01\' allow=\'autoplay; encrypted-media; picture-in-picture\' allowfullscreen></iframe>'">
+<span class="play">▶<small>Daily Dynamo Lesson 01<br>Press play — video loads from YouTube</small></span></div>
+<p class="sub"><a href="https://www.youtube.com/@RevitDynamoUrduAcademy">Revit Dynamo Urdu Academy on YouTube →</a></p></div></section></div>
+<section id="translations"><div class="wrap"><p class="eye">Dynamo Primer — Translations</p><h2>Complete Urdu, Arabic, Hindi and Bengali translations</h2>
+<p class="sub">About + Chapters 1–15 + Appendix, with the original pictures — as of December 2026, to the best of the public record, the first complete Urdu and Arabic translations.</p>
+<div class="grid">
+<a class="card" href="urdu/index.html"><span class="ic">U</span><h3>Urdu — اردو</h3><p>مکمل اردو ترجمہ — تمام ابواب اور تصاویر کے ساتھ۔</p><b>Open translation →</b></a>
+<a class="card" href="arabic/index.html"><span class="ic">A</span><h3>Arabic — العربية</h3><p>الترجمة العربية الكاملة — جميع الفصول مع الصور الأصلية.</p><b>Open translation →</b></a>
+<a class="card" href="hindi/index.html"><span class="ic">H</span><h3>Hindi — हिन्दी</h3><p>पूरा हिंदी अनुवाद — सभी अध्याय और मूल तस्वीरों के साथ।</p><b>Open translation →</b></a>
+<a class="card" href="bengali/index.html"><span class="ic">B</span><h3>Bengali — বাংলা</h3><p>সম্পূর্ণ বাংলা অনুবাদ — সব অধ্যায় ও মূল ছবিসহ।</p><b>Open translation →</b></a>
+</div><p class="sub">Markdown source files: <a href="urdu/dynamo-primer-urdu.md"><b>Urdu</b></a> · <a href="arabic/dynamo-primer-arabic.md"><b>Arabic</b></a> · <a href="hindi/dynamo-primer-hindi.md"><b>Hindi</b></a> · <a href="bengali/dynamo-primer-bengali.md"><b>Bengali</b></a></p>
+<p class="sub">Dynamo software supports 13 languages, but Urdu, Arabic, Hindi and Bengali are not currently included. This initiative aims to address that gap for learners and BIM professionals.</p></div></section>
+<section><div class="wrap"><p class="eye">Daily Dynamo Lessons</p><h2>Learn Dynamo step by step</h2>
+<p class="sub">Free Urdu + English • Real nodes • Python • #abidcdm — 20 lessons with clear screenshots and downloadable practice files. Lesson 01–02 tested ✓ • String Lessons 21–28 planned after Lesson 20, same format.</p>
+<div class="actions"><a class="btn" href="lessons/lesson-01/">Start Lesson 01 →</a><a class="btn alt" style="color:#101828;border-color:#8fa2bd" href="lessons/plan.html">All Lessons Plan</a><a class="btn alt" style="color:#101828;border-color:#8fa2bd" href="master.html">Master Plan</a></div>
+<p class="sub"><a href="https://www.youtube.com/playlist?list=PLb3757peWIUo"><b>Daily Dynamo Lessons playlist →</b></a> · <a href="https://www.youtube.com/playlist?list=PLIVfmWrAmquE"><b>Revit Structure playlist →</b></a></p></div></section>
+<section id="about" class="about"><div class="wrap"><p class="eye">About</p><h2>Abid Sarfraz Khan</h2>
+<p>I am Abid Sarfraz Khan, a Senior BIM Specialist with experience in structural BIM for buildings and infrastructure. I specialise in Revit Structure, BIM coordination, and Dynamo automation, and I focus on accurate, practical work that helps the team. My goal is to keep learning, solve problems well, and share knowledge with others.</p></div></section>
+<section class="about"><div class="wrap"><p class="eye">Acknowledgment — Thank You</p><h2>Thank you</h2>
+<p>Thank you to all who created Dynamo and helped make <a href="https://primer.dynamobim.org/en/index.html"><b>The Dynamo Primer</b></a>: <a href="https://www.linkedin.com/in/ian-keough-4b1ba91/"><b>Ian Keough</b></a>, <a href="https://www.linkedin.com/in/mattjezyk/"><b>Matt Jezyk</b></a> and the Dynamo Development team at Autodesk, Mode Lab, John Pierson (Parallax Team), Matterlab, Archilizer and Wood Rodgers. Thank you to Matt Jezyk, Ian Keough, <a href="https://www.linkedin.com/in/zach-kron-1228549/"><b>Zach Kron</b></a>, <a href="https://www.linkedin.com/in/racelamour/"><b>Racel Amour</b></a> and <a href="https://www.linkedin.com/in/colinmccrone"><b>Colin McCrone</b></a> for enthusiastic collaboration on Dynamo projects, and to Autodesk and the Dynamo community.</p></div></section>
+<footer><div class="wrap"><p><b>Abid Sarfraz Khan</b> · ASK once, build smarter forever · Driven by Sharing · #AbidCDM</p>
+<p><b>Disclaimer &amp; Copyright:</b> Original Work: <a href="https://primer.dynamobim.org/en/index.html">The Dynamo Primer</a> © Autodesk, Inc., licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. The Urdu, Arabic, Hindi and Bengali editions are derivative translations distributed under the same license, independently prepared and maintained with the help of AI. Translator/compiler: Abid Sarfraz Khan #AbidCDM. They are not official Autodesk publications, and Autodesk does not sponsor, approve, or endorse them. Not an official Mode Lab or McNeel publication.</p>
+<p><a href="https://www.linkedin.com/in/abidcdm">LinkedIn</a> · <a href="https://github.com/abidcdm">GitHub</a> · <a href="https://www.youtube.com/@RevitDynamoUrduAcademy">YouTube</a></p></div></footer></body></html>
