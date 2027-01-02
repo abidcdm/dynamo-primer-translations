@@ -1,66 +1,28 @@
 <!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grasshopper — ایک جائزہ | اردو</title>
-<style>
-body{margin:0;font-family:system-ui,'Noto Nastaliq Urdu',serif;color:#222;background:#fff;line-height:2}
-header{border-bottom:3px solid #7ab648;padding:18px 28px;display:flex;justify-content:space-between;flex-wrap:wrap}
-header b{font-size:22px} header span{color:#666}
-.wrap{display:grid;grid-template-columns:280px 1fr;max-width:1200px;margin:auto}
-nav{border-inline-end:1px solid #ddd;padding:24px;background:#fafafa}
-nav h3{color:#5a8f2a;margin-top:0} nav a{display:block;color:#333;text-decoration:none;padding:4px 0}
-nav a.active{color:#5a8f2a;font-weight:bold} nav .sec{font-weight:bold;margin-top:16px;color:#111}
-main{padding:28px 36px;max-width:820px} h1{font-size:34px;line-height:1.5;border-bottom:1px solid #ddd;padding-bottom:12px}
-h2{color:#5a8f2a;margin-top:32px} figure{margin:24px 0;text-align:center} img{max-width:100%;border:1px solid #ddd}
-figcaption{color:#555;font-size:14px;line-height:1.8} .remember{background:#f4f9ec;border-inline-start:4px solid #7ab648;padding:16px 20px}
-footer{border-top:1px solid #ddd;padding:20px 28px;color:#555;font-size:14px;line-height:1.9}
-.pager{display:flex;justify-content:space-between;margin-top:36px} .pager a{color:#5a8f2a}
-@media(max-width:800px){.wrap{grid-template-columns:1fr}nav{border:0}}
-</style></head><body>
-<header><b>The Grasshopper Primer — اردو</b><span>Third Edition کی طرز پر • باب 1</span></header>
-<div class="wrap">
-<nav>
-<h3>فہرست</h3>
-<div class="sec">Introduction — تعارف</div>
-<a class="active" href="#">Grasshopper — ایک جائزہ</a>
-<a href="#">Grasshopper کیوں؟</a>
-<div class="sec">Hello Grasshopper</div>
-<a href="#">پہلی Definition بنائیں</a>
-<div class="sec">Anatomy of a Definition</div>
-<a href="#">Definition کس سے بنتی ہے؟</a>
-<div class="sec">Building Blocks of Algorithms</div>
-<a href="#">سادہ شروعات، پھر پیچیدگی</a>
-<div class="sec">Designing with Lists</div>
-<a href="#">List کیا ہے؟</a>
-<div class="sec">Designing with Data Trees</div>
-<a href="#">Data Tree کیا ہے؟</a>
-<div class="sec">Appendix — ضمیمہ</div>
-<a href="#">حوالے اور فائلیں</a>
-</nav>
-<main>
-<p>Introduction &nbsp;›&nbsp; Grasshopper — ایک جائزہ</p>
-<h1>Grasshopper — ایک جائزہ</h1>
-<p><strong>Grasshopper</strong> ایک بصری پروگرامنگ (Visual Programming) ایڈیٹر ہے جو Rhino کے اندر چلتا ہے۔ آپ کوڈ لکھنے کے بجائے canvas پر components رکھتے ہیں، انہیں wires سے جوڑتے ہیں، اور slider بدلتے ہی geometry خود تازہ ہو جاتی ہے۔ یہی پیرامیٹرک (Parametric) سوچ ہے: شکل ہاتھ سے نہیں، اصول اور اعداد سے بنتی ہے۔</p>
-<h2>بصری پروگرامنگ کیا ہے؟</h2>
-<p>عام پروگرامنگ میں کوڈ متن میں لکھا جاتا ہے۔ بصری پروگرامنگ میں آپ خانے (components) جوڑ کر ترتیب بناتے ہیں؛ شرط صرف یہ ہے کہ ہر خانے کو درست قسم کا ڈیٹا ملے۔</p>
-<figure><img src="https://grasshopperprimer.com/en/0-about/images/python-and-gh-sine.png" alt="Python اور Grasshopper میں sine curve">
-<figcaption>Fig. 1.1 — Python اور Grasshopper میں sine curve<br><span dir="ltr">Image: The Grasshopper Primer (Mode Lab), CC BY-NC-SA 3.0 — <a href="https://grasshopperprimer.com/en/0-about/1-grasshopper-an-overview.html">original page</a></span></figcaption></figure>
-<h2>Grasshopper کھولنا</h2>
-<p>Rhino کی command line میں <span dir="ltr">Grasshopper</span> لکھیں۔ Canvas پر components رکھیں، wires سے جوڑیں، اور مکمل خاکے کو definition کہتے ہیں، فائل <span dir="ltr">.gh</span>۔</p>
-<figure><img src="https://grasshopperprimer.com/en/0-about/images/gh-definition.png" alt="Components اور wires سے بنی definition">
-<figcaption>Fig. 1.2 — Components اور wires سے بنی Grasshopper definition<br><span dir="ltr">Image: The Grasshopper Primer (Mode Lab), CC BY-NC-SA 3.0 — <a href="https://grasshopperprimer.com/en/0-about/1-grasshopper-an-overview.html">original page</a></span></figcaption></figure>
-<h2>Live تعلق</h2>
-<p>Slider بدلتے ہی حل دوبارہ گنا جاتا ہے اور Rhino viewport میں preview فوراً بدلتا ہے۔ یاد رکھیں preview اصل geometry نہیں؛ مستقل بنانے کے لیے Bake کرنا ہوتا ہے۔</p>
-<figure><img src="https://grasshopperprimer.com/en/0-about/images/flow.png" alt="Program flow">
-<figcaption>Fig. 1.3 — Program flow بائیں سے دائیں<br><span dir="ltr">Image: The Grasshopper Primer (Mode Lab), CC BY-NC-SA 3.0 — <a href="https://grasshopperprimer.com/en/0-about/1-grasshopper-an-overview.html">original page</a></span></figcaption></figure>
-<div class="remember"><h2>یاد رکھنے کی باتیں</h2><ul>
-<li>Grasshopper، Rhino سے جڑا ہوا graphical algorithm editor ہے۔</li>
-<li>Algorithm قدم بہ قدم طریقہ ہے جو کوئی کام کرتا ہے۔</li>
-<li>آپ algorithm بنا کر Rhino کے کام خودکار کرتے ہیں۔</li>
-</ul></div>
-<div class="pager"><span>→ پچھلا</span><a href="#">اگلا باب ←</a></div>
+<style>body{margin:0;font-family:system-ui,'Noto Nastaliq Urdu',serif;color:#222;background:#fff;line-height:2}header{border-bottom:3px solid #7ab648;padding:18px 28px;display:flex;justify-content:space-between;flex-wrap:wrap}header b{font-size:22px}header span{color:#666}.wrap{display:grid;grid-template-columns:280px 1fr;max-width:1200px;margin:auto}nav{border-inline-end:1px solid #ddd;padding:24px;background:#fafafa}nav h3{color:#5a8f2a;margin-top:0}nav a{display:block;color:#333;text-decoration:none;padding:4px 0}nav a.active{color:#5a8f2a;font-weight:bold}nav .sec{font-weight:bold;margin-top:16px}main{padding:28px 36px;max-width:820px}h1{font-size:34px;line-height:1.5;border-bottom:1px solid #ddd;padding-bottom:12px}h2{color:#5a8f2a;margin-top:32px}figure{margin:24px 0;text-align:center}img{max-width:100%;border:1px solid #ddd}figcaption{color:#555;font-size:14px;line-height:1.8}.remember{background:#f4f9ec;border-inline-start:4px solid #7ab648;padding:16px 20px}footer{border-top:1px solid #ddd;padding:20px 28px;color:#555;font-size:14px;line-height:1.9}.pager{display:flex;justify-content:space-between;margin-top:36px}.pager a{color:#5a8f2a}@media(max-width:800px){.wrap{grid-template-columns:1fr}nav{border:0}}</style></head><body>
+<header><b>The Grasshopper Primer — اردو</b><span>Third Edition • باب 1</span></header>
+<div class="wrap"><nav><h3>فہرست</h3><div class="sec">Introduction — تعارف</div><a class="active" href="chapter-01.html">Grasshopper — ایک جائزہ</a><div class="sec">Hello Grasshopper</div><a href="chapter-02.html">اگلا باب</a></nav>
+<main><h1>Grasshopper — ایک جائزہ (Grasshopper - an Overview)</h1>
+<p>گراس ہوپر (Grasshopper) ایک بصری پروگرامنگ ایڈیٹر (visual programming editor) ہے جسے ڈیوڈ رٹن (David Rutten) نے رابرٹ میک نیل اینڈ ایسوسی ایٹس (Robert McNeel &amp; Associates) میں تیار کیا۔ Rhino3D کے پلگ اِن (plug-in) کے طور پر، Grasshopper اس مضبوط اور ہمہ جہت ماڈلنگ ماحول (modeling environment) کے ساتھ جڑا ہوا ہے جسے تخلیقی پیشہ ور افراد مختلف شعبوں میں استعمال کرتے ہیں، جن میں فنِ تعمیر (architecture)، انجینئرنگ (engineering)، مصنوعات کا ڈیزائن (product design) اور بہت کچھ شامل ہے۔ مل کر، Grasshopper اور Rhino ہمیں ماڈلز پر درست پیرامیٹرک کنٹرول (parametric control) متعین کرنے کا موقع، تخلیقی ڈیزائن کے ورک فلو (generative design workflows) کو آزمانے کی صلاحیت، اور اعلیٰ درجے کی پروگرامنگ منطق (higher-level programming logic) تیار کرنے کا پلیٹ فارم دیتے ہیں — یہ سب ایک آسان، گرافیکل انٹرفیس (graphical interface) کے اندر۔</p>
+<p>Grasshopper کی ابتدا Rhino3D ورژن 4 کے ”Record History“ بٹن کی فعالیت سے ملتی ہے۔ اس بلٹ اِن خصوصیت نے صارفین کو یہ سہولت دی کہ جیسے جیسے آپ آگے بڑھیں، ماڈلنگ کے طریقے پس منظر میں خاموشی سے محفوظ ہوتے رہیں۔ اگر آپ ریکارڈنگ آن رکھ کر چار خموں (curves) کو لوفٹ (loft) کرتے اور پھر ان میں سے کسی ایک خم کے کنٹرول پوائنٹس (control points) میں تبدیلی کرتے، تو سطح کی جیومیٹری (surface geometry) تازہ ہو جاتی۔ 2008 میں ڈیوڈ نے سوال اٹھایا: ”اگر آپ کو اس ہسٹری پر زیادہ واضح کنٹرول حاصل ہو تو کیا ہو؟“ اور Grasshopper کا پیش رو، Explicit History، وجود میں آیا۔ اس نے ہسٹری ٹری (history tree) کو تفصیل سے ترمیم کے لیے کھول دیا اور صارف کو یہ طاقت دی کہ وہ Rhino3D کی بلٹ اِن صلاحیتوں سے آگے منطقی سلسلے (logical sequences) تیار کر سکے۔ چھ سال بعد، Grasshopper اب ایک مضبوط بصری پروگرامنگ ایڈیٹر ہے جسے باہر سے تیار کردہ ایڈ آنز (add-ons) کے مجموعوں سے بڑھایا جا سکتا ہے۔ مزید یہ کہ اس نے کئی صنعتوں کے پیشہ ور افراد کے ورک فلو کو بنیادی طور پر بدل دیا ہے اور صارفین کی ایک فعال عالمی برادری کو پروان چڑھایا ہے۔</p>
+<p>یہ پرائمر بنیادوں (Foundations) پر توجہ دیتا ہے، اور وہ بنیادی علم پیش کرتا ہے جو آپ کو Grasshopper کے باقاعدہ استعمال میں اترنے کے لیے درکار ہے، نیز کئی راستے کہ آپ اپنی تخلیقی مشق میں مزید آگے کیسے بڑھ سکتے ہیں۔ آگے دی گئی تفصیلات، خاکوں (diagrams) اور مثالوں میں جانے سے پہلے، آئیے بات کریں کہ بصری پروگرامنگ (visual programming) کیا ہے، Grasshopper انٹرفیس اور اصطلاحات کی بنیادی باتیں کیا ہیں، اور ویو پورٹ فیڈ بیک (viewport feedback) اور صارف کے تجربے کی ”لائیو“ خصوصیات کیا ہیں۔</p>
+<h2>بصری پروگرامنگ (Visual Programming)</h2>
+<p>بصری پروگرامنگ کمپیوٹر پروگرامنگ کا ایک نمونہ (paradigm) ہے جس کے اندر صارف منطقی عناصر (logic elements) کو متن کے بجائے گرافیکل طور پر چلاتا ہے۔ سب سے معروف متنی پروگرامنگ زبانیں، جیسے C#، Visual Basic، Processing — اور Rhino کے قریب تر — Python اور Rhinoscript، ہم سے مطالبہ کرتی ہیں کہ ہم ایسا کوڈ لکھیں جو زبان کے مخصوص نحو (syntax) کا پابند ہو۔ اس کے برعکس، بصری پروگرامنگ ہمیں فعال بلاکس (functional blocks) کو اعمال کے ایک سلسلے میں جوڑنے دیتی ہے جہاں واحد درکار ”نحو“ یہ ہے کہ بلاکس کے اِن پٹ (inputs) کو مناسب قسم کا ڈیٹا ملے، اور مثالی طور پر وہ مطلوبہ نتیجے کے مطابق ترتیب دیا گیا ہو — Data Stream Matching اور Designing with Data Trees کے حصے دیکھیں۔ بصری پروگرامنگ کی یہ خصوصیت نئی زبان سیکھنے کی عام رکاوٹ کو دور کرتی ہے، چاہے وہ بولی جانے والی زبان ہی کیوں نہ ہو، اور انٹرفیس کو سامنے لاتی ہے، جو ڈیزائنرز کے لیے Grasshopper کو زیادہ مانوس میدان میں رکھتا ہے۔</p>
+<figure><img src="https://grasshopperprimer.com/en/0-about/images/python-and-gh-sine.png" alt="Python and Grasshopper sine curve"><figcaption>Fig. 1.1 — یہ تصویر Python اور Grasshopper میں سائن خم (sine curve) کھینچنے کا عمل دکھاتی ہے۔ تصویر: The Grasshopper Primer (Mode Lab)، CC BY-NC-SA 3.0</figcaption></figure>
+<h2>Grasshopper کھولنا (Opening Grasshopper)</h2>
+<p>Grasshopper اور اس کی بصری پروگرامنگ صلاحیتوں تک رسائی کے لیے، ہمیں پروگرام Grasshopper3D.com ویب سائٹ سے ڈاؤن لوڈ اور انسٹال کرنا ہوگا۔ انسٹال ہونے کے بعد، ہم Rhino کمانڈ لائن (Command Line) میں ”Grasshopper“ لکھ کر پلگ اِن کھول سکتے ہیں۔ Rhino کے نئے سیشن میں پہلی بار ایسا کرنے پر، ہمیں Grasshopper لوڈنگ پرامپٹ (loading prompt) اور اس کے بعد Grasshopper ایڈیٹر ونڈو (editor window) دکھائی دے گی۔ اب ہم ”کینوس“ (canvas) پر ”کمپوننٹس“ (components) نامی فعال بلاکس شامل کر سکتے ہیں، انہیں ”وائرز“ (wires) سے جوڑ سکتے ہیں، اور پوری ”ڈیفینیشن“ (definition) کو .ghx فائل فارمیٹ میں محفوظ کر سکتے ہیں۔</p>
+<figure><img src="https://grasshopperprimer.com/en/0-about/images/gh-definition.png" alt="Grasshopper definition"><figcaption>Fig. 1.2 — ایک Grasshopper ڈیفینیشن، جو کینوس پر وائرز سے جڑے کمپوننٹس سے بنی ہے۔ تصویر: The Grasshopper Primer (Mode Lab)، CC BY-NC-SA 3.0</figcaption></figure>
+<h2>لائیو کنکشن (Live Connection)</h2>
+<p>جب ہم Grasshopper ڈیفینیشن تیار کرنا شروع کر دیں اور جیومیٹری کو کنٹرول کرنے کے لیے اپنے کینوس میں ”سلائیڈر“ (slider) اشیاء بنا لیں، تو ہم فطری طور پر اس کنکشن کو محسوس کر سکتے ہیں جو ہم نے اس اِن پٹ شے اور Rhino کے ویو پورٹس میں نظر آنے والی چیز کے درمیان بنایا ہے۔ یہ کنکشن بنیادی طور پر لائیو ہے — اگر ہم سلائیڈر کی گرفت (grip) کو ایڈجسٹ کریں، تو ہم اس کے نتائج دیکھیں گے کہ ہماری ڈیفینیشن کے اندر کہیں ایک اِن پٹ بدل گیا ہے اور پروگرام کو حل دوبارہ گننے اور تازہ صورت دکھانے کے لیے پھر سے حل کرنا ہوگا۔ Grasshopper استعمال شروع کرتے وقت ہمارے فائدے کے لیے، جو جیومیٹری پیش نظارہ (geometry preview) ہم دیکھتے ہیں وہ حل کی ہلکی پھلکی نمائندگی ہے اور خودکار طور پر تازہ ہو جاتا ہے۔ اس کنکشن کو ابھی نوٹ کرنا اہم ہے، کیونکہ جیسے جیسے آپ کی ڈیفینیشنز پیچیدہ ہوتی جائیں گی، ڈیٹا کے بہاؤ (flow of data)، ”سولور“ (solver) کی حالت، اور Rhino ویو پورٹ میں پیش نظارہ ہونے والی چیز کو مہارت سے سنبھالنا بہت سی ناپسندیدہ پریشانیوں سے بچائے گا۔</p>
+<figure><img src="https://grasshopperprimer.com/en/0-about/images/flow.png" alt="Program flow"><figcaption>Fig. 1.3 — پروگرام کا بہاؤ بائیں سے دائیں۔ تصویر: The Grasshopper Primer (Mode Lab)، CC BY-NC-SA 3.0</figcaption></figure>
+<div class="remember"><h2>یاد رکھنے کی باتیں (Things to Remember)</h2><ul>
+<li>Grasshopper ایک گرافیکل الگورتھم ایڈیٹر (graphical algorithm editor) ہے جو Rhino3D کے ماڈلنگ اوزاروں کے ساتھ جڑا ہوا ہے۔</li>
+<li>الگورتھم (Algorithms) مرحلہ وار طریقے ہیں جو کوئی عمل انجام دینے کے لیے بنائے جاتے ہیں۔</li>
+<li>آپ Grasshopper کو الگورتھم ڈیزائن کرنے کے لیے استعمال کرتے ہیں جو پھر Rhino3D میں کاموں کو خودکار (automate) بناتے ہیں۔</li>
+<li>اگر آپ کو واضح نہ ہو کہ Grasshopper میں کوئی مخصوص عمل کیسے انجام دیں، تو شروع کرنے کا آسان طریقہ یہ ہوگا کہ Rhino کمانڈز استعمال کر کے دستی اور تدریجی طور پر الگورتھم بنانے کی کوشش کریں۔</li></ul></div>
+<p>جب آپ پہلی بار Grasshopper کو آزمانا شروع کریں یا اپنی مہارتیں مزید بڑھائیں، تو آپ عالمی Grasshopper برادری میں شامل ہو چکے ہیں، جو کئی شعبوں کے فعال ارکان سے بھری ہے جن کے تجربے کی سطحیں مختلف ہیں۔ Grasshopper3D.com کا فورم سوالات پوچھنے، نتائج بانٹنے، اور علم حاصل کرنے کے لیے مفید ذریعہ ہے۔ یہ وہ برادری ہے جسے ہم نے اس پرائمر کو لکھتے اور Grasshopper کو سالوں میں ترقی کرتے دیکھتے ہوئے عزیز رکھا ہے۔ خوش آمدید!</p>
+<div class="pager"><span></span><a href="chapter-02.html">اگلا باب ←</a></div>
 </main></div>
-<footer>
-AI کی مدد سے اردو ترجمہ و تشریح — مترجم/مرتب: عابد سرفراز خان (Abid Sarfraz Khan) #abidcdm<br>
-اصل: The Grasshopper Primer — Mode Lab (Gil Akos, Ronnie Parsons), Andrew O. Payne, Rajaa Issa, Robert McNeel &amp; Associates (McNeel), David Rutten<br>
-لائسنس: <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a> — غیر تجارتی، credit کے ساتھ، اسی لائسنس کے تحت۔ یہ Mode Lab/McNeel کی سرکاری اشاعت نہیں۔<br>
-ASK once, build smarter forever. • Driven by Sharing
-</footer></body></html>
+<footer>اصل کتاب: The Grasshopper Primer, Third Edition — Mode Lab (Gil Akos, Ronnie Parsons)، Andrew O. Payne، Rajaa Issa، Robert McNeel &amp; Associates، David Rutten۔ لائسنس: Creative Commons Attribution-NonCommercial-ShareAlike 3.0 (CC BY-NC-SA 3.0) — یہ اردو ترجمہ اسی لائسنس کے تحت ہے۔ ترجمہ AI کی مدد سے تیار کیا گیا؛ مترجم/مرتب: عابد سرفراز خان #abidcdm۔ یہ Mode Lab یا McNeel کی سرکاری اشاعت نہیں۔ ASK once, build smarter forever — Driven by Sharing۔ اصل صفحہ: <a href="https://grasshopperprimer.com/en/0-about/1-grasshopper-an-overview.html">grasshopperprimer.com</a></footer>
+</body></html>
