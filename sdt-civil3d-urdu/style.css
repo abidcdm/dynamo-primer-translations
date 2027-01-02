@@ -39,3 +39,35 @@ figure.guide-fig{background:#fff;border:1px solid #bfdbfe;border-radius:18px;pad
 figure.guide-fig svg{max-width:100%;height:auto;direction:ltr}
 figure.guide-fig figcaption{color:#0b3b78;font-size:.98rem;margin-top:.5rem;line-height:2}
 figure.guide-fig .fig-credit{color:#64748b;font-size:.82rem}
+
+/* Blocksy navy/gold pattern — matches home page (2027-01-02). Urdu RTL/readability unchanged. */
+body{color:#1c2b3a;background:#fbfbfc}
+.topnav{background:#101828;border-bottom:3px solid #d9a441;box-shadow:0 4px 18px rgba(16,24,40,.28)}
+.topnav a{color:#f2cd7e;background:rgba(255,255,255,.08);border:1px solid rgba(242,205,126,.45)}
+.topnav a:hover{background:#d9a441;color:#101828}
+header.hero{background:radial-gradient(700px 400px at 85% 10%,#2a4a7a,#101828 65%);border:3px solid #d9a441;border-radius:24px;box-shadow:0 18px 42px rgba(16,24,40,.30)}
+.hero-badge{background:linear-gradient(135deg,#d9a441,#f2cd7e);color:#101828}
+.hero-kicker{color:#f2cd7e}.hero-sub{color:#dbe4f0}
+.hero-meta span,.hero-meta a{border:1px solid rgba(242,205,126,.5);border-radius:999px}
+.hero-meta a:hover{background:#d9a441;color:#101828}
+.hero-meta .tag{color:#f2cd7e}
+main>p,main>ul,main>ol{border:1px solid #e7ebf2;border-radius:20px;box-shadow:0 8px 28px rgba(16,24,40,.07)}
+h1{color:#101828}
+h2{background:#101828;border-right:7px solid #d9a441;border-radius:16px;box-shadow:0 10px 24px rgba(16,24,40,.22)}
+h3{color:#101828;background:#fdf6e3;border:1px solid #f2cd7e;border-right:6px solid #d9a441}
+h4{color:#101828;border-bottom:2px solid #f2cd7e}
+.ask,.tag{color:#b9821e}
+.card{border:1px solid #e7ebf2;border-right:7px solid #d9a441;border-radius:20px;box-shadow:0 8px 28px rgba(16,24,40,.07)}
+.card:hover{border-color:#d9a441}
+.card a{color:#101828}
+.badge{background:linear-gradient(135deg,#d9a441,#f2cd7e);color:#101828}
+a{color:#9a6a14}
+code{background:#fdf6e3;color:#101828}
+pre{background:#101828;color:#f4ecd9;border-radius:20px}
+table{border-radius:20px;box-shadow:0 8px 28px rgba(16,24,40,.07)}
+td,th{border-bottom:1px solid #e7ebf2}th{background:#101828}
+blockquote{border:1px solid #f2cd7e;border-right:7px solid #d9a441;background:#fdf6e3;border-radius:16px}
+footer{background:#fff;border-top:3px solid #d9a441;color:#334155}
+nav a{background:#101828;color:#f2cd7e;border-radius:999px}
+figure.guide-fig{border:1px solid #e7ebf2;border-radius:20px;box-shadow:0 8px 28px rgba(16,24,40,.07)}
+figure.guide-fig figcaption{color:#101828}
